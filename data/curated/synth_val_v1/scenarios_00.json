@@ -1,0 +1,180 @@
+[
+ {
+  "id": "sv_000",
+  "node": {"name": "mill_order_issue_triage", "description": "Classify what kind of issue a buyer is raising about a fabric order."},
+  "conditions": {
+   "a": "Customer received cloth with a defect such as shading, flaws or wrong width.",
+   "b": "Buyer asks how far along a production run is or when it ships.",
+   "c": "The buyer wants to change quantity, colour or delivery date on a confirmed order."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Could you send me a price for 1,850 metres of brushed twill in navy? Also, the last invoice still has our old street address on it.", "why": "asks for a new quote; no candidate covers it"},
+   {"gold": "a", "ctx": [], "msg": "Those rolls we got have funny lighter bands across the width, the shading maybe? Is that even normal for dyeing, or did somebody make a mistake?", "why": "describes a shading defect in delivered rolls"},
+   {"gold": "a", "ctx": [["a", "Good morning, this is the order desk. What is the issue?"]], "msg": "Roll 14 of the corduroy delivery has a pulled thread running along about four metres of the selvedge.", "why": "reports a flaw in delivered fabric"},
+   {"gold": "b", "ctx": [], "msg": "Our shop launches the autumn range on the 3rd and I haven't heard a peep about the drill cotton. No idea where it's at.", "why": "wants to know where the run stands"},
+   {"gold": "c", "ctx": [["u", "I'm calling about order 4471, the herringbone wool."], ["a", "I see it: 800 metres in charcoal, due on the 19th. What's the issue?"]], "msg": "Make it the 26th instead, and drop it to 600.", "why": "changes delivery date and quantity of confirmed order"}
+  ]
+ },
+ {
+  "id": "sv_001",
+  "node": {"name": "grievance_filing_confirmation", "description": "Decide how the member responds after the assistant summarises a grievance and asks to confirm filing."},
+  "conditions": {
+   "a": "File the grievance now",
+   "b": "Correct a summary detail",
+   "c": "Postpone the filing",
+   "d": "Drop the grievance"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d"], "ctx": [["a", "Here is your grievance summary: unpaid overtime, six shifts in March at the Harlow depot, supervisor Dale Pruitt. Shall I file it with HR now?"]], "msg": "Nah, hold off for now. I'd like to talk to my steward on Thursday first and then we'll send it.", "why": "wants to delay filing, not drop it (postpone not offered)"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["u", "I need to submit that complaint about the shift swap."], ["a", "Here is the summary: complaint about the denied shift swap on 9 June, Ward 4, against manager Okafor. Shall I file it now?"]], "msg": "Okafor caught me in the corridor this morning, apologised and sorted the swap himself, so there's nothing left to complain about.", "why": "issue resolved, so the grievance is abandoned (drop not offered)"},
+   {"gold": "a", "ctx": [["u", "I want to lodge my claim about the missing holiday pay."], ["a", "Understood. Claim: holiday pay missing for 11 days, Brightwell Logistics, employer ref BL-208. Is that correct, and should I file it?"]], "msg": "yes, that's right, thanks", "why": "affirms the summary, so file it"},
+   {"gold": "c", "ctx": [["u", "Start the appeal about my suspension."], ["a", "Here is the appeal draft: three-day suspension from 14 October, Dunmore Foods, reason cited: late arrival. Do you want me to file it now?"]], "msg": "Can you park it till next week? Still waiting on my payslips from the office.", "why": "asks to delay filing until next week"},
+   {"gold": "b", "ctx": [["a", "I have your contract down as part-time, twenty hours a week, with Marlow Print. Is that right, and shall I file the grievance?"]], "msg": "um the hours are wrong I mean I've been on thirty five a week since april and that's what this whole thing is about", "why": "points out a wrong detail in the summary"},
+   {"gold": "d", "ctx": [["a", "Your request: mediation over the bonus cut, Halden Steel, shift B. Do you want me to submit it?"]], "msg": "No, don't send it. I'm not going through with this, my mates talked me out of it.", "why": "refuses to proceed and abandons the request"}
+  ]
+ },
+ {
+  "id": "sv_002",
+  "node": {"name": "reserve_front_desk_router", "description": "Decide what the person contacting the sanctuary wants to do next."},
+  "conditions": {
+   "a": "Someone wants to join the rota for regular weekend volunteer shifts.",
+   "b": "Volunteer wants to hand in the tallies from a bird count they did.",
+   "c": "A teacher asks to book a class visit to the reserve.",
+   "d": "A volunteer needs to swap or drop a shift they already hold.",
+   "e": "Caller reports a sick, injured or fledgling bird they found and asks what to do.",
+   "f": "A supporter wants to donate money or sponsor a nest box.",
+   "g": "Birdwatcher reports a rare or unusual species seen on the reserve.",
+   "h": "Press or researchers ask for permission to film or study on site."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e", "f", "g", "h"], "ctx": [], "msg": "I can't make my Saturday shift on the 14th. Is there a way to swap it with somebody?", "why": "wants to swap an existing shift (not offered)"},
+   {"gold": "e", "ctx": [], "msg": "Our cat keeps stalking a small brown bird in the back garden, and it just hops about and won't fly off.", "why": "describes a fledgling bird needing advice"},
+   {"gold": "b", "ctx": [["u", "hi it's Tomasz from the Thursday team"], ["a", "Hi Tomasz, how can I help?"]], "msg": "Got the numbers from yesterday's lagoon count: 212 teal and 40 shoveler. Where should I send them?", "why": "wants to submit count results"},
+   {"gold": "c", "ctx": [["a", "Good afternoon, sanctuary office. How may I assist you?"]], "msg": "I teach a class of thirty Year 4 pupils, and this term we are studying wetland habitats. We would be delighted to bring them to see the birds in spring.", "why": "teacher describing a wish to bring a class"},
+   {"gold": "g", "ctx": [], "msg": "Pallas's warbler in the sallows by hide 3 at 0715, absolute mega for this site, photos to follow. Separately, the shutter on hide 3 is jammed again.", "why": "reports a rare species; shutter is a side remark"}
+  ]
+ },
+ {
+  "id": "sv_003",
+  "node": {"name": "pm_booking_confirmation", "description": "Decide how the planner reacts after the assistant proposes a maintenance slot and asks to confirm."},
+  "conditions": {
+   "a": "Approve the schedule",
+   "b": "Reschedule the job",
+   "c": "Cancel the work order",
+   "d": "Ask about job details"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "I need the lubrication check on press 7 booked."], ["a", "I've pencilled in the lubrication check on press 7 for Tuesday 08:00 with two technicians. Shall I confirm it?"]], "msg": "Thursday would be so much better for us! 😊", "why": "proposes a different day for the proposed slot"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Please book the belt inspection for line 3."], ["a", "Belt inspection on line 3 is set for Monday 06:00 with one fitter. Do you want me to confirm the booking?"]], "msg": "Off topic, but do you happen to know a good recipe for a quick chicken curry?", "why": "cooking question unrelated to maintenance"},
+   {"gold": "d", "ctx": [["u", "Schedule a bearing replacement on the extruder."], ["a", "Bearing replacement on extruder 2 is set for 14 March at 10:00, with an estimated 6 hours of downtime. Confirm?"]], "msg": "Which spare parts will be used, and is the line fully stopped for the six hours?", "why": "asks questions about the planned job"},
+   {"gold": "a", "ctx": [["u", "Set up the quarterly gearbox service for the packing line."], ["a", "Gearbox service for packing line 1 is planned for 22 May at 13:00 with one mechanic for 3 hours. Should I confirm?"]], "msg": "Yes, confirm it. Also the lockout checklist still needs reprinting for the night shift.", "why": "confirms the slot; checklist is a side remark"},
+   {"gold": "c", "ctx": [["u", "Plan the annual boiler descaling."], ["a", "Boiler descaling is scheduled for 3 July at 07:30 with a contractor crew of four. Shall I confirm this work order?"]], "msg": "Please be informed that the boiler was permanently decommissioned last month, so the contractors would have nothing to work on.", "why": "job is obsolete, implying cancellation"}
+  ]
+ },
+ {
+  "id": "sv_004",
+  "node": {"name": "casualty_report_triage", "description": "Classify an incoming report about an animal by how urgently and in what way it needs help."},
+  "conditions": {
+   "a": "An animal in immediate danger, such as heavy bleeding, entanglement, being attacked or stuck in traffic, that needs a rescuer dispatched within the hour.",
+   "b": "An animal that looks unwell or is somewhere risky but is stable, like a fledgling on a lawn or a limping hedgehog, where the caller needs advice today.",
+   "c": "A dead animal, such as roadkill or a body found in a garden, where nothing can be rescued and the caller asks who removes it."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "I would like to report an animal I found."], ["a", "Thank you for calling. What animal is it and what condition is it in?"]], "msg": "A fox on the verge of Mill Lane. It is stiff and cold and has clearly been dead for some time, so I am not asking for a rescue, only to know who collects it.", "why": "dead fox, no rescue wanted, asks about removal"},
+   {"gold": "b", "ctx": [], "msg": "Found a baby pigeon on our patio this morning, all fluffy and just sitting there, no parents around. What should I do with it?", "why": "stable fledgling needing advice"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [["u", "I found a hedgehog in the road outside my house."], ["a", "I'm sorry to hear that. What state is it in?"]], "msg": "It was hit by a car overnight and is no longer alive. Can someone take it away before the school run?", "why": "dead animal removal (not offered)"},
+   {"gold": "c", "ctx": [], "msg": "so there's a dead deer behind our pub, been there since last night. does someone come and collect those or do I have to sort it myself?", "why": "dead deer, asks who removes it"},
+   {"gold": "a", "ctx": [], "msg": "Good evening. A swan on the road by the old Hollis bridge has fishing line wound around its neck and is thrashing about, and cars are slowing but nobody has stopped.", "why": "entangled animal in traffic, urgent"}
+  ]
+ },
+ {
+  "id": "sv_005",
+  "node": {"name": "licence_slot_reply_type", "description": "Work out what kind of information the customer's reply supplies to the assistant's last question."},
+  "conditions": {
+   "a": "Customer gives a date, such as a birth date or the day the licence should start.",
+   "b": "User provides a licence or customer number from an earlier purchase.",
+   "c": "Angler picks one of the licence types the assistant listed, by name or position.",
+   "d": "Person says they do not know or cannot remember what was asked.",
+   "e": "Customer refuses to give the requested detail or asks why it is needed.",
+   "f": "Angler says how long they plan to fish, without picking a licence type."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "I need to renew my freshwater licence."], ["a", "Sure. What is the number on your previous licence?"]], "msg": "My husband kept all of that in a green folder, and the folder went missing in the move.", "why": "number is lost, so the user cannot supply it"},
+   {"gold": "b", "ctx": [["u", "I would like to renew my licence."], ["a", "Of course. Please enter the number printed on your previous licence."]], "msg": "The reference printed on my previous licence is RV-48-2291-T.", "why": "gives the earlier licence number"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d", "e", "f"], "ctx": [["u", "I want to buy a licence for this summer."], ["a", "We offer a day pass, an eight-day licence and a season licence. Which would you like?"]], "msg": "Season licence, please.", "why": "picks a listed licence type (not offered)"},
+   {"gold": "c", "ctx": [["a", "Which type of licence do you need: coarse fish, trout and salmon, or sea angling?"]], "msg": "Trout and salmon, I think? My dad says you can't use bait on the river anyway, is that true?", "why": "chooses a listed type; bait question is a side topic"},
+   {"gold": "f", "ctx": [["a", "How long are you planning to fish this year?"]], "msg": "Every weekend while the kids are off school, I'd say.", "why": "describes planned duration of fishing"},
+   {"gold": "e", "ctx": [["a", "To finish your licence, I need your date of birth."]], "msg": "Why do you even need that? Seems a bit nosy.", "why": "questions why the detail is needed"}
+  ]
+ },
+ {
+  "id": "sv_006",
+  "node": {"name": "chamber_enquiry_router", "description": "Route an incoming enquiry to the right chamber service."},
+  "conditions": {
+   "a": "Business owner wants to join the chamber or renew a lapsed membership.",
+   "b": "Member asks to sign up for an upcoming networking event or workshop.",
+   "c": "Company needs help with export paperwork, such as certificates of origin.",
+   "d": "Member needs their billing address or contact details corrected on file.",
+   "e": "A registered guest is changing or cancelling their place at an event."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "We're shipping our first pallet of pottery to Norway next week and I'm worried we're missing some paper from you, a certificate or something? Is that how it works?", "why": "needs export documents for a shipment"},
+   {"gold": "e", "ctx": [["u", "I'm registered for the Thursday breakfast mixer."], ["a", "Yes, Mr Sutton, you're down for the 8 March mixer. Anything I can help with?"]], "msg": "Oh dear, I'm so sorry, I think I might not be able to come after all. Is that a problem?", "why": "may not attend the registered event"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Hi, quick question about something from your office."], ["a", "Sure, what can I help with?"]], "msg": "What does it cost to run a bakery advert in the chamber's quarterly business directory?", "why": "advertising rates are not covered by any candidate"},
+   {"gold": "a", "ctx": [], "msg": "so my cousin and I started a plumbing business last month and the lady next door reckons we should get in with you lot", "why": "new business hinting at joining the chamber"},
+   {"gold": "b", "ctx": [], "msg": "Can I get two seats at the supply chain workshop on 12 June?", "why": "asks for seats at an upcoming workshop"}
+  ]
+ },
+ {
+  "id": "sv_007",
+  "node": {"name": "line_hotline_handoff", "description": "Decide whether the worker needs a human supervisor or can log the report with the assistant."},
+  "conditions": {
+   "a": "Worker wants to log a defect or stoppage report with the assistant.",
+   "b": "Caller asks for a human supervisor or quality engineer instead of the assistant."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "Is there a person I can talk to? The sealing machine keeps knocking and I can't tell if it's a quality matter or maintenance.", "why": "unsure and wants a person to talk to"},
+   {"gold": "b", "ctx": [], "msg": "Get me the quality supervisor on the phone, I need a decision on lot 5521 before the truck leaves.", "why": "demands the supervisor for a decision"},
+   {"gold": "a", "ctx": [["u", "Line 4 stopped."], ["a", "Understood. Do you want to log it as a stoppage report here, or speak to a supervisor?"]], "msg": "Here is fine, thanks.", "why": "chooses to log it with the assistant"},
+   {"gold": "a", "ctx": [], "msg": "Labeller on line 2 is putting stickers on crooked again, can you take this down?", "why": "wants the labelling fault written up"},
+   {"gold": "a", "ctx": [], "msg": "Please file a defect report for dented lids on the tray batch from press 6, about forty units.", "why": "asks to file a defect report"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Hi, I'm on the night shift at the plant."], ["a", "Hello, how can I help with a defect or stoppage?"]], "msg": "This is probably the wrong place, but could my Friday shift be swapped with Maren's? Is that something you handle here?", "why": "shift swap is neither a report nor a handoff"}
+  ]
+ },
+ {
+  "id": "sv_008",
+  "node": {"name": "packaging_desk_router", "description": "Decide which desk of the packaging supplier should pick up the contact."},
+  "conditions": {
+   "a": "RFQ for custom boxes: dims, MOQ, lead time",
+   "b": "Open PO status / ETA chase",
+   "c": "Label artwork proof sign-off or revision (pre-press)",
+   "d": "Damaged or short delivery, claim or RMA / credit request",
+   "e": "Invoice or credit note query (AR)",
+   "f": "Dock appt change for outbound deliveries (reschedule/rebook)"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "Where's PO 77831? The 5-ply cartons were due Monday. Also our rep Janet still hasn't answered about the sample kit.", "why": "chases status of an overdue PO; sample kit is a side topic"},
+   {"gold": "c", "ctx": [["a", "Did you get a chance to look at proof v2 of your tub label that pre-press emailed on Monday?"]], "msg": "Red looks more orange than on the swatch we signed off.", "why": "colour feedback on the label proof"},
+   {"gold": "f", "ctx": [], "msg": "Nobody can unload your truck on Thursday because our forklift driver is out sick all day.", "why": "cannot receive the truck that day, so delivery slot must move"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Welcome to the packaging desk, how can I help?"]], "msg": "Third time I'm asking for your FSC certificate for our audit and nobody sends it, damn it.", "why": "certification document request, no candidate covers it"},
+   {"gold": "a", "ctx": [["u", "Hello, I just started in purchasing at Alderbank Foods."], ["a", "Welcome. What do you need today?"]], "msg": "Sorry if I'm doing this wrong, but we need about 4,000 telescopic boxes, 400x300x250, and I think I should get a price and how fast you can make them? Is that a normal thing to ask?", "why": "asks for a quote and lead time on custom boxes"}
+  ]
+ },
+ {
+  "id": "sv_009",
+  "node": {"name": "permit_followup_slot", "description": "Identify what kind of information the applicant's reply provides for the permit form."},
+  "conditions": {
+   "a": "Give a calendar date",
+   "b": "Provide a permit number",
+   "c": "State a time of day",
+   "d": "Say they don't know"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "I need to extend my firewood permit."], ["a", "Please give me the number printed on your current permit."]], "msg": "The number is FW-6150-N, I'm reading it off the stub.", "why": "supplies the permit number"},
+   {"gold": "d", "ctx": [["a", "What is the number on your logging permit?"]], "msg": "Uncle left me this land and never mentioned any paperwork for it.", "why": "implies no knowledge of any permit number"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d"], "ctx": [["u", "Hi, I'd like a burn permit for a brush pile."], ["a", "Sure. What time of day would you like to start the burn?"]], "msg": "Early morning, around seven I guess, before the wind picks up.", "why": "gives a time of day (not offered)"},
+   {"gold": "a", "ctx": [["u", "I want a permit to collect firewood."], ["a", "On which date will you be collecting?"]], "msg": "Probably next Friday, if the road is open.", "why": "gives a day for collecting"},
+   {"gold": "c", "ctx": [["u", "Need a burn window for tomorrow."], ["a", "Which hours would you like to burn between?"]], "msg": "Between nine and one works, and by the way, is the gate on Larch Road still locked?", "why": "gives hours; gate question is a side topic"}
+  ]
+ }
+]

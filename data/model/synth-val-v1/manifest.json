@@ -1,0 +1,199 @@
+{
+  "version": "synth-val-v1",
+  "purpose": "validation set on held-out business groups, used to gate synthetic training data; never used to fit",
+  "quality": {
+    "origin": "llm_generated",
+    "generator": "claude-sonnet-5-5 (subagents, one batch each)",
+    "human_audited": false,
+    "blind_verified": {
+      "status_counts": {
+        "blind_verified": 200
+      },
+      "blind_verified_examples": 200,
+      "all_passes_agree_with_intended": 200,
+      "alt_flagged": 16,
+      "agreement_by_label_type": {
+        "route": "158/158",
+        "no_match": "42/42"
+      },
+      "note": "Blind annotation by independent model passes (anonymous ids, shuffled items, no labels); NOT a human audit."
+    },
+    "note": "not 'gold' until audited by a human"
+  },
+  "source_files_sha256": {
+    "scenarios_00.json": "fbf890a4acf5e1cb2db1545773ba9ba2925cbba0ae0bc7a33737ad77ecd12ff8",
+    "scenarios_01.json": "a1c8ec437a3895e1229f3d9dd2bedd7ba427379391a2ca0e20d97833ff2a21f6",
+    "scenarios_02.json": "8be065526185bf0177aa96bf07802b1b0b5e4e5facf0c57006d8e647e02dba8b",
+    "scenarios_03.json": "40903ce6b748417be03e5a7e8ccc2cbbae6a691cd02c429032f9f15c063887b4",
+    "specs.json": "523a0373ec27b48382d36f521d41154f4edc28e8d678129b047f3185d2334e16",
+    "generation.json": "55addc6a718fabac7c8dfd491b41a984110d2911e57e4f58b8261a42a0ff2235",
+    "blind_verification.json": "c34d974abd01a5da9624188f1cf9e65c2321385734ec8877f36aa1a10b47e902",
+    "dropped.json": "64880237c482177b712ab68a638263bcd6d499cf18fa1dcf29161775c9af32e8"
+  },
+  "n_scenarios": 38,
+  "n_examples": 200,
+  "dropped_examples": [
+    {
+      "scenario": "sv_020",
+      "i": 3,
+      "reason": "annotator disagreement: pass B read a hinted question about the spec as a change request"
+    },
+    {
+      "scenario": "sv_035",
+      "i": 3,
+      "reason": "annotator disagreement: pass A matched an escalation request to the postpone condition"
+    }
+  ],
+  "label_counts": {
+    "no_match": 42,
+    "route": 158
+  },
+  "nm_kind_counts": {
+    "in_domain_uncovered": 20,
+    "sibling_removed": 15,
+    "oos": 7
+  },
+  "candidate_size_counts": {
+    "2": 15,
+    "3": 30,
+    "4": 44,
+    "5": 38,
+    "6": 27,
+    "7": 11,
+    "8": 20,
+    "9": 10,
+    "10": 5
+  },
+  "context_counts": {
+    "ctx:none": 74,
+    "ctx:first_turn": 56,
+    "ctx:later_turn": 70
+  },
+  "domains": [
+    "apprenticeship_program_office",
+    "bird_sanctuary_volunteers",
+    "chamber_of_commerce_membership",
+    "cnc_job_tracking",
+    "continuing_education_credits",
+    "employer_association_helpdesk",
+    "factory_quality_hotline",
+    "fishing_license_office",
+    "forestry_service_permits",
+    "industrial_maintenance_planning",
+    "machine_shop_quotes",
+    "national_park_permits",
+    "packaging_supplier",
+    "professional_licensing_board",
+    "textile_mill_orders",
+    "trade_union_member_services",
+    "trail_maintenance_reports",
+    "wildlife_rescue_center"
+  ],
+  "options": {
+    "preprocessing": {
+      "max_context_turns": 6,
+      "max_context_words": 160,
+      "max_message_words": 200,
+      "max_condition_words": 64,
+      "include_node": true,
+      "dataset_weight_power": 0.5,
+      "risky_label_weight": 0.5,
+      "max_k": 10
+    }
+  },
+  "annotation": {
+    "annotated_examples": 202,
+    "dropped_for_disagreement": 2,
+    "first_round_agreement": 0.9901
+  },
+  "leakage_dropped": {
+    "examples": 10,
+    "scenarios_with_flagged_conditions": [
+      "sv_009",
+      "sv_039"
+    ],
+    "examples_flagged_messages": 0,
+    "first_pass": {
+      "exact_messages": 0,
+      "exact_conditions": 0,
+      "near_messages": 0,
+      "near_conditions": 2,
+      "duplicate_messages_within": 0
+    }
+  },
+  "leakage": {
+    "references": [
+      "v1",
+      "realistic-v1",
+      "realistic-v2"
+    ],
+    "reference_messages": 130906,
+    "reference_conditions": 1429,
+    "exact_messages": [],
+    "exact_conditions": [],
+    "duplicate_messages_within": [],
+    "duplicate_conditions_within": [],
+    "near_messages_flagged": 0,
+    "near_messages": [],
+    "near_conditions_flagged": 0,
+    "near_conditions": [],
+    "embeddings_checked": true
+  },
+  "persona_counts": {
+    "multi_topic": 9,
+    "confused": 11,
+    "neutral": 51,
+    "casual": 30,
+    "hinting": 13,
+    "voice_transcript": 10,
+    "lay": 13,
+    "formal": 17,
+    "jargon": 7,
+    "emoji_chatty": 6,
+    "anxious": 11,
+    "frustrated": 16,
+    "email_style": 6
+  },
+  "style_split_counts": {
+    "seen": 200
+  },
+  "noise_planned_counts": {
+    "none": 122,
+    "no_punct_lower": 41,
+    "keyboard_typos": 37
+  },
+  "noise_applied_counts": {
+    "none": 122,
+    "no_punct_lower": 41,
+    "keyboard_typos": 37
+  },
+  "tag_counts": {
+    "indirect": 33,
+    "context_dependent": 35,
+    "negation": 12,
+    "distractor": 19
+  },
+  "sampler_version": "1",
+  "archetype_counts": {
+    "triage": 4,
+    "confirmation": 4,
+    "intent_router": 20,
+    "slot_answer_type": 4,
+    "handoff": 3,
+    "post_answer_followup": 3
+  },
+  "groups": [
+    "labor_professional",
+    "manufacturing",
+    "outdoors_parks"
+  ],
+  "acceptance": {
+    "enough_scenarios": true,
+    "no_held_out_styles": true,
+    "no_leakage_left": true,
+    "all_examples_blind_verified": true,
+    "all_passes_agree_with_intended": true,
+    "first_round_agreement_at_least_95pct": true,
+    "all": true
+  }
+}

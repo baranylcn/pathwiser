@@ -1,0 +1,579 @@
+[
+ {
+  "id": "sv_020",
+  "node": {
+   "name": "order_confirmation_gate",
+   "description": "Decide how the customer reacts to the order summary the assistant has just read back."
+  },
+  "conditions": {
+   "a": "The customer accepts the summarised order as correct and wants it placed as it stands, for example 'go ahead' or 'looks right', with no changes mentioned.",
+   "b": "The customer wants to alter a detail of the summarised order before placing it, such as carton quantity, label size, pallet count or delivery date.",
+   "c": "The customer wants to drop the whole order and receive nothing, for example because the packaging is no longer needed; a change to one detail does not count.",
+   "d": "The customer asks a question about the summary, such as unit price, lead time or board grade, and has not yet decided to confirm, change or cancel."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Here is your order summary: 2,400 corrugated mailer boxes (300 x 200 x 100 mm), six pallets, delivery to Dock 3 on 14 March. Shall I place it?"]
+    ],
+    "msg": "Make it 3,000 boxes rather than 2,400, please. And your driver left the yard gate open last time, just so you know.",
+    "why": "changes the box quantity; gate remark is a side note"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["a", "To confirm: 5,000 self-adhesive labels, 100 x 150 mm, matt white, two rolls per carton, ship Tuesday. Is that right?"]
+    ],
+    "msg": "Totally unrelated, but who won the 4x400 relay at the Worlds last night?",
+    "why": "athletics trivia, unrelated to packaging"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Please quote 500 rolls of 100 x 150 mm thermal labels on 76 mm cores."],
+     ["a", "Quote summary: 500 rolls, 100 x 150 mm thermal labels, 76 mm core, 18.40 per roll, dispatch Thursday 5 June. Shall I confirm the order?"]
+    ],
+    "msg": "Hello team, that all looks fine to us, thank you. Kind regards, Daniel",
+    "why": "approves the quote summary just read back"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I need 80 EUR pallets with stretch wrap for the Rotterdam shipment."],
+     ["a", "Noted: 80 EUR pallets, stretch-wrapped, delivered to the Rotterdam depot on 9 October, total 2,960. Do you want me to confirm this?"]
+    ],
+    "msg": "Our forwarder only takes the heavy-duty wrap, and I honestly can't remember what the spec sheet said.",
+    "why": "unsure about wrap spec, implicitly asks before deciding"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Your order: 1,200 kraft shipping cartons, 40 x 30 x 25 cm, one pallet, delivery 22 April. Shall I confirm?"]
+    ],
+    "msg": "Oh no, sorry, I only just heard our client pulled the whole contract yesterday, so I think we have nothing to put in them now? Sorry if that's a silly thing to say.",
+    "why": "no longer needs any cartons, implies dropping the order"
+   }
+  ]
+ },
+ {
+  "id": "sv_021",
+  "node": {
+   "name": "sanctuary_front_desk",
+   "description": "Work out what the visitor or volunteer wants from the sanctuary's coordination desk."
+  },
+  "conditions": {
+   "a": "Does the user want to start volunteering at the sanctuary?",
+   "b": "Is the user asking when the next bird count or survey walk takes place?",
+   "c": "Is a teacher or organiser trying to book a school class visit?",
+   "d": "Does the caller need to move or cancel a school visit that is already booked?",
+   "e": "Is the user handing in sightings or tallies from a count they did?",
+   "f": "Does the volunteer want to swap, drop or confirm a shift already on their rota?",
+   "g": "Has someone found an injured or orphaned bird and needs advice?",
+   "h": "Is the user asking how to donate money or sponsor a bird?",
+   "i": "Is the user asking about opening times, entry prices or how to reach the site?",
+   "j": "Is the user asking about identification guides or the beginner birding course?"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "uh hi so I'm a wildlife photographer and I wanted to know if I could put up a hide near the marsh for like five days um to shoot the avocets",
+    "why": "photography permit request, no candidate covers it"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Welcome to Heron Marsh Sanctuary. What can I help you with today?"]
+    ],
+    "msg": "Which Saturday is the next survey walk for the wintering ducks? I'd like to put it in my diary.",
+    "why": "asks the date of the next survey walk"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Stop sending me the school-visit page. I'm not a teacher, I just want to start volunteering here, damn it.",
+    "why": "wants to volunteer, explicitly not a school booking"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     ["a", "Hey, thanks for getting in touch with the sanctuary. What do you need?"]
+    ],
+    "msg": "so my grandma wants to chip in some money for the owls, how would she go about that?",
+    "why": "wants to give money towards the owls"
+   },
+   {
+    "gold": "i",
+    "ctx": [],
+    "msg": "I'm driving up from the coast on Sunday and have no idea whether the car park will still be open by four.",
+    "why": "worried about opening times and access on Sunday"
+   }
+  ]
+ },
+ {
+  "id": "sv_022",
+  "node": {
+   "name": "ce_credits_escalation_check",
+   "description": "Decide whether the member needs a human agent or can carry on with the automated assistant."
+  },
+  "conditions": {
+   "a": "Transfer to live agent",
+   "b": "Keep using the assistant",
+   "c": "Schedule a callback"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "um yeah I need to talk to an actual person right now because uh my renewal deadline is tomorrow and also the portal logged me out twice",
+    "why": "wants a person immediately; portal remark is a side issue"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "No, I do not want a person. Just show me my credit total for the year, it is not that hard, damn.",
+    "why": "refuses a human, wants the assistant to continue"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "One of my 2023 ethics courses never made it onto my record."],
+     ["a", "I can pass this to our records team. Would you like to talk to a live agent now, or should someone get back to you later?"]
+    ],
+    "msg": "I'm in client workshops until five, so anything before then is hopeless.",
+    "why": "cannot talk now, implies being contacted later"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b"],
+    "ctx": [
+     ["u", "my provider's hours never showed up on my transcript"],
+     ["a", "Sorry about that. I can bring in a colleague to look at it right away, or we can keep trying here. What would you prefer?"]
+    ],
+    "msg": "can somebody ring me back tomorrow morning instead? I'm on the train right now.",
+    "why": "wants a later callback, not a live transfer"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Would you like to speak with a staff member now, or arrange a time for them to call you?"]
+    ],
+    "msg": "The second one please, evenings work best. Also your certificate PDF has my surname spelled wrong.",
+    "why": "picks the call-you-later option; PDF remark is a side topic"
+   }
+  ]
+ },
+ {
+  "id": "sv_023",
+  "node": {
+   "name": "trail_report_readback",
+   "description": "After the assistant reads back a draft trail damage report, decide how the reporter responds."
+  },
+  "conditions": {
+   "a": "Reporter OKs draft rpt as read back; file the ticket",
+   "b": "Amend draft rpt: fix loc, hazard type or severity before filing",
+   "c": "Void draft rpt, no ticket (resolved, duplicate or reporter bailed)",
+   "d": "Clarif Q on draft rpt or post-filing triage SLA; hold filing"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "A blowdown is blocking the Cedar Hollow trail about two miles in."],
+     ["a", "Draft report: blowdown, Cedar Hollow Trail, mile 2.1, severity moderate, passable on foot. Shall I file it?"]
+    ],
+    "msg": "Before we go any further, I should like to ask how my scout troop might register for the next volunteer trail work weekend. Whom should I contact?",
+    "why": "volunteer sign-up request, not about the draft report"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "There's a fallen fir across the Eagle Notch trail by the footbridge."],
+     ["a", "Draft report: downed tree, Eagle Notch Trail at the footbridge, trail fully blocked. Should I file this?"]
+    ],
+    "msg": "Never mind, a ranger just walked past and says it was cleared this morning.",
+    "why": "problem already resolved, so drop the draft"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Draft report: washed-out culvert, Marten Ridge Road, mile 0.8, hikers cannot pass. File it?"]
+    ],
+    "msg": "Just submit the damn report as it is, I've got a hiking group waiting at the trailhead.",
+    "why": "tells it to submit unchanged"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Washout on the lower Quarry Loop."],
+     ["a", "Draft report: washout, Quarry Loop lower section, severity minor. Shall I file it?"]
+    ],
+    "msg": "Change the severity to major, half the tread is gone.",
+    "why": "corrects the severity field"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Draft report: rotten boardwalk plank, Fen Walk board 14, severity moderate. Want me to file it?"]
+    ],
+    "msg": "hang on, what happens after you file it, though?",
+    "why": "asks about the process after filing, not deciding yet"
+   }
+  ]
+ },
+ {
+  "id": "sv_024",
+  "node": {
+   "name": "chamber_front_desk",
+   "description": "Identify which chamber service the caller is after."
+  },
+  "conditions": {
+   "a": "Join as new member",
+   "b": "Renew membership",
+   "c": "Book an event ticket",
+   "d": "Update directory listing",
+   "e": "Request certificate of origin",
+   "f": "Dispute an invoice",
+   "g": "Find a local supplier",
+   "h": "Sponsor an event"
+  },
+  "examples": [
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "Does the chamber keep a list of local firms that do CNC machining? We need a supplier by next month.",
+    "why": "looking for a local machining supplier"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "hi there"],
+     ["a", "Welcome to Brookvale Chamber of Commerce. What can I do for you?"]
+    ],
+    "msg": "My cat keeps knocking over my fern, and also, what is the best way to get red wine out of a carpet?",
+    "why": "household questions, unrelated to the chamber"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "uh our company moved to the new industrial park on Alder Street so I think the address in your member directory is wrong now um can someone change that",
+    "why": "wants the directory address corrected"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Good morning"],
+     ["a", "Good morning, welcome to the Chamber. How can I help you today?"]
+    ],
+    "msg": "Dear Chamber team, our bakery has six staff and we would like to apply for membership. What are the next steps? Regards, Priya",
+    "why": "a new business applying for membership"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "I can help with membership, event tickets, export paperwork and more. Which one do you need?"]
+    ],
+    "msg": "The paperwork one, the paper that says where my crates were made. Is that even something you do?",
+    "why": "describes a certificate of origin in plain words"
+   }
+  ]
+ },
+ {
+  "id": "sv_025",
+  "node": {
+   "name": "hr_regulation_desk",
+   "description": "Route a member company's question to the right helpdesk service."
+  },
+  "conditions": {
+   "a": "Book a compliance audit",
+   "b": "Draft an employment contract",
+   "c": "Check minimum wage rates",
+   "d": "Look up notice periods",
+   "e": "Apply for hiring subsidy",
+   "f": "Ask about apprentice rules",
+   "g": "Calculate severance pay"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Our company wishes to arrange an audit of its fire-safety and working-time compliance before the inspectorate visits in March.",
+    "why": "requests a compliance audit"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "Hello"],
+     ["a", "Welcome to the Employers' Helpdesk. What do you need today?"]
+    ],
+    "msg": "What's the quickest way to get from Lisbon airport to the old town?",
+    "why": "travel directions, unrelated to the association"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "A forklift operator who has been with us four years just told me she's leaving, and I have no idea how much warning she has to give.",
+    "why": "employee resigning, asks how much notice is required"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "um what's the lowest hourly rate we're allowed to pay a nineteen year old on the night shift from next January",
+    "why": "asks the legal minimum hourly pay"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e", "f", "g"],
+    "ctx": [],
+    "msg": "How many weeks of notice does a driver owe us if he's been here two years? Also, could you resend the invoice for our annual membership fee?",
+    "why": "asks notice length (not offered); invoice is a side topic"
+   }
+  ]
+ },
+ {
+  "id": "sv_026",
+  "node": {
+   "name": "mill_support_handoff",
+   "description": "Decide whether the buyer wants a person at the mill or can carry on with the automated assistant."
+  },
+  "conditions": {
+   "a": "The buyer wants to talk to a person at the mill instead of the automated assistant.",
+   "b": "The buyer is fine continuing with the assistant and just wants their order or run handled."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "I can't see a delivery date for that roll in my system. Do you want me to put you through to someone at the mill?"]
+    ],
+    "msg": "yeah please, someone who actually knows about this stuff",
+    "why": "accepts being put through to a person"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "I've reached the limit of what I can see on the dye check for lot 8260. Should I bring in a planner?"]
+    ],
+    "msg": "Yes, please bring one in.",
+    "why": "agrees to bring in a planner"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["a", "Welcome to Carrow Mill. Would you rather speak to a member of staff or continue with me?"]
+    ],
+    "msg": "Dear Carrow Mill, could you recommend a good dentist in Leeds? Thanks, Owen",
+    "why": "dentist recommendation, unrelated to the mill"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Stop offering me a person, I just want the dispatch date for my twill order.",
+    "why": "rejects a human, wants the assistant to answer"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Would you prefer to be connected with a colleague, or shall we continue here?"]
+    ],
+    "msg": "Thank you, but I am content to continue here. Could you tell me how many metres of the herringbone are still on the loom?",
+    "why": "declines a colleague, continues with the assistant"
+   }
+  ]
+ },
+ {
+  "id": "sv_027",
+  "node": {
+   "name": "member_services_router",
+   "description": "Decide which union service the member needs."
+  },
+  "conditions": {
+   "a": "The member wants to join the union or asks what membership costs and covers, for example a new starter wanting to sign up.",
+   "b": "The member has a dispute with their employer, such as unpaid overtime, an unfair warning or a disciplinary hearing, and needs a caseworker; general contract questions do not count.",
+   "c": "The member wants to know what their contract or collective agreement says, for example holiday entitlement, shift premiums or notice terms, with no conflict going on.",
+   "d": "The member wants to claim a union benefit such as strike pay, legal aid reimbursement or the hardship fund, or to track a claim already submitted.",
+   "e": "The member is looking for union training, such as workshops or steward courses, and wants dates, locations or fees for those courses.",
+   "f": "The member asks about a union ballot, representative election or strike vote, including who may vote and the deadline for returning ballots.",
+   "g": "The member wants to change details on their membership record, such as address, employer, job title or the bank account used for dues.",
+   "h": "The member wants to report a health and safety hazard at work, for example missing guarding, no protective gear or unsafe heat, to a safety rep.",
+   "i": "The member asks about pension, redundancy or retirement rights, for example what a company merger means for accrued pension or severance entitlement."
+  },
+  "examples": [
+   {
+    "gold": "h",
+    "ctx": [],
+    "msg": "Interlock guard on press brake 3 has been bypassed with a zip tie for two shifts now and nobody's applied LOTO. The steward is going to want to know.",
+    "why": "describes a bypassed machine guard, a safety hazard"
+   },
+   {
+    "gold": "i",
+    "ctx": [],
+    "msg": "Okay so my company just announced they're merging with another firm and I've been there twenty six years and I'm wondering what happens to my pension um and whether I'd get anything if they let people go",
+    "why": "worried about pension and severance after a merger"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Hello, I need help from the benefits side."],
+     ["a", "Of course. What do you need help with?"]
+    ],
+    "msg": "Good afternoon, I'd like to submit a claim to the hardship fund after my hours were cut in April. Could you point me to the right form? Thanks, Callum",
+    "why": "wants to submit a hardship fund claim"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "hey quick question"],
+     ["a", "Sure, go ahead. What do you need?"]
+    ],
+    "msg": "is there a way to rent the union hall on the 14th for my dad's sixtieth? who do i ask",
+    "why": "venue hire request, no candidate covers it"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Started at the warehouse on Monday and a coworker said I should become a member. What does it cost per month and how do I join?",
+    "why": "new starter asking about cost and joining"
+   }
+  ]
+ },
+ {
+  "id": "sv_028",
+  "node": {
+   "name": "line_hotline_triage",
+   "description": "Work out what the line worker is calling the hotline about."
+  },
+  "conditions": {
+   "a": "The worker wants to report defective parts or product coming off the line.",
+   "b": "The worker wants to report a machine fault or breakdown at their station.",
+   "c": "The worker wants to flag missing, wrong or damaged material at their station.",
+   "d": "The worker wants an inspector to check or release a finished batch.",
+   "e": "The worker wants to look up a drawing, tolerance or work instruction for a part.",
+   "f": "The worker wants to report a safety hazard, near miss or injury on the floor."
+  },
+  "examples": [
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "I see you are at station 7. Shall I pull up the drawing and tolerances for the part you're running?"]
+    ],
+    "msg": "Please! 😊 It's the 40 mm flange, thank you so much!",
+    "why": "accepts the offer to look up the part drawing"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "Oil slick under conveyor 4 by the palletiser, nearly went down on it. Need EHS to log a near miss.",
+    "why": "reports a slip near miss on the floor"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "did you see the match last night, that last-minute goal was unreal",
+    "why": "football chit-chat, unrelated to the line"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "something is wrong at my station"],
+     ["a", "Can you tell me what kind of problem it is, with the product, the machine or something else?"]
+    ],
+    "msg": "Stuff they brought us for the bottle caps is the wrong colour, it's blue and it should be green.",
+    "why": "wrong material delivered to the station"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "We've finished lot 22 of door hinges and an inspector needs to sign it off before it goes to the dock.",
+    "why": "asks for an inspector to release a finished lot"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Quality hotline, what's going on?"]
+    ],
+    "msg": "so the last dozen caps off my press all have hairline cracks along the rim. Also my break got pushed again, nobody told me.",
+    "why": "cracked parts off the press; break remark is a side note"
+   }
+  ]
+ },
+ {
+  "id": "sv_029",
+  "node": {
+   "name": "apprenticeship_desk_router",
+   "description": "Determine what the apprentice or employer wants from the apprenticeship office."
+  },
+  "conditions": {
+   "a": "The employer wants to register a new apprenticeship vacancy with the office.",
+   "b": "The apprentice wants to check their progress, grades or completed training weeks.",
+   "c": "The apprentice wants to report mistreatment, unsafe conditions or unpaid hours at their workplace.",
+   "d": "The apprentice wants to move to a different employer or placement.",
+   "e": "A school leaver wants to apply for an apprenticeship place.",
+   "f": "The apprentice wants to know when and where the next exam or practical test is.",
+   "g": "The apprentice wants to quit the apprenticeship altogether and leave the programme.",
+   "h": "The employer wants to hand in an evaluation or sign off an apprentice's training period.",
+   "i": "The apprentice wants to ask about funding, such as tool allowances or travel grants."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "g",
+    "cands": ["a", "b", "c", "d", "e", "f", "h", "i"],
+    "ctx": [
+     ["a", "Welcome to the apprenticeship office. What can I do for you?"]
+    ],
+    "msg": "I've had enough of the plumbing job. I don't want another boss, I just want to stop the whole thing.",
+    "why": "wants to quit entirely, not move employer"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "Not asking about my grades, I just need to know which day the practical test is and where.",
+    "why": "wants the test date and place, explicitly not grades"
+   },
+   {
+    "gold": "h",
+    "ctx": [],
+    "msg": "Hi! 😊 Our carpenter apprentice Lena has just finished her first year, so we'd love to get her evaluation to you today! Also, is the office closed on Friday? 😊",
+    "why": "employer submitting a first-year evaluation; opening hours aside"
+   },
+   {
+    "gold": "i",
+    "ctx": [],
+    "msg": "Could I get any money towards the train pass I need to reach the workshop? Also my payslip has my surname spelled differently.",
+    "why": "asks for travel funding; payslip remark is a side topic"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "hey so things at my current shop aren't great"],
+     ["a", "I'm sorry to hear that. Can you tell me a bit more about what's going on?"]
+    ],
+    "msg": "Boss is fine but the work is all sweeping floors, I'd learn way more at the garage down the road, they said they'd take me.",
+    "why": "another employer would take them, implies a move"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Hello, how can I help you today?"]
+    ],
+    "msg": "Lost count of how many college blocks I've done so far and I've no idea if I'm behind.",
+    "why": "wants to know completed training and whether on track"
+   }
+  ]
+ }
+]

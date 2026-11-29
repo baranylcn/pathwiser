@@ -1,0 +1,179 @@
+[
+ {
+  "id": "sv_010",
+  "node": {"name": "permit_reply_classifier", "description": "Decide what kind of information the visitor's reply gives to the permit office's last question."},
+  "conditions": {
+   "a": "A calendar date or date range, e.g. trip start, fishing day or filming day, including relative ones like 'next Saturday'.",
+   "b": "User supplies a reference or confirmation number from an earlier permit or reservation, such as the code in the confirmation email.",
+   "c": "Reply selects one of the options just offered, such as a trailhead, zone or permit type, by name, position or description.",
+   "d": "How many people, vehicles or crew members are involved: a headcount rather than a date or a choice.",
+   "e": "The visitor does not know or cannot find the requested detail, for instance 'no idea' or 'I'll have to check', but is not refusing."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "hey so I wanna get a permit to camp out at Ridgeline Loop"], ["a", "Sure thing. How many people will be in your group?"]], "msg": "It's me and my two cousins, so three total.", "why": "gives party size"},
+   {"gold": "a", "ctx": [["u", "Hi, sorry, I'd like to get a camping permit for the Hollow Creek zone if that's okay?"], ["a", "Of course. What date would you like to start your trip?"]], "msg": "Maybe the weekend after next? Sorry, I'm not sure if that's too soon to book.", "why": "answers the date question, vaguely"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Look, I just need a permit to film at Kestrel Falls for a day."], ["a", "I can help with that. What date will you be filming?"]], "msg": "Before I tell you anything else, what does this thing even cost? Nothing on your website says, which is ridiculous.", "why": "asks about permit fees, supplies no requested info"},
+   {"gold": "c", "ctx": [["a", "Which trailhead will you start from: Eagle Notch, Pine Bluff or Salt Spring?"]], "msg": "Middle one, like I already put on the form. Can't you read?", "why": "picks the middle option of the list"},
+   {"gold": "e", "ctx": [["a", "What's the confirmation code from your original permit email?"]], "msg": "Oh man, no clue. I deleted that email ages ago.", "why": "does not have the code"}
+  ]
+ },
+ {
+  "id": "sv_011",
+  "node": {"name": "apprentice_report_triage", "description": "Classify an incoming report from an apprentice or employer so it reaches the right team."},
+  "conditions": {
+   "a": "Apprentice reports an injury or unsafe conditions at the employer's workplace.",
+   "b": "Apprentice complains about pay, hours or treatment by the employer, with no safety risk involved.",
+   "c": "Apprentice or employer asks for a routine record update, like a changed address."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "My boss had me up on a flat roof with no rope or anything and I nearly went over the edge yesterday.", "why": "near-fall without safety gear"},
+   {"gold": "b", "ctx": [["u", "I need to complain about my employer. Again."], ["a", "I'm sorry to hear that. What is happening?"]], "msg": "He keeps cutting my wages for being late when it's the bus that's late, and then I get kept until nine at night. It's crap.", "why": "pay deductions and long hours, no danger"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["u", "Is anyone actually reading these? I've been waiting two days."], ["a", "Sorry for the delay. What do you need to report?"]], "msg": "A guard on the press brake was off and it crushed my thumb this morning. Needed stitches and the foreman just said get back to work.", "why": "workplace injury (safety branch not offered)"},
+   {"gold": "c", "ctx": [], "msg": "Since last week I live at a new address, so my apprenticeship file needs updating.", "why": "asks to update address on file"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c"], "ctx": [], "msg": "I wish to raise a concern: my employer requires eleven-hour days from me while paying for only eight, and has refused to discuss it.", "why": "pay and hours complaint (not offered)"}
+  ]
+ },
+ {
+  "id": "sv_012",
+  "node": {"name": "quote_desk_router", "description": "Decide what the engineer contacting the machine shop needs next."},
+  "conditions": {
+   "a": "A price is wanted for a new part from drawings or specs, such as a STEP file, material and quantity, with no order placed yet.",
+   "b": "Wants to know when an already approved job will finish or ship, e.g. a PO waiting in the queue or running on a given machine.",
+   "c": "Engineer needs to alter an approved or quoted job, like tightening a tolerance, swapping the material or changing the quantity, instead of starting a new quote."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "Thanks for contacting the shop. How can we help?"]], "msg": "We've finished the CAD on a stainless flange bracket, we need forty of them, and our budget meeting is Thursday.", "why": "has drawings and quantity, needs a cost"},
+   {"gold": "a", "ctx": [["a", "Welcome to the quoting desk. What can we do for you?"]], "msg": "Okay, I have the plans for a metal spacer thingy, steel I think, and my boss says he needs the number for fifty before Friday. Is that even something you can do from a drawing?", "why": "wants cost of a new part from plans"},
+   {"gold": "b", "ctx": [], "msg": "Our PO 7731 for the hydraulic manifold blocks was supposed to ship Tuesday, is it still on the Mazak or did it move? Also, your invoice portal keeps timing out on me.", "why": "asks where an approved job stands"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Could you send over a copy of your ISO 9001 certificate? Our supplier audit is due at the end of the month.", "why": "certificate request, no branch covers it"},
+   {"gold": "c", "ctx": [["a", "Hi, machine shop here. What's up?"]], "msg": "So the client came back and wants 6061 instead of 7075 on the end caps, can you switch that on PO 4471? Also your parking lot is a mess by the way.", "why": "material swap on an existing PO"}
+  ]
+ },
+ {
+  "id": "sv_013",
+  "node": {"name": "trail_report_intake", "description": "Work out what the person contacting the trail crew wants to report or ask about."},
+  "conditions": {
+   "a": "Has a fallen tree, rockfall or other debris blocked the path?",
+   "b": "Is the tread washed out, slumped or eroded by water?",
+   "c": "Is the user asking whether a trail or section is closed right now?",
+   "d": "Are blazes, signposts or map boards missing, defaced or misleading?",
+   "e": "Is there an animal problem, such as an aggressive animal or a nest on the path?",
+   "f": "Is a bridge, boardwalk, stair or handrail broken or unsafe?",
+   "g": "Does the person want to join a trail work day as a volunteer?",
+   "h": "Is someone reporting dumped trash or an overflowing bin at a trailhead?"
+  },
+  "examples": [
+   {"gold": "g", "ctx": [], "msg": "Any trail work days coming up this month? I've got loppers and nothing on Saturdays.", "why": "offers to help at a work day"},
+   {"gold": "b", "ctx": [], "msg": "Sorry if this is the wrong place, but flood water has eaten away the outer edge of the trail by the creek and there's a foot-deep gap now. I'm worried someone will step in it.", "why": "water eroded the trail edge"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "hey got a quick question"], ["a", "Sure, what would you like to ask?"]], "msg": "Are dogs allowed on the Granite Ridge loop? We want to bring our beagle this weekend.", "why": "pet rules question, no branch covers"},
+   {"gold": "d", "ctx": [], "msg": "Loved the hike today! 😊 The orange blazes just stop after the second creek crossing and we wandered around for like forty minutes 😅", "why": "markers vanish, hikers got lost"},
+   {"gold": "f", "ctx": [], "msg": "Trail's fine, nothing across it, no washout or anything. It's the footbridge over Mill Creek that has a rotten board you can see through.", "why": "damaged footbridge deck, nothing else wrong"}
+  ]
+ },
+ {
+  "id": "sv_014",
+  "node": {"name": "licence_inquiry_triage", "description": "Classify an incoming contact to the licensing board by type of request."},
+  "conditions": {
+   "a": "Applicant asks about the steps and paperwork for a first-time licence.",
+   "b": "Licensee needs to renew a licence that is expiring or has already lapsed.",
+   "c": "Former licensee asks to get a suspended or revoked licence reinstated after discipline.",
+   "d": "Member of the public files a complaint about a licensed professional's conduct."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Before engaging Halvorsen & Pike, I need to confirm that their lead engineer's licence is currently valid. How may I do so?", "why": "licence verification, no branch covers it"},
+   {"gold": "d", "ctx": [["a", "Licensing Board intake. Please describe the matter you are contacting us about."]], "msg": "To be clear, I am not applying for any licence myself. I am writing because the electrician who rewired my kitchen left exposed wiring and never obtained the inspection he claimed to have passed.", "why": "complaint about an electrician, not an application"},
+   {"gold": "b", "ctx": [["u", "hey quick q about my plumbing licence"], ["a", "Of course. What would you like to know?"]], "msg": "According to the card on my wall it ran out back in March and I've got a job booked next week, kinda panicking.", "why": "licence expired, needs renewing"},
+   {"gold": "a", "ctx": [], "msg": "Just finished my last exam for the surveying degree and graduate in June. Not sure what comes next before I can legally start work.", "why": "new graduate needing a first licence"},
+   {"gold": "c", "ctx": [["a", "Hi, you've reached the licensing board. What can we help with today?"]], "msg": "They pulled my cosmetology licence last fall after that hearing, and I've finished every class they told me to do. So what now?", "why": "suspended after hearing, wants it back"}
+  ]
+ },
+ {
+  "id": "sv_015",
+  "node": {"name": "ce_records_router", "description": "Route a member's message about their continuing education record to the right handler."},
+  "conditions": {
+   "a": "Submit CE certs for hrs completed (upload / log entry)",
+   "b": "Carryover of excess hrs into next cycle - eligibility q",
+   "c": "Status check: hrs logged vs. required, cycle deadline",
+   "d": "Pre-approval q: does provider/course count for CE?",
+   "e": "Hardship waiver or deadline extension request"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "Hi, I'm signing up for a weekend seminar in Denver."], ["a", "Great. Is there anything you would like help with regarding it?"]], "msg": "Yes, will the Brightwell Institute workshop be accepted as qualifying hours for my renewal?", "why": "asks if a provider's course qualifies"},
+   {"gold": "c", "ctx": [], "msg": "How many hours am I still short for this cycle? Also the portal logged me out twice this morning.", "why": "asks hours remaining, portal gripe aside"},
+   {"gold": "e", "ctx": [["u", "I'm 14 hours short and my cycle closes June 30."], ["a", "I see. Will you be able to finish the remaining hours before the deadline?"]], "msg": "No, that's not going to happen, not with my knee surgery on the twelfth and two months off work after.", "why": "cannot finish due to surgery, implies extension"},
+   {"gold": "b", "ctx": [["a", "Welcome to the CE records line. What would you like to do?"]], "msg": "Way more hours than I needed last time, like a lot more, and I heard the extra ones can go into the next one somehow? Is that a thing that's allowed?", "why": "asks about moving extra hours forward"},
+   {"gold": "a", "ctx": [], "msg": "Having completed a thirty-hour course on structural retrofit, I wish to upload the certificate to my record. Separately, my mailing address has recently changed.", "why": "wants to upload a course certificate"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Hello, I have a quick question. Regards, Marcus"], ["a", "Hi Marcus, how can I help?"]], "msg": "Hello again, could you suggest a decent restaurant near the Meridian Hotel for Friday evening? Best, Marcus", "why": "restaurant advice, unrelated to credits"}
+  ]
+ },
+ {
+  "id": "sv_016",
+  "node": {"name": "shopfloor_job_dispatch", "description": "Decide whether the operator wants to look up a job, record a job or report a machine problem."},
+  "conditions": {
+   "a": "Operator asks how far along a given job is on its machine.",
+   "b": "Operator wants to enter a finished job with good parts and scrap counts.",
+   "c": "Machine operator reports a broken tool or alarm that halted a running job."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "This cutter thing snapped off inside the part and the screen is flashing red numbers and the machine won't run. Is that something I'm supposed to tell you about?", "why": "broken tool and alarm stopped the job"},
+   {"gold": "a", "ctx": [], "msg": "My supervisor has asked whether the housing order on Haas 3 will be ready by shift change, and I have no idea where it stands.", "why": "needs progress of a job on a machine"},
+   {"gold": "a", "ctx": [["a", "I can check job progress for you. Which job and machine?"]], "msg": "J48812 on the VF2, op 20.", "why": "names job for the progress check just offered"},
+   {"gold": "b", "ctx": [], "msg": "Nothing's broken and I'm not checking on anything, just want to log the flange run: sixty good, three scrap.", "why": "records finished run with counts"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Shop floor system. What do you need?"]], "msg": "um yeah uh can you load the program for part number seven four one two onto the mill, it's still showing the old one from this morning", "why": "asks to load a program, no branch covers"}
+  ]
+ },
+ {
+  "id": "sv_017",
+  "node": {"name": "member_helpdesk_intake", "description": "Decide which topic of the employer association's helpdesk the member's question belongs to."},
+  "conditions": {
+   "a": "Explain overtime pay rules",
+   "b": "Check weekly working-hours limits",
+   "c": "Review a dismissal case",
+   "d": "Check visa rules for hires"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "Our crew stays until nine every night from November to Christmas."], ["a", "That sounds like a busy season. What would you like to know?"]], "msg": "So do I owe them anything on top for those hours or not?", "why": "asks about extra pay for long hours"},
+   {"gold": "d", "ctx": [["u", "Is anybody there? This is the third time I am asking."], ["a", "Sorry for the wait. What do you need help with?"]], "msg": "Three months the embassy has sat on our new engineer's paperwork, and the project is bleeding money, damn it. What are we supposed to do?", "why": "foreign hire stuck in embassy paperwork"},
+   {"gold": "d", "ctx": [["u", "hello um I run a small metal fabrication business"], ["a", "Thanks for getting in touch. How can I help?"]], "msg": "um yeah so we found this welder in Manila and uh he says he needs some kind of permit to come work here and I have no clue what we have to file", "why": "overseas hire needs a work permit"},
+   {"gold": "b", "ctx": [], "msg": "What's the maximum number of hours a week a seventeen year old apprentice can work?", "why": "asks about weekly hours cap"},
+   {"gold": "c", "ctx": [], "msg": "Fired a guy for no-showing three days and now he's threatening to sue. Did we do this right? Also your member portal is garbage.", "why": "wants his dismissal reviewed"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "hello i have a question about my company"], ["a", "Sure, what would you like to know?"]], "msg": "do you know if the association runs training courses for supervisors? not sure if that's something you do or a different office", "why": "asks about training courses, no branch covers"}
+  ]
+ },
+ {
+  "id": "sv_018",
+  "node": {"name": "licensing_front_desk", "description": "Work out which licensing service the caller needs."},
+  "conditions": {
+   "a": "Is the user trying to renew a licence that is still active but nearing its expiry date?",
+   "b": "Does the user want to report a licensed professional for misconduct?",
+   "c": "Is a lapsed or suspended licence something the user wants restored?",
+   "d": "Is the message about updating name, address or employer details on an existing licence record?"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "Hello, I am a licensed surveyor."], ["a", "Welcome. What can I do for you?"]], "msg": "Come September thirtieth my licence expires, so I want to renew it now, and by the way a colleague of mine is annoyed about the parking at your office.", "why": "renew licence before it expires; parking aside"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["u", "Hi, I have a question about my licence."], ["a", "Sure. What can I help with?"]], "msg": "Last month my practice moved to a new office, and the business address on my record needs changing.", "why": "wants address update (not offered)"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d"], "ctx": [["a", "Licensing Board. What brings you in today?"]], "msg": "Dental hygienist licence here, valid until January, but my employer wants it renewed early. What's the process? Also, your hold music is awful.", "why": "wants early renewal of active licence (not offered)"},
+   {"gold": "b", "ctx": [], "msg": "Please advise how to report a pharmacist who dispensed medication to my mother without verifying the prescription.", "why": "reports a pharmacist's misconduct"},
+   {"gold": "c", "ctx": [], "msg": "After a year-long suspension, how do I get my licence back? The suspension period has now ended.", "why": "wants suspended licence restored"}
+  ]
+ },
+ {
+  "id": "sv_019",
+  "node": {"name": "park_permit_desk", "description": "Decide what the visitor wants from the park permit office."},
+  "conditions": {
+   "a": "Visitor wants to apply for an overnight backcountry camping permit for a hiking trip.",
+   "b": "Angler asks what is needed to fish in a designated fishing zone.",
+   "c": "Crew or photographer wants approval to shoot film or commercial photography in the park.",
+   "d": "Permit holder wants to change the dates or party size on a booked permit.",
+   "e": "Customer wants to cancel a permit they bought and get their money back."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Park permit office, how can I help?"]], "msg": "Is there some kind of pass I need just to drive in and look at the lake? I'm not camping or anything, I don't know what you call it.", "why": "asks about an entrance pass, no branch covers"},
+   {"gold": "d", "ctx": [["u", "I have a permit for the Alder Basin trip on June 6."], ["a", "Got it. What would you like to do with that booking?"]], "msg": "Could it be the thirteenth instead? And one more person is coming.", "why": "moves date and adds person on booking"},
+   {"gold": "c", "ctx": [], "msg": "my buddy and i are making a little documentary about elk and want to bring a drone and a tripod into the park, does somebody have to okay that", "why": "asks if filming needs approval"},
+   {"gold": "e", "ctx": [], "msg": "Sorry, my knee surgery got moved up and I can't do the August trip I paid the permit for. Can I get my money back? Also, is the visitor centre open Mondays?", "why": "cancels paid permit for refund"},
+   {"gold": "a", "ctx": [], "msg": "We're planning a four-night loop through the Cedar Spur zone in late September, three of us, and need to know how to get a permit to camp out there.", "why": "wants to apply for a camping permit"},
+   {"gold": "b", "ctx": [], "msg": "Not a backcountry request, no camping involved. Need the catch-and-release regs and whatever zone endorsement applies for fly fishing the upper Tamarack.", "why": "asks about fishing zone requirements"}
+  ]
+ }
+]
