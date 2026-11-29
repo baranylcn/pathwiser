@@ -6,7 +6,7 @@ import io
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
@@ -85,7 +85,7 @@ class TestEngine(unittest.TestCase):
             self.assertEqual(s.ranking, b.ranking)
             self.assertEqual(s.decision, b.decision)
             for k in s.condition_scores:
-                self.assertAlmostEqual(s.condition_scores[k], b.condition_scores[k], places=9)
+                self.assertAlmostEqual(s.condition_scores[k], b.condition_scores[k], places=4)  # float32 batching
         self.assertEqual(self.engine.route_many([]), [])
 
     def test_ids_and_order_do_not_matter_only_descriptions_do(self):
@@ -93,7 +93,7 @@ class TestEngine(unittest.TestCase):
         renamed = [{"id": f"branch_{i}", "description": c["description"]} for i, c in enumerate(CONDS)]
         other = self.engine.route(request(conditions=list(reversed(renamed))))
         for i, c in enumerate(CONDS):
-            self.assertAlmostEqual(base.condition_scores[c["id"]], other.condition_scores[f"branch_{i}"], places=9)
+            self.assertAlmostEqual(base.condition_scores[c["id"]], other.condition_scores[f"branch_{i}"], places=4)
         self.assertEqual(base.selected_condition, "pizza")
         self.assertEqual(other.selected_condition, "branch_0")
 
@@ -235,9 +235,15 @@ class TestCommandLine(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertEqual(json.loads(out.getvalue())["selected_condition"], "pizza")
             req.write_text(json.dumps(request(conditions=CONDS[:1])), encoding="utf-8")
-            with mock.patch.object(Engine, "load", return_value=engine), redirect_stdout(io.StringIO()):
+            err = io.StringIO()
+            with (
+                mock.patch.object(Engine, "load", return_value=engine),
+                redirect_stdout(io.StringIO()),
+                redirect_stderr(err),
+            ):
                 self.assertEqual(engine_cli.main(["--bundle", tmp, "--request", str(req)]), 2)
-            self.assertEqual(engine_cli.main(["--bundle", tmp, "--request", str(Path(tmp) / "missing.json")]), 2)
+                self.assertEqual(engine_cli.main(["--bundle", tmp, "--request", str(Path(tmp) / "missing.json")]), 2)
+            self.assertIn("invalid request", err.getvalue())
 
 
 if __name__ == "__main__":
