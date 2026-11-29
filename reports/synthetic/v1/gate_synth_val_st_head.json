@@ -1,0 +1,281 @@
+{
+  "reference": "st_head",
+  "candidates": [
+    "st_head__synth25",
+    "st_head__synth50",
+    "st_head__synth100"
+  ],
+  "rule": {
+    "statement": "Fixed before any synthetic training data was generated. The largest candidate passes the gate only if all of the following hold.",
+    "synthetic_gain": "Top-1 on the synthetic validation set is above the reference (point estimate); the interval is reported",
+    "learning_curve": "Top-1 on the synthetic validation set never falls by more than 0.005 from one candidate to the next larger one",
+    "benchmark_not_worse": "benchmark validation Top-1 >= reference - 0.005",
+    "unseen_service_not_worse": "benchmark validation unseen-service Top-1 >= reference - 0.01",
+    "not_read": "benchmark test split and the realistic-v1 / realistic-v2 sets"
+  },
+  "validation": {
+    "st_head": {
+      "val_top1": 0.8757,
+      "val_mrr": 0.9319,
+      "val_svc_unseen_top1": 0.8774,
+      "val_cond_unseen_top1": 0.8956,
+      "tau_val": 0.26386
+    },
+    "st_head__synth25": {
+      "val_top1": 0.863,
+      "val_mrr": 0.9247,
+      "val_svc_unseen_top1": 0.8563,
+      "val_cond_unseen_top1": 0.8968,
+      "tau_val": -0.47445
+    },
+    "st_head__synth50": {
+      "val_top1": 0.8678,
+      "val_mrr": 0.9272,
+      "val_svc_unseen_top1": 0.8619,
+      "val_cond_unseen_top1": 0.8998,
+      "tau_val": -0.5206
+    },
+    "st_head__synth100": {
+      "val_top1": 0.8704,
+      "val_mrr": 0.929,
+      "val_svc_unseen_top1": 0.8744,
+      "val_cond_unseen_top1": 0.893,
+      "tau_val": 0.32553
+    }
+  },
+  "synth_val": {
+    "st_head": {
+      "top1": {
+        "value": 0.6013,
+        "lo": 0.5125,
+        "hi": 0.6859
+      },
+      "decision_accuracy": {
+        "value": 0.46,
+        "lo": 0.3942,
+        "hi": 0.5253
+      },
+      "false_routing_rate": {
+        "value": 0.32,
+        "lo": 0.2513,
+        "hi": 0.3897
+      },
+      "abstain_rate": {
+        "value": 0.305,
+        "lo": 0.2239,
+        "hi": 0.393
+      },
+      "no_match_recall": {
+        "value": 0.4048,
+        "lo": 0.2552,
+        "hi": 0.5581
+      },
+      "no_match_precision": {
+        "value": 0.2787,
+        "lo": 0.2,
+        "hi": 0.3624
+      }
+    },
+    "st_head__synth25": {
+      "top1": {
+        "value": 0.6076,
+        "lo": 0.525,
+        "hi": 0.6908
+      },
+      "decision_accuracy": {
+        "value": 0.48,
+        "lo": 0.4106,
+        "hi": 0.5468
+      },
+      "false_routing_rate": {
+        "value": 0.29,
+        "lo": 0.2261,
+        "hi": 0.3561
+      },
+      "abstain_rate": {
+        "value": 0.33,
+        "lo": 0.2412,
+        "hi": 0.4211
+      },
+      "no_match_recall": {
+        "value": 0.4762,
+        "lo": 0.3182,
+        "hi": 0.6341
+      },
+      "no_match_precision": {
+        "value": 0.303,
+        "lo": 0.2113,
+        "hi": 0.4
+      }
+    },
+    "st_head__synth50": {
+      "top1": {
+        "value": 0.6076,
+        "lo": 0.5337,
+        "hi": 0.6839
+      },
+      "decision_accuracy": {
+        "value": 0.485,
+        "lo": 0.4208,
+        "hi": 0.5487
+      },
+      "false_routing_rate": {
+        "value": 0.31,
+        "lo": 0.2424,
+        "hi": 0.3744
+      },
+      "abstain_rate": {
+        "value": 0.295,
+        "lo": 0.2171,
+        "hi": 0.3756
+      },
+      "no_match_recall": {
+        "value": 0.4286,
+        "lo": 0.2631,
+        "hi": 0.5909
+      },
+      "no_match_precision": {
+        "value": 0.3051,
+        "lo": 0.2142,
+        "hi": 0.3958
+      }
+    },
+    "st_head__synth100": {
+      "top1": {
+        "value": 0.6203,
+        "lo": 0.5346,
+        "hi": 0.7012
+      },
+      "decision_accuracy": {
+        "value": 0.49,
+        "lo": 0.4215,
+        "hi": 0.5606
+      },
+      "false_routing_rate": {
+        "value": 0.285,
+        "lo": 0.2184,
+        "hi": 0.3582
+      },
+      "abstain_rate": {
+        "value": 0.325,
+        "lo": 0.2362,
+        "hi": 0.4103
+      },
+      "no_match_recall": {
+        "value": 0.4762,
+        "lo": 0.3157,
+        "hi": 0.6316
+      },
+      "no_match_precision": {
+        "value": 0.3077,
+        "lo": 0.2206,
+        "hi": 0.3968
+      }
+    }
+  },
+  "synth_val_difference_to_reference": {
+    "st_head__synth25": {
+      "top1": {
+        "diff": 0.0063,
+        "lo": -0.0385,
+        "hi": 0.0549
+      },
+      "decision_accuracy": {
+        "diff": 0.02,
+        "lo": -0.0249,
+        "hi": 0.0591
+      },
+      "false_routing_rate": {
+        "diff": -0.03,
+        "lo": -0.0785,
+        "hi": 0.0151
+      },
+      "abstain_rate": {
+        "diff": 0.025,
+        "lo": -0.0248,
+        "hi": 0.0777
+      },
+      "no_match_recall": {
+        "diff": 0.0714,
+        "lo": -0.025,
+        "hi": 0.175
+      },
+      "no_match_precision": {
+        "diff": 0.0243,
+        "lo": -0.0315,
+        "hi": 0.0958
+      }
+    },
+    "st_head__synth50": {
+      "top1": {
+        "diff": 0.0063,
+        "lo": -0.044,
+        "hi": 0.0581
+      },
+      "decision_accuracy": {
+        "diff": 0.025,
+        "lo": -0.0204,
+        "hi": 0.07
+      },
+      "false_routing_rate": {
+        "diff": -0.01,
+        "lo": -0.0553,
+        "hi": 0.0398
+      },
+      "abstain_rate": {
+        "diff": -0.01,
+        "lo": -0.0448,
+        "hi": 0.0246
+      },
+      "no_match_recall": {
+        "diff": 0.0238,
+        "lo": -0.0488,
+        "hi": 0.1053
+      },
+      "no_match_precision": {
+        "diff": 0.0264,
+        "lo": -0.037,
+        "hi": 0.087
+      }
+    },
+    "st_head__synth100": {
+      "top1": {
+        "diff": 0.019,
+        "lo": -0.0309,
+        "hi": 0.0645
+      },
+      "decision_accuracy": {
+        "diff": 0.03,
+        "lo": -0.0105,
+        "hi": 0.0704
+      },
+      "false_routing_rate": {
+        "diff": -0.035,
+        "lo": -0.075,
+        "hi": 0.0001
+      },
+      "abstain_rate": {
+        "diff": 0.02,
+        "lo": -0.015,
+        "hi": 0.0576
+      },
+      "no_match_recall": {
+        "diff": 0.0714,
+        "lo": 0.0,
+        "hi": 0.1538
+      },
+      "no_match_precision": {
+        "diff": 0.029,
+        "lo": -0.0204,
+        "hi": 0.0931
+      }
+    }
+  },
+  "verdict": {
+    "synthetic_gain": true,
+    "learning_curve": true,
+    "benchmark_not_worse": false,
+    "unseen_service_not_worse": true,
+    "pass": false
+  }
+}

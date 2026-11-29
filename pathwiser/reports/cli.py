@@ -63,9 +63,10 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
             )
         out = REPORTS_DIR / "synthetic" / store.source_version
         name = next(iter(extras))
-        r = synthetic_gate(store, a.models[0], a.models[1:], name, a.n_boot, out, f"gate_{name}")
+        report = f"gate_{name}_{a.models[0]}"
+        r = synthetic_gate(store, a.models[0], a.models[1:], name, a.n_boot, out, report)
         print(json.dumps(r["verdict"], indent=2))
-        print(out / f"gate_{name}.md")
+        print(out / f"{report}.md")
     elif a.command == "diagnose":
         out = REPORTS_DIR / "decision" / store.source_version
         for m in a.models:
