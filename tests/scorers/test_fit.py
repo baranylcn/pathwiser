@@ -54,12 +54,17 @@ class TestDump(unittest.TestCase):
     def test_unknown_split_and_existing_files(self):
         with self.assertRaises(ValueError):
             self._run(["nope"])
-        paths = self._run(["val"])
-        stamp = paths["val"].stat().st_mtime_ns
-        self._run(["val"])  # kept
-        self.assertEqual(paths["val"].stat().st_mtime_ns, stamp)
-        self._run(["val"], force=True)  # recomputed
-        self.assertNotEqual(paths["val"].stat().st_mtime_ns, stamp)
+        logs: list[str] = []
+        run("lexical", ["val"], self.data, self.store, self.extras, log=logs.append)
+        self.assertTrue(any("examples scored" in line for line in logs))
+        logs.clear()
+        run("lexical", ["val"], self.data, self.store, self.extras, log=logs.append)  # kept
+        self.assertTrue(any("already stored" in line for line in logs))
+        self.assertFalse(any("examples scored" in line for line in logs))
+        logs.clear()
+        run("lexical", ["val"], self.data, self.store, self.extras, log=logs.append, force=True)  # recomputed
+        self.assertTrue(any("examples scored" in line for line in logs))
+        self.assertFalse(any("already stored" in line for line in logs))
 
     def test_tag_names_a_variant(self):
         self.assertEqual(store_name("cross_encoder", "hn8k"), "cross_encoder__hn8k")
