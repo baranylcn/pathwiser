@@ -213,7 +213,7 @@ How it came about, including the corrections:
 * Writer and annotators are the same model (Claude Sonnet 5.5). Agreement of 99% shows that the labels are consistent for that model family, which is weaker
   evidence than the 97.7% of `realistic-v2`, whose writer was a different model.
 
-## Gate (`reports/synthetic/v1/gate_synth_val.md`)
+## Gate (`reports/synthetic/v1/gate_synth_val_st_lgbm.md`)
 
 Same scorer (`st_lgbm`), trained on the benchmark alone and on the benchmark plus a nested 25%, 50% and 100% of the pilot scenarios, the synthetic examples
 carrying 20% of the training weight.
@@ -225,7 +225,7 @@ carrying 20% of the training weight.
 | + 50% (82 scenarios) | 0.888 | 0.891 | 0.665 | -0.019 [-0.056, 0.019] | 0.500 |
 | + 100% (164 scenarios) | 0.888 | 0.893 | 0.690 | +0.006 [-0.013, 0.026] | 0.545 |
 
-**The gate failed.** The learning curve is not monotone (0.683, 0.665, 0.690), and benchmark validation Top-1 fell by 0.0053, just beyond the allowed 0.005.
+**The gate failed.** The learning curve is not monotone (0.683, 0.665, 0.690), and benchmark validation Top-1 fell by 0.0051, just beyond the allowed 0.005.
 The point estimate of the full pilot is above the reference, which is the weakest possible reading of the first condition: the difference is +0.006 with an interval
 of [-0.013, 0.026]. Per the rule fixed in advance, the data was not scaled up.
 
@@ -239,6 +239,33 @@ An exploratory run outside the gate (not used for any decision): the full pilot 
 * The test has limited power. `synth-val-v1` has 38 scenarios, and the interval of a Top-1 difference is about +/-0.03 to +/-0.05. An effect of a few points
   cannot be excluded; an effect of ten points is unlikely.
 * It does not show that diverse data cannot help. It shows that this learner, at this data size, cannot use it. A model that is fine-tuned end to end (a cross-encoder or
-  a bi-encoder with a listwise loss) or a trainable head on frozen embeddings could, and has not been tested. The realistic sets were not read for this work.
+  a bi-encoder with a listwise loss) could, and has not been tested. The realistic sets were not read for this work.
 * The data and the machinery stay in the repository (taxonomy v1.1, personas, leakage policy, mixing, gate), so the same pilot can be re-run against a better learner
   without regenerating anything.
+
+## Second learner: a trainable head on frozen embeddings
+
+The tree model cannot reshape the similarity it works with, so the obvious follow-up was a learner that can: `st_head` (`pathwiser/scorers/embedding_head.py`), a small MLP over
+the frozen embeddings (message times condition, absolute difference, context times condition and a few scalars) trained with a listwise softmax over the candidates
+and one learned "none" logit. Its hyper-parameters were fixed before the run and never tuned on `synth-val-v1`; the gate rule is the same
+(`reports/synthetic/v1/gate_synth_val_st_head.md`).
+
+| `st_head` | benchmark validation Top-1 | validation unseen-service Top-1 | `synth-val-v1` Top-1 | difference to reference | `synth-val-v1` decision acc. |
+|---|---:|---:|---:|---|---:|
+| reference | 0.876 | 0.877 | 0.601 [0.512, 0.686] | | 0.460 |
+| + 25% (41 scenarios) | 0.863 | 0.856 | 0.608 | +0.006 [-0.038, 0.055] | 0.480 |
+| + 50% (82 scenarios) | 0.868 | 0.862 | 0.608 | +0.006 [-0.044, 0.058] | 0.485 |
+| + 100% (164 scenarios) | 0.870 | 0.874 | 0.620 | +0.019 [-0.031, 0.065] | 0.490 |
+
+**The gate failed again, but for a different reason.** The learning curve is monotone and the gain on the held-out groups has the right sign (+0.019 Top-1, +0.030
+decision accuracy, lower false routing), but benchmark validation Top-1 fell by 0.0053, just beyond the allowed 0.005, and every interval of the
+gain contains zero. By the preset rule the data is not scaled up.
+
+What to take from the two learners together:
+
+* Direction: with the tree model the pilot did nothing (+0.006), with a learner that can use it the sign is positive and larger (+0.019). Both are inside the noise of a
+  38-scenario validation set, so this is a hint and not a result.
+* The head is a weaker scorer than the tree model on its own (`synth-val-v1` Top-1 0.601 against 0.683, benchmark validation 0.876 against 0.893), so improving it would
+  not by itself beat the system that is already in use. The decision engine therefore keeps the selected fusion of two LightGBM scorers.
+* What would settle the question: a stronger learner (end-to-end fine-tuning, which needs a GPU) and a larger held-out validation set, so that a gain of a few points can be
+  told from noise.
