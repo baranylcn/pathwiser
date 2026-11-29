@@ -251,6 +251,7 @@ class EmbeddingHead:
         d = Path(directory)
         meta = json.loads((d / "head.json").read_text(encoding="utf-8"))
         saved = meta["params"]
+        self.hidden, self.dropout = int(saved["hidden"]), float(saved["dropout"])
         self.net = self._build_net(int(meta["dim"]))
         self.net.load_state_dict(torch.load(d / "head.pt", map_location="cpu", weights_only=True))
         self.net.eval()
