@@ -18,8 +18,9 @@ This is **dynamic candidate selection, not fixed-label intent classification**. 
 the model reads their descriptions, so it should work on branches it has never seen. Whether it really does is the research question
 behind this repository, and every result below is reported with that in mind.
 
-> **Status: research stage (v0.1).** The data pipeline, scorers, decision layer and evaluation tooling are implemented and tested.
-> A packaged inference API (`engine.route(...)`), a REST service and an SDK are planned but **not built yet**. See [Roadmap](#roadmap).
+> **Status: research preview (v0.1).** The data pipeline, scorers, decision layer, evaluation tooling and a Python decision engine
+> ([docs/engine.md](docs/engine.md)) are implemented and tested. Accuracy on business contexts the models have not seen is still modest
+> (see [Results](#results)). A REST service is planned, not built. See [Roadmap](#roadmap).
 
 ## Results
 
@@ -67,6 +68,28 @@ pip install -e ".[dev]"             # + ruff
 
 ## Quick start
 
+Route a request with the Python engine ([docs/engine.md](docs/engine.md)); the bundle is built once from the benchmark data:
+
+```bash
+pathwiser engine build --out models/engine-v1
+```
+
+```python
+from pathwiser import Engine
+
+engine = Engine.load("models/engine-v1")
+result = engine.route(
+    conversation_context=[{"role": "assistant", "content": "How can I help you with your order?"}],
+    current_message="I don't want this order anymore.",
+    current_node={"name": "order_routing", "description": "Determine which operation the user wants on an existing order."},
+    conditions=[
+        {"id": "cancel_order", "description": "The user wants to cancel an existing order."},
+        {"id": "track_order", "description": "The user wants to check the delivery status of an order."},
+    ],
+)
+result.decision, result.selected_condition      # ("route", "cancel_order")
+```
+
 The third-party datasets are not redistributed. Fetch them as described in [data/raw/README.md](data/raw/README.md); the pipeline verifies
 them against `SHA256SUMS.txt`. Everything runs from the repository root through one command:
 
@@ -82,6 +105,7 @@ pathwiser baselines run --trained            # trained baselines on validation
 pathwiser scorers fit --baseline st_lgbm --splits val test --final     # score once, store the scores
 pathwiser report dev                         # choose a decision system (validation only)
 pathwiser report final                       # evaluate the selected system (reads test once)
+pathwiser engine build --out models/engine-v1   # package the selected system for the engine
 ```
 
 `pathwiser --help` lists every command. The evaluation rules behind these commands (test is read once, external sets are never used to
@@ -95,6 +119,7 @@ pathwiser/
   storage/      dataset loading, content hashing, persistent score store
   scorers/      lexical, embedding, LightGBM, logistic-regression and cross-encoder scorers
   decision/     threshold rule, score fusion, learned abstention, system selection
+  engine/       typed requests, model bundles and the decision engine (`Engine.route`)
   evaluation/   metrics and cluster-bootstrap statistics shared by every model
   reports/      baseline, external-set, final and encoder-comparison reports
   synth/        synthetic scenario data: taxonomy, personas, noise, specifications, checks, blind verification
@@ -113,6 +138,7 @@ tests/          unit and end-to-end tests
 |---|---|
 | [docs/dataset-pipeline.md](docs/dataset-pipeline.md) | the two deterministic data stages and their guarantees |
 | [docs/evaluation-protocol.md](docs/evaluation-protocol.md) | splits, metrics, slices, what may and may not be tuned |
+| [docs/engine.md](docs/engine.md) | the Python decision engine: request, result, errors, bundles |
 | [docs/decision-layer.md](docs/decision-layer.md) | route / no_match policies, selection, results |
 | [docs/realistic-eval-set.md](docs/realistic-eval-set.md) | the external stress test `realistic-v1` and its limits |
 | [docs/synthetic-data.md](docs/synthetic-data.md) | synthetic scenario design and the evaluation set `realistic-v2` |
@@ -120,9 +146,12 @@ tests/          unit and end-to-end tests
 
 ## Roadmap
 
-1. Test a learner that can use diverse training data. A pilot of 164 synthetic scenarios (787 distinct conditions) did not improve the frozen-embedding LightGBM scorer on held-out business groups ([docs/synthetic-data.md](docs/synthetic-data.md)); fine-tuning end to end is the open question.
+1. A learner that can use diverse training data. Synthetic scenarios (164 scenarios, 787 distinct conditions) did not help the frozen-embedding
+   LightGBM scorer and moved a trainable head on frozen embeddings only within noise ([docs/synthetic-data.md](docs/synthetic-data.md)); end-to-end
+   fine-tuning is the open question.
 2. Human audit of a sample of the LLM-authored sets.
-3. Packaged inference engine with a typed Python API, then a REST service.
+3. A REST service around the engine, with batch endpoints and health checks.
+4. `ambiguous` decisions and calibrated confidences.
 
 ## Contributing
 
