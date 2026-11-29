@@ -57,6 +57,20 @@ EXAMPLE = [
 ]
 
 
+TRAIN_RULES = """11. Variety (this text trains a model, so repetition is harmful): across the scenarios of this batch vary node names, condition wording and
+    the way messages begin. Do not start more than two messages of the batch with the same word; avoid stock openers ("Hi there", "Hello,",
+    "I would like to") in more than one message per scenario. Real messages differ a lot in length (from two words to fifty), some are blunt,
+    some chatty, and some carry a detail that has nothing to do with the routing decision.
+12. Domain vocabulary: use the concrete things, documents, units, deadlines and jargon that people of this business really deal with, not generic
+    customer-service phrases. Invent distinct names, amounts and dates for every example; never reuse placeholder numbers such as 12345.
+13. Conditions are written for developers configuring a workflow: describe the user's intent or the situation, not an answer to give. Mix full
+    sentences and short labels as the requested description style says, and make the wording of the conditions of one scenario clearly different
+    from each other (no repeated sentence frames).
+14. Do not use the stock condition labels that every workflow shares ("Request more detail", "Dispute the answer", "Accept the answer", "Pick an
+    offered option", "Say they don't know", "Get a price quote", "Speak to a human"). Word every condition with this business's own things
+    and situations, even for follow-up, slot-reply and handoff nodes."""
+
+
 def _legend(title: str, items: dict[str, str]) -> str:
     return f"{title}\n" + "\n".join(f"- {k}: {v}" for k, v in items.items())
 
@@ -67,7 +81,11 @@ def build_prompt(
     out_path: str,
     workdir: str | None = None,
     python: str | None = None,
+    profile: str = "eval",
 ) -> str:
+    """The generation prompt for a batch of specifications. ``profile="train"`` adds rules that push towards natural, varied text."""
+    if profile not in ("eval", "train"):
+        raise ValueError(f"unknown profile {profile!r}")
     workdir = workdir or REPO_ROOT.as_posix()
     python = python or Path(sys.executable).as_posix()
     used_personas = sorted({e["persona"] for s in specs for e in s["examples"]})
@@ -75,6 +93,7 @@ def build_prompt(
     used_styles = sorted({s["condition_style"] for s in specs})
     used_tags = sorted({t for s in specs for e in s["examples"] for t in e["tags"]})
     used_nm = sorted({e["nm"] for s in specs for e in s["examples"] if e["kind"] == "no_match"})
+    extra_rules = TRAIN_RULES if profile == "train" else ""
     legends = "\n\n".join(
         [
             _legend(
@@ -136,7 +155,7 @@ RULES
 9. The user speaks as someone who deals with this business context (see domain_description). The workflow node and conditions are what the business
    configured, written for developers.
 10. `why` is a short note (at most 12 words) saying how the message maps to the target (or why nothing fits). It is for reviewers.
-
+{extra_rules}
 {legends}
 
 SELF-CHECK (required)
@@ -157,17 +176,68 @@ SPECIFICATIONS ({len(specs)} scenarios)
 """
 
 
+ANNOTATION_WORDING = {
+    "A": (
+        "You are labelling routing decisions for a machine-learning dataset. Each item is a point in a conversation with a workflow node. "
+        "Decide which one of the listed conditions the user's current message expresses, given the node and the earlier turns. "
+        "If none of the listed conditions describes what the user wants, answer NONE."
+    ),
+    "B": (
+        "A chatbot workflow has to choose the next branch. For every item below, read the node description, the conversation so far and the "
+        "user's last message, then say which listed branch the user is asking for. Say NONE when no listed branch fits what they ask for, "
+        "even if one is loosely related."
+    ),
+}
+
+
+def build_annotation_prompt(work_dir: str, name: str, variant: str) -> str:
+    """The instruction for one annotator: read ``blind/<name>.json``, write ``answers/<name>.json`` (see ``synth.verify``)."""
+    if variant not in ANNOTATION_WORDING:
+        raise ValueError(f"unknown variant {variant!r}; expected one of {sorted(ANNOTATION_WORDING)}")
+    work = Path(work_dir).as_posix()
+    return f"""{ANNOTATION_WORDING[variant]}
+
+Read this file (a JSON list of items):
+  {work}/blind/{name}.json
+Each item has: id, node (name and description), context (earlier turns, may be empty), message, conditions (letter -> text).
+
+For every item decide on ONE letter, or NONE. Use only the node, the context, the message and the listed conditions. Do not guess what the
+author intended; judge what a careful reader would conclude. Where a second listed condition is also defensible, name it in "alt".
+
+Write ONE valid JSON file (a list with one object per item, in the same order) to:
+  {work}/answers/{name}.json
+Object: {{"id": "<item id>", "pick": "<letter or NONE>", "alt": "<other defensible letter, or omit>", "note": "<at most 12 words, only when unsure, else omit>"}}
+
+Rules: answer every item; do not read, list or open any other file or directory (in particular never look in {work}/key); do not run any
+program except what you need to write the file. Final message: "done <n> items" and nothing else.
+"""
+
+
 def main(argv: list[str] | None = None, prog: str | None = None) -> int:
-    """``pathwiser sets prompt --specs specs.json --out scenarios.json [--first N]``: print the generation prompt."""
-    parser = argparse.ArgumentParser(prog=prog, description="Print the prompt that asks a model to write scenarios.")
-    parser.add_argument("--specs", required=True, help="specifications file (output of `pathwiser sets specs`)")
-    parser.add_argument("--out", required=True, help="path the model should write its scenarios to")
+    """Print a prompt: ``pathwiser sets prompt --specs S --out O [--profile train]`` or ``--annotate --work DIR --name A1 --variant A``."""
+    parser = argparse.ArgumentParser(
+        prog=prog, description="Print the prompt for a scenario writer or a blind annotator."
+    )
+    parser.add_argument("--specs", help="specifications file (output of `pathwiser sets specs`)")
+    parser.add_argument("--out", help="path the model should write its scenarios to")
     parser.add_argument("--first", type=int, default=None, help="only the first N specifications")
+    parser.add_argument("--profile", choices=("eval", "train"), default="eval", help="train adds variety rules")
+    parser.add_argument("--annotate", action="store_true", help="print a blind-annotation prompt instead")
+    parser.add_argument("--work", help="annotation work directory (blind/, key/, answers/)")
+    parser.add_argument("--name", help="annotation file name, e.g. A1")
+    parser.add_argument("--variant", choices=sorted(ANNOTATION_WORDING), help="annotation wording")
     args = parser.parse_args(argv)
+    if args.annotate:
+        if not (args.work and args.name and args.variant):
+            parser.error("--annotate needs --work, --name and --variant")
+        print(build_annotation_prompt(args.work, args.name, args.variant))
+        return 0
+    if not (args.specs and args.out):
+        parser.error("--specs and --out are required")
     specs = json.loads(Path(args.specs).read_text(encoding="utf-8"))
     if isinstance(specs, dict):
         specs = specs["specs"]
-    print(build_prompt(specs[: args.first], args.specs, args.out))
+    print(build_prompt(specs[: args.first], args.specs, args.out, profile=args.profile))
     return 0
 
 
