@@ -28,6 +28,15 @@ class System:
         if self.abstention not in ("tau", *FEATURE_SETS):
             raise ValueError("abstention must be 'tau', 'relative' or 'full'")
 
+    @classmethod
+    def from_label(cls, label: str) -> System:
+        """Inverse of ``label``: ``"st_lgbm|tau"``, ``"st_lgbm+st_lgbm__bge_small|fused|tau"``."""
+        parts = label.split("|")
+        if len(parts) not in (2, 3) or (len(parts) == 3 and parts[1] != "fused"):
+            raise ValueError(f"cannot read a system from {label!r}")
+        models = tuple(parts[0].split("+"))
+        return cls(models, abstention=parts[-1], fuse=len(parts) == 3, name=label)
+
     @property
     def label(self) -> str:
         return self.name or f"{'+'.join(self.models)}{'|fused' if self.fuse else ''}|{self.abstention}"
@@ -56,6 +65,10 @@ class Pipeline:
 
     def _scores(self, by_model: dict[str, list[np.ndarray]]) -> list[np.ndarray]:
         return self.fusion.transform(by_model) if self.system.fuse else by_model[self.system.models[0]]
+
+    def combine(self, by_model: dict[str, list[np.ndarray]]) -> list[np.ndarray]:
+        """The scores the decision rule works on: fused when the system fuses, else those of its only model."""
+        return self._scores(by_model)
 
     def fit(self, records: list[dict], by_model: dict[str, list[np.ndarray]]) -> Pipeline:
         """Fit on validation main examples (never on test, twins or an external set)."""

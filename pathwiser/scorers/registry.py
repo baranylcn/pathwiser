@@ -13,6 +13,26 @@ TRAINED_BASELINES = ("tfidf_lr", "st_lr", "st_lgbm", "st_head", "cross_encoder")
 ALL_BASELINES = BASELINES + TRAINED_BASELINES
 
 
+# ``<baseline>__<tag>`` names used by the stored scores and the engine: a tag fixes the frozen encoder (and its prompt prefix)
+VARIANTS: dict[str, dict] = {
+    "bge_small": {
+        "st_model": "BAAI/bge-small-en-v1.5",
+        "params": {"query_prefix": "Represent this sentence for searching relevant passages: "},
+    },
+}
+
+
+def build_named(name: str) -> Scorer:
+    """Instantiate ``<baseline>`` or ``<baseline>__<variant>`` with the settings the variant stands for."""
+    base, _, tag = name.partition("__")
+    if not tag:
+        return build(base)
+    if tag not in VARIANTS:
+        raise KeyError(f"unknown variant {tag!r} in {name!r}; known: {', '.join(sorted(VARIANTS))}")
+    spec = VARIANTS[tag]
+    return build(base, spec["st_model"], dict(spec["params"]))
+
+
 def build(name: str, st_model: str = DEFAULT_ST_MODEL, params: dict | None = None) -> Scorer:
     """Instantiate a baseline by name. ``params`` overrides constructor arguments (e.g. ``{"train_examples": 4000}``)."""
     params = dict(params or {})

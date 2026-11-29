@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import time
 from pathlib import Path
 
@@ -167,3 +168,30 @@ class EmbeddingPairModel:
             chunk = records[i : i + self.CHUNK]
             out.extend(split_flat(self._raw(self._features(chunk)), candidate_sizes(chunk)))
         return out
+
+    def save(self, directory: str | Path) -> None:
+        """Write the fitted model (joblib: load only bundles you trust) and its settings; the frozen encoder is referenced by name."""
+        import joblib
+
+        if self.model is None:
+            raise RuntimeError("nothing to save before fit()")
+        d = Path(directory)
+        d.mkdir(parents=True, exist_ok=True)
+        joblib.dump({"scaler": self.scaler, "model": self.model}, d / "model.joblib")
+        (d / "scorer.json").write_text(
+            json.dumps({"params": self.params, "info": self.info}, indent=2, default=str), encoding="utf-8"
+        )
+
+    def load(self, directory: str | Path) -> None:
+        import joblib
+
+        d = Path(directory)
+        meta = json.loads((d / "scorer.json").read_text(encoding="utf-8"))
+        saved = meta["params"]
+        if saved["learner"] != self.learner:
+            raise ValueError(f"saved learner {saved['learner']!r} does not match {self.learner!r}")
+        blob = joblib.load(d / "model.joblib")
+        self.scaler, self.model = blob["scaler"], blob["model"]
+        self.model_name = saved["embedding_model"]
+        self.query_prefix, self.doc_prefix = saved.get("query_prefix", ""), saved.get("doc_prefix", "")
+        self.params, self.info = saved, meta.get("info", {})
