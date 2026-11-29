@@ -1,0 +1,184 @@
+[
+ {
+  "id": "tp_060",
+  "node": {"name": "deposit_help_router", "description": "Decide which dataset-repository service the researcher is asking for."},
+  "conditions": {
+   "a": "Depositor wants to upload a brand-new dataset and mint its first DOI",
+   "b": "Researcher asks to release a revised version of a dataset that is already published",
+   "c": "Someone needs the proper citation string for a dataset they used in a paper"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [], "msg": "I finished collecting the soil moisture readings from my field site and want to deposit them for the first time, DOI included. Separately, the login page keeps signing me out every few minutes, which is driving me mad.", "why": "first-time deposit, not a new version or citation"},
+   {"gold": "b", "ctx": [["a", "Welcome to the data repository help desk. What can I do for you today?"]], "msg": "Not a new deposit, the concept DOI stays as is. I need to push v2 of our corpus with the corrected annotation files under the same record.", "why": "new version under existing concept DOI"},
+   {"gold": "a", "ctx": [], "msg": "Our funder requires the survey responses to be openly available before the grant report is due in March, and none of it is in the repository yet.", "why": "needs first publication of unpublished data"},
+   {"gold": "c", "ctx": [["u", "Hi, I used a spreadsheet someone put on your site last year."], ["a", "Thanks for getting in touch. What would you like to do with it?"]], "msg": "I'm not sure what it's called, the bit you put in a reference list so people can find the data? Is that even something you can give me?", "why": "asks for the reference entry of used data"},
+   {"gold": "b", "ctx": [], "msg": "um so we found a mistake in two of the sensor files after the dataset was already published and uh we fixed them and now the old page still shows the wrong ones", "why": "fixed files must go out as an update to published data"}
+  ]
+ },
+ {
+  "id": "tp_061",
+  "node": {"name": "hearing_service_intent", "description": "Work out which service the hearing aid wearer needs from the clinic."},
+  "conditions": {
+   "a": "Book a fitting visit",
+   "b": "Repair a faulty device",
+   "c": "Retune sound settings"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "My left hearing aid went completely silent after I dropped it in the sink this morning.", "why": "device dead after water damage"},
+   {"gold": "c", "ctx": [], "msg": "Need the high-frequency gain backed off a few dB, and the feedback manager seems way too aggressive on the new receiver.", "why": "wants gain and feedback settings changed"},
+   {"gold": "a", "ctx": [], "msg": "hey so my audiologist says I qualify for aids, how soon can I come in and get sized up?", "why": "wants first fitting appointment"},
+   {"gold": "b", "ctx": [["a", "Is the device itself not working, or is it working but sounding wrong to you?"]], "msg": "The first one, I guess. Last time it charged was Tuesday.", "why": "not working, stopped charging"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Hello, quick question for you."], ["a", "Of course, what would you like to know?"]], "msg": "Everyone says the traffic out of the city is awful on Fridays, and I still haven't worked out when to leave for my cousin's wedding.", "why": "travel planning, unrelated to hearing aids"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "do you guys sell batteries and those little drying kits? mine are almost out", "why": "buying supplies, no candidate covers it"}
+  ]
+ },
+ {
+  "id": "tp_062",
+  "node": {"name": "change_confirmation_gate", "description": "After the assistant summarises a planned platform change, decide how the user responds."},
+  "conditions": {
+   "a": "The customer agrees with the summarised plan and wants it applied as stated",
+   "b": "User asks to alter some detail of the proposed change, such as timing or scope",
+   "c": "Operator has a question about what the change will do before deciding anything",
+   "d": "Person decides to drop the planned change and wants nothing deployed"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "To confirm: I will push firmware 4.2.1 to the 18 vibration sensors on Line C tonight at 02:00. Shall I go ahead?"]], "msg": "Yeah, tonight is fine.", "why": "accepts the proposed schedule"},
+   {"gold": "d", "ctx": [["u", "We want to change the alert thresholds on the boiler dashboard."], ["a", "Understood. I will lower the pressure alarm from 8.5 to 7.0 bar for all boiler sensors and notify the on-call group. Do you confirm?"]], "msg": "My supervisor has just informed me that this was never approved by the plant manager, so no alarm limits should be touched at all.", "why": "no approval, so nothing should change"},
+   {"gold": "c", "ctx": [["a", "I'm about to rename the dashboard group 'Pump Room' to 'Pump Hall 2' and move eleven tiles with it. Is that correct?"]], "msg": "Will the renamed group keep its saved alert rules or do they reset? Also unrelated, but the export button has been greyed out all week.", "why": "asks what the rename does to alert rules"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d"], "ctx": [["a", "Summary of the change: I'll add a new humidity channel to gateway GW-31 and set the polling interval to 30 seconds. Confirm?"]], "msg": "Close, but make the polling interval 90 seconds instead, the battery nodes cannot cope with 30. By the way, our September invoice still shows the old tier.", "why": "corrects a detail of the plan"},
+   {"gold": "b", "ctx": [["u", "Please enable the vibration spectrum widget for the compressor view."], ["a", "I will enable the spectrum widget on the Compressor view, visible to all five members of the maintenance group, starting today. Is that right?"]], "msg": "Only the three supervisors should see it, if you would be so kind.", "why": "narrows the scope of the proposed change"}
+  ]
+ },
+ {
+  "id": "tp_063",
+  "node": {"name": "piano_visit_router", "description": "Decide what the caller needs from the piano technician."},
+  "conditions": {
+   "a": "Customer wants a standard tuning of their upright or grand at home",
+   "b": "Caller reports something physically broken, like a stuck key or loose pedal, and wants it fixed",
+   "c": "Organiser needs an instrument made concert-ready for a hall before the performance",
+   "d": "Pianist asks for regulation or voicing to change how the keys feel and sound",
+   "e": "Client wants to move an already confirmed appointment to another day",
+   "f": "Owner asks what it would cost to bring a long-neglected, flat piano back up to pitch"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "The grand piano at the town hall must be in good order for our choir's concert on the twelfth of June, and we would be most grateful for your attention to it.", "why": "hall piano to be ready for a concert"},
+   {"gold": "b", "ctx": [], "msg": "Middle c is fine but the one above it sinks and stays down whenever my daughter plays, and the right pedal wobbles like a loose tooth.", "why": "describes a stuck key and loose pedal"},
+   {"gold": "a", "ctx": [["a", "Thanks for contacting the studio. What can I arrange for you?"]], "msg": "Since we moved house in January my upright sounds off, especially the high notes, they've gone sour.", "why": "went out of tune after a move, needs tuning"},
+   {"gold": "e", "ctx": [["u", "I have an appointment on Thursday."], ["a", "Yes, I can see your booking for Thursday the 9th at 10:00. How may I help?"]], "msg": "Regrettably, I will be away at that time; would the following Tuesday be possible instead?", "why": "asks to move the booked slot"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Sorry if this is a silly question, but I'm thinking of selling my late father's baby grand and worry about getting a fair price, could you value it for me?", "why": "valuation for sale, not offered"}
+  ]
+ },
+ {
+  "id": "tp_064",
+  "node": {"name": "workshop_request_router", "description": "Identify what the customer wants from the string instrument workshop."},
+  "conditions": {
+   "a": "Customer reports a crack or open seam in the body, such as a loose rib or split along the top, and wants it repaired.",
+   "b": "Adjusting the setup for better playability, for example moving the sound post, lowering the bridge or fitting fresh strings, with no structural damage involved.",
+   "c": "Appraisal request: the owner needs a written valuation of an instrument for insurance or resale, possibly with an opinion on maker and age.",
+   "d": "A parent or student asking about renting a fractional-size violin, viola or cello, including available sizes, monthly fees and whether rent counts toward buying later.",
+   "e": "Shopper interested in purchasing a new or secondhand instrument from the workshop's stock, asking about price ranges, brands or trading in an old one.",
+   "f": "Anything concerning the bow only: rehairing, a new leather grip or thumb cushion, a chipped tip or a warped stick, not the instrument itself.",
+   "g": "The person has already dropped off an instrument and wants a progress update, such as expected pickup date, work done so far or the final bill.",
+   "h": "Player wants a made-to-measure instrument built by the luthier from scratch, and asks about tonewoods, model choice, deposit and how long the commission takes."
+  },
+  "examples": [
+   {"gold": "g", "ctx": [["a", "Good afternoon, this is the workshop. Which instrument are you calling about, and what do you need?"]], "msg": "Any news on the one I left on the third? I would like it before Friday.", "why": "asks about progress of a dropped-off instrument"},
+   {"gold": "b", "ctx": [["u", "Hi, I'm a violinist, got a gig coming up."], ["a", "Nice. What would you like to do with your instrument before then?"]], "msg": "Sound post probably drifted, the A has gone nasal and the G has a wolf. Bridge is a hair too tall on the E side too.", "why": "sound post and bridge height adjustment"},
+   {"gold": "d", "ctx": [], "msg": "Our son is nine and his teacher wants him on a three-quarter size by autumn. Do you lend those out by the month before we commit to buying?", "why": "monthly rental of a fractional-size instrument"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "I'd like to ask something about the shop."], ["a", "Of course, go ahead."]], "msg": "Do you know a teacher nearby who takes complete beginners in their fifties? I have always wanted to learn the cello.", "why": "wants lessons, which the workshop does not offer here"},
+   {"gold": "a", "ctx": [], "msg": "There is a line along the front of my violin where the wood seems to be coming apart a little, and it buzzes on the low notes. Can you glue that?", "why": "open seam on the top needs gluing"}
+  ]
+ },
+ {
+  "id": "tp_065",
+  "node": {"name": "courier_call_router", "description": "Decide what the caller needs from the local courier desk."},
+  "conditions": {
+   "a": "Does the user want to book a courier pickup for a parcel?",
+   "b": "Is the user asking where an already booked pickup stands, for example whether a driver is assigned or on the way?",
+   "c": "Has the load changed on a job that is already booked, so the booking must be updated?"
+  },
+  "examples": [
+   {"gold": null, "nm": "oos", "ctx": [["u", "Look, I've been on hold forever."], ["a", "Sorry about the wait. What can I do for you?"]], "msg": "Forget it, just tell me who won the match last night, damn radio cut out right before the end.", "why": "sports result, unrelated to couriers"},
+   {"gold": "a", "ctx": [["u", "Is anyone there?"], ["a", "Yes, I'm here. How can I help?"]], "msg": "Finally. I need a van at my shop before five today for two crates, and by the way your driver put a dent in my gate last week, crap.", "why": "asks for a same-day pickup, gate dent is side issue"},
+   {"gold": "c", "ctx": [["a", "Hello, this is the courier line. How can I help?"]], "msg": "I booked someone to come for one box but now there is a whole lot more on the shelf, is it even possible to just tell them it is bigger?", "why": "load grew, wants the booked job updated"},
+   {"gold": "b", "ctx": [], "msg": "Somebody was supposed to collect my package this morning and nobody came, has the driver already passed? Also, are you open Saturdays?", "why": "asks where the booked pickup stands"},
+   {"gold": "b", "ctx": [["a", "Courier desk here. How can I help?"]], "msg": "Hello, could you tell me whether pickup 7731-K for the print shop has been assigned to a driver yet? Thanks, Marta", "why": "asks about driver assignment of a booked pickup"}
+  ]
+ },
+ {
+  "id": "tp_066",
+  "node": {"name": "ride_desk_intent", "description": "Classify what the caller wants from the non-emergency patient transport desk."},
+  "conditions": {
+   "a": "Patient or relative wants to book a standing ride to dialysis, giving the weekly days, pickup address and the treatment centre.",
+   "b": "One-off trip request to a medical appointment such as a clinic visit, scan or physiotherapy session, with a date and pickup time.",
+   "c": "Caller needs to cancel an upcoming ride because the appointment was called off or the patient is unwell, and wants it removed.",
+   "d": "Passenger uses a wheelchair, oxygen tank or walker and asks whether the vehicle can carry the equipment, plus an escort travelling along.",
+   "e": "Complaint or worry that the booked vehicle is running late or has not shown up at the pickup spot, asking where it is.",
+   "f": "Questions about who pays: insurance coverage, co-pay amounts, eligibility for a transport voucher or funding for non-emergency rides."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "Dispatch desk. Are you booking a ride for yourself or someone else, and where to?"]], "msg": "For my husband. The kidney machine place, Mondays, Wednesdays and Fridays, early morning.", "why": "recurring weekly rides to dialysis"},
+   {"gold": "b", "ctx": [], "msg": "Sorry to bother you, but I think I need a car for my mother on the nineteenth, she has an MRI at the county hospital at nine fifteen and cannot drive since her surgery. Can you arrange that?", "why": "single ride to a scan on a given date"},
+   {"gold": "f", "ctx": [], "msg": "so my plan only covers part of stuff like this, right? not sure if I'm going to get stuck with a bill for the van.", "why": "worried about who pays for the ride"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Yesterday I left my reading glasses on the back seat of the van and I'm quite worried, might the driver have found them?", "why": "lost property, no candidate covers it"},
+   {"gold": "e", "ctx": [["a", "Hi, this is dispatch, I see you have a pickup booked for 10:40 today. What's up?"]], "msg": "Well, it's gone eleven and still nothing out here.", "why": "booked vehicle has not arrived"}
+  ]
+ },
+ {
+  "id": "tp_067",
+  "node": {"name": "tool_desk_router", "description": "Determine what the resident wants from the neighbourhood tool library."},
+  "conditions": {
+   "a": "Resident asks whether a certain tool is in stock today and wants to borrow it",
+   "b": "Member needs to know where and when to bring borrowed items back",
+   "c": "The borrower would like more time with items they already have checked out",
+   "d": "Resident wants to join the library and asks about fees for a membership card",
+   "e": "Borrower says a lent tool broke or stopped working while they were using it",
+   "f": "Someone has spare tools in the garage and wants to give them to the library",
+   "g": "Member is asking about a late fee or an overdue balance they owe",
+   "h": "Person is looking to sign up for a hands-on class on using power tools safely",
+   "i": "Resident wants to hold a tool ahead of time for a specific upcoming weekend",
+   "j": "Member wants to cancel or pause their membership and stop being billed"
+  },
+  "examples": [
+   {"gold": "h", "ctx": [], "msg": "Could you advise when the next course on safe use of circular saws and routers takes place, and whether any places remain?", "why": "asks about a power-tool safety class"},
+   {"gold": "f", "ctx": [["u", "My neighbour said you take stuff from people."], ["a", "We do accept some items. Are you thinking of giving us tools, or of borrowing some?"]], "msg": "First one, if you'll have them. Dad's old drills, mostly.", "why": "answers that they want to give tools away"},
+   {"gold": null, "nm": "sibling_removed", "intent": "j", "cands": ["a", "b", "c", "d", "e", "f", "g", "h", "i"], "ctx": [["u", "Hi! Quick question about my account 😊"], ["a", "Happy to help! What do you need?"]], "msg": "We're moving across the country next month, so could you please cancel my yearly membership before it renews in October? 😊 Thank you!", "why": "wants to end membership, not join"},
+   {"gold": "e", "ctx": [["u", "I borrowed the tile saw last Saturday."], ["a", "Thanks for letting us know. How did it go with it?"]], "msg": "Halfway through the second row the blade guard snapped off, and now the motor smells burnt.", "why": "tool broke during use"},
+   {"gold": "i", "ctx": [["a", "Good morning, tool library front desk. What would you like to do?"]], "msg": "Kindly set the plate compactor aside for me; the weekend of the twenty-first is when I plan to lay a patio.", "why": "wants the tool held for a future weekend"}
+  ]
+ },
+ {
+  "id": "tp_068",
+  "node": {"name": "timepiece_intake_triage", "description": "Classify an incoming timepiece request by urgency and type of work."},
+  "conditions": {
+   "a": "Customer reports the clock or watch has stopped or is physically broken and needs fixing soon",
+   "b": "Owner's timepiece still runs but keeps wrong time, so it needs regulating or a routine service",
+   "c": "Person only wants an assessment or quote and does not want any work done yet"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "Grandfather's wall clock stopped dead on Sunday and the pendulum just hangs there. Also, do you people recycle old batteries?", "why": "clock stopped, battery recycling is a side topic"},
+   {"gold": "c", "ctx": [], "msg": "Don't fix anything yet, I just want to know what it would cost to get my dad's old pocket watch looked at.", "why": "wants only a quote, no repair"},
+   {"gold": "c", "ctx": [], "msg": "A brass carriage clock came to me from my aunt, and I can't tell whether it's worth restoring or should just stay on the shelf.", "why": "wants an opinion before any work"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Um, I'm never sure what days your shop is open, is it Saturdays or is that the other place on the high street?", "why": "asks about opening days, not a repair triage"},
+   {"gold": "b", "ctx": [["u", "I have a mantel clock that I'd like you to look at."], ["a", "Certainly. Can you describe what it is doing?"]], "msg": "It ticks along nicely but loses about ten minutes a day, and it hasn't been oiled since my mother had it.", "why": "runs but inaccurate, due for regulation and oiling"}
+  ]
+ },
+ {
+  "id": "tp_069",
+  "node": {"name": "roster_answer_reaction", "description": "Decide how the user reacts to the answer the assistant just gave about guard rosters."},
+  "conditions": {
+   "a": "Accept and finish",
+   "b": "Ask for next steps",
+   "c": "Dispute the answer",
+   "d": "Ask about another shift",
+   "e": "Say it was unclear"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [["u", "so how many guards are on north beach saturday"], ["a", "Saturday's north beach roster has four guards on the tower from 09:00 to 13:00, then two from 13:00 onward, with the rescue board crew shared with the pier."]], "msg": "Wait, what? which ones are the tower and which are the board crew, I'm lost", "why": "did not understand the answer"},
+   {"gold": "c", "ctx": [["u", "What's the min staffing for a flagged-red day at Pier 3?"], ["a", "On red flag days Pier 3 requires a minimum of two guards and one supervisor on the tower."]], "msg": "That's not right, red flag ops need a minimum of three on station per the SOP, plus a PWC operator. Check the matrix again.", "why": "states the answer contradicts the SOP"},
+   {"gold": "a", "ctx": [["a", "Your shift on 14 July has been moved to the south tower, 10:00 to 16:00. The change is already in your calendar."]], "msg": "Hi, thanks for confirming, that is all I needed. Regards, Kofi", "why": "satisfied and closing"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d", "e"], "ctx": [["u", "When does the lifeguard season start at Cove Beach?"], ["a", "The season at Cove Beach starts on the first Saturday in June."]], "msg": "That can't be correct, I was told the season opens the last weekend of May.", "why": "says the date is wrong"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "The jellyfish advisory for Bay Point remains in effect through Thursday morning."]], "msg": "Completely random, I know, but is it normal for a cat to sleep eighteen hours a day? I'm a little worried.", "why": "pet question, unrelated to beaches"}
+  ]
+ }
+]

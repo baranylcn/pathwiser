@@ -1,0 +1,182 @@
+[
+ {
+  "id": "tp_050",
+  "node": {"name": "flooring_request_triage", "description": "Classify an incoming flooring store request by what the customer needs so it reaches the right team."},
+  "conditions": {
+   "a": "The customer wants someone to visit and measure their rooms before buying any flooring.",
+   "b": "Customer reports a problem with flooring that was fitted recently, such as gaps or lifting edges.",
+   "c": "Shopper has already paid for flooring and needs a date for the fitters to come.",
+   "d": "The customer is chasing an order that is late, missing or arrived damaged.",
+   "e": "Someone asks for advice on whether carpet, vinyl or laminate suits a particular room."
+  },
+  "examples": [
+   {"gold": "e", "ctx": [], "msg": "Good afternoon. Our hallway sees two dogs and three children every day, and I would value your advice on whether vinyl or carpet would wear better. Separately, I should mention that your car park entrance is very hard to spot.", "why": "asks which material suits a hallway; car park remark is a side note"},
+   {"gold": "a", "ctx": [], "msg": "Still no one has come round to measure my stairs, and I can't order a damn thing until they do.", "why": "waiting for a pre-purchase measuring visit"},
+   {"gold": "b", "ctx": [["u", "I had vinyl fitted in my kitchen last week."], ["a", "Thanks for letting us know. What can I help you with?"]], "msg": "The edge by the back door is lifting and there's a gap along the wall.", "why": "describes defects in newly fitted vinyl"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e"], "ctx": [], "msg": "um so we're thinking about redoing the lounge and the landing uh could somebody come out and take measurements first before we spend anything", "why": "wants a pre-purchase measuring visit (not offered)"},
+   {"gold": "c", "ctx": [], "msg": "We paid in full for the oak laminate back on the fourteenth. What is the earliest your fitters can come?", "why": "paid already, asks for a fitting date"},
+   {"gold": "d", "ctx": [["u", "Hello, I'm chasing my carpet order."], ["a", "Sure, can you tell me what's happened with it?"]], "msg": "Two of the rolls I ordered were soaked when the driver dropped them off yesterday.", "why": "delivered goods arrived damaged"}
+  ]
+ },
+ {
+  "id": "tp_051",
+  "node": {"name": "uniform_order_confirmation", "description": "After the assistant summarises a uniform order, decide whether the customer approves it, wants edits or drops it."},
+  "conditions": {
+   "a": "The customer agrees the order summary is correct and wants it placed.",
+   "b": "Shopper wants to alter something in the summary, such as a size, item or quantity.",
+   "c": "Buyer decides against going ahead and wants the order dropped instead."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "hi, need a blazer and a tie for my son, he starts year 7 in september"], ["a", "Here's your summary: 1 navy blazer size 34 and 1 school tie, 49.50 in total. Shall I place the order?"]], "msg": "hey, can we make the blazer a 36 instead? he's grown like crazy since we measured.", "why": "asks to change the blazer size"},
+   {"gold": "a", "ctx": [["u", "Need a grey pinafore age 9 and two white polo shirts, and the website keeps freezing."], ["a", "To confirm: 1 grey pinafore age 9 and 2 white polo shirts age 9, total 41.00. Is that right?"]], "msg": "I've asked for the same thing three times now, so obviously it's right. Send it through.", "why": "impatiently approves and tells it to go through"},
+   {"gold": "c", "ctx": [["a", "Your basket has a navy cardigan size 30 and a PE kit bundle, 52.90 in total. Do you want me to go ahead and place it?"]], "msg": "uh no not today thank you I will think about it", "why": "declines to place the summarised basket"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["u", "Can I order a green school bag and gym shorts size 12?"], ["a", "That is 1 green school bag and 1 pair of gym shorts size 12 for 36.00. Is that correct?"]], "msg": "Yes, that is correct, please place it.", "why": "approves the summary (not offered)"},
+   {"gold": "a", "ctx": [["u", "I want a swap for last year's blazer, size 38."], ["a", "A second-hand blazer in size 38 is 22.00 and can be collected Thursday afternoon. Shall I reserve it for you?"]], "msg": "Thursday afternoon works for me.", "why": "accepts the offered reservation and collection time"}
+  ]
+ },
+ {
+  "id": "tp_052",
+  "node": {"name": "resale_inbox_triage", "description": "Categorise a customer's message to the vintage resale shop so it goes to the correct queue."},
+  "conditions": {
+   "a": "Report item not as described",
+   "b": "Sell my clothes to the shop",
+   "c": "Track a parcel",
+   "d": "Return an unwanted purchase",
+   "e": "Check an item is authentic"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "That 1970s wrap dress I bought has a big stain under the arm that wasn't in your photos. Also, do you do student discounts?", "why": "undisclosed stain; discount question is a side note"},
+   {"gold": "b", "ctx": [["a", "Welcome to the shop's help desk. What can I do for you?"]], "msg": "I'm clearing out my late aunt's wardrobe, about thirty pieces of 1950s and 60s dresses, and want to know if you'd take them. Also your site kept logging me out yesterday.", "why": "offers dresses to sell; login complaint is a side note"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Thank you for contacting us. How may I assist?"]], "msg": "Good morning. I run a small theatre company, and I wonder whether it would be possible to hire several of your 1940s coats for a production next month.", "why": "costume hire is not offered by any candidate"},
+   {"gold": "e", "ctx": [["a", "Your order is the 1960s wool coat with the fox-head buttons. How can I help with it?"]], "msg": "Is it the, um, genuine one? Like can someone check it's actually from then and not a copy?", "why": "wants the coat verified as genuine"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Hello, I need help with my account. Regards, Marta"], ["a", "Of course, what would you like to do?"]], "msg": "Dear shop team, please swap the email on my account for the one I am writing from. Kind regards, Marta", "why": "account email change, no candidate covers it"}
+  ]
+ },
+ {
+  "id": "tp_053",
+  "node": {"name": "bonded_desk_router", "description": "Decide what the warehouse client needs from the bonded desk."},
+  "conditions": {
+   "a": "Is the user asking to arrange collection of goods that are already cleared?",
+   "b": "Is the user reporting that received cartons differ from the entry paperwork?",
+   "c": "Is the user asking to pay the duty due so a lot can be released?",
+   "d": "Is the user asking to extend the storage period for a lot?",
+   "e": "Is the user asking how much duty is owed on a lot?",
+   "f": "Is the user asking for a printout of the goods held under their account?"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [], "msg": "uh how much duty are we looking at on the whisky pallets that came in on the third um altogether", "why": "asks the amount of duty on a lot"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d", "e", "f"], "ctx": [], "msg": "We are ready to settle the duty on the wine lot from the ninth, how do we pay it today?", "why": "wants to pay duty (not offered), not to ask the amount"},
+   {"gold": "b", "ctx": [], "msg": "Our entry says forty cartons of olive oil but the dock count came to thirty-six.", "why": "describes a carton count mismatch with the entry"},
+   {"gold": "d", "ctx": [], "msg": "No, I am not asking to take the pallets out, I need them kept here for another sixty days and nobody is listening.", "why": "wants storage kept longer, explicitly not collecting"},
+   {"gold": "a", "ctx": [], "msg": "Can we grab the cleared tobacco pallets tomorrow morning? What slots have you got?", "why": "wants a collection slot for cleared goods"}
+  ]
+ },
+ {
+  "id": "tp_054",
+  "node": {"name": "books_support_intent_router", "description": "Work out which task the small-business user needs help with in the bookkeeping software."},
+  "conditions": {
+   "a": "Locked-out user trying to regain access to the account, or needing a password reset.",
+   "b": "Customer wants to import past transactions from a spreadsheet or bank statement file.",
+   "c": "Small-business owner asks how to link the bank so transactions arrive automatically.",
+   "d": "The bookkeeper needs to correct or void an invoice that has already gone to a client.",
+   "e": "Account holder wants guidance on preparing and submitting a sales tax return.",
+   "f": "Subscriber wants to invite an accountant or colleague with restricted access to the books.",
+   "g": "User is looking to cancel or downgrade the paid subscription plan.",
+   "h": "Some entries were deleted by mistake and the user wants them restored."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "I run a bakery and just started using the software last week."], ["a", "Welcome. What would you like to do today?"]], "msg": "I'm tired of typing in every card payment myself, there must be a way for the bank to just send them across.", "why": "wants the bank to deliver transactions automatically"},
+   {"gold": "a", "ctx": [], "msg": "Locked myself out again, the code it texts me never comes through.", "why": "cannot sign in to the account"},
+   {"gold": "b", "ctx": [], "msg": "I've got eighteen months of old sales sitting in an Excel sheet, can those go into the software?", "why": "wants to bring old transactions in from a spreadsheet"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e", "f", "g", "h"], "ctx": [["u", "My bank is giving me trouble connecting."], ["a", "I'm sorry to hear that. Tell me more about what you're trying to do."]], "msg": "Forget the live link thing, just tell me where to upload the statement file my credit union sent me, this is taking forever.", "why": "wants file upload (not offered), not an automatic feed"},
+   {"gold": "h", "ctx": [["a", "Hi, you're connected with support. What's going on?"]], "msg": "Sorry if this is silly but I was tidying up and I think I clicked the wrong thing, and now a whole month of supplier bills isn't there anymore, will I get in trouble?", "why": "bills vanished after a mistaken click"},
+   {"gold": "g", "ctx": [["u", "Quick question about my plan."], ["a", "Of course. What would you like to know?"]], "msg": "We've stopped trading as of last month, so I don't see why I should keep paying for the plus tier.", "why": "business closed, implies ending paid plan"}
+  ]
+ },
+ {
+  "id": "tp_055",
+  "node": {"name": "workshop_answer_reaction", "description": "After the assistant answers a question about safety talks, decide how the visitor reacts."},
+  "conditions": {
+   "a": "Ask for more detail",
+   "b": "Challenge the answer",
+   "c": "Switch to a new topic",
+   "d": "Ask for a written summary"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d"], "ctx": [["a", "The residents' safety talk lasts about forty minutes and covers doorstep scams, bogus callers and how to report them. Groups of up to thirty can attend."]], "msg": "That barely tells me anything, I need a lot more depth on what the scam part covers, crap.", "why": "wants deeper explanation (not offered), not a written copy"},
+   {"gold": "a", "ctx": [["u", "What does a school talk for teenagers cover?"], ["a", "It covers online safety, peer pressure and what to do if approached by a stranger. It runs for one lesson."]], "msg": "Nah, not saying it's wrong or anything, just give me a bit more on the peer pressure part?", "why": "denies disputing, asks for more on one part"},
+   {"gold": "d", "ctx": [["a", "Our shopkeepers' workshop covers shoplifting prevention, till security and handling aggressive customers. It takes three hours."]], "msg": "My manager won't release staff on my word alone, she'll want something she can read and pass round.", "why": "implies needing a document to show the manager"},
+   {"gold": "c", "ctx": [["u", "How long does the residents' talk run?"], ["a", "About forty minutes plus questions."]], "msg": "Right, that's the talk dealt with. Now who do I even complain to about the neighbourhood watch signs on my street being vandalised?", "why": "drops the talk and raises a different matter"},
+   {"gold": "b", "ctx": [["u", "Which day can the police come to our allotment society?"], ["a", "Talks for allotment groups are held on the first Tuesday of each month."]], "msg": "Hm, that's not what the lady on the phone told us.", "why": "contradicts the answer given"}
+  ]
+ },
+ {
+  "id": "tp_056",
+  "node": {"name": "load_pickup_confirmation", "description": "After the load and pickup summary is read out, decide whether the shipper approves, edits or asks something."},
+  "conditions": {
+   "a": "Is the user confirming that the pickup details in the summary are correct?",
+   "b": "Is the user asking to change the pickup time, address or load details?",
+   "c": "Is the user asking a question about the load, rate or carrier before deciding?"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "Pickup is set for the 18th at the Dunmore yard, 22 pallets of tile, carrier Redline Haulage, rate 1,840. Can you confirm so I can dispatch?"]], "msg": "I gave you every one of those details twice already. Get the truck moving.", "why": "irritably signals the details are right, wants dispatch"},
+   {"gold": "c", "ctx": [["a", "Summary: pickup Thursday 7am at Harrow Docks, 14 crates of tinned fruit, carrier Bluefen Freight, 960 flat. Confirm to dispatch?"]], "msg": "Is that the same driver as last time? The guy who came in March was an hour late and left a mess.", "why": "asks about the carrier's driver before deciding"},
+   {"gold": "c", "ctx": [["a", "Load summary: 9 pallets of garden pots from Fenwick Park to Carlow, pickup Monday noon, rate 1,215. Shall I go ahead and book this carrier?"]], "msg": "okay so um can you tell me if the truck has a tail lift because the shop doesn't have a loading dock", "why": "asks about truck equipment, no confirm or change"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "Dispatch here. Pickup tomorrow 9am at Old Mill Road, 6 pallets of paper, rate 710. All correct?"]], "msg": "did you see the game last night, what a goal", "why": "football chat, unrelated to freight"},
+   {"gold": "c", "ctx": [["a", "Pickup is Friday 8am at the Kestrel depot, 30 drums of paint thinner, carrier Northgate Loads, rate 2,430. Do you confirm?"]], "msg": "And does that cover the fuel top-up or is it on top?", "why": "asks whether the rate includes fuel charge"},
+   {"gold": "b", "ctx": [["u", "Need a pickup booked for 40 bags of cement."], ["a", "Pickup Tuesday 10am at Marsh Lane yard, 40 bags of cement, rate 530. Confirm?"]], "msg": "can we do the Wednesday instead? the yard's shut Tuesdays I just remembered", "why": "asks to move the pickup day"}
+  ]
+ },
+ {
+  "id": "tp_057",
+  "node": {"name": "donor_line_router", "description": "Determine what the caller wants from the blood donation centre."},
+  "conditions": {
+   "a": "The donor wants to book, move or cancel a donation appointment.",
+   "b": "Person asks whether a health condition, medication or recent travel prevents them from donating.",
+   "c": "Past donor is chasing their blood group or lab results from an earlier donation."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "okay so um I want to help out at your next community drive, who do I talk to about being a volunteer", "why": "volunteering is not covered by any candidate"},
+   {"gold": "a", "ctx": [["a", "Welcome to the donor line. How can I help?"]], "msg": "Next Saturday afternoon is free for me and it has been almost four months since my last donation.", "why": "implies wanting to schedule a donation slot"},
+   {"gold": "a", "ctx": [], "msg": "Do I need to make a time or can I just turn up on Saturday to give blood?", "why": "asks how to get a donation slot"},
+   {"gold": "b", "ctx": [], "msg": "A licensed studio did my tattoo six weeks ago, can I still donate?", "why": "asks if a tattoo affects eligibility"},
+   {"gold": "b", "ctx": [["u", "I want to donate but I just came back from a trip."], ["a", "Thank you for your interest. Where did you travel, and when did you return?"]], "msg": "Three weeks ago, Peru. Is that going to stop me or not, nobody can tell me.", "why": "asks if recent travel blocks donation"},
+   {"gold": "c", "ctx": [], "msg": "Sorry to bother you, I gave blood last month and never heard back, is there a way to get my results?", "why": "wants results from a past donation"}
+  ]
+ },
+ {
+  "id": "tp_058",
+  "node": {"name": "permits_desk_intake", "description": "Route an inbound enquiry at the coastal permits desk to the right processing queue."},
+  "conditions": {
+   "a": "New event permit app, beach gathering 50+ pax",
+   "b": "Research licence app: survey or sampling in dune/protected zones",
+   "c": "Renew expiring permit for next season",
+   "d": "Amend live permit: dates, headcount, location",
+   "e": "Fee query, invoice or refund req",
+   "f": "Incident rpt: damage, wildlife disturbance, litter",
+   "g": "Chase pending app, no decision yet"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Are dogs allowed on the east beach over the summer?", "why": "beach access rule question, no candidate covers it"},
+   {"gold": "a", "ctx": [], "msg": "We're planning a charity beach clean followed by a barbecue for about eighty people next August at Gull Bay. Unrelated, but the bin outside your office is overflowing.", "why": "plans a large beach event; bin remark is a side note"},
+   {"gold": "f", "ctx": [], "msg": "Somebody has driven a quad bike straight through the nesting area at Marram Point again and nobody from your side has bothered turning up.", "why": "reports wildlife disturbance on site"},
+   {"gold": "d", "ctx": [["u", "We hold a permit for the sandcastle festival on 14 June at Harlow Sands."], ["a", "Noted. What would you like to do with that permit?"]], "msg": "Could we push it back a week? The tide tables are against us.", "why": "asks to move the date of an existing permit"},
+   {"gold": "g", "ctx": [], "msg": "um so I applied for a permit for the kite festival about six weeks ago and I've heard nothing back at all um is somebody looking at it", "why": "no reply to a submitted application"}
+  ]
+ },
+ {
+  "id": "tp_059",
+  "node": {"name": "payroll_handoff_check", "description": "Decide whether the user should be passed to a human agent or can carry on with the automated assistant."},
+  "conditions": {
+   "a": "Transfer to a human agent",
+   "b": "Continue with the assistant"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "My pay run failed and the tax filing is due tomorrow."], ["a", "I'm sorry to hear that. I can try to troubleshoot, or I can pass you to a specialist. Which do you prefer?"]], "msg": "The specialist, please.", "why": "picks the specialist option offered"},
+   {"gold": "b", "ctx": [["u", "How do I add a new starter to the pay run?"], ["a", "Open Employees, choose Add, enter their tax code and start date, then save."]], "msg": "Damn, I'd been clicking around for twenty minutes before that. Fine, it worked. What do I do about their pension enrolment now?", "why": "annoyed but moves on with the next assistant question"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Which is faster, a cheetah or a greyhound?", "why": "animal trivia, unrelated to payroll"},
+   {"gold": "b", "ctx": [["u", "need to change an employee's bank details"], ["a", "You can do that under Employee profile, then Payment details. Have you found it?"]], "msg": "Found it, thanks. do I save before or after typing the new sort code? my cat just knocked my coffee all over the desk.", "why": "continues with a how-to; coffee is a side note"},
+   {"gold": "a", "ctx": [], "msg": "Please get me a real person for this penalty notice we got from the tax office. Also, do you happen to know a decent accountant?", "why": "asks for a human; accountant tip is a side note"}
+  ]
+ }
+]

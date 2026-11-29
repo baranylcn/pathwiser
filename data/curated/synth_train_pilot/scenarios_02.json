@@ -1,0 +1,181 @@
+[
+ {
+  "id": "tp_020",
+  "node": {"name": "dojo_report_triage", "description": "Classify an incoming report or request to the dojo office by its category so it reaches the right person."},
+  "conditions": {
+   "a": "A member or parent reports an injury or health scare in the dojo, such as a sprained wrist, a knock to the head or someone feeling faint.",
+   "b": "Someone wants to enter, withdraw from or ask about an upcoming tournament, including divisions, weight classes, entry fees and registration deadlines for the event.",
+   "c": "Someone asks about belt grading: who is eligible, when the next grading is held, what syllabus or kata is required, fees, or why a promotion was not awarded.",
+   "d": "A request to change which scheduled classes a student attends, for example moving to another time slot, skipping a week or switching to a different age group.",
+   "e": "A complaint or concern about behaviour inside the dojo, such as bullying between students, an instructor's conduct or sparring that a parent considers unsafe."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Hi, you've reached the front desk at the dojo. What would you like to raise today?"]], "msg": "hey, can I switch my monthly dues to card? The bank transfer keeps bouncing and it's getting annoying", "why": "billing change, no candidate covers payments"},
+   {"gold": "c", "ctx": [], "msg": "I'm not sure what it's called, the thing where the kids get the next coloured belt? My son has been coming for a year and I've no idea when that happens or if it's even a set date.", "why": "asks when the next belt promotion happens"},
+   {"gold": "e", "ctx": [["u", "Hello, I would like to raise a concern about the Tuesday juniors class. Regards, Marit"], ["a", "Of course, Marit. Please tell me what happened."]], "msg": "Hi, two older boys keep targeting my daughter during sparring and the instructor just laughs it off. P.S. the shoe rack by the door is broken again. Regards, Marit", "why": "bullying and instructor conduct complaint; shoe rack is a side note"},
+   {"gold": "d", "ctx": [["a", "I can see Kenji is in the Monday 5pm juniors class. Do you want to look at other options for him?"]], "msg": "yeah um the thursday one please, the six o'clock one if there is room", "why": "picks another class slot, per the assistant's offer"},
+   {"gold": "b", "ctx": [["u", "hey, quick one about the weekend"], ["a", "Sure, what's on your mind?"]], "msg": "my daughter's been training like mad since that poster for the regional comp in March went up and she keeps asking if she's on the list. i never filled anything in", "why": "wants to know about her entry for the competition"}
+  ]
+ },
+ {
+  "id": "tp_021",
+  "node": {"name": "allocation_confirmation", "description": "After the assistant summarises a room offer, decide whether the student accepts it or wants a different room."},
+  "conditions": {
+   "a": "Accept this room",
+   "b": "Request another room"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "hi, any news on my room?"], ["a", "Yes! I can offer you a double in Birch House, third floor, from 1 October at 142 a week. Shall I confirm it?"]], "msg": "ugh third floor with no lift? my knee's still wrecked after the op so stairs are a no from me", "why": "stairs are a problem, so needs a different room"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "I got the email about my room for September."], ["a", "Yes, we're offering you Room 4.12 in Alder Court, a single en-suite from 14 September. Do you want to accept it?"]], "msg": "Before I decide, are the bills and broadband included in the rent or are they charged separately?", "why": "contract question, neither accepting nor asking for another room"},
+   {"gold": "b", "ctx": [["a", "To confirm, I have you down for room 9 in Hollis Court, shared kitchen, starting the second of September. Is that right?"]], "msg": "well no, I don't want a shared kitchen, I said private, so can you look again", "why": "rejects the shared kitchen room and asks for another"},
+   {"gold": "b", "ctx": [["u", "Hello, I am checking on my accommodation."], ["a", "You are allocated Room 22 on the fourth floor of Marsh Court, from 7 September. Shall I confirm this?"]], "msg": "Dear team, not that one, I'm afraid. Could you try again? Kind regards, Dara", "why": "declines the offered room and asks for a retry"},
+   {"gold": "a", "ctx": [["u", "Good afternoon, I would like to finalise my accommodation."], ["a", "Certainly. I have you down for a single room, number 31 in Ashgrove Hall, from 7 September. Shall I confirm this?"]], "msg": "That is entirely satisfactory, thank you. Please proceed.", "why": "agrees to the room just summarised"}
+  ]
+ },
+ {
+  "id": "tp_022",
+  "node": {"name": "registry_request_router", "description": "Work out which shareholder service request the caller is making."},
+  "conditions": {
+   "a": "Chase a missing dividend",
+   "b": "Change dividend bank details",
+   "c": "Transfer shares to another holder",
+   "d": "Replace a lost certificate",
+   "e": "Update registered address"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "Registrar's helpline. What can we do for you today?"]], "msg": "After the flood in our basement the paper for my Ketterby Foods shares turned to pulp. I still own them, I just have nothing to show for it.", "why": "certificate destroyed, needs a replacement"},
+   {"gold": "b", "ctx": [], "msg": "okay so uh I closed my current account at the old bank last week and the dividend comes in April so it's going to need to go to the new one", "why": "dividend must be paid to a new bank account"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Got a big envelope about a company meeting with a voting form inside. Do I have to send it back, and by when?", "why": "proxy voting question, no candidate covers it"},
+   {"gold": "a", "ctx": [["u", "Hi, the interim dividend on my Dunmore Gas shares was meant to be paid on 3 March."], ["a", "I see. What can I help you with?"]], "msg": "Still nothing in my account and it's the 19th now.", "why": "the due dividend has not arrived"},
+   {"gold": "c", "ctx": [], "msg": "Having agreed to sell my 400 Ardelle Telecom shares to my sister, who has already paid me, I would now like the register to show her as the owner.", "why": "sold shares and wants the buyer registered"}
+  ]
+ },
+ {
+  "id": "tp_023",
+  "node": {"name": "visit_change_confirmation", "description": "After the assistant proposes a changed lawn visit, decide how the customer responds to the proposal."},
+  "conditions": {
+   "a": "The customer agrees to the proposed new visit date and wants it booked in.",
+   "b": "Customer asks for a different date or time window than the one proposed.",
+   "c": "Subscriber would rather drop this visit altogether, with no replacement date."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "Hey, can my Thursday mow be moved? We have a graduation party on the weekend."], ["a", "No problem. I can do Friday 18 July between 8 and 11 in the morning instead. Shall I book that in?"]], "msg": "friday morning's actually perfect, we'll leave the side gate unlocked", "why": "says the proposed slot is perfect"},
+   {"gold": "c", "ctx": [["u", "The lawn is waterlogged from all the rain, I don't think the guy can cut it this week."], ["a", "Understood. I can move Thursday's visit to Monday 7 April. Is that okay?"]], "msg": "Don't bother coming for that one at all. The grass isn't growing in this cold anyway, so we'll just see you at the next regular visit.", "why": "wants the visit skipped, no new date"},
+   {"gold": "b", "ctx": [["u", "Could we shift my trim visit please?"], ["a", "Of course, I can offer Tuesday 9 September in the morning. Does that suit you?"]], "msg": "Tuesdays are when swimming lessons swallow our whole day, though the back end of the week is usually quiet here.", "why": "hints Tuesday is bad, later in the week is better"},
+   {"gold": "c", "ctx": [["u", "I'm going to be away for a good chunk of the summer."], ["a", "No problem, I can shift your visit from Friday 27 June to Monday 7 July. Is that all right?"]], "msg": "uh no we're away right through july so er just drop that one altogether and don't bother with another date", "why": "drop the visit and no new date"},
+   {"gold": "a", "ctx": [["a", "I have moved your aeration visit from Monday 12 May to Wednesday 14 May, 9am to 12pm. Should I go ahead and book that?"]], "msg": "Go ahead please, that works.", "why": "agrees to the summarised new date"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Need my Thursday visit moved."], ["a", "I can do Monday 21 July in the afternoon. Shall I confirm that?"]], "msg": "Forget the date for a second. Why is there a liming treatment on my invoice that I never ordered? Third time asking, damn it.", "why": "invoice complaint, not about the visit proposal"}
+  ]
+ },
+ {
+  "id": "tp_024",
+  "node": {"name": "venue_issue_triage", "description": "Classify an incoming venue enquiry by urgency and category so the right team handles it."},
+  "conditions": {
+   "a": "An urgent problem during a live event, such as a dead projector, no power in the hall or a blocked fire exit that needs someone on site immediately.",
+   "b": "A request to add or change equipment, room layout or catering for a future booking, for example extra microphones, a stage riser or more vegetarian meals.",
+   "c": "A billing or contract question about a booking, such as an invoice total, a deposit refund, cancellation terms or a quote that looks wrong."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "Welcome to the venue bookings desk. How can we help?"]], "msg": "We're running a two-day cardiology symposium on 9 and 10 October in the Atrium Hall and need two extra lapel mics and a stage riser. Also, is there coach parking nearby?", "why": "extra equipment for a future booking; parking is a side question"},
+   {"gold": "b", "ctx": [], "msg": "Sorry if this is silly, but our keynote speaker uses a wheelchair and I've just realised the Cedar Room has a raised platform at the front. I'm worried, can anything be done before the 22nd?", "why": "layout change needed for a coming event"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "I've emailed three times asking for a walk-through of the Grand Hall before we commit and nobody replies. Can someone just give me a time?", "why": "viewing request, not urgent, equipment or billing"},
+   {"gold": "a", "ctx": [["a", "Duty line speaking. I understand the projector in Room 4 isn't working. Is that right?"]], "msg": "Yes, that's the one. The panel starts in five minutes, so somebody needs to come now.", "why": "live-event failure needing immediate help"},
+   {"gold": "c", "ctx": [], "msg": "The deposit of 1,850 for our 14 November booking was supposed to be refundable according to the contract, but the new quote asks for the full amount again.", "why": "deposit and quote query about a booking"}
+  ]
+ },
+ {
+  "id": "tp_025",
+  "node": {"name": "snow_contract_intent_router", "description": "Determine what the caller wants from the snow clearing company."},
+  "conditions": {
+   "a": "Customer wants to sign up for a new seasonal snow clearing contract.",
+   "b": "A client urgently needs a one-off plough call-out because snow has already blocked their access.",
+   "c": "Customer asks how seasonal contract pricing compares with pay-per-visit clearing.",
+   "d": "Client wants to cancel or pause an existing seasonal contract.",
+   "e": "The customer reports that a visit was missed or the clearing was left half-finished.",
+   "f": "Contract holder asks when the crew is due to reach them during the storm.",
+   "g": "Client wants grit or salt spread on an icy surface, with no ploughing needed.",
+   "h": "Contract holder wants to add or remove areas covered, such as a second car park.",
+   "i": "Customer wants to query or dispute a charge on an invoice.",
+   "j": "A client wants leftover grit swept up from the lot once the season ends."
+  },
+  "examples": [
+   {"gold": "f", "ctx": [], "msg": "Hi team! ❄️ The snow is really coming down on Pennick Road, any idea when your crew is due at our car park today? 😊", "why": "asks when the crew will arrive"},
+   {"gold": "b", "ctx": [["a", "Northgate Snow Services, what do you need today?"]], "msg": "Damn it, a foot of snow overnight and I can't even get the van out of the yard. Somebody needs to come and plough this today, I've got deliveries to make.", "why": "blocked yard, demands an urgent plough visit"},
+   {"gold": "i", "ctx": [], "msg": "the bill came today and it says four visits in january but you guys only showed up twice, i swear", "why": "disputes the number of visits billed"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "hey quick one"], ["a", "Sure, what can I do for you?"]], "msg": "do you know who won the cup final last night? my brother and i have a bet going", "why": "sports trivia, unrelated to snow clearing"},
+   {"gold": "h", "ctx": [], "msg": "We have recently acquired the unit next door, and its forecourt will also require clearing this winter in addition to our existing car park.", "why": "extra area to add to the existing contract"},
+   {"gold": "j", "ctx": [["u", "uh I need to get the leftover grit from this winter dealt with"], ["a", "Of course. Which property is it at, and roughly when would suit you?"]], "msg": "oh right it's the lot on Fenwick Street, the one with the big loading bay, and sometime next week would be best", "why": "gives site and timing for the grit sweep-up"}
+  ]
+ },
+ {
+  "id": "tp_026",
+  "node": {"name": "order_reply_slot_type", "description": "Decide what kind of information the customer's reply gives to the assistant's last question."},
+  "conditions": {
+   "a": "Give a collection date",
+   "b": "Quote an order number",
+   "c": "Pick a breed",
+   "d": "Give a delivery date",
+   "e": "Admit not knowing the answer"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "When would you like the chicks delivered to your farm?"]], "msg": "Our brooder house won't be finished until the second week of May, so send them after that.", "why": "gives the earliest date for delivery"},
+   {"gold": "c", "ctx": [["a", "Which breed would you like for this batch of day-old chicks?"]], "msg": "Light Sussex, straight run.", "why": "names the breed"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e"], "ctx": [["a", "When would you like the chicks sent out to you?"]], "msg": "can you ship them to my place on the 14th? i'm two hours away so i won't be driving down", "why": "wants a courier delivery date (not offered)"},
+   {"gold": "a", "ctx": [["u", "I'd like to pick up my order myself rather than have it posted."], ["a", "No problem, collection is from the hatchery gate. Which day should we have the chicks ready for you?"]], "msg": "Saturday the 3rd, early if possible.", "why": "date for collecting the chicks"},
+   {"gold": "e", "ctx": [["u", "I'd like to order a batch of hatching eggs."], ["a", "Of course. Which breed is your current flock, so I can match the eggs to it?"]], "msg": "Oh gosh, I'm sorry, I honestly don't know. My neighbour gave me the birds and I never thought to ask.", "why": "does not know the breed"}
+  ]
+ },
+ {
+  "id": "tp_027",
+  "node": {"name": "pickup_confirmation_gate", "description": "After the agent summarises a collection booking, decide how the practice responds."},
+  "conditions": {
+   "a": "CONF - pickup booking as quoted",
+   "b": "RESCHED - move pickup to a new date/window",
+   "c": "CXL this pickup, no rebook",
+   "d": "HOLD svc - temp suspend, resume later"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["a", "Just to confirm: your sharps bin collection at Marlow Dental is booked for Thursday 12 June between 9 and 11. Shall I lock that in?"]], "msg": "Bins are barely a quarter full and we're shut for a training day anyway, so there's no point sending anyone. The next regular run will do.", "why": "nothing to collect, skip it with no rebook"},
+   {"gold": "a", "ctx": [["a", "Confirming your sharps collection at Reedham Vets: Wednesday 25 June, 8 to 10 am, three boxes. All correct?"]], "msg": "yeah sounds right to me, wednesday morning works, book it in", "why": "agrees to the booking as summarised"},
+   {"gold": "d", "ctx": [["u", "Hi! Our practice is moving premises in July 🙂"], ["a", "Thanks for the heads-up. Would you like me to book your weekly collections at the new address from 7 July, or put the service on hold until you are settled?"]], "msg": "Second one please! We'll be in touch once the boxes are unpacked 😊", "why": "chooses to put the service on hold"},
+   {"gold": "b", "ctx": [["a", "I have your clinical waste collection down for Tuesday 8 July between 1 and 3 pm. Shall I confirm that?"]], "msg": "That time is no good, nobody is in the office on Tuesday afternoons. Could it be Wednesday morning instead?", "why": "asks for a different day and time"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["a", "I have your sharps collection booked for Monday 21 July at the usual time. Shall I confirm?"]], "msg": "Please don't just cancel us. We're closed for refurbishment from August to the end of September, so pause all our pickups for that period and restart them in October.", "why": "wants a temporary suspension, not a cancellation (not offered)"}
+  ]
+ },
+ {
+  "id": "tp_028",
+  "node": {"name": "audit_desk_router", "description": "Decide what the person contacting the audit desk wants to do."},
+  "conditions": {
+   "a": "Someone wants to book a new factory audit, for example asking for available dates, who the auditor would be or what the visit will cover.",
+   "b": "A buyer or supplier asks about the status of a corrective action report already issued after an audit, such as open findings, response deadlines or missing evidence.",
+   "c": "A supplier wants to submit proof or close a finding on a corrective action report, for example by uploading photos, a revised procedure or a signed sign-off.",
+   "d": "A request to postpone or cancel an audit that is already booked, perhaps because of a plant shutdown, a public holiday or delayed sample shipments."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "three weeks since the audit at the Zhenrui plant and nobody has told me which findings are still open or when our response is due. what is going on", "why": "asks which findings are open and the deadline"},
+   {"gold": "a", "ctx": [["u", "hey we need to get a new supplier checked out before we place the big order"], ["a", "Understood. Which supplier is that, and are you after a full social compliance audit or just a quality check?"]], "msg": "it's the packaging one in Lodz, quality only i think. sometime before mid-October if possible", "why": "gives scope and timing for a new audit"},
+   {"gold": "c", "ctx": [], "msg": "I have attached photos of the new fire-exit signage and the updated evacuation drill log for finding 3 on the Karlsen Textiles report. Please mark it as closed.", "why": "submits evidence to close a finding"},
+   {"gold": "d", "ctx": [["a", "Hi, this is the audit desk. What do you need?"]], "msg": "hey so the plant shuts for lunar new year week and our auditor visit on the 9th lands right in the middle of it, can we shuffle it?", "why": "wants a booked audit moved because of a shutdown"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "How long do we have to keep audit records before we are allowed to destroy them?", "why": "record retention question, no candidate covers it"}
+  ]
+ },
+ {
+  "id": "tp_029",
+  "node": {"name": "registration_answer_type", "description": "Decide what kind of information the participant's reply gives to the registration question."},
+  "conditions": {
+   "a": "Does the reply say how many people are on the team?",
+   "b": "Are they naming one of the general hackathon tracks to enter?",
+   "c": "Is the message about allergies or dietary needs?",
+   "d": "Is the person picking a specific sponsor's prize challenge to compete for?",
+   "e": "Has the user said they are still looking for teammates?"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "Which prize challenge are you aiming for this weekend?"]], "msg": "ooh we are totally going for the Bluefern Logistics route optimiser challenge 🚚 so excited!!", "why": "names a sponsor's challenge"},
+   {"gold": "a", "ctx": [["a", "Last bit of registration: how big is your group?"]], "msg": "It's me, my two flatmates and my cousin who's flying in from Oslo just for this.", "why": "describes a group of four"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e"], "ctx": [["u", "Hi, I'm registering for the hackathon."], ["a", "Welcome! Which prize would you like to compete for?"]], "msg": "Whatever the Marlowe Bank people are offering with the fraud detection and the cash prize. I don't know what you call it, is it separate from the general topics?", "why": "wants a sponsor's challenge, not a general track (not offered)"},
+   {"gold": "b", "ctx": [["u", "hey can i finish my signup here"], ["a", "Sure thing. Which track are you entering: health, climate, education or open?"]], "msg": "climate for sure, we've been messing with a tide sensor thing", "why": "names the climate track"},
+   {"gold": "c", "ctx": [["a", "Do you have any dietary requirements we should pass on to the caterers?"]], "msg": "I'm coeliac and last year they handed me a pizza box anyway. Damn, please get it right this time.", "why": "states a dietary need"},
+   {"gold": "e", "ctx": [["u", "How do I sign my group up?"], ["a", "Happy to help. Do you already have your team lined up?"]], "msg": "Not yet, I don't really know anyone. Is it even possible to join without people?", "why": "has no team yet and is looking for teammates"}
+  ]
+ }
+]

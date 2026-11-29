@@ -1,0 +1,172 @@
+[
+ {
+  "id": "tp_120",
+  "node": {"name": "lab_desk_intake_router", "description": "Decide what the caller wants from the ore sample testing lab."},
+  "conditions": {
+   "a": "Log incoming samples",
+   "b": "Retrieve assay results",
+   "c": "Request a re-assay",
+   "d": "Track sample shipment"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [], "msg": "Courier swore the cores left the mine Tuesday, yet nobody here has seen a box.", "why": "describes a shipment that has not arrived"},
+   {"gold": "b", "ctx": [], "msg": "Numbers for the drill batch from the Kestrel pit were due by now and my geologist keeps asking for them.", "why": "waiting for overdue assay numbers"},
+   {"gold": "b", "ctx": [], "msg": "Need the fire assay Au ppm and the ICP multi-element certs for lot KB-7731. Also, do pulp rejects get returned or binned?", "why": "asks for certs; rejects question is side topic"},
+   {"gold": "a", "ctx": [["u", "Hello, I'm with a small exploration outfit."], ["a", "Welcome to the lab desk. What can I do for you today?"]], "msg": "We've got forty-two bags of soil from the northern grid ready to drop off and I need them booked in. Unrelated, but your invoice portal keeps logging me out.", "why": "wants new samples registered; portal issue is side"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "hi"], ["a", "Hello, how can I help with your samples?"]], "msg": "Do you happen to know a good place to buy hiking boots around here?", "why": "shopping question unrelated to the lab"},
+   {"gold": "c", "ctx": [], "msg": "Last week's report gave 0.4 g/t on the Marlow core, but a second lab got 2.1 on the same interval. Something is off with ours.", "why": "disputes a grade, implying the sample be retested"}
+  ]
+ },
+ {
+  "id": "tp_121",
+  "node": {"name": "pest_chat_escalation_check", "description": "Decide whether the customer should be passed to a human or can stay with the virtual assistant."},
+  "conditions": {
+   "a": "Customer wants to keep using the automated assistant to book, move or price a visit.",
+   "b": "Customer asks for a human, or reports an urgent or disputed problem with a visit."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Are you guys hiring licensed applicators? I hold a Cat 7A with six yrs of termite work.", "why": "job inquiry, neither bot service nor escalation"},
+   {"gold": "b", "ctx": [["u", "I booked an inspection for the 14th and the technician never showed."], ["a", "I'm sorry to hear that. I can offer to rebook the visit. Would you like a new slot?"]], "msg": "Dear team, a new slot will not solve this, as I took a day off work for it. Please have a manager call me. Regards, Andrew", "why": "disputes missed visit, wants a manager"},
+   {"gold": "b", "ctx": [], "msg": "Hi! 😊 There's a huge swarm pouring out of our nursery wall and I can't type fast enough, the baby is asleep next door! 🐝", "why": "urgent infestation emergency"},
+   {"gold": "a", "ctx": [], "msg": "Can you give me a price for a flea treatment in a two-bedroom flat?", "why": "routine price request"},
+   {"gold": "a", "ctx": [], "msg": "Droppings under the kitchen sink on Sunday, could somebody come and look at it next week?", "why": "wants an inspection booked"}
+  ]
+ },
+ {
+  "id": "tp_122",
+  "node": {"name": "report_followup_detail_type", "description": "Classify what kind of information the user's reply gives to the detail the desk just asked for."},
+  "conditions": {
+   "a": "User tells us when the incident took place, giving a date or time.",
+   "b": "User supplies the case or report reference number from an earlier filing.",
+   "c": "User says they do not know the requested detail or cannot provide it."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "need to follow up on a thing i reported last month"], ["a", "Sure thing. What's the reference number on your confirmation email?"]], "msg": "yeah hang on... it's NE-2291-0457", "why": "gives a reference number"},
+   {"gold": "a", "ctx": [["a", "When did the theft happen?"]], "msg": "Probably the 9th? Sorry, I think it was in the evening.", "why": "gives a date and time of the theft"},
+   {"gold": "c", "ctx": [["u", "Need to check on my bike theft report"], ["a", "Okay. What's the case number from your confirmation?"]], "msg": "Ugh, deleted it ages ago.", "why": "cannot supply the number"},
+   {"gold": "a", "ctx": [["a", "Which day did this happen?"]], "msg": "It was Saturday night, like around 11.", "why": "gives day and time"},
+   {"gold": "b", "ctx": [["a", "Please enter the report number you were given when you filed."]], "msg": "7-4410-B, I think. Hold on, I wrote it on the back of my hand.", "why": "reads out a report number"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Reporting some graffiti"], ["a", "I can help. Please tell me when it happened."]], "msg": "My cat has been sneezing all week, and the vet is miles away.", "why": "unrelated pet remark, not a detail"}
+  ]
+ },
+ {
+  "id": "tp_123",
+  "node": {"name": "mission_desk_triage", "description": "Work out what the contact needs from the trade mission organiser."},
+  "conditions": {
+   "a": "Is the user asking about visas, invitation letters or entry paperwork for delegates?",
+   "b": "Does the user want new meetings set up with foreign buyers or partners?",
+   "c": "Is the question about participation fees, invoices or payment deadlines?",
+   "d": "Does the user need meetings that are already booked to be moved or cancelled?",
+   "e": "Is help needed with flights, hotel rooms or airport transfers?",
+   "f": "Is a company trying to join an upcoming mission as a new participant?"
+  },
+  "examples": [
+   {"gold": "f", "ctx": [["a", "Welcome to the mission desk. Are you a returning delegate or a new company?"]], "msg": "New one, we're a bottling firm outside Valencia. Side note, my colleague keeps asking whether the hotel is near the expo hall.", "why": "answers new company; hotel mention is side topic"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e", "f"], "ctx": [["u", "Hi, our delegation is booked on the Sao Paulo mission."], ["a", "Great. Is there something you'd like to do about your schedule?"]], "msg": "Yes, the Brazilian distributor meeting on the twelfth clashes with our factory tour, so can we shift it to the afternoon? Also the coffee at the last briefing was dreadful.", "why": "wants an existing meeting moved, not offered"},
+   {"gold": "d", "ctx": [], "msg": "um so the buyer from Rotterdam can't do tuesday morning anymore uh can we push that meeting to like wednesday afternoon or thursday", "why": "asks to move a booked meeting"},
+   {"gold": "a", "ctx": [["a", "Good morning, how can I assist with your trade mission?"]], "msg": "Embassy says my invitation letter is missing a stamp, again. Three weeks I've waited on this crap.", "why": "invitation letter problem for visa"},
+   {"gold": "b", "ctx": [["a", "Hello and welcome. What would you like to do today?"]], "msg": "Textile importers in Lagos are who our delegation wants to meet; can you set up some appointments for us?", "why": "wants new buyer meetings arranged"}
+  ]
+ },
+ {
+  "id": "tp_124",
+  "node": {"name": "spa_bot_or_person", "description": "Decide whether the guest can stay with the virtual assistant or needs a member of staff."},
+  "conditions": {
+   "a": "Guest reports a bad experience or health reaction after a treatment, such as a burn, rash or rude therapist, and wants a manager to follow up.",
+   "b": "Guest has a routine question the automated assistant can answer, for example opening hours, package contents, prices or how gift cards work, with no need for a person.",
+   "c": "Guest wants a person to sort out money matters, such as a refund, a double charge or a gift voucher that will not redeem online."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "how much are your couples packages"], ["a", "The Twilight Duo is $240 for two. Shall I list what's included or put you through to a team member?"]], "msg": "Yeah the first one's fine, thanks.", "why": "picks the assistant listing over a person"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["u", "I had the hot stone massage on Saturday."], ["a", "Thanks for telling me. How was it?"]], "msg": "After the massage, a rash came up across my back that is still there, and the therapist brushed it off when I mentioned it. I want someone senior to hear about this.", "why": "wants a manager for a complaint, not offered"},
+   {"gold": "c", "ctx": [], "msg": "Booking page keeps saying the gift card my sister gave me is invalid, and the date on it is next June.", "why": "voucher not redeeming online"},
+   {"gold": "c", "ctx": [], "msg": "Double charge on my card for the Serenity Day, please get someone to reverse one of them. Also love the new eucalyptus steam room by the way.", "why": "double charge needs a person; praise is side topic"},
+   {"gold": "a", "ctx": [], "msg": "Something happened after my facial, I don't know what you call it, my cheeks went all hot and peeling like a sunburn. Is somebody able to look into that?", "why": "skin reaction after treatment, wants follow-up"}
+  ]
+ },
+ {
+  "id": "tp_125",
+  "node": {"name": "supply_answer_reaction", "description": "Decide how the customer reacts to the answer the assistant just gave."},
+  "conditions": {
+   "a": "Customer is happy with the answer and has nothing more to ask.",
+   "b": "Customer wants the assistant to explain the answer further or give more detail.",
+   "c": "Customer disagrees with the answer or says it does not match their situation."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "What dilution ratio do I use for the floor degreaser?"], ["a", "For heavy grease, mix one part concentrate with ten parts water; for daily cleaning use one to forty."]], "msg": "Perfect, that is all I needed. Thanks.", "why": "thanks and closes the topic"},
+   {"gold": "c", "ctx": [["a", "Our 30-gallon bin liners ship in cartons of 150 and are usually delivered within three business days."]], "msg": "That's not what your rep told me last month, he said 250 per carton. Also, can I get a copy of the invoice from March?", "why": "contradicts carton size; invoice is side request"},
+   {"gold": "c", "ctx": [["a", "The wall-mounted dispenser takes 1-litre refill pouches only."]], "msg": "huh, mine takes the big 5 litre bottle, been using it for two years", "why": "reports experience that contradicts the answer"},
+   {"gold": "b", "ctx": [["a", "The sanitiser is rated against norovirus when left wet on the surface for two minutes."]], "msg": "Wait, what does that last part mean?", "why": "asks for clarification of the answer"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Yes, the extra-wide mop heads are in stock at the main warehouse."]], "msg": "uh so separate thing, can my company get a credit account, we've got eleven staff at the new depot", "why": "new topic about credit account, not a reaction"}
+  ]
+ },
+ {
+  "id": "tp_126",
+  "node": {"name": "guide_desk_handoff", "description": "Decide whether a human coordinator should take over or the virtual assistant can keep helping the visitor."},
+  "conditions": {
+   "a": "The visitor wants to carry on with the automated assistant to find or book a walking tour.",
+   "b": "The visitor asks to speak with a coordinator about a complaint or a booking mishap.",
+   "c": "The visitor needs a person to arrange something special, like a private group, accessibility needs or a particular language."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "Coming to your city the second week of June with my wife, and she'd love some kind of walk around the old churches. Her sister may join too and is scared of dogs.", "why": "wants to find a tour; dog remark is side"},
+   {"gold": "b", "ctx": [["u", "I booked the 10 am old town tour yesterday."], ["a", "Thanks, I can see that booking. What do you need help with?"]], "msg": "Nobody turned up at the meeting point and we waited forty minutes. I need to talk to someone about it.", "why": "no-show complaint, asks for a person"},
+   {"gold": "c", "ctx": [["u", "We're a group of fifteen retired teachers."], ["a", "A group that size usually needs a private tour set up by a coordinator. Would you like me to connect you with one?"]], "msg": "Yes please, that would be best.", "why": "accepts the offer of a coordinator"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Welcome to the guide desk. How can I help?"]], "msg": "Holding a Category B municipal guide licence and want on your roster; what's the commission cut and how does onboarding work?", "why": "guide wants to join the roster, not covered"},
+   {"gold": "b", "ctx": [["u", "Why was I charged for two tickets?"], ["a", "I can see two charges on the booking. Can you tell me more about what went wrong?"]], "msg": "Because your system messed up, that's why. I already told your bot twice. Get me a real person, damn it.", "why": "angry about a booking error, wants a human"}
+  ]
+ },
+ {
+  "id": "tp_127",
+  "node": {"name": "nursery_request_sorter", "description": "Work out what the person contacting the nursery wants to do."},
+  "conditions": {
+   "a": "Customer wants to know whether a specific plant or tree is currently in stock.",
+   "b": "Shopper wants to cancel an order that has not been delivered yet.",
+   "c": "Landscaper asks about trade pricing or opening a wholesale account for bulk trees.",
+   "d": "Gardener needs advice on planting or looking after something they already bought.",
+   "e": "Buyer says plants arrived dead, damaged or as the wrong variety.",
+   "f": "Customer needs to change the delivery date or address of an existing order.",
+   "g": "Prospective buyer asks whether delivery reaches their area and how many days it takes.",
+   "h": "Person asks for opening hours, directions or parking at the nursery site."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e", "f", "g", "h"], "ctx": [["u", "hey i ordered some hornbeam hedging last week"], ["a", "Got it. What would you like to do with that order?"]], "msg": "scrap it entirely, my neighbour's sorted the hedge already so i dont need it. can i get the money back?", "why": "wants the order cancelled, not offered"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Three weeks on and the knee I hurt skiing is still swollen, and the doctor waiting list is huge.", "why": "health complaint unrelated to the nursery"},
+   {"gold": "a", "ctx": [["a", "Welcome to the nursery chat. What can I help with?"]], "msg": "My list says I need six standard crab apples for the Henley job, but none showed on your website this morning.", "why": "looking for stock of crab apples"},
+   {"gold": "g", "ctx": [], "msg": "Our place is out past Fenwick Lane, quite remote, and I'm wondering whether a truck can even get a pallet of shrubs out there.", "why": "asks if delivery reaches a remote area"},
+   {"gold": "f", "ctx": [], "msg": "I'm not cancelling anything, I only need Thursday's delivery of the privet pushed back to next Monday because the ground is frozen.", "why": "rebooks delivery date; cancellation negated"}
+  ]
+ },
+ {
+  "id": "tp_128",
+  "node": {"name": "uniform_account_menu", "description": "Pick the service the client is calling about."},
+  "conditions": {
+   "a": "Order more uniforms",
+   "b": "Exchange sizes",
+   "c": "Report a faulty item"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "Two of the new chef jackets are way too big, can we swap them for mediums?", "why": "wants jackets swapped for another size"},
+   {"gold": "a", "ctx": [["u", "hi it's Marlow Primary, school secretary"], ["a", "Hello, how can I help the school today?"]], "msg": "Forty new reception kids start in September, and last year's polo shirts will not stretch that far.", "why": "needs additional shirts for new pupils"},
+   {"gold": "c", "ctx": [], "msg": "A zip on a nurse's tunic broke the second time she wore it, and the stitching at the seam is coming apart too. Also is the invoice due this Friday?", "why": "garment defect; invoice query is side topic"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "hello"], ["a", "Welcome to the uniform desk. What can I do for you?"]], "msg": "Do you know what time the next train to Leeds leaves?", "why": "train times unrelated to uniforms"},
+   {"gold": "a", "ctx": [["u", "Our hospital ward needs more scrubs urgently"], ["a", "Understood. Which items do you need?"]], "msg": "Sixty sets in navy probably, sorry if I'm not explaining this well, we're running very low and I'm a bit worried.", "why": "requests sixty more scrub sets"}
+  ]
+ },
+ {
+  "id": "tp_129",
+  "node": {"name": "turf_yard_enquiry_router", "description": "Decide which enquiry the customer of the turf yard is making."},
+  "conditions": {
+   "a": "Customer wants the supplier to collect empty pallets from their site.",
+   "b": "Customer asks whether they can bring empty pallets to the yard and when it is open.",
+   "c": "Buyer wants a quote for turf or topsoil with a delivery date."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [], "msg": "Good afternoon. Eight empty pallets are standing at our site in Wexham and we have no vehicle to bring them to you. Would it be possible for your driver to collect them?", "why": "wants pallets collected, not offered"},
+   {"gold": "c", "ctx": [], "msg": "Hi Marcus, please quote for 120 square metres of meadow-mix turf delivered to Bramley Farm next week. Thanks, Dana", "why": "asks for turf quote with delivery"},
+   {"gold": "b", "ctx": [], "msg": "Is it okay to bring the pallets back to your yard myself, and are you open on Saturdays?", "why": "asks about dropping pallets at the yard"},
+   {"gold": "a", "ctx": [], "msg": "Lovely turf! 😊 We finished the school lawn and I need your lorry to pick up the leftover pallets from the playground, thanks so much! The kids loved watching the rolls go down!", "why": "wants pallets picked up; praise is side topic"},
+   {"gold": "a", "ctx": [], "msg": "Behind our shed are the empty pallets from the Thursday delivery, and my back is not up to shifting them anywhere, so somebody will have to come to us.", "why": "needs pallets collected from site"}
+  ]
+ }
+]

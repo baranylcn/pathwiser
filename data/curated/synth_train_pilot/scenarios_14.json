@@ -1,0 +1,603 @@
+[
+ {
+  "id": "tp_140",
+  "node": {
+   "name": "dealer_reply_type",
+   "description": "Decide what kind of information the dealer's reply to the assistant's question supplies."
+  },
+  "conditions": {
+   "a": "Quote the booking reference",
+   "b": "State the table number",
+   "c": "Admit not knowing"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hi, I need to change my power requirements for the weekend show."],
+     ["a", "Of course. Which dealer booking is this for? You'll find the code in your confirmation email."]
+    ],
+    "msg": "Just dug up the confirmation email from March 📧 the top line says DLR-8830-Q, hope that's the right one! 😊",
+    "why": "reads out a code from the confirmation email"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c"],
+    "ctx": [
+     ["a", "Thanks for contacting the dealer desk. Which of your details should I use to find your record?"]
+    ],
+    "msg": "Artist Alley, the corner with the purple banner, F-31 on the floor plan, right by the east doors.",
+    "why": "gives table location, not a reference or ignorance"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I need an extra power strip delivered to my table."],
+     ["a", "Certainly. Which table is it? Please give me the number on your floor plan."]
+    ],
+    "msg": "It's 214.",
+    "why": "bare number answers the table question"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "What was the booking reference on your dealer confirmation? I'll use it to find your table request."]
+    ],
+    "msg": "I honestly don't know. The confirmation email was deleted when we switched laptops and my partner is away.",
+    "why": "says the reference is unknown"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Can you check whether my table was moved to another hall?"],
+     ["a", "Of course. What is your table number?"]
+    ],
+    "msg": "The floor plan is something my wife handled, I just carry boxes and sell.",
+    "why": "hints they lack the table number"
+   }
+  ]
+ },
+ {
+  "id": "tp_141",
+  "node": {
+   "name": "advice_request_router",
+   "description": "Decide which advisory service the farmer is asking for."
+  },
+  "conditions": {
+   "a": "The farmer wants someone to visit a field and take soil samples for analysis.",
+   "b": "Farmer asks for help reading a laboratory soil analysis report.",
+   "c": "A grower needs a fertiliser programme drawn up for the coming season.",
+   "d": "Client reports disease or pest damage in a growing crop and wants it identified.",
+   "e": "Customer wants to adjust a fertiliser plan that was already delivered, such as moving dates.",
+   "f": "Account holder is querying a charge on an invoice for advisory work."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Hey, can someone come out and pull samples from the north paddock before we drill barley next month?",
+    "why": "asks for field soil sampling visit"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "So the wheat in my lower field has these orange powdery streaks on the leaves, any idea what it is?",
+    "why": "describes leaf symptoms wanting identification"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "Morning, ringing about the February visit."],
+     ["a", "Of course. What would you like to know about it?"]
+    ],
+    "msg": "Your man was here four hours and I got billed for two full days. Explain that.",
+    "why": "complains about the amount charged"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Could someone from your team come and talk at our co-op meeting in March? About forty farmers, mostly arable.",
+    "why": "speaker request, no candidate covers it"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Having received the laboratory report for my potato field, I find I cannot interpret the phosphorus and magnesium figures. Would someone kindly explain them?",
+    "why": "needs lab report figures explained"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "About the plan you emailed on Tuesday."],
+     ["a", "Got it, the autumn nitrogen plan for Hill Farm. What would you like to do with it?"]
+    ],
+    "msg": "Can the second dose go back a week? Contractor's booked solid.",
+    "why": "wants dates of delivered plan moved"
+   }
+  ]
+ },
+ {
+  "id": "tp_142",
+  "node": {
+   "name": "registry_front_desk",
+   "description": "Determine what the caller wants from the marriage registry."
+  },
+  "conditions": {
+   "a": "Book a ceremony",
+   "b": "File a notice of marriage",
+   "c": "Order a certificate copy",
+   "d": "Move a booked ceremony",
+   "e": "List required documents",
+   "f": "Cancel a booked ceremony"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "How long should I boil an egg for?",
+    "why": "cooking question unrelated to the registry"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "My fiancé and I are to marry in June, and I understand the twenty-eight day waiting period only begins once the registry has our names and addresses on record.",
+    "why": "implies they must lodge notice to start waiting period"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "We got married at your office last March."],
+     ["a", "Congratulations to you both. What can I do for you today?"]
+    ],
+    "msg": "Ours went missing when we moved house, can we get another one?",
+    "why": "lost certificate, wants a replacement copy"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "I do not wish to cancel our ceremony; I merely need to bring it forward from the 9th of August to the 2nd.",
+    "why": "keeps ceremony but changes its date"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Which documents must each party present at the registry, and is a decree absolute required after a previous divorce?",
+    "why": "asks which documents are required"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Morning."],
+     ["a", "Good morning, how can the registry help?"]
+    ],
+    "msg": "We'd like to get hitched on a Saturday in October, anything open?",
+    "why": "wants to reserve a ceremony date"
+   }
+  ]
+ },
+ {
+  "id": "tp_143",
+  "node": {
+   "name": "special_order_followup",
+   "description": "Decide how the customer reacts to the answer the assistant just gave."
+  },
+  "conditions": {
+   "a": "Accept the answer",
+   "b": "Ask for more detail",
+   "c": "Say the answer is wrong",
+   "d": "Order a different book",
+   "e": "Ask for a staff member"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "How long for a special order from the distributor?"],
+     ["a", "Most titles arrive within five to seven working days of ordering."]
+    ],
+    "msg": "Is that five to seven for in-stock titles at the wholesaler only, or does it cover POD and OP-status reprints too? Side note, do you still carry the A5 dot-grid journals?",
+    "why": "probes the lead time for print-on-demand and reprints"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "When is the poetry reading with the local authors?"],
+     ["a", "The reading is on Thursday the 19th at seven in the evening."]
+    ],
+    "msg": "That doesn't look right, your newsletter said Friday the 20th.",
+    "why": "contradicts the stated date"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Does the shop gift-wrap special orders?"],
+     ["a", "Yes, we gift-wrap any order for free if you ask when you collect it."]
+    ],
+    "msg": "Oh nice. Then I'm sorted.",
+    "why": "satisfied, nothing more needed"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "The paperback of that title is out of stock, but the hardback is available at twenty-four ninety-nine."]
+    ],
+    "msg": "okay so forget that one can you order me the one by the same author with the lighthouse on the cover instead",
+    "why": "drops this title, orders another book"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "How much is the shipping on a special order?"],
+     ["a", "Shipping is a flat four pounds for any special order under two kilos."]
+    ],
+    "msg": "Sorry if this is a silly question, but I was wondering if you ever let people hire the back room for a small book club evening? We would be about ten.",
+    "why": "room hire request, no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "tp_144",
+  "node": {
+   "name": "cold_store_answer_reaction",
+   "description": "Decide how the customer reacts to the answer the assistant has just given."
+  },
+  "conditions": {
+   "a": "The customer is happy with the answer and has nothing more to ask, for example saying thanks, that is all they needed, or that it settles the matter.",
+   "b": "Wants the answer explained or expanded, for instance why a temperature, fee or cut-off applies or what a term means, without questioning that it is correct.",
+   "c": "Says the figure or fact given conflicts with their own paperwork, such as a delivery note, signed receipt or earlier quote, and implies it should be rechecked.",
+   "d": "Decides to go ahead on the back of the answer by booking pallet space or arranging a collection or release of stock.",
+   "e": "Wants the same question answered again with one input changed, such as another temperature zone, pallet count or week, rather than a different task."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "What temperature is Chamber 4 held at?"],
+     ["a", "Chamber 4 is held at minus eighteen degrees Celsius, with an alarm band of plus or minus two."]
+    ],
+    "msg": "That's what I needed to know, thank you.",
+    "why": "thanks, nothing further needed"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Your pallets will spend the first 24 hours in the blast-freeze lane before moving to the main chamber."]
+    ],
+    "msg": "What does blast freeze mean? Is it like the normal freezer but colder or a separate room?",
+    "why": "asks what a term means"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "How many pallet positions do I have booked for Tuesday?"],
+     ["a", "You have twelve pallet positions booked for Tuesday the 8th."]
+    ],
+    "msg": "Hmm, my paper says something else, the one the driver signed. Is that supposed to be different?",
+    "why": "figure clashes with signed delivery paper"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "What's the cost per pallet per week for chilled storage?"],
+     ["a", "Chilled storage is eleven pounds per pallet per week, billed in whole weeks."]
+    ],
+    "msg": "And for frozen? What's the rate there? Oh and the toilets at your yard gate have been locked all morning, my driver is not happy.",
+    "why": "same question for frozen zone; toilets are a side issue"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Your reefer container can be unloaded at bay six between 06:00 and 14:00 on Friday."]
+    ],
+    "msg": "Need your latest HACCP cert and the liability insurance schedule for our approved-supplier file.",
+    "why": "compliance documents request, nothing covers it"
+   }
+  ]
+ },
+ {
+  "id": "tp_145",
+  "node": {
+   "name": "credit_desk_router",
+   "description": "Work out which letter-of-credit matter the exporter is raising."
+  },
+  "conditions": {
+   "a": "Asks where payment stands after documents were presented to the bank, for example whether they were accepted, when funds will land, or if the maturity date has passed.",
+   "b": "Exporter wants a received credit looked over before shipping, e.g. checking the clauses, latest shipment date and required documents against the sales contract.",
+   "c": "Needs an issued credit modified, such as pushing out the expiry date, raising the amount or loosening the latest shipment date, and wants the amendment started.",
+   "d": "Reports that the issuing bank refused the presented documents over discrepancies like mismatched invoice wording, late presentation or a missing certificate, and wants to know how to proceed.",
+   "e": "Wants an existing credit closed down before expiry because the deal collapsed or was replaced by another contract, and asks how to withdraw it.",
+   "f": "Question about charges on a credit, for instance negotiation, discrepancy or reimbursement fees, or a request for an itemised breakdown of what was deducted.",
+   "g": "Wishes to have a second bank add its confirmation to the credit because of doubts about the issuing bank or the buyer's country."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Shipping docs went to the bank over three weeks ago and my account is still empty, what's going on?",
+    "why": "docs presented, money not arrived, asks status"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "The Lagos buyer's bank finally sent the credit."],
+     ["a", "Thanks for letting us know. What would you like us to do with it?"]
+    ],
+    "msg": "Check it, obviously. I'm not loading 40 containers of cashews until someone confirms the dates and document list match our contract.",
+    "why": "wants terms reviewed against contract before shipping"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Bank refused our presentation: the bill of lading says 12 June but the invoice says 14 June. How do we fix this before the credit expires on 30 July?",
+    "why": "documents refused over mismatched dates"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Don't close the credit, I need it alive! Just push the expiry out by a month, the vessel's been delayed again.",
+    "why": "wants expiry extended, explicitly not closed"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e", "f", "g"],
+    "ctx": [],
+    "msg": "Our supplier slipped by two weeks, so please move the latest shipment date on credit LC-70418 to 30 November and keep everything else as is. Also the lift in your building has been out for a week.",
+    "why": "wants credit amended, not closed; lift is a side remark"
+   }
+  ]
+ },
+ {
+  "id": "tp_146",
+  "node": {
+   "name": "inspection_desk_router",
+   "description": "Decide which inspection-related service the caller needs."
+  },
+  "conditions": {
+   "a": "Book an inspection",
+   "b": "Move an inspection date",
+   "c": "Check inspection results",
+   "d": "Explain permit conditions",
+   "e": "Cancel a booked inspection",
+   "f": "Dispute a failed result",
+   "g": "Request a re-inspection"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["a", "b", "c", "d", "f", "g"],
+    "ctx": [],
+    "msg": "Please cancel the footing inspection booked for Thursday 17 October at 8 Alder Lane; the pour has been abandoned and we will not require it.",
+    "why": "wants booking cancelled outright, not moved"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["a", "Building inspections, what can I do for you?"]
+    ],
+    "msg": "Inspector failed my deck railing for post spacing, but that's literally what's on the plans your office signed off.",
+    "why": "contests a fail citing approved plans"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "f",
+    "cands": ["a", "b", "c", "d", "e", "g"],
+    "ctx": [
+     ["a", "Hello, you've reached the inspection office. What do you need today?"]
+    ],
+    "msg": "I'm contesting the fail on my retaining wall, the inspector measured the drainage gap wrongly and I want that decision reviewed, not another visit. Also your online map still shows my street under the old name.",
+    "why": "wants the fail reviewed, explicitly not a revisit"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome back. Your extension permit is approved and the foundation stage has passed. What do you need next?"]
+    ],
+    "msg": "Framing's done, so whenever someone can come out.",
+    "why": "framing ready, wants an inspector to attend"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Concrete for the slab now arrives Tuesday rather than Monday, so whoever turns up on Monday will find nothing to look at.",
+    "why": "work delayed a day, implies moving the visit"
+   }
+  ]
+ },
+ {
+  "id": "tp_147",
+  "node": {
+   "name": "cleaning_desk_router",
+   "description": "Decide what the caller wants from the graffiti removal service."
+  },
+  "conditions": {
+   "a": "Request a removal quote",
+   "b": "Book a cleaning visit",
+   "c": "Reschedule a booked visit",
+   "d": "Query an invoice",
+   "e": "Ask how removal works"
+  },
+  "examples": [
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "We have tagging all over our old brick boundary wall."],
+     ["a", "Sorry to hear that. What would you like to know or do?"]
+    ],
+    "msg": "Will your method take the face off the bricks? They're very old.",
+    "why": "asks whether the removal process damages brick"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Last month's invoice charges for six hours but your team was done by lunch. Can someone look into the total?",
+    "why": "questions the amount billed"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I have a visit booked for the 4th of December."],
+     ["a", "Yes, I see it, a cleaning visit at the Mill Road car park. How can I help?"]
+    ],
+    "msg": "I'm not cancelling it, I just need it on a different day, ideally the week after.",
+    "why": "keeps visit but wants another day"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Got your quote for the shop shutters."],
+     ["a", "Good to hear. Is there anything you'd like to do about it?"]
+    ],
+    "msg": "Price is fine, and the shutters have to be spotless before the shop reopens on the 22nd.",
+    "why": "accepts quote, needs cleaning done by a date"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e"],
+    "ctx": [
+     ["u", "Hey, I manage the Fenwick Court flats."],
+     ["a", "Hello, what can I do for you?"]
+    ],
+    "msg": "Crew's booked for Thursday but nobody will be on site, can we make it Monday morning instead?",
+    "why": "wants existing visit moved, not a new booking"
+   }
+  ]
+ },
+ {
+  "id": "tp_148",
+  "node": {
+   "name": "payment_confirmation_gate",
+   "description": "Decide how the user responds to the assistant's request to confirm an action."
+  },
+  "conditions": {
+   "a": "Approve and submit",
+   "b": "Edit the details",
+   "c": "Cancel the request"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b"],
+    "ctx": [
+     ["u", "I want to pay the Hartwell Supplies invoice."],
+     ["a", "To confirm: transfer of 18,420.00 EUR to Hartwell Supplies from the operating account on 14 March. Shall I submit it?"]
+    ],
+    "msg": "Forget it, I don't want that money going to them at all, scrap the whole thing.",
+    "why": "wants payment dropped entirely, not changed"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Set up a forecast export for Q3."],
+     ["a", "I'll create a cash forecast export for Q3 covering all entities, sent weekly to the finance mailbox. Should I go ahead?"]
+    ],
+    "msg": "Nah, drop it, we're doing it in the other tool now. Also is the login page being weird for anyone else today?",
+    "why": "drops the export; login remark is aside"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Add a new bank account for the Dubai entity."],
+     ["a", "I'll add the account ending 6634 at the Dubai branch as the main collection account for entity DXB-2. Confirm?"]
+    ],
+    "msg": "Hold on, we've decided against that, leave the accounts as they are.",
+    "why": "decided against it, nothing to be added"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Move 50k from the USD account to the GBP account."],
+     ["a", "Transfer of 50,000 USD to the GBP account ending 2281, converted at today's rate, value date tomorrow. Confirm?"]
+    ],
+    "msg": "Almost, can you make it 65k? And value date Monday rather than tomorrow.",
+    "why": "changes amount and value date"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Here is what I will do: release the payroll batch of 142 salary payments, total 388,150.00 GBP, from the main account at 15:30. Shall I release it?"]
+    ],
+    "msg": "I've checked the total against the HR sheet twice and it matches, so I suppose it's fine to send, sorry if that's silly.",
+    "why": "totals verified, implies go ahead"
+   }
+  ]
+ },
+ {
+  "id": "tp_149",
+  "node": {
+   "name": "booking_reply_classifier",
+   "description": "Classify what kind of information the trader's reply provides."
+  },
+  "conditions": {
+   "a": "Quote an account number",
+   "b": "State a weight in kilos",
+   "c": "Name a preferred time",
+   "d": "Say they have no idea",
+   "e": "Give a box count"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Need to book an early slot for Thursday."],
+     ["a", "Sure, which trader account number is it under?"]
+    ],
+    "msg": "Oh that's my dad's account, I only started helping on the stall this week.",
+    "why": "implies they lack the account number"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["a", "b", "c", "d"],
+    "ctx": [
+     ["u", "I should like to reserve cold-room space for Friday's landing."],
+     ["a", "Certainly. How much product will you be bringing in?"]
+    ],
+    "msg": "Roughly thirty-eight boxes of haddock, all packed in ice.",
+    "why": "gives number of boxes, not weight"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I would like to book an early buying slot."],
+     ["a", "Of course. What time would you like to start?"]
+    ],
+    "msg": "Half past four in the morning would suit us best, if that is available.",
+    "why": "states a preferred start time"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "Please add a pre-order for next Tuesday."],
+     ["a", "Certainly. What quantity should I note down?"]
+    ],
+    "msg": "We require twenty-five boxes of sea bass, if you have them.",
+    "why": "quantity given as boxes"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I need to reserve a pallet of frozen prawns for collection."],
+     ["a", "No problem. What is the total weight?"]
+    ],
+    "msg": "About 620 kilos. And can someone tell the gate staff they keep blocking my van?",
+    "why": "gives weight in kilos; gate remark is aside"
+   }
+  ]
+ }
+]

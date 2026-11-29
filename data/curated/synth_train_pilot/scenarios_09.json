@@ -1,0 +1,184 @@
+[
+ {
+  "id": "tp_090",
+  "node": {"name": "coop_request_triage", "description": "Classify what a member or visitor needs from the bike cooperative workshop."},
+  "conditions": {
+   "a": "The member wants to book a time slot at a repair stand.",
+   "b": "Member asks to borrow a specialty tool such as a headset press.",
+   "c": "Someone asks to reserve or buy a used part from the shared parts bins.",
+   "d": "A newcomer wants to learn basic bike maintenance in a group class."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "Do you have a 26-inch rear wheel in the used bin? I'd like to put one aside until Saturday.", "why": "asks to hold a used wheel"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Our garage is overflowing with three kids' bikes nobody rides anymore, and I hate the idea of throwing them away.", "why": "hints at donating bikes, not covered"},
+   {"gold": "d", "ctx": [], "msg": "so is there a class where I can learn to fix my own flat? never done it before", "why": "wants a beginner maintenance class"},
+   {"gold": "b", "ctx": [], "msg": "I've got to pull the bottom bracket cups on my touring frame, but I don't own the splined tool and it costs a fortune.", "why": "needs a tool they cannot afford"},
+   {"gold": "a", "ctx": [], "msg": "Sorry if this is silly, but I think my brake pads are worn out and I'm nervous about riding like this. Could I get a stand sometime this week, maybe Thursday evening?", "why": "asks for a stand slot"}
+  ]
+ },
+ {
+  "id": "tp_091",
+  "node": {"name": "support_ticket_triage", "description": "Categorize an incoming message by the kind of help the student or parent needs."},
+  "conditions": {
+   "a": "Payment trouble, such as being charged twice, charged the wrong amount, or a refund for a cancelled lesson that never reached the card.",
+   "b": "A complaint about a tutor's behaviour or reliability, for example repeated lateness, no-shows or unprofessional conduct during a lesson, as opposed to a booking change.",
+   "c": "Request to move, cancel or add a lesson with a tutor the student already works with, including shifting a recurring weekly slot.",
+   "d": "Technical difficulty with the website or video classroom, like failing logins, pages that will not load, or confirmation emails that never arrive."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "Hi, I tried joining my lesson about ten minutes ago."], ["a", "Sorry to hear that. What happened when you tried to join?"]], "msg": "The classroom page just spins and never opens, and I've restarted my laptop twice.", "why": "video classroom will not load"},
+   {"gold": "c", "ctx": [["u", "hey quick thing about my son's maths sessions"], ["a", "Of course. What do you need help with?"]], "msg": "can we shift his Tuesday lesson to the following week? we're away that whole week", "why": "asks to move a recurring lesson"},
+   {"gold": "a", "ctx": [], "msg": "Looking at my card statement, Monday's chemistry lesson appears on it twice, both times for $42.50.", "why": "describes a double charge"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Ugh, my neighbour's dog barked all night again. Does anyone around here ever enforce noise rules?", "why": "unrelated neighbourhood complaint"},
+   {"gold": "b", "ctx": [], "msg": "Third time this month the tutor has been twenty minutes late, and then she spends half the session on her phone. I'm paying good money for this.", "why": "complains about tutor lateness and conduct"}
+  ]
+ },
+ {
+  "id": "tp_092",
+  "node": {"name": "participant_request_router", "description": "Decide what the trial participant wants to do next with the study site."},
+  "conditions": {
+   "a": "Reschedule a study visit",
+   "b": "Report a side effect",
+   "c": "Claim travel expenses",
+   "d": "Withdraw from the trial",
+   "e": "Request my lab results",
+   "f": "Pause my participation"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [], "msg": "I gave blood three weeks ago and nobody has said a damn word about the results. Where are they?", "why": "wants blood test results"},
+   {"gold": "d", "ctx": [], "msg": "Is it even possible to get out of the whole medicine experiment for good? I don't want to take the pills anymore or come in again.", "why": "wants to quit permanently"},
+   {"gold": "f", "ctx": [["u", "I'm travelling for work for a couple of months."], ["a", "Thanks for letting us know. Would you like to move a visit, pause your participation for now, or leave the study?"]], "msg": "the middle one please", "why": "picks the pause option offered"},
+   {"gold": "c", "ctx": [["u", "Good afternoon. I attended my week-six visit yesterday."], ["a", "Thank you for attending. Is there anything I can help you with regarding that visit?"]], "msg": "Yes. I drove ninety miles each way and would like to know how to be repaid for the fuel and parking.", "why": "asks to be repaid for travel costs"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e", "f"], "ctx": [], "msg": "Hello, I have decided to leave the trial for good, so please close my file and stop all appointment reminders. Thanks, Marcus", "why": "permanent withdrawal (not offered); pause is not it"}
+  ]
+ },
+ {
+  "id": "tp_093",
+  "node": {"name": "order_readback_check", "description": "Decide whether the buyer accepts the read-back order or wants it altered."},
+  "conditions": {
+   "a": "Confirm the order",
+   "b": "Change the order"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "Let me read it back: twenty crates of plum tomatoes and ten sacks of yellow onions, pickup Thursday at six a.m., dock four. Shall I place it?"]], "msg": "uh yes that's correct um please place it", "why": "agrees to the read-back"},
+   {"gold": "b", "ctx": [["a", "Here is your order: fifteen crates of green peppers and eight boxes of limes, pickup Friday at seven a.m. Should I confirm it?"]], "msg": "Not quite, the peppers I wanted were the other colour, the ripe ones. Can that still be switched before it goes in?", "why": "wants different peppers before confirming"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Put me down for forty cartons of strawberries, Monday pickup."], ["a", "Forty cartons of strawberries, pickup Monday at five a.m. at dock two, total $1,160. Shall I confirm?"]], "msg": "Forget that for a sec, where is the credit note for last week's pallet of rotten melons? Ten days I've been waiting, damn it.", "why": "asks about a credit note, neither confirm nor change"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Summary: twelve crates of cabbages, pickup Wednesday at six a.m., total $684. Confirm this order?"]], "msg": "Your forklift is parked across the whole lane at dock four again. Who do I talk to about that crap?", "why": "complaint about dock obstruction, not the order"},
+   {"gold": "a", "ctx": [["u", "Order thirty boxes of mangoes for Saturday pickup."], ["a", "Thirty boxes of mangoes, pickup Saturday at eight a.m., dock one, $912. Should I confirm?"]], "msg": "Yes please. Also my driver says the east gate road is closed, is there another way in?", "why": "accepts the order, side question about road"}
+  ]
+ },
+ {
+  "id": "tp_094",
+  "node": {"name": "club_inbox_router", "description": "Decide what the person writing to the astronomy club wants."},
+  "conditions": {
+   "a": "The member wants to take a club telescope home for a few weeks.",
+   "b": "A visitor asks when and where the next public star party happens.",
+   "c": "Member wants to renew their annual membership or find out what the dues are.",
+   "d": "Someone offers to give a talk at an upcoming monthly meeting.",
+   "e": "The member wants to hand back a loaned telescope or report damage to it.",
+   "f": "A member asks for advice on choosing or tuning up their own telescope.",
+   "g": "A teacher or scout leader wants to arrange a group visit to the observatory.",
+   "h": "Member wants to send in astrophotos for the newsletter or online gallery.",
+   "i": "The member reports a locked gate or other access problem at the observing field.",
+   "j": "Someone wants to join or leave the monthly email newsletter."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Are the club's embroidered jackets still on sale, and which sizes are left?", "why": "merchandise question, no candidate covers it"},
+   {"gold": "e", "ctx": [["u", "Good evening. I collected the club's eight-inch Dobsonian last month."], ["a", "Thanks for getting in touch. What can I do for you regarding that telescope?"]], "msg": "Regrettably, the focuser has cracked after the instrument slid off the back seat during a sharp turn.", "why": "describes damage to the loaned telescope"},
+   {"gold": "f", "ctx": [["a", "Welcome to the astronomy club helpdesk. What can I do for you?"]], "msg": "Just got a ten-inch Dobsonian as a gift and the stars all look fuzzy. Can someone walk me through collimating it? Also, my commute has been brutal this week.", "why": "wants help aligning their own scope"},
+   {"gold": "i", "ctx": [], "msg": "Somebody put a, um, bar across the road to the observing field and padlocked it, and six of us are standing here with our gear. Also my red-light torch app seems to drain my phone battery.", "why": "padlocked field entrance, battery remark is a distraction"},
+   {"gold": "c", "ctx": [], "msg": "Hopefully this is the right place, but I think my membership ran out in September? I don't want to miss any meetings, so how much do I owe and where do I pay?", "why": "asks about renewing and dues"},
+   {"gold": "a", "ctx": [], "msg": "I'd love to try serious deep-sky viewing from my back garden this winter, but buying a scope before I know I'll stick with it seems silly.", "why": "wants to try a scope without buying"}
+  ]
+ },
+ {
+  "id": "tp_095",
+  "node": {"name": "scale_house_triage", "description": "Classify a farmer's call or message by the kind of help needed at the elevator."},
+  "conditions": {
+   "a": "A farmer asks about getting a load in: how long the line at the scale is, when to arrive, or whether a delivery slot is available.",
+   "b": "A dispute over a grade or dockage result, for example a load marked down for moisture, test weight or foreign material that the farmer thinks was measured wrongly.",
+   "c": "Question about payment: when the settlement cheque will arrive, how the price per bushel was worked out, or whether an advance can be paid out early.",
+   "d": "Request to re-weigh a load or get a copy of the scale ticket because the recorded weight looks wrong or the ticket was lost.",
+   "e": "Request to book bin space or a storage contract, such as holding barley until spring or asking what monthly storage costs per bushel."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "what did my wheat grade out at?"], ["a", "Load 4471 came in as No. 2 with 3.2 percent dockage and 13.9 percent moisture."]], "msg": "hm, that seems low to me. can somebody test it again?", "why": "wants the grade re-tested"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e"], "ctx": [["u", "I need some help with the load I brought in Tuesday."], ["a", "Sure. What's going on with it?"]], "msg": "The guy in the booth said my corn was too wet and bumped it down a grade, but it felt bone dry to me when I shovelled it out.", "why": "disputes a moisture grade (not offered)"},
+   {"gold": null, "nm": "sibling_removed", "intent": "e", "cands": ["a", "b", "c", "d"], "ctx": [["u", "yo, barley price tanked again"], ["a", "Cash bids have been soft this week. What can I help you with?"]], "msg": "ain't selling at that. can i park six thousand bushels of it in one of your bins till april?", "why": "wants bin storage (not offered)"},
+   {"gold": "a", "ctx": [["a", "Elevator office, how can I help?"]], "msg": "Is there a big line at the scale right now? I've got two trucks of oats ready to leave the field.", "why": "asks about the queue at the scale"},
+   {"gold": "c", "ctx": [], "msg": "I delivered soybeans on the ninth and still haven't received a cheque. I'm probably overreacting, but a loan payment is due Friday. Do you know when it's coming?", "why": "asks when payment will arrive"}
+  ]
+ },
+ {
+  "id": "tp_096",
+  "node": {"name": "pool_service_dispatcher", "description": "Work out which kind of pool service the customer is asking for."},
+  "conditions": {
+   "a": "Schedule the seasonal opening of a pool for summer, including taking off the cover, topping up the water and starting the pump for the first time.",
+   "b": "Water quality problem or chemical check: green or cloudy water, strong chlorine smell, algae, or test readings that are out of range.",
+   "c": "Report a broken or leaking piece of equipment, for example a pump that will not prime, a cracked skimmer, a dead heater or a filter losing pressure.",
+   "d": "Set up or change the recurring weekly maintenance visit, such as skipping a week, moving the visit day or pausing service while away.",
+   "e": "Book the winter closing of a pool: lowering the water, blowing out the lines, adding antifreeze and fitting the cover.",
+   "f": "Get an estimate for a large project such as replacing the liner, resurfacing the pool or installing a new heater.",
+   "g": "Billing questions about an invoice, a charge on the card, or switching the payment method for the service plan.",
+   "h": "Arrange a safety or compliance inspection, for example before a health-department visit or to check the fence, gate latch and drain covers."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "my pool's looking rough"], ["a", "Is the problem with the water itself, the equipment, or your regular weekly visits?"]], "msg": "First one, and fast. It's been two weeks, damn it.", "why": "picks the water option"},
+   {"gold": null, "nm": "sibling_removed", "intent": "f", "cands": ["a", "b", "c", "d", "e", "g", "h"], "ctx": [], "msg": "We want a new liner put in because ours is faded and wrinkled. Can you give me a ballpark price?", "why": "wants a liner replacement quote (not offered)"},
+   {"gold": "f", "ctx": [], "msg": "Could you give me a price for resurfacing the pool? The plaster is rough on the feet. Also, my in-laws arrive on the third and I have no idea where to put them.", "why": "asks for a resurfacing quote, in-laws are a side remark"},
+   {"gold": "d", "ctx": [], "msg": "We are away from the 22nd to the 29th and I do not want the Wednesday man turning up to an empty house. Is that even a thing you can arrange?", "why": "wants the weekly visit skipped"},
+   {"gold": "c", "ctx": [["a", "Hello! Is this about the pool water, your equipment, your weekly service, or something else?"]], "msg": "It's the equipment one, the box thing by the shed is dripping everywhere.", "why": "equipment is leaking"}
+  ]
+ },
+ {
+  "id": "tp_097",
+  "node": {"name": "reaction_to_answer", "description": "Decide how the parent reacts to the answer the assistant has just given."},
+  "conditions": {
+   "a": "The parent is satisfied and has nothing more to ask, for instance saying thanks, that works, or giving a simple acknowledgement of the answer.",
+   "b": "The parent wants more depth on the same subject, such as exact dates, costs, steps, requirements or a worked example.",
+   "c": "The parent disputes the answer, saying it is wrong, outdated or different from what the co-op told them in writing, and wants it checked.",
+   "d": "The parent moves on to a different class, field trip or curriculum item than the one just discussed and asks about that instead.",
+   "e": "The parent wants to act on the answer right away, for example enrolling a child, registering a family or paying a fee."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Our family membership covers all co-op classes, the lending library and two field trips a year."]], "msg": "Could you email me a proof-of-membership letter? 📄 Our state wants one for the portfolio review 😊", "why": "wants a membership letter, no candidate covers it"},
+   {"gold": "e", "ctx": [["a", "The Tuesday Latin class for ages nine to eleven starts September 5th, meets weekly for ninety minutes and costs $85 per term."]], "msg": "Please sign my daughter Mina up for it and I'll pay the $85 now. By the way, our printer died so I'm doing everything from my phone.", "why": "wants to enrol and pay, printer is a side remark"},
+   {"gold": "b", "ctx": [["a", "The spring field trip to the Hartwell nature reserve runs April 18th and children bring a packed lunch."]], "msg": "What time does the bus leave, and who supervises the small groups?", "why": "asks for more detail on the same trip"},
+   {"gold": "c", "ctx": [["a", "Families can borrow up to six textbooks at a time from the lending library, for a four-week loan period."]], "msg": "That does not match the policy sheet I received in August, which states a limit of four books and a three-week loan period. Kindly verify this.", "why": "says answer contradicts the written policy"},
+   {"gold": "a", "ctx": [["a", "Co-op meetings are held on the first Thursday of each month at the community hall, starting at ten."]], "msg": "yep, that works for us. perfect", "why": "accepts the answer, nothing more to ask"}
+  ]
+ },
+ {
+  "id": "tp_098",
+  "node": {"name": "workshop_booking_confirm", "description": "After the booking summary is read out, decide whether the user accepts, alters or drops it."},
+  "conditions": {
+   "a": "The user accepts the summary as it stands and wants the booking confirmed, for example saying yes, that is right or go ahead.",
+   "b": "The user wants something in the summary altered before confirming, such as the date, time, teacher, location or number of seats.",
+   "c": "The user no longer wants the workshop and asks to drop the booking altogether, or says they cannot attend and will not rebook."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "book me into the Saturday woodturning session with Ines"], ["a", "Booked for Saturday 14th, 10:00, at the Millbank shed with teacher Ines, two seats at $30 each. Is that correct?"]], "msg": "Wrong. Ten is way too early and I only need one seat, not two.", "why": "wants a different time and seat count"},
+   {"gold": "a", "ctx": [["a", "To confirm: soldering basics with Teodor, Wednesday evening at seven, at the library annex, one seat. Shall I book it?"]], "msg": "right okay so that is fine with me uh just book it", "why": "agrees to the summary"},
+   {"gold": "c", "ctx": [["u", "sign me up for the intro to beekeeping, Sunday"], ["a", "Intro to Beekeeping with Marguerite, Sunday 2nd at 9:00 at the community orchard, one seat. Can I confirm this for you?"]], "msg": "Just remembered the foulbrood inspection on my own colonies falls on that morning, and I'm swamped with supering for the rest of the month, so I won't be doing this one.", "why": "cannot attend and will not rebook"},
+   {"gold": "a", "ctx": [["a", "Here is your booking: Basic Bike Repair with Kofi, Thursday 6:30 p.m. at the tool library, two seats. Do you want me to confirm?"]], "msg": "That's right, go ahead. Totally unrelated, but does anyone there know where to get cheap mulch for an allotment?", "why": "accepts booking, mulch question is a side topic"},
+   {"gold": "c", "ctx": [["a", "Booking summary: Sourdough for Beginners with Greta, Friday 7th at 6 p.m., Hollis Street kitchen, one seat. Shall I confirm it?"]], "msg": "No, thank you. I have reconsidered and would like to withdraw from this workshop entirely.", "why": "formally drops the booking"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["u", "put me down for the pottery wheel night"], ["a", "Pottery Wheel Night with Odalys, Tuesday 19th at 7 p.m., Riverside Studio, one seat. Is this right?"]], "msg": "Looks right to me, book it. Side note, my cousin Rafi runs a candle workshop and wants to know how to become a teacher on your network.", "why": "accepts summary (not offered); candle remark is a side topic"}
+  ]
+ },
+ {
+  "id": "tp_099",
+  "node": {"name": "support_handoff_gate", "description": "Decide whether the instructor needs a human or can continue with the assistant."},
+  "conditions": {
+   "a": "Transfer to a live agent",
+   "b": "Schedule a callback from staff",
+   "c": "Stay with the assistant"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [], "msg": "Put me through to a real person this minute. The adoption order for my 220-student biology section is stuck and the semester starts Monday.", "why": "wants a person immediately (not offered)"},
+   {"gold": "c", "ctx": [["u", "Do you send inspection copies of the economics text?"], ["a", "Yes, instructors can request one through the form. I can walk you through it here, or connect you with someone on the team."]], "msg": "Sounds simple enough, I'd just like to see which fields need filling in.", "why": "prefers to continue with the assistant"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [], "msg": "No need for a person, thanks! 😊 The assistant is doing great and I would like to keep going with it to get that desk copy sorted! 🎉", "why": "wants to continue with the assistant (not offered)"},
+   {"gold": "b", "ctx": [["u", "my copy of the chemistry book never came"], ["a", "I'm sorry about that. I can look into it here, or I can arrange for someone from the team to reach you."]], "msg": "I'm at work until six, so could somebody ring me tomorrow when I'm home?", "why": "wants staff to phone later"},
+   {"gold": "a", "ctx": [], "msg": "Can I speak to a staff member right now? The chatbot can't handle my question about the site licence for our whole department.", "why": "wants a live person immediately"}
+  ]
+ }
+]

@@ -1,0 +1,183 @@
+[
+ {
+  "id": "tp_040",
+  "node": {"name": "coop_counter_router", "description": "Decide what a fisher or member wants from the cooperative's front counter."},
+  "conditions": {
+   "a": "The fisher wants to sell today's landed catch through the cooperative's auction.",
+   "b": "Member asks how much of a species quota remains for the season.",
+   "c": "Skipper needs flake ice or a cold-store slot booked at the quay depot.",
+   "d": "Fisher wants to pull a lot already entered in tomorrow's auction.",
+   "e": "Member contests the price, weight or grade shown on a sales settlement statement.",
+   "f": "Boat owner needs the vessel or crew particulars on the cooperative's register brought up to date."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e", "f"], "ctx": [], "msg": "Our gearbox died off the headland, so that haddock lot I listed for tomorrow's sale won't be coming in at all.", "why": "wants the entered auction lot withdrawn (not offered)"},
+   {"gold": "c", "ctx": [["a", "Welcome to the cooperative desk. What do you need today?"]], "msg": "So we're heading out before dawn on Thursday, can you reserve us a few tonnes of flake ice?", "why": "asks for ice reserved at the depot"},
+   {"gold": "b", "ctx": [["a", "Cooperative desk, good morning. Tell me what's on your mind."]], "msg": "My monkfish landings since January feel like they must be close to the ceiling by now.", "why": "implies wondering how much species quota is left"},
+   {"gold": "f", "ctx": [["u", "Good morning. I have a matter concerning my membership file."], ["a", "Good morning. What would you like to discuss?"]], "msg": "Our trawler was sold in October and a smaller vessel has since taken her place, so the particulars you hold for us are no longer accurate.", "why": "vessel details on the register are outdated"},
+   {"gold": "e", "ctx": [["a", "Your last settlement shows 1,840 kg of whiting paid at the lower grade. Is there anything you want to do about it?"]], "msg": "Fix it, I am not accepting that number. Second grade, my foot.", "why": "rejects the figure on the settlement statement"}
+  ]
+ },
+ {
+  "id": "tp_041",
+  "node": {"name": "member_reply_type", "description": "Classify what kind of information the member's reply supplies to the assistant's last question."},
+  "conditions": {
+   "a": "The golfer gives a specific date or time for the lesson or tee booking.",
+   "b": "Member supplies a membership number or other account reference.",
+   "c": "Player picks one of the options the assistant just listed.",
+   "d": "Caller says they don't know or can't recall the detail asked for.",
+   "e": "The member refuses to hand over the requested information."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Hi! I'd like to book a lesson with the pro 🏌️"], ["a", "Happy to help! What date would you like the lesson?"]], "msg": "Ooh before that, do you rent clubs to beginners? 😊 Asking for my sister, she has never played!", "why": "asks about club rental, answers no slot type"},
+   {"gold": "a", "ctx": [["u", "um I want to book a tee time for the weekend"], ["a", "Sure. Which day would you like to play?"]], "msg": "uh let's say saturday the fourteenth of june around um eight thirty in the morning", "why": "supplies a date and time"},
+   {"gold": "c", "ctx": [["a", "Which lesson would you like: the Tuesday group clinic, the Thursday short-game session, or a private hour with the pro?"]], "msg": "The middle one works for me.", "why": "chooses among the listed options"},
+   {"gold": "d", "ctx": [["a", "What is your membership number? It's printed on the back of your card."]], "msg": "That card went through the wash with my golf trousers a while back and the number is just a blur now.", "why": "cannot recall the number"},
+   {"gold": "e", "ctx": [["a", "Could I take your mobile number so the pro can text you if the lesson is rained off?"]], "msg": "No. You're not getting my phone number, I get enough spam as it is.", "why": "explicitly refuses to give the number"}
+  ]
+ },
+ {
+  "id": "tp_042",
+  "node": {"name": "yard_enquiry_router", "description": "Decide what the caller needs from the scrap metal yard."},
+  "conditions": {
+   "a": "Customer wants today's buying price for copper, brass or aluminium per kilo.",
+   "b": "Seller needs a truck sent to collect a ready pile of scrap from their site.",
+   "c": "Visitor asks about opening hours or where to queue at the weighbridge.",
+   "d": "Customer disputes the weight or grade written on a weighbridge ticket.",
+   "e": "Seller wants to know which ID or paperwork the yard requires before buying.",
+   "f": "Customer asks whether payment for an already delivered load has been released.",
+   "g": "Person asks whether the yard accepts items like car batteries or gas bottles.",
+   "h": "Owner wants a quote for scrapping a whole end-of-life car.",
+   "i": "Regular seller needs copies of past settlement slips or a monthly summary."
+  },
+  "examples": [
+   {"gold": "e", "ctx": [], "msg": "um so my uncle passed away and left me a whole shed full of copper pipe and old wiring and I've never sold anything like this before so do I like need to bring a licence or something", "why": "first-time seller wondering about required documents"},
+   {"gold": "f", "ctx": [], "msg": "I dropped off a load of aluminium sheet last Tuesday and was told the money would land in my account within three days, but nothing yet. Sorry if I'm being impatient, rent is due Friday.", "why": "delivered load, payment not yet received"},
+   {"gold": "d", "ctx": [["a", "Thanks for calling the yard. What can I do for you?"]], "msg": "The ticket for my steel delivery says nine hundred and forty kilos, but my own scale at home showed well over a tonne.", "why": "recorded weight disagrees with the seller's"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "Good afternoon, scrap yard office. How can I help?"]], "msg": "Do you know what time the football match kicks off tonight?", "why": "sports question unrelated to the yard"},
+   {"gold": "g", "ctx": [], "msg": "Council tip wouldn't touch six dead car batteries and a rusty gas bottle, so they're still stacked in my garage.", "why": "implies asking whether the yard takes such items"}
+  ]
+ },
+ {
+  "id": "tp_043",
+  "node": {"name": "bindery_intake_dispatch", "description": "Route an incoming enquiry to the right job type at the bindery."},
+  "conditions": {
+   "a": "THESIS-NEW: first-time thesis bind, copies + hard/soft + uni deadline",
+   "b": "REPAIR-Q: damaged book, reback/resew/hinge fix, quote and turnaround",
+   "c": "THESIS-REBIND: pull bound thesis, swap in post-viva corrections, rebind",
+   "d": "BESPOKE-JNL: commission custom notebook/journal, size, cloth, paper",
+   "e": "WIP-CHASE: status/ETA on existing job, ready for collection?"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "hello, I have an old book that is in a bad way"], ["a", "Sorry to hear that. Can you tell me what is wrong with it?"]], "msg": "Well, the stiff cover has come off on one side at the joint bit, and now some of the pages wobble about. Is that even something you can fix?", "why": "loose cover at the hinge and pages, wants it fixed"},
+   {"gold": "a", "ctx": [], "msg": "Graduate school wants my thesis hardbound and handed in by Friday noon, and the copy shop down the road just told me they can't do it. Great.", "why": "needs a first hardback thesis bind by deadline"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d", "e"], "ctx": [["u", "hey got a quick q about my thesis"], ["a", "Sure, what do you need?"]], "msg": "so I passed my viva but the examiners want a few fixes, and I already got the copy bound with you guys. can you redo it with the corrected pages?", "why": "rebind of already bound thesis with corrections (not offered)"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Good morning, I have a question."], ["a", "Of course, how can I help?"]], "msg": "Could you kindly advise me on the quickest way to renew my passport before the end of the month?", "why": "passport renewal unrelated to bookbinding"},
+   {"gold": "d", "ctx": [["u", "I'm after something from the studio."], ["a", "Sure. Are you looking for a repair, a thesis bind, or something else?"]], "msg": "Not a repair and not a thesis. I'd like a hand-sewn notebook with a linen cover, A5, around two hundred pages.", "why": "negates repair and thesis, wants a custom notebook"}
+  ]
+ },
+ {
+  "id": "tp_044",
+  "node": {"name": "pump_booking_confirmation", "description": "Decide how the parent responds to the summary of a pump rental or support call booking."},
+  "conditions": {
+   "a": "CONFIRM: parent OKs summary as stated, submit rental or booking",
+   "b": "AMEND: parent changes a detail (date, size, address) before submit",
+   "c": "PEND: parent not ready to commit, keep quote open, no submit yet"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "Need a hospital-grade double electric for 4 weeks, twins, EBF."], ["a", "Summary: hospital-grade double electric pump, 4 weeks, delivered on the 3rd to your address, 62 dollars plus deposit. Shall I submit the rental?"]], "msg": "Park it for now. My LC is checking flange sizing on Thursday and I'd rather not lock in the rental until she has.", "why": "defers submission until lactation consultant checks sizing"},
+   {"gold": "c", "ctx": [["a", "To confirm: a 2-week hospital-grade pump rental, delivered Friday to 14 Larch Road, 48 dollars deposit. Shall I go ahead?"]], "msg": "My husband handles the card and he's at work until tonight, so I can't give the go-ahead yet.", "why": "cannot commit yet, waiting for partner"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [["a", "Just to confirm, I'll book you a call with a lactation consultant on Monday at 9 am for 45 minutes. Is that right?"]], "msg": "I'd rather not commit just yet, can you leave the slot unconfirmed until I've checked my work rota?", "why": "wants booking left pending (not offered)"},
+   {"gold": "b", "ctx": [["a", "Here is what I have: collection of a manual pump kit on Saturday at 10, pickup point Eastgate clinic, 15 dollars deposit. Is that all correct?"]], "msg": "Sunday instead, please.", "why": "changes the collection day"},
+   {"gold": "a", "ctx": [["a", "Quick recap: 3-week double electric pump rental, free delivery on Tuesday, 55 dollars. Shall I book it?"]], "msg": "Booking it in sounds great to me! 🎉 Thank you so much!", "why": "agrees to the summary as stated"}
+  ]
+ },
+ {
+  "id": "tp_045",
+  "node": {"name": "callout_intake_router", "description": "Work out which kind of locksmith job a caller is asking about."},
+  "conditions": {
+   "a": "Is the user locked out of a house or shop and needing someone to open it right now?",
+   "b": "Does the user want to know what it would cost to rekey or swap lock cylinders?",
+   "c": "Is the user locked out of a car or in need of a new car key cut and programmed?",
+   "d": "Has the user's door or frame been damaged, for example in a break-in, and needs making secure?"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "Hi, we're moving into a second-hand flat next week."], ["a", "Congratulations! How can the locksmith team help?"]], "msg": "Whoever lived there before probably still has a set of keys, so I'm wondering what it would set me back to make those useless.", "why": "wants old keys disabled, asks the price"},
+   {"gold": "c", "ctx": [["a", "Locksmith dispatch, what's going on?"]], "msg": "yeah hi um my keys are sitting on the driver's seat of my car and I just shut the door and uh it's locked, I'm in the car park behind the retail centre on harbour street", "why": "keys locked inside a car"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d"], "ctx": [["u", "hey need some help with a key thing"], ["a", "Of course, what's going on?"]], "msg": "Lost my only car key down a drain, and the spare is at my mum's, three hours away. Can you make me a new one?", "why": "needs a replacement car key (not offered)"},
+   {"gold": "d", "ctx": [], "msg": "I came home and the back door frame is splintered and I think someone's been in. Sorry, I don't know if it's safe to sleep here tonight.", "why": "damaged door after probable break-in"},
+   {"gold": "a", "ctx": [["a", "Thanks for calling, how can we help?"]], "msg": "hey I'm locked outta my flat, keys are inside, been standing here for half an hour", "why": "locked out of home, needs entry now"}
+  ]
+ },
+ {
+  "id": "tp_046",
+  "node": {"name": "tutor_match_confirmation", "description": "Decide how the learner reacts to the proposed tutor pairing and session plan."},
+  "conditions": {
+   "a": "The learner accepts the proposed tutor and schedule exactly as described.",
+   "b": "Learner wants to adjust the day, time or meeting place of the proposed sessions.",
+   "c": "The learner does not want this tutor and asks to be matched with someone else."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "I got a message that you found a tutor for me?"], ["a", "Yes! Ms Okonkwo can meet you at Hillside Library on Wednesdays at 4 pm, starting 9 March. Does that suit you?"]], "msg": "Yes, that works for me.", "why": "accepts the proposed arrangement"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["a", "To confirm: you'll meet your tutor Daniel at the Eastfield community centre on Mondays at 6 pm. Shall I lock that in?"]], "msg": "Perfect, I'm so excited to get started! 😊📚", "why": "accepts the pairing (acceptance option not offered)"},
+   {"gold": "c", "ctx": [["a", "You've been matched with tutor Mr Halloran for Thursday evenings at the Riverside branch. Is that okay?"]], "msg": "No, not him please. Oh and is there parking near the Riverside branch? I come by car after work.", "why": "rejects the tutor, parking is a side question"},
+   {"gold": "c", "ctx": [["a", "I've paired you with a volunteer tutor, Mrs Fenwick, for Tuesdays at 10 am at the library annexe. Do you want to go ahead?"]], "msg": "Mrs Fenwick reminds me too much of my old school teacher. I froze up every time with her.", "why": "hints they do not want this tutor"},
+   {"gold": "b", "ctx": [["u", "Hello! Did you find me a tutor yet? 😊"], ["a", "We did! Sam will see you on Fridays at 2 pm at the Maple Street centre. Shall I confirm it?"]], "msg": "Could we do mornings instead? 🌞 I pick up my little one from nursery at one!", "why": "asks for a different time of day"}
+  ]
+ },
+ {
+  "id": "tp_047",
+  "node": {"name": "supplier_issue_triage", "description": "Classify a customer's problem report by category so it reaches the right team."},
+  "conditions": {
+   "a": "Wrong or damaged goods received: items that arrived differ from the order or are broken on arrival, for example the wrong colour, a short quantity or cracked button shells.",
+   "b": "Delivery delay or lost parcel: the order has not turned up by the promised date or tracking has stalled, but nothing is known to be wrong with the contents.",
+   "c": "Fault found in use: the goods were fine on arrival but fail later in the workroom, such as zips splitting, dye bleeding or shanks snapping during pressing or sewing."
+  },
+  "examples": [
+   {"gold": null, "nm": "oos", "ctx": [["a", "Thanks for getting in touch! What can we help you with today?"]], "msg": "Random question but do you know a good place to find sourdough starter near me? 🍞 Pretty please!", "why": "baking question unrelated to trims"},
+   {"gold": "a", "ctx": [["u", "Got the delivery for PO 7731."], ["a", "Thanks. What seems to be the problem with it?"]], "msg": "Received PO 7731 but the 24-ligne horn buttons are 18-ligne and the dye lot on the grosgrain ribbon doesn't match the approved swatch.", "why": "delivered items differ from the order"},
+   {"gold": "c", "ctx": [], "msg": "This is to report that the metal zips supplied last month have begun to separate at the slider after only two washes, although they appeared perfectly sound when delivered.", "why": "zips failed after use, fine on arrival"},
+   {"gold": "b", "ctx": [], "msg": "A little parcel with my sewing buttons was meant to be here before my niece's wedding last Saturday and there's still nothing in the post box.", "why": "parcel did not arrive by the promised date"},
+   {"gold": "b", "ctx": [], "msg": "Sorry to bother you, I think my trim order might have got lost? The tracking page hasn't changed since the 3rd and my client's costume fitting is next week, I'm panicking a bit.", "why": "tracking stalled, order possibly lost"}
+  ]
+ },
+ {
+  "id": "tp_048",
+  "node": {"name": "registry_enquiry_router", "description": "Determine which registry service the visitor needs."},
+  "conditions": {
+   "a": "The citizen wants a title search to find who owns a particular parcel.",
+   "b": "Buyer or heir wants to register a transfer of ownership of a property.",
+   "c": "Applicant asks for a certified copy of a deed or other title document.",
+   "d": "Someone wants to flag a wrong or suspicious entry on the land register."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "I can look up the registered owner of any parcel if you give me an address or a parcel number. Which address should I search?"]], "msg": "Plot 12, Brewer's Row, the one next to the chapel.", "why": "supplies the parcel to look up the owner"},
+   {"gold": "d", "ctx": [["u", "I was checking my property record online."], ["a", "Okay. What did you find?"]], "msg": "Online it shows a mortgage lender I have never heard of, and I paid my house off outright in 2011.", "why": "unfamiliar entry suggests an error or fraud"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "do you guys open Saturdays? thinking of popping in", "why": "asks about office opening days, no candidate covers"},
+   {"gold": "b", "ctx": [], "msg": "Dad died in the spring and the farm he left me is still in his name on all the paperwork.", "why": "inherited property still registered to the deceased"},
+   {"gold": "c", "ctx": [["u", "I need something for my solicitor."], ["a", "Which document does your solicitor need? I can provide certified copies of deeds and titles."]], "msg": "Conveyance from 1987, signed and stamped.", "why": "names the deed copy needed"}
+  ]
+ },
+ {
+  "id": "tp_049",
+  "node": {"name": "permit_desk_router", "description": "Decide which vendor permit or compliance topic the stallholder is raising."},
+  "conditions": {
+   "a": "Is the vendor applying for a first stall permit for the coming season?",
+   "b": "Is the user asking to renew an existing permit before it expires?",
+   "c": "Does the user want to know when a hygiene inspection of their stall will happen?",
+   "d": "Is the vendor asking to move to a different pitch or stall position?",
+   "e": "Is the person asking about pitch fees or payment deadlines?",
+   "f": "Is the person asking whether a particular food or cooking method, such as open charcoal, is permitted?",
+   "g": "Did the vendor fail a hygiene inspection and want to contest or appeal the result?",
+   "h": "Does the vendor want to hand their permit to someone else or add a helper to it?",
+   "i": "Is the vendor saying they cannot attend a given night and want it cancelled?"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "Hi, I run the dumpling stall at pitch 31."], ["a", "Welcome back! What would you like to ask about?"]], "msg": "When is the health inspector coming round to check my stall? Also, the lights near the east entrance keep flickering.", "why": "asks about the inspection date, lights are a side issue"},
+   {"gold": "f", "ctx": [], "msg": "Would it be permissible for me to operate a charcoal grill at my stall, or are only gas appliances accepted?", "why": "asks if charcoal cooking is allowed"},
+   {"gold": "i", "ctx": [], "msg": "Hello Market Office,\n\nMy daughter has a fever, so our noodle stand at pitch 17 will stay dark this Friday evening.\n\nRegards,\nMirela", "why": "says they cannot attend this Friday"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Night market office, what do you need?"]], "msg": "What's the load-in window on Friday for a 16-foot box truck? And where do we stage it during teardown?", "why": "truck load-in logistics, no candidate covers"},
+   {"gold": "d", "ctx": [["a", "Welcome to the vendor desk. What do you need?"]], "msg": "Pitch 22 is wedged between two sausage grills, and the smoke is ruining my fruit. Can I move to the covered section?", "why": "wants a different pitch location"}
+  ]
+ }
+]

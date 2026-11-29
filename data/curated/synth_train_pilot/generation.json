@@ -1,0 +1,106 @@
+{
+ "purpose": "synthetic training data, pilot (150 scenarios, seen styles only); see docs/synthetic-data.md",
+ "split": "train",
+ "sampler_version": "1",
+ "seed": 20261122,
+ "persona_weights": {
+  "neutral": 0.25,
+  "casual": 0.15,
+  "formal": 0.08,
+  "frustrated": 0.08,
+  "anxious": 0.05,
+  "confused": 0.05,
+  "hinting": 0.07,
+  "lay": 0.06,
+  "jargon": 0.04,
+  "multi_topic": 0.05,
+  "voice_transcript": 0.05,
+  "email_style": 0.04,
+  "emoji_chatty": 0.03
+ },
+ "n_scenarios": 180,
+ "summary": {
+  "scenarios": 180,
+  "examples": 953,
+  "domains": 180,
+  "groups": 26,
+  "archetypes": {
+   "post_answer_followup": 18,
+   "slot_answer_type": 22,
+   "confirmation": 18,
+   "handoff": 14,
+   "intent_router": 90,
+   "triage": 18
+  },
+  "k": {
+   "2": 13,
+   "3": 47,
+   "4": 33,
+   "5": 33,
+   "6": 22,
+   "7": 9,
+   "8": 9,
+   "9": 6,
+   "10": 8
+  },
+  "condition_styles": {
+   "question": 18,
+   "imperative_terse": 44,
+   "detailed": 36,
+   "user_wants": 64,
+   "internal_jargon": 18
+  },
+  "no_match_share": 0.214,
+  "no_match_kinds": {
+   "sibling_removed": 87,
+   "oos": 49,
+   "in_domain_uncovered": 68
+  },
+  "context": {
+   "first_turn": 262,
+   "later_turn": 352,
+   "none": 339
+  },
+  "personas": {
+   "multi_topic": 47,
+   "neutral": 239,
+   "hinting": 66,
+   "casual": 143,
+   "email_style": 39,
+   "formal": 76,
+   "lay": 57,
+   "emoji_chatty": 29,
+   "anxious": 47,
+   "voice_transcript": 47,
+   "jargon": 39,
+   "confused": 48,
+   "frustrated": 76
+  },
+  "noise": {
+   "none": 597,
+   "keyboard_typos": 215,
+   "no_punct_lower": 141
+  },
+  "tags": {
+   "distractor": 88,
+   "indirect": 203,
+   "context_dependent": 165,
+   "negation": 27
+  },
+  "heldout_persona_examples": 0
+ },
+ "generator": "claude-sonnet-5-5 (subagents, one batch each)",
+ "rounds": [
+  {
+   "scenarios": "tp_000..tp_149",
+   "seed": 20261122,
+   "writer_rules": "variety rules 11-13"
+  },
+  {
+   "scenarios": "tp_150..tp_179",
+   "seed": 20261125,
+   "writer_rules": "variety rules 11-14 (adds: no stock condition labels); business contexts of the first round excluded",
+   "why": "16 of the first 150 scenarios were removed by the leakage policy because stock follow-up, slot-reply and handoff conditions equal conditions of realistic-v2 or the benchmark; replacements keep the archetype mix"
+  }
+ ]
+}

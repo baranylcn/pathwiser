@@ -1,0 +1,42 @@
+[
+ {
+  "scenario": "tp_004",
+  "i": 3,
+  "reason": "annotator disagreement (pass A; intended NONE)"
+ },
+ {
+  "scenario": "tp_057",
+  "i": 2,
+  "reason": "annotator disagreement (pass B; intended a condition)"
+ },
+ {
+  "scenario": "tp_059",
+  "i": 2,
+  "reason": "annotator disagreement (pass B; intended NONE)"
+ },
+ {
+  "scenario": "tp_071",
+  "i": 3,
+  "reason": "annotator disagreement (pass A; intended NONE)"
+ },
+ {
+  "scenario": "tp_076",
+  "i": 0,
+  "reason": "annotator disagreement (pass A; intended NONE)"
+ },
+ {
+  "scenario": "tp_079",
+  "i": 1,
+  "reason": "annotator disagreement (pass A; intended NONE)"
+ },
+ {
+  "scenario": "tp_151",
+  "i": 3,
+  "reason": "annotator disagreement (pass A; intended NONE)"
+ },
+ {
+  "scenario": "tp_169",
+  "i": 1,
+  "reason": "annotator disagreement (pass B; intended a condition)"
+ }
+]

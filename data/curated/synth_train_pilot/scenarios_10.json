@@ -1,0 +1,182 @@
+[
+ {
+  "id": "tp_100",
+  "node": {"name": "resale_support_router", "description": "Decide what the shopper wants from the refurbished laptop shop."},
+  "conditions": {
+   "a": "The customer wants to know what the cosmetic and battery grades on a listing actually mean.",
+   "b": "Buyer needs a repair for a laptop that stopped working while still under warranty.",
+   "c": "Someone is asking what price they would get for trading in their old laptop.",
+   "d": "Customer wants to find out where a paid order is and when it will arrive.",
+   "e": "Buyer wants to swap a delivered laptop for a different model instead of getting a refund.",
+   "f": "The customer wants to send a delivered laptop back and receive their money back."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "e", "cands": ["a", "b", "c", "d", "f"], "ctx": [], "msg": "Good evening, the 14-inch laptop I received on Monday works fine, but I would rather have the 16-inch model from your listing. Could you swap it for that one? Kind regards, Marta Nowak", "why": "wants an exchange for another model, not a refund"},
+   {"gold": "d", "ctx": [], "msg": "Nine days since I paid and the tracking page still says label created. Where the hell is my laptop?", "why": "asks where the paid order is"},
+   {"gold": "b", "ctx": [], "msg": "Battery on my laptop died completely after five months, still inside warranty, so I want it repaired. Also your newsletter lands in my inbox twice every Friday.", "why": "dead laptop under warranty; newsletter is a side remark"},
+   {"gold": "f", "ctx": [], "msg": "Scratches all over the lid and the keys are shiny, this is nowhere near what you listed. Shipping it back tomorrow, I want a full refund.", "why": "returning the laptop for a refund"},
+   {"gold": "c", "ctx": [], "msg": "um so I have this old laptop sitting in a drawer, uh maybe six years old, and I was wondering what you would give me for it", "why": "asks what an old laptop is worth in trade-in"}
+  ]
+ },
+ {
+  "id": "tp_101",
+  "node": {"name": "stall_slot_value_classifier", "description": "Classify which kind of value the applicant's reply gives to the stall booking question that was just asked."},
+  "conditions": {
+   "a": "PREF_DATE: reply names the 1st-choice market day(s)",
+   "b": "ALT_DATE: reply names fallback day(s) when PREF_DATE is full",
+   "c": "PROD_CAT: reply says goods sold / stall category"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "I run a small goat cheese dairy and want a Saturday stall from June."], ["a", "Your first choice, 7 June, is fully booked. Which other dates could work for you instead?"]], "msg": "Either the 14th or the 28th of June would be acceptable.", "why": "gives substitute dates after the first choice was full"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["u", "Booking a stall for my apple stand."], ["a", "Which market day do you want as your first choice?"]], "msg": "Saturday the 9th, same as every year, I already told your colleague this on the phone, damn it.", "why": "states first-choice day, not a fallback or goods"},
+   {"gold": "c", "ctx": [["u", "I am applying for a stall at the harvest market."], ["a", "Thank you. What will you be selling: 1) fresh produce, 2) baked goods, 3) hot prepared food?"]], "msg": "Number three, if you please.", "why": "picks the hot food category from the list"},
+   {"gold": "a", "ctx": [["u", "I want to reserve a pitch for my cut flowers."], ["a", "Of course. Which market day would you like as your first choice?"]], "msg": "Thursday the 19th, I think? Sorry if that is short notice. Also I'm a bit worried about where I can park my van, is there room?", "why": "names preferred day; parking worry is a side topic"},
+   {"gold": "a", "ctx": [["a", "Which market day is your first choice for the stall?"]], "msg": "Sundays only, I'm at my day job the rest of the week.", "why": "implies Sunday as the preferred market day"}
+  ]
+ },
+ {
+  "id": "tp_102",
+  "node": {"name": "registry_front_desk", "description": "Work out what the person contacting the birth registry needs done."},
+  "conditions": {
+   "a": "Applicant wants an official certified copy of a birth certificate that is already registered.",
+   "b": "Parent or adult asks to fix a wrong name, date or detail on an existing birth record.",
+   "c": "Caller asks how far along an application is that they submitted earlier.",
+   "d": "Parents want to register a newborn whose birth has never been recorded."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "Is this the registry for births?"], ["a", "Yes it is. What do you need today?"]], "msg": "Our son is five weeks old and has no registration at all, nobody told us about any deadline, so how do we get him registered?", "why": "unregistered newborn needs first registration"},
+   {"gold": "b", "ctx": [["a", "Welcome to the birth registry assistant. What would you like to do today?"]], "msg": "So the paper they gave me has my mum's surname as Hollins but it's Hollis, is that even something that can be fixed or is it too late?", "why": "wrong surname on the record needs correcting"},
+   {"gold": "c", "ctx": [["u", "I sent in the form for my sister's certificate a while back."], ["a", "Thanks. Do you want to order a new copy, or are you asking about that earlier request?"]], "msg": "Oh, the earlier one, yeah. Been about three weeks and nothing.", "why": "chooses the earlier request and asks about its progress"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Do you people take cards at the counter or is it cash only? I drove forty minutes last time for nothing.", "why": "payment methods at the counter, not covered"},
+   {"gold": "a", "ctx": [], "msg": "Hello, I need a certified copy of my birth certificate for a passport renewal. Separately, your payment page crashed on me twice last week. Regards, Leona", "why": "wants a certified copy; payment page is a side issue"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Uh what's the weather gonna be like in Lisbon this weekend do you know", "why": "weather question, unrelated to the registry"}
+  ]
+ },
+ {
+  "id": "tp_103",
+  "node": {"name": "permit_case_triage", "description": "Sort an incoming parking enquiry into the case type that decides how fast and by whom it is handled."},
+  "conditions": {
+   "a": "Driver finds their car towed or clamped and needs it released quickly.",
+   "b": "Motorist wants to pay an outstanding parking fine, in full or at the early rate.",
+   "c": "Driver disputes a fine, claiming it was wrongly issued, for example despite a valid permit.",
+   "d": "Resident wants to apply for or renew a standard annual parking permit.",
+   "e": "Someone reports a permit being misused, for instance a copied or sold one on another car."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "Hello, I need some help."], ["a", "Of course. What is the problem?"]], "msg": "Came out this morning and there's only an empty bay where my car was, plus a laminated notice about a depot.", "why": "car gone with a depot notice, so it was towed"},
+   {"gold": "c", "ctx": [["u", "I got a fine on Tuesday for parking on Alder Road."], ["a", "I can help with that. Do you want to settle it, or do you think it was issued in error?"]], "msg": "Second one, no doubt. I was parked right in my own bay.", "why": "picks the issued-in-error option, wants to dispute"},
+   {"gold": "d", "ctx": [["u", "Good afternoon."], ["a", "Good afternoon. Please tell me what you need."]], "msg": "Having recently bought a flat on Marlow Terrace, I wish to obtain a residents' permit for my two vehicles.", "why": "new resident applying for permits"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d", "e"], "ctx": [["a", "Parking permit office. How can I help?"]], "msg": "Got a ticket yesterday outside my own house with a valid permit on the dash. That's just wrong and I'm not paying it, how do I get it cancelled?", "why": "contests the fine rather than paying it"},
+   {"gold": "b", "ctx": [], "msg": "Good morning, please send me a payment link for penalty notice MC-48213, I want to settle it at the early rate before Friday. Thanks, Priya", "why": "wants to pay the fine early"}
+  ]
+ },
+ {
+  "id": "tp_104",
+  "node": {"name": "bureau_intake_router", "description": "Decide which service the print bureau customer is asking for."},
+  "conditions": {
+   "a": "Get a price quote",
+   "b": "Upload a model file",
+   "c": "Choose a material",
+   "d": "Check job progress",
+   "e": "Cancel or amend an order",
+   "f": "Repeat a previous order",
+   "g": "Arrange shipping or pickup",
+   "h": "Report a faulty part",
+   "i": "Reprint with design changes"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "i", "cands": ["a", "b", "c", "d", "e", "f", "g", "h"], "ctx": [["a", "Welcome to the print bureau chat. What do you need?"]], "msg": "Hey, I need the same drone arm as last month, only with the mounting holes moved three millimetres further out. Can you print that?", "why": "revised reprint of an old job, not an unchanged repeat"},
+   {"gold": "d", "ctx": [["u", "I ordered 25 PETG brackets on Monday, order 4471."], ["a", "Found it. Your job is currently in post-processing."]], "msg": "Okay, and how long until it's finished, though? Sorry, I'm getting nervous because the client demo is Thursday.", "why": "asks how long the running job will take"},
+   {"gold": "f", "ctx": [["u", "We printed 60 cable guides with you in May, reference 7720."], ["a", "I can see that order. What would you like to do?"]], "msg": "Dear all, same again please, identical quantity and material. Best, Jonas", "why": "wants the earlier order repeated unchanged"},
+   {"gold": "h", "ctx": [], "msg": "Two of the ten gears I got today have layers peeling apart, pretty sure that's not normal.", "why": "delivered parts show delamination"},
+   {"gold": "i", "ctx": [], "msg": "Reprint the bracket housing as rev C: PA12 again, snap-fit clearance tightened to 0.15, new STEP is attached. Separately, the last invoice PDF has the wrong VAT number.", "why": "reprint of an old part with revised design; invoice is aside"}
+  ]
+ },
+ {
+  "id": "tp_105",
+  "node": {"name": "post_lookup_reaction", "description": "Classify how the person reacts after the assistant has just answered a lost property question."},
+  "conditions": {
+   "a": "Visitor is satisfied with the answer and has nothing further to ask.",
+   "b": "Person asks for more detail or an explanation of what was just said.",
+   "c": "Enquirer says the answer is wrong or conflicts with what they were told elsewhere.",
+   "d": "Caller wants to know whether one particular item of theirs has been handed in.",
+   "e": "Owner wants to leave details of a missing item so staff can call if it turns up."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "I found a purse on the bus, what do I do with it?"], ["a", "Hand it to any depot desk within 48 hours and staff will log it under a reference number."]], "msg": "What do you mean log it though, like what actually happens to it?", "why": "asks what logging involves, wants more detail"},
+   {"gold": "c", "ctx": [["a", "Items handed in on the tram network are kept at the Eastside depot for 30 days."]], "msg": "Oh no, I think that's not right, a woman at the stop told me everything goes to the Central Office, sorry if I'm wrong?", "why": "answer contradicts what a stranger told them"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "How long do you keep unclaimed umbrellas?"], ["a", "Umbrellas are kept for 60 days and then donated to charity."]], "msg": "Do you have anyone at the counter on Saturdays, or is it weekdays only?", "why": "asks about opening days, no condition covers it"},
+   {"gold": null, "nm": "sibling_removed", "intent": "e", "cands": ["a", "b", "c", "d"], "ctx": [["u", "Has a navy-blue laptop sleeve been handed in?"], ["a", "No navy-blue laptop sleeve has been logged since last Tuesday."]], "msg": "In that case, I would like to leave my contact details and a description, so that you may reach me should it be handed in later.", "why": "wants to register the missing item, not check again"},
+   {"gold": "e", "ctx": [["a", "I checked and no grey wool scarf has been handed in so far."]], "msg": "So can I put my name down for it, or is that not a thing you do? Like a list?", "why": "asks to be listed for contact if scarf appears"}
+  ]
+ },
+ {
+  "id": "tp_106",
+  "node": {"name": "chef_handoff_check", "description": "Decide whether this chat needs a human coordinator or can continue with the booking assistant."},
+  "conditions": {
+   "a": "ESC_HUMAN: allergy/med diet, complaint, bespoke menu or price exception, send to coordinator",
+   "b": "BOT_OK: std booking, availability, menu FAQ, no special handling"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Welcome to the chef booking assistant. What can I do for you?"]], "msg": "hi do you take on new cooks? i make pasta for a living and wondered where i would send my cv or whatever you call it", "why": "chef applying for work, neither handoff nor booking"},
+   {"gold": "a", "ctx": [], "msg": "Last night's dessert put my husband in A&E for four hours and we had told the chef about his nut allergy twice.", "why": "allergy incident and complaint need a human"},
+   {"gold": "a", "ctx": [["u", "Hey, can I book a chef for Saturday the 21st for six people?"], ["a", "Sure, I can set that up. Any dietary needs I should note?"]], "msg": "Yeah, we want a totally custom seven-course menu built around the sister-in-law's coeliac thing, honestly can I just talk to a real person?", "why": "bespoke menu with dietary need, asks for a person"},
+   {"gold": "b", "ctx": [["u", "Do you have anyone free for a tasting dinner on the 9th?"], ["a", "Yes, Chef Imre is free that evening. Want me to hold the slot now, or would you rather speak to a coordinator?"]], "msg": "nah just hold it for me, that's fine", "why": "declines the coordinator, wants the bot to hold the slot"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "That football match last night went to penalties and I still can't sleep.", "why": "sports chatter unrelated to the service"},
+   {"gold": "b", "ctx": [["a", "Thanks for getting in touch. Shall I carry on helping you here, or would you rather speak to a person?"]], "msg": "You've sorted everything I asked so far, so I'm in no rush for anyone else.", "why": "content to continue with the assistant"}
+  ]
+ },
+ {
+  "id": "tp_107",
+  "node": {"name": "gym_ticket_triage", "description": "Classify an incoming climbing gym message by the kind of case it is."},
+  "conditions": {
+   "a": "Member reports something unsafe, like a loose hold, frayed rope or damaged harness.",
+   "b": "Climber wants to book or retake a belay or lead assessment needed for rope access.",
+   "c": "Visitor gives opinions on route setting, such as grades, variety or difficulty."
+  },
+  "examples": [
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Been thinking about repainting my kitchen but can't decide between sage and a darker green.", "why": "home decorating, unrelated to the gym"},
+   {"gold": "b", "ctx": [["u", "I would like to start leading routes next month."], ["a", "Lead climbing requires a certificate. Do you hold one already, or do you need to take the assessment?"]], "msg": "I do not hold one, so the latter, please.", "why": "chooses to take the lead assessment"},
+   {"gold": "a", "ctx": [], "msg": "There's a purple hold on the overhang by the cave that spins when you pull on it.", "why": "describes a loose hold, a safety hazard"},
+   {"gold": "c", "ctx": [], "msg": "Every route on the yellow wall this month is the same sloper traverse, I know all the moves before I start.", "why": "complains about lack of variety in routes"},
+   {"gold": "b", "ctx": [], "msg": "Hey, so my belay card ran out last week and I need to redo the check.", "why": "expired belay certificate needs a new test"},
+   {"gold": "b", "ctx": [["u", "I failed my belay test on Saturday."], ["a", "Sorry to hear that. I can book you another attempt, or tell you what the assessors look for."]], "msg": "Another go, please, if that's allowed? I'm worried I'll have forgotten everything by next week.", "why": "asks to be booked for another attempt"}
+  ]
+ },
+ {
+  "id": "tp_108",
+  "node": {"name": "range_desk_intent", "description": "Work out what the archer wants to do with a lane booking."},
+  "conditions": {
+   "a": "Shooter wants to reserve a lane for a particular day and time.",
+   "b": "Member wants to cancel a lane booking they already made.",
+   "c": "Visitor wants to move an existing lane booking to a different time."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "Not looking to cancel or anything, just need to push my Thursday lane back to Friday.", "why": "wants to move the booking, explicitly not cancel"},
+   {"gold": "c", "ctx": [], "msg": "My shift got extended so Thursday's six o'clock lane is too early now, but anything after eight that evening would suit me.", "why": "existing slot too early, wants a later one"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c"], "ctx": [["u", "I've got lane 4 booked for Sunday at ten."], ["a", "Yes, I can see that booking. What would you like to do with it?"]], "msg": "Honestly just scrap it, my bow arm is in a sling so I'm not shooting for weeks.", "why": "wants the booking dropped, not moved"},
+   {"gold": "a", "ctx": [], "msg": "Please reserve one lane for my wife and me on Saturday afternoon, between two and four o'clock.", "why": "requests a new lane reservation"},
+   {"gold": "b", "ctx": [], "msg": "Drop my Sunday ten o'clock lane, I've caught a cold. Also, do you sell finger tabs in the shop?", "why": "cancels a booking; shop question is aside"}
+  ]
+ },
+ {
+  "id": "tp_109",
+  "node": {"name": "bin_service_router", "description": "Decide which part of the garden waste service the customer is contacting about."},
+  "conditions": {
+   "a": "Customer wants to sign up for a new garden waste subscription at their address, including questions about bin sizes or first-time pricing before joining.",
+   "b": "Customer says a scheduled collection was missed and the bin was left full at the kerb on the correct day, for example after a bank holiday.",
+   "c": "Customer asks which day their bin is collected or if the schedule has shifted for holidays or the winter break, rather than complaining about a missed collection.",
+   "d": "Customer wants to pause or cancel their subscription, for instance when moving house or going away for winter; not for reporting a missed bin.",
+   "e": "Customer needs an extra or replacement bin, for example because theirs is cracked, stolen or too small for their garden.",
+   "f": "Customer asks what may go in the bin, such as grass cuttings, branches, soil or food scraps, and what is not accepted.",
+   "g": "Customer wants to fix a payment problem or question a charge, such as a failed direct debit or a duplicated payment on their bill."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "We offer fortnightly garden waste collection from March to November, with a 140 or 240 litre bin. Shall I start a sign-up for you?"]], "msg": "Yes please, the bigger one.", "why": "accepts the sign-up offer and picks the larger bin"},
+   {"gold": "d", "ctx": [], "msg": "We're away from November until March, can I stop the bin for the winter and not pay for it?", "why": "wants to pause the subscription over winter"},
+   {"gold": "e", "ctx": [["u", "Is this the garden waste line?"], ["a", "Yes it is. What can I help you with?"]], "msg": "A fox, or something bigger, has chewed through the side of my bin and the lid won't shut anymore.", "why": "damaged bin implies a replacement is needed"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Hey, quick question about my bin."], ["a", "Sure, go ahead."]], "msg": "Any chance you sell the compost you make out of all this? I'd happily take a couple of bags.", "why": "asks to buy compost, no branch covers it"},
+   {"gold": "g", "ctx": [], "msg": "DD failed on the 3rd and the portal shows March billed twice, can someone reverse the duplicate?", "why": "failed direct debit and duplicate charge"}
+  ]
+ }
+]

@@ -1,0 +1,185 @@
+[
+ {
+  "id": "tp_080",
+  "node": {"name": "rig_desk_router", "description": "Decide what the caller needs from the drilling operations desk."},
+  "conditions": {
+   "a": "Is the caller trying to book a rig for a new drilling job?",
+   "b": "Does the caller want different dates for a rig that is already booked?",
+   "c": "Does someone need a gate pass or site access for a crew member?",
+   "d": "Has there been an injury, near miss or other safety incident on a site?",
+   "e": "Is the question about the status of core sample lab results?",
+   "f": "Are they asking when a booked rig will arrive and be set up on site?",
+   "g": "Should a scheduled drilling job be called off?",
+   "h": "Does the question concern who is rostered on which shift, or swapping shifts?",
+   "i": "Is a rig, bit or other piece of equipment broken or malfunctioning?",
+   "j": "Is the caller after an invoice, statement or payment record?"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "We need a diamond core rig on the Brannock Ridge lease from the second week of March, roughly forty days of work. What is available?", "why": "asks for a rig for a new job"},
+   {"gold": "h", "ctx": [["u", "Sorry, I need to sort something out for the night crew at Tarn Creek, if that's okay."], ["a", "Sure, what would you like to do about the night crew?"]], "msg": "Well, I think Dario and I want to swap Thursday and Sunday, if that's allowed? Sorry, I'm not sure you're the right place for it.", "why": "night crew asks to swap shifts"},
+   {"gold": "i", "ctx": [], "msg": "Uh the drill string keeps jamming at about two hundred and ten metres and the bit comes up all chewed, so the crew has stopped for the day and gone back to camp", "why": "describes jammed string and damaged bit"},
+   {"gold": "f", "ctx": [["u", "We booked the big rig for the Pell Hollow job last month."], ["a", "Yes, I can see that booking. What would you like to know?"]], "msg": "So when does it, um, turn up? Is that the right word, mobilise? The truck with the tower thing on it.", "why": "asks when booked rig arrives"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "A quick question, if I may."], ["a", "Of course, please go ahead."]], "msg": "Good morning, could you recommend a decent place to buy hiking boots in town? Kind regards, Tomas", "why": "shopping question unrelated to drilling"}
+  ]
+ },
+ {
+  "id": "tp_081",
+  "node": {"name": "post_answer_reaction", "description": "Decide how the member reacts after the assistant has answered their question."},
+  "conditions": {
+   "a": "ACK - member satisfied, close out",
+   "b": "Clarif req on same answer (wants more detail)",
+   "c": "Answer disputed - conflicts w/ T&Cs or what member was told",
+   "d": "Topic switch - new Q, different scheme area",
+   "e": "Esc to human - coordinator callback or handover"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "Vendor redemptions back to sterling carry a 2% fee, capped at 25 units per month."]], "msg": "Fine, noted. Different q: how do I onboard a new vendor at a 1:1 peg to the sterling reserve?", "why": "moves to vendor onboarding question"},
+   {"gold": "e", "ctx": [["u", "How do I get my Harbour Notes balance back into pounds?"], ["a", "Only registered vendors can redeem balances; members can spend or transfer their notes."]], "msg": "Honestly this sounds like something a person who can actually open my account would sort faster than a chat window.", "why": "implies wanting a human to handle it"},
+   {"gold": "b", "ctx": [["u", "What happens to my balance if I leave the scheme?"], ["a", "Unspent balances stay in your account for 12 months and are then returned to the reserve fund."]], "msg": "Sorry, I'm a bit lost on the reserve fund part. Does that mean I lose the money, or do I get something back? I don't want to misunderstand.", "why": "asks for explanation of same answer"},
+   {"gold": "c", "ctx": [["a", "Your monthly exchange cap is 150 units, so the extra 40 you wanted to convert has to wait until next month."]], "msg": "That doesn't match what the sign-up sheet told me at all.", "why": "says answer contradicts what they were told"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "What's the maximum I can pay a vendor in one go?"], ["a", "Single payments are limited to 500 units; larger purchases can be split across two days."]], "msg": "Stallholders at the market tomorrow will want to see those limits and there's no signal there, so it would be handy to have them in writing", "why": "wants a written copy; no candidate covers it"}
+  ]
+ },
+ {
+  "id": "tp_082",
+  "node": {"name": "filing_enquiry_router", "description": "Work out what the person needs from the patent office filing desk."},
+  "conditions": {
+   "a": "Applicant wants to know where a submitted application stands in examination.",
+   "b": "Caller needs to pay a filing, search or renewal fee that is currently due.",
+   "c": "Person asks which forms and supporting papers are required to file a new application.",
+   "d": "Someone wants to challenge a patent that another party has already been granted.",
+   "e": "Inventor wants to correct a mistake, like a misspelt name, in a filed application.",
+   "f": "Payer wants money returned for a fee that was paid twice or by mistake."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "Has anyone started examining the application I filed in April? I haven't heard anything since.", "why": "asks about examination progress"},
+   {"gold": null, "nm": "sibling_removed", "intent": "f", "cands": ["a", "b", "c", "d", "e"], "ctx": [], "msg": "I paid the renewal fee twice by mistake last Tuesday, once by card and once by bank transfer. How do I get one of the payments returned?", "why": "wants a refund (not offered), not to pay"},
+   {"gold": "c", "ctx": [], "msg": "My friend says I have to register the blueprint of my button-sorting machine, but nobody told me what papers go with it. Is there a list somewhere?", "why": "wants to know required papers for filing"},
+   {"gold": "e", "ctx": [["a", "Welcome to the filings assistant. How can I help you today?"]], "msg": "Hi, so uh I filed in June and I just noticed the second inventor's surname is spelled wrong on the form, it says Halvorsen but it should be Halworsen with a w, and uh also while I'm here is the office open on bank holidays", "why": "wants misspelt inventor surname corrected; hours is a side question"},
+   {"gold": "b", "ctx": [], "msg": "Year four annuity on our national-phase case is due Friday and I need to pay it plus the late surcharge. Where do I do that?", "why": "wants to pay a renewal fee"}
+  ]
+ },
+ {
+  "id": "tp_083",
+  "node": {"name": "stall_desk_menu", "description": "Decide what the vendor wants from the flea market office."},
+  "conditions": {
+   "a": "Cancel a table booking",
+   "b": "Book a stall table",
+   "c": "Ask about table prices",
+   "d": "Move a booking date",
+   "e": "Report a rule violation"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "Three days I've been trying to get a table for the Sunday sale and your booking page times out every damn time. Just put me down for one.", "why": "wants a table reserved"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e"], "ctx": [], "msg": "Please cancel my table reservation for Saturday the fourteenth entirely, as I shall not be trading at this market again this season.", "why": "wants to cancel, not move, the booking"},
+   {"gold": "c", "ctx": [], "msg": "What does a full table cost on a Saturday, and is there a discount for taking three in a row? Side note, the toilets by gate B were disgusting last week.", "why": "asks about prices; toilets are a side remark"},
+   {"gold": "d", "ctx": [["u", "I have a table booked for Saturday 9 March."], ["a", "I can see that booking. What would you like to do?"]], "msg": "Dear Sir or Madam, please move my table booking from Saturday 9 March to Sunday 10 March, as my van is needed elsewhere on Saturday. Regards, Marit", "why": "asks to shift booking to another day"},
+   {"gold": "a", "ctx": [], "msg": "Our whole stock got ruined in the shed flood, so we're done selling for the rest of the year and there's still a table down for the 22nd.", "why": "stopping trading implies cancelling the table"}
+  ]
+ },
+ {
+  "id": "tp_084",
+  "node": {"name": "class_answer_followup", "description": "Decide how the guest reacts after the assistant answered their question."},
+  "conditions": {
+   "a": "Ask for more detail",
+   "b": "Finish the chat",
+   "c": "Switch to a new topic"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["a", "The next sourdough class has two seats left on Saturday 18 May, from ten until one."]], "msg": "Lovely. Could I also buy a gift voucher for my sister's fortieth?", "why": "raises a new request about vouchers"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "Our vegan pastry course uses no dairy or eggs, and every filling is plant based."]], "msg": "My car makes a funny rattling noise when I turn left, do you know what that could be?", "why": "car trouble, unrelated to cooking school"},
+   {"gold": "a", "ctx": [["u", "Do you run any classes for kids?"], ["a", "Yes, junior classes run on Sunday mornings for ages eight to twelve and cost 25 pounds each."]], "msg": "What do they usually cook in those, sweet things or proper meals? Also my parking permit ran out last week so I'll be on the street, ha.", "why": "asks more about junior classes; parking is aside"},
+   {"gold": "a", "ctx": [["a", "The knife skills class lasts two hours and all equipment is provided."]], "msg": "Do I need to bring my own apron?", "why": "follow-up about the same class"},
+   {"gold": "a", "ctx": [["u", "Can you do gluten-free in the pasta night?"], ["a", "Yes, we swap the pasta dough for a gluten-free blend if you tell us three days before."]], "msg": "Is that the same flour but without the glue? Only my husband gets very ill, and our cooker at home is the electric kind with rings, not sure if that matters.", "why": "asks what the gluten-free swap means"},
+   {"gold": "b", "ctx": [["a", "Your voucher code is valid for twelve months from the date of purchase."]], "msg": "No, nothing else from me, that covers it.", "why": "says there is nothing more; ends chat"}
+  ]
+ },
+ {
+  "id": "tp_085",
+  "node": {"name": "oxygen_delivery_confirm", "description": "After the assistant summarises a delivery or service booking, decide whether the patient confirms it or wants it changed."},
+  "conditions": {
+   "a": "The user agrees the summarised delivery or visit details are correct and wants it to go ahead, including short replies such as yes or fine.",
+   "b": "The user says something in the summary is wrong or wants it altered, for example a different day, address, cylinder size or time window."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "I need my cylinders refilled before the weekend."], ["a", "Got it. I have booked two size-D cylinders to 14 Alder Lane on Friday between 9 and 12. Is that correct?"]], "msg": "Quick question first! 😊 Will the driver need to come inside to swap the cylinders, or can they leave them by the porch? Thank you so much!", "why": "asks a delivery question; neither confirms nor changes"},
+   {"gold": "a", "ctx": [["a", "To confirm: one portable concentrator delivered Tuesday morning to the Hartley Road address. Shall I book that?"]], "msg": "Yes, that works for me, thanks.", "why": "affirms the summarised booking"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Please book the yearly service check for my concentrator."], ["a", "I have the service visit down for Thursday 6 June at 2 pm at Briar Cottage. Can you confirm that?"]], "msg": "Does the engineer bring a loan machine, or do I go without while it's being serviced? I'm on oxygen all night.", "why": "asks about a loan machine; no confirm or change"},
+   {"gold": "b", "ctx": [["a", "I have scheduled four size-E cylinders for delivery to 9 Quarry Row on Monday 3 June. Is that correct?"]], "msg": "I am afraid not; Wednesday would be more suitable for me.", "why": "rejects the day and proposes another"},
+   {"gold": "a", "ctx": [["u", "I'd like my empty cylinders collected."], ["a", "Understood. Collection of three empty D cylinders from Flat 2, 31 Mill Street on Wednesday afternoon. Does that look right?"]], "msg": "Nothing is wrong with it, no changes needed. Go ahead.", "why": "denies any problem and approves"}
+  ]
+ },
+ {
+  "id": "tp_086",
+  "node": {"name": "planting_reply_type", "description": "Classify what kind of information the user's reply gives to the assistant's last question."},
+  "conditions": {
+   "a": "Volunteer gives a calendar date or time slot for the planting day or visit.",
+   "b": "The person states how many people, trees or groups will take part, as a number.",
+   "c": "Caller quotes the booking or sponsorship reference from an earlier confirmation.",
+   "d": "The user picks one of the options the assistant has just listed, by position or name.",
+   "e": "Participant says they do not know, cannot remember or have not yet decided.",
+   "f": "Sponsor declines to supply what was asked, or questions why it is needed."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "I'd like to arrange a sponsored planting for my company."], ["a", "Wonderful. Roughly how many employees would be taking part?"]], "msg": "Around thirty-five of us, plus maybe a few partners.", "why": "gives a head count"},
+   {"gold": "f", "ctx": [["u", "I would like to register our school for a planting day."], ["a", "Certainly. Could you give me the headteacher's personal mobile number?"]], "msg": "Respectfully, I would prefer not to share a personal telephone number. May I ask why it is required?", "why": "declines and asks why it is needed"},
+   {"gold": "e", "ctx": [["a", "Do you remember the reference from your confirmation email?"]], "msg": "Not off the top of my head, no.", "why": "cannot remember the reference"},
+   {"gold": "d", "ctx": [["a", "We have two sites free: the riverside meadow or the hill above the old quarry. Which would you like?"]], "msg": "Going with the first one, I like being near water.", "why": "picks the first listed site"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "hey so we want to sponsor a planting day"], ["a", "Lovely! What name should the sponsorship be listed under?"]], "msg": "Oh, just Fenwick and Daughters Joinery, the whole firm is in on it.", "why": "gives a name; no candidate covers names"}
+  ]
+ },
+ {
+  "id": "tp_087",
+  "node": {"name": "sample_report_triage", "description": "Classify a designer's report about a pattern sample or short run by what kind of attention it needs."},
+  "conditions": {
+   "a": "Designer reports a flaw in a delivered sample, such as a bad seam or stain.",
+   "b": "Client wants a different trim, pocket position or colour on the next version of a sample.",
+   "c": "Customer enquires about scheduling, pricing or shipping of an order, not the garment itself."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "Those buttons on the new jacket look far too shiny against the matte wool, now I'm second-guessing the whole look.", "why": "dislikes trim choice, implies changing it"},
+   {"gold": "b", "ctx": [["u", "I got the wrap skirt sample today."], ["a", "Thanks for letting us know. How does it look to you?"]], "msg": "Shape is exactly right. The white hem tape looks off against the navy lining though, something darker would sit better.", "why": "wants a darker hem tape next round"},
+   {"gold": "a", "ctx": [], "msg": "Ten of the silk blouse samples delivered yesterday have a visible pull in the left shoulder seam, and two of them are missing buttons. We require replacements.", "why": "reports sewing flaws in delivered samples"},
+   {"gold": "c", "ctx": [["u", "It is the autumn capsule order, forty pieces."], ["a", "Got it. What can we do for you on that order?"]], "msg": "When can I expect it on my doorstep? Also, unrelated, your packing slips come with a lovely scent, what is that?", "why": "asks delivery timing of the order"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [], "msg": "Somebody sewed the sleeve of the linen jacket sample in inside out, and one cuff has a big oil stain on it.", "why": "reports sewing and stain flaws (not offered)"}
+  ]
+ },
+ {
+  "id": "tp_088",
+  "node": {"name": "intake_reply_classifier", "description": "Decide what kind of answer the customer's reply gives to the broker's intake question."},
+  "conditions": {
+   "a": "Give a reference number",
+   "b": "State the goods value",
+   "c": "Say the answer is unknown",
+   "d": "Choose a listed option",
+   "e": "Refuse to provide it"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [["a", "What is the full commercial value of the goods on this shipment, in euros?"]], "msg": "Thank you, but that figure is commercially sensitive and I would prefer to withhold it.", "why": "politely withholds the value"},
+   {"gold": "c", "ctx": [["u", "I need to clear a container that arrived at the port today."], ["a", "Understood. Which tariff code did your supplier put on the commercial invoice?"]], "msg": "Oh no, I really have no idea, sorry. Is that bad? The supplier only sent a PDF and I never looked at it properly.", "why": "does not know the code"},
+   {"gold": "d", "ctx": [["u", "I wish to submit documents for an import consignment."], ["a", "Which procedure applies: 1) standard import, 2) temporary admission, or 3) inward processing?"]], "msg": "Option two, if you please.", "why": "selects the second listed procedure"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "I need to get a pallet of ceramic tiles cleared."], ["a", "Sure. What is the reference number on your bill of lading?"]], "msg": "Before I go and dig that out, um, can you tell me roughly what your fee is going to be for a single pallet", "why": "asks about the broker fee instead of answering"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Hey, got a parcel of phone cases stuck at the airport depot."], ["a", "Okay. What is the declared value of the parcel?"]], "msg": "Hang on, can I just send the invoice as a photo off my phone? My printer's dead.", "why": "asks about sending a photo; no candidate covers it"}
+  ]
+ },
+ {
+  "id": "tp_089",
+  "node": {"name": "classification_desk_intent", "description": "Determine what the visitor wants from the tariff classification advisory service."},
+  "conditions": {
+   "a": "User wants to find out which tariff code applies to their product.",
+   "b": "Importer asks whether goods qualify for reduced duty under a trade agreement because of where they were made.",
+   "c": "Trader wants a binding written ruling on classification that customs must honour.",
+   "d": "Shipper asks how much import duty or VAT will be due on a consignment.",
+   "e": "Customer wants a second opinion on whether a code already on their paperwork is correct.",
+   "f": "Someone wants to book a call or meeting with a human adviser."
+  },
+  "examples": [
+   {"gold": "f", "ctx": [], "msg": "Not sure what it's called, but is there a way to sit down with one of your experts, like an appointment, and go through my products? Is that even a thing you do?", "why": "wants an appointment with an expert"},
+   {"gold": "e", "ctx": [["u", "My import paperwork lists code 4202.22 for my cloth bags."], ["a", "Thanks. What would you like to do about that code?"]], "msg": "Please look over it and tell me if it's actually right, because my shipping agent picked it without asking me.", "why": "wants the existing code checked"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e", "f"], "ctx": [], "msg": "Which tariff code applies to a stainless steel thermos flask with a plastic carry handle that I'm bringing in from overseas?", "why": "asks for a code, no existing code to check"},
+   {"gold": "c", "ctx": [], "msg": "So can I get an official ruling on my glow-in-the-dark yoga mats, something customs has to stick to?", "why": "asks for an official binding ruling"},
+   {"gold": "a", "ctx": [["a", "You mentioned a ceramic coffee grinder earlier. What would you like to find out about it?"]], "msg": "The code it gets, obviously. Been going round in circles all morning, damn it.", "why": "wants the tariff code for the grinder"},
+   {"gold": "d", "ctx": [], "msg": "Buying a pallet of garden gnomes from a factory abroad, how much extra tax will I get hit with at the border?", "why": "asks about tax due at the border"}
+  ]
+ }
+]

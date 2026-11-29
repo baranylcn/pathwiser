@@ -1,0 +1,179 @@
+[
+ {
+  "id": "tp_070",
+  "node": {"name": "kiln_studio_intent_router", "description": "Decide what the customer of the pottery firing studio wants to do next."},
+  "conditions": {
+   "a": "Customer wants shelf space in a shared kiln for a new bisque or glaze firing.",
+   "b": "Customer asks about buying glazes, stock levels or colours sold by the studio.",
+   "c": "Customer wants to move, shrink or cancel a firing slot they already reserved.",
+   "d": "Customer reports cracks, glaze defects or other damage on pieces collected after a firing."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "Hey, welcome to the studio. What can we do for you today?"]], "msg": "so I've got about forty mugs sitting bone dry on my shelf and the craft fair is on the 14th, they really need to be fired before then", "why": "dry pieces need a firing, no booking exists yet"},
+   {"gold": "b", "ctx": [], "msg": "um so my tub of celadon green is pretty much scraped out and uh I was wondering if you still carry it because I couldn't find it anywhere on the website", "why": "asks whether the glaze is stocked"},
+   {"gold": "d", "ctx": [["u", "I collected my tray of pieces on Tuesday."], ["a", "Welcome back! Is it about those pieces, or something new?"]], "msg": "About those, yes! 😊 Three of the mugs have hairline cracks around the handles and I'm a bit heartbroken!", "why": "cracks on collected pieces"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d"], "ctx": [["u", "hey, quick question"], ["a", "Sure, what do you need?"]], "msg": "can I get a spot in the next glaze firing? I've got a couple of big platters ready to go", "why": "wants a new firing spot, not an existing slot"},
+   {"gold": "c", "ctx": [["u", "hey it's Dana, I booked a firing for next week"], ["a", "Hi Dana, I see it. What's going on with that booking?"]], "msg": "my glazing is taking way longer than I thought so I'm not gonna have anything ready by Tuesday", "why": "cannot make the booked slot"}
+  ]
+ },
+ {
+  "id": "tp_071",
+  "node": {"name": "tack_enquiry_dispatch", "description": "Work out which kind of enquiry a customer of the saddlery is making."},
+  "conditions": {
+   "a": "Is the user asking for a new bridle or saddle made to measure?",
+   "b": "Is this about mending a broken strap, tree or stitching on tack the user already owns?",
+   "c": "Does the user want to book a visit for horse and saddle measurements?",
+   "d": "Is the user asking where their order is or when it will be finished?",
+   "e": "Does the user want existing tack re-stuffed or adjusted because the horse's shape has changed?"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [["a", "Saddlery workshop here, how can I help?"]], "msg": "My cob lost a lot of muscle over the winter and my saddle now tips forward. Can the panels be adjusted to suit him again?", "why": "fit changed, wants panels adjusted"},
+   {"gold": "c", "ctx": [["a", "Good afternoon, you have reached the saddlery. What can I do for you?"]], "msg": "Do you come out to yards to measure horses? I keep my filly at a livery yard near Harrow Hill.", "why": "wants a measuring visit"},
+   {"gold": "b", "ctx": [["a", "Welcome to the saddlery enquiry assistant. What do you need?"]], "msg": "Good morning,\nThe left stirrup leather on my dressage saddle has split at the buckle hole. Could it be mended?\nRegards,\nTomasz", "why": "split strap needs repair"},
+   {"gold": null, "nm": "sibling_removed", "intent": "e", "cands": ["a", "b", "c", "d"], "ctx": [["u", "Hello, I bought a jumping saddle from you a few years ago."], ["a", "Thanks for getting in touch. What can I do for you?"]], "msg": "Not sure what it's called, but the padding underneath the saddle has gone lumpy and my gelding is sore on one side. Is that even something you can redo?", "why": "wants padding redone, not repair or new saddle"},
+   {"gold": "d", "ctx": [["u", "Order number HR-4471, a brown cob bridle."], ["a", "I have that noted. What would you like to know about it?"]], "msg": "Roughly when should I expect it? I'm off to a show on the ninth.", "why": "asks when the order will be ready"}
+  ]
+ },
+ {
+  "id": "tp_072",
+  "node": {"name": "exhibitor_help_router", "description": "Identify which kind of exhibitor service the user is asking for."},
+  "conditions": {
+   "a": "Exhibitor asks for extra staff badges for people working on the stand.",
+   "b": "Company wants to sign up for a stand at a show it has not booked.",
+   "c": "Exhibitor wants complimentary or discounted invitation tickets to hand out to clients.",
+   "d": "Exhibitor asks how to ship exhibits and pallets to the hall, including customs paperwork.",
+   "e": "Exhibitor needs electricity, water or wifi connected at their stand.",
+   "f": "Exhibitor asks for move-in and tear-down schedules, dock slots or vehicle access."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "Last year you gave us fifty client invites for free and now the form says I have to pay for them? Seriously? We invited half our customer list.", "why": "wants free invitation tickets for clients"},
+   {"gold": "d", "ctx": [], "msg": "Our three pallets of ceramic tiles are sitting in a warehouse in Porto and the courier says they need some customs form before they will move them.", "why": "exhibit pallets stuck without customs paperwork"},
+   {"gold": "a", "ctx": [], "msg": "so my cousin and two interns are helping on the stand this year but the portal only lets me register four people and we're seven", "why": "needs more staff badges"},
+   {"gold": "b", "ctx": [["u", "Good afternoon. I represent a small manufacturer of beekeeping equipment."], ["a", "Welcome. How may I assist you today?"]], "msg": "We have not participated in your autumn fair before and would like to take a ten square metre stand. Please advise how to proceed.", "why": "wants to book a first stand"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e", "f"], "ctx": [], "msg": "More of those name tag things, the ones that get people into the hall, for everyone working our booth. Is that possible?", "why": "wants staff badges (not offered)"}
+  ]
+ },
+ {
+  "id": "tp_073",
+  "node": {"name": "grant_support_escalation_check", "description": "Decide whether the researcher needs a staff member or can keep chatting with the assistant."},
+  "conditions": {
+   "a": "Researcher asks to speak with a human grants officer or to be called back.",
+   "b": "Researcher asks a routine question about deadlines, forms or eligibility the assistant can answer alone.",
+   "c": "Researcher reports an urgent problem, such as portal failure before a deadline, needing staff immediately."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "I'm trying to upload my proposal for the Linnaeus call."], ["a", "Okay. Are you having trouble with the upload?"]], "msg": "The portal keeps throwing a server error and the call closes at five today, it's already ten to four.", "why": "portal failure just before deadline"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [], "msg": "Is there someone in the office I could talk to about my ethics clearance? Next week is fine, it isn't urgent.", "why": "wants a person, not urgent"},
+   {"gold": "b", "ctx": [["a", "Research grant office assistant here. What brings you in?"]], "msg": "Since my co-investigator is based in Lyon, the consortium might count as international under the funding rules, but the call text never says.", "why": "routine eligibility question"},
+   {"gold": "a", "ctx": [], "msg": "Hi! 😊 Could somebody from the office call me about our no-cost extension? Also the coffee machine on level three is broken again!", "why": "requests a call, coffee machine is side note"},
+   {"gold": "a", "ctx": [], "msg": "Please transfer me to a human adviser. The assistant can't answer my question about indirect cost rates on a subcontract.", "why": "asks to be transferred to a person"},
+   {"gold": "c", "ctx": [["a", "Grants office, how can I help?"]], "msg": "This morning the payment to our sub-awardee bounced and their lab manager says they can't pay salaries on Friday without it.", "why": "urgent funds problem needing staff"}
+  ]
+ },
+ {
+  "id": "tp_074",
+  "node": {"name": "wholesale_request_selector", "description": "Pick which kind of request a wholesale fabric customer is making."},
+  "conditions": {
+   "a": "Order a fabric swatch",
+   "b": "Check roll availability",
+   "c": "Request bulk price quote",
+   "d": "Track a shipment",
+   "e": "Return faulty fabric",
+   "f": "Open trade account"
+  },
+  "examples": [
+   {"gold": "f", "ctx": [["u", "Hello, I've just started a little clothing label from my flat."], ["a", "Congratulations! What can I help you with?"]], "msg": "Prices on your site are hidden unless I'm logged in as a business, so how do I get that sort of login?", "why": "needs a business login for prices"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Damn it, I've asked twice for the fibre content certificate and the wash test report for the poplin I bought in October. Nobody ever sends it.", "why": "wants documents, no candidate covers it"},
+   {"gold": "a", "ctx": [["u", "hey, looking at your linen in the sage colour"], ["a", "Great choice, anything I can help with?"]], "msg": "yeah the picture on the site looks kinda blue on my screen so I wanna see it in real life before I buy a ton of it", "why": "wants to see the colour physically"},
+   {"gold": "c", "ctx": [], "msg": "Quote me for 400 metres of the navy twill for a uniform contract, what's the per-metre price at that volume? Also your last packing slip had the wrong postcode on it.", "why": "asks bulk price, postcode is a side note"},
+   {"gold": "b", "ctx": [["u", "I want to reorder the mustard canvas I got in May"], ["a", "Sure, let me help with that. What do you need?"]], "msg": "ugh your site has said low stock for three days and I have a deadline. is there any left or not", "why": "asks whether stock exists"}
+  ]
+ },
+ {
+  "id": "tp_075",
+  "node": {"name": "quote_line_handover", "description": "Decide if a caller can stay with the automated quote assistant or needs a person."},
+  "conditions": {
+   "a": "Does this need a human tree surgeon to take over, for example an emergency or protected tree?",
+   "b": "Is this a routine quote request the assistant can handle by collecting job details?"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "Welcome to the tree quote line. Tell me what needs doing."]], "msg": "I have two conifers at the back of the garden that need to come down, and the stumps ground out.", "why": "standard felling and stump quote"},
+   {"gold": "a", "ctx": [], "msg": "Half the oak came down on next door's shed last night and the other half is dangling over the road. I need somebody out here, not a form.", "why": "emergency hazard needs a person"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Do you know a good plumber? My kitchen tap is dripping, and I also need to plan a birthday party for Saturday.", "why": "plumbing and party, unrelated to trees"},
+   {"gold": "b", "ctx": [], "msg": "What's the word for cutting the top off a tree so it grows back thicker? How much for one about as tall as a two-storey house?", "why": "routine pruning price question"},
+   {"gold": "a", "ctx": [], "msg": "Sorry if this is silly, but I think the oak in my front garden has a preservation order and I'm worried about a fine if anyone touches it. Could I talk to someone?", "why": "protected tree, asks for a person"}
+  ]
+ },
+ {
+  "id": "tp_076",
+  "node": {"name": "flower_order_reply_classifier", "description": "Classify what kind of information the customer's reply to the assistant's question provides."},
+  "conditions": {
+   "a": "DLV_DT: delivery/collection date or time slot supplied",
+   "b": "PRE_REF: customer PO or pre-order reference supplied",
+   "c": "SO_ID: standing-order (weekly repeat) number supplied",
+   "d": "UNK: doesn't know, will check and revert",
+   "e": "REFUSE: declines to supply requested info"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d", "e"], "ctx": [["u", "need to amend my weekly roses for next week"], ["a", "Sure thing. Which order is it, what's the reference?"]], "msg": "That repeat one that goes to the Kestrel Hotel every Friday, it's SO-8830.", "why": "gives a standing-order number (not offered)"},
+   {"gold": "c", "ctx": [["a", "Which of your standing orders is this about? Please give me its number."]], "msg": "Number 2917, the Monday one for the Hotel Marlowe.", "why": "number answers the standing-order question"},
+   {"gold": "b", "ctx": [["a", "What's the PO or pre-order reference for these stems?"]], "msg": "Oh gosh, sorry, I think it's PO 551-A? It was on the email you sent last Thursday, I hope that's the right one.", "why": "gives a PO reference"},
+   {"gold": "e", "ctx": [["u", "can you add some tulips to my Saturday order"], ["a", "Of course. What's the pre-order reference on it?"]], "msg": "Nah, I'm not reading that out over chat, just find it under my name.", "why": "refuses to give the reference"},
+   {"gold": "d", "ctx": [["u", "I want to move my Easter lily pre-order up a day"], ["a", "Understood. What's the pre-order reference?"]], "msg": "Slip's in my other jacket and that's hanging up at the shop, and I'm not there until tomorrow.", "why": "does not have it to hand, will check later"}
+  ]
+ },
+ {
+  "id": "tp_077",
+  "node": {"name": "defense_prep_answer_type", "description": "Work out what kind of information the student's reply provides for the defense preparation."},
+  "conditions": {
+   "a": "The user supplies a date or time window for the defense, such as a specific day, a range of weeks, or 'any morning next month', possibly with exclusions.",
+   "b": "The user refers to the thesis file itself, for example naming the PDF, saying it was uploaded or emailed, or stating which draft version is final.",
+   "c": "The user names people for the examination panel, such as a supervisor, internal committee members or an external examiner, with titles or institutions.",
+   "d": "The user says they cannot answer yet or does not know, for example while waiting for a supervisor's confirmation, and wants to return to it later."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "I'd like to fix my defense date"], ["a", "Of course. Which dates are you available for the defense?"]], "msg": "uh well honestly I can't say yet, my supervisor is at a conference in Lisbon and she hasn't told me when she's free, and also the library printer is broken again", "why": "cannot answer until supervisor replies"},
+   {"gold": "b", "ctx": [["a", "Please confirm which thesis file you are sending us for the defense."]], "msg": "I think I already uploaded it through the portal this morning, a PDF called thesis_final_v3? I hope that's the right one, I can resend it if not.", "why": "names the uploaded PDF"},
+   {"gold": "a", "ctx": [["a", "On which date would you like to hold the defense?"]], "msg": "Any Tuesday or Thursday afternoon in the second half of June would suit me, except the 24th.", "why": "gives a window of dates with an exclusion"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "Who are the members of your committee?"]], "msg": "Off-topic, but anyone got a good sourdough starter recipe? TA'd all semester and finally have time to bake.", "why": "baking, unrelated to the defense"},
+   {"gold": "c", "ctx": [["a", "Who will sit on your examination committee? Please list their names."]], "msg": "Two professors from my lab, Doctor Okafor and the other one whose name always escapes me, the tall one with the beard, plus someone from a university in Delft, I think.", "why": "names committee members, partly vaguely"},
+   {"gold": "c", "ctx": [["a", "Please tell me the names of your supervisor and the external examiner."]], "msg": "Professor Lindqvist is my supervisor, how many times do I have to type this in? External is Dr. Chaudhary from Leeds. It's in the form already.", "why": "names supervisor and external examiner"}
+  ]
+ },
+ {
+  "id": "tp_078",
+  "node": {"name": "manuscript_answer_reaction", "description": "Decide how the author reacts to the answer the assistant has just given."},
+  "conditions": {
+   "a": "Wrap up the chat",
+   "b": "Ask for more detail",
+   "c": "Dispute the answer",
+   "d": "Start a new topic"
+  },
+  "examples": [
+   {"gold": null, "nm": "oos", "ctx": [["a", "Reviewers are usually invited within ten days, and the first decision normally takes about eight weeks. Does that help?"]], "msg": "What do you think the weather will be like in Oslo this weekend?", "why": "weather chat, unrelated to the journal"},
+   {"gold": "d", "ctx": [["u", "What's the word limit for a short report?"], ["a", "Short reports are capped at 3,000 words including references. Anything else?"]], "msg": "Yes, there's something else. My friend's name is missing from the paper, can she still be added now that I've sent it in?", "why": "moves on to adding a co-author"},
+   {"gold": "b", "ctx": [["u", "what does desk reject mean"], ["a", "A desk rejection means the editor declined your manuscript before sending it to reviewers."]], "msg": "um okay but I still don't really get why they'd do that before the reviewers even see it, like what are they looking for", "why": "wants the reasons explained further"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Can I submit a manuscript that was posted as a preprint?"], ["a", "Yes, preprints are accepted as long as you disclose the preprint server and DOI at submission."]], "msg": "It's pouring in Rotterdam and the tram has stopped again.", "why": "transport complaint, unrelated to journal"},
+   {"gold": "a", "ctx": [["a", "Revised manuscripts should be uploaded as one PDF plus a separate response-to-reviewers file. Does that answer your question?"]], "msg": "That's exactly what I needed, thank you! Unrelated, but your portal logo looks a bit blurry on my laptop.", "why": "satisfied, logo remark is a side note"},
+   {"gold": "c", "ctx": [["u", "Do I have to pay a fee to submit?"], ["a", "There is no submission fee; only accepted articles carry a publication charge."]], "msg": "A colleague who published there last year told me the opposite.", "why": "contradicts the answer with another account"}
+  ]
+ },
+ {
+  "id": "tp_079",
+  "node": {"name": "berth_answer_followup", "description": "Decide how the boat owner responds to the answer just given by the marina assistant."},
+  "conditions": {
+   "a": "The user is satisfied with the answer and needs nothing more, for example thanking the assistant, saying that settles it, or signing off.",
+   "b": "The user wants more detail or clarification about the answer just given, such as how a fee is calculated or what a term in it means.",
+   "c": "The user says the answer is wrong or contradicts what they were told, for example by quoting a different price, rule or earlier statement from marina staff.",
+   "d": "The user moves to an unrelated marina topic, such as asking about fuel dock products after a question about berth fees, instead of reacting to the answer.",
+   "e": "The user wants to act on what was just described, for example booking the offered berth or haul-out slot, or asks what to do next."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "what time does the fuel dock close on weekdays"], ["a", "The fuel dock closes at six in the evening Monday to Friday and at four on weekends."]], "msg": "okay uh perfect so we'll be there before six then, thanks that's all", "why": "thanks and ends the chat"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "How much is a seasonal berth for a thirty-foot boat?"], ["a", "A thirty-foot seasonal berth is currently 2,140 for April to October, including water and shore power."]], "msg": "cool. random but do you know who's playing in the cup final tomorrow?", "why": "sports question, unrelated to the marina"},
+   {"gold": "e", "ctx": [["u", "any haul-out slots open the week of the 3rd?"], ["a", "Yes, there are travel-lift slots on Tuesday the 4th at nine and Thursday the 6th at two."]], "msg": "Fine, Thursday then. Damn well book it before somebody else grabs it, I'm sick of waiting around.", "why": "wants the offered Thursday slot booked"},
+   {"gold": "c", "ctx": [["u", "What is the nightly rate for a visitor berth for a ten metre yacht?"], ["a", "Visitor berths for vessels up to ten metres are 34 per night, electricity included."]], "msg": "Further explanation is not needed. The figure you quote differs from what the harbour master told me on the telephone on Monday, namely forty-one.", "why": "rejects the figure, quotes a different price"},
+   {"gold": "d", "ctx": [["a", "The travel lift handles vessels up to forty tonnes. Does that help?"]], "msg": "Thank you. On another matter, I should like to know whether the fuel dock sells red diesel for the workboat.", "why": "switches to fuel dock products"}
+  ]
+ }
+]

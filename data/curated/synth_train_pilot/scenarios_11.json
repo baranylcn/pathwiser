@@ -1,0 +1,195 @@
+[
+ {
+  "id": "tp_110",
+  "node": {"name": "vinyl_shop_front_desk", "description": "Decide what the caller wants from the independent record store."},
+  "conditions": {
+   "a": "The customer wants to reserve a copy of an upcoming vinyl release before it comes out.",
+   "b": "The customer wants to cancel a pre-order they already placed and get a refund.",
+   "c": "The customer wants to change details of an existing pre-order, such as the colour variant.",
+   "d": "Shopper asks when a pre-ordered record is expected to ship or arrive.",
+   "e": "The customer asks whether the shop can source an overseas import pressing it does not list.",
+   "f": "Seller wants to know what the shop would pay for records they plan to trade in.",
+   "g": "Visitor asks about opening hours, the shop address or how to find the store.",
+   "h": "The customer reports that a record they received is damaged, warped or skipping.",
+   "i": "Customer wants to buy a gift voucher for a friend who collects records.",
+   "j": "Customer asks to be added to the mailing list for release announcements."
+  },
+  "examples": [
+   {"gold": "e", "ctx": [["a", "Thanks for contacting the shop, what can I do for you?"]], "msg": "I'm looking for a Japanese pressing of a 1983 ambient album that you don't seem to have listed. Could you bring one in from overseas?", "why": "wants an unlisted import pressing sourced"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e", "f", "g", "h", "i", "j"], "ctx": [], "msg": "I paid ahead of time for a record that isn't out yet, but I don't want it any more. Can you scrap it and give me my money back?", "why": "wants to cancel and refund a pre-order (not offered)"},
+   {"gold": "a", "ctx": [["a", "Good afternoon, you've reached the record shop's help desk. What can I do for you?"]], "msg": "Is it possible to put one aside for me from the double LP coming out on the 14th? I'd like the clear vinyl.", "why": "wants to reserve an upcoming release"},
+   {"gold": "d", "ctx": [], "msg": "So the Marlowe Quartet live album I ordered back in March was meant to land on the 3rd and my mailbox is still empty.", "why": "pre-ordered record overdue, implicitly asks about arrival"},
+   {"gold": "h", "ctx": [], "msg": "The LP that arrived yesterday has a warp across side B and the needle skips on the third track.", "why": "received record is warped and skipping"}
+  ]
+ },
+ {
+  "id": "tp_111",
+  "node": {"name": "atelier_enquiry_triage", "description": "Work out which service a client is asking the hat maker for."},
+  "conditions": {
+   "a": "Customer asks about the progress or ready date of a hat already commissioned, for instance whether it will be finished before a wedding or race day.",
+   "b": "Customer wants to commission a new bespoke hat or fascinator, describing an outfit, colour palette or occasion, but not a repair of an existing piece.",
+   "c": "Customer wants to book or move an appointment in the studio, such as a first measuring session or a final try-on before collection.",
+   "d": "Customer wants an existing hat repaired, cleaned or reshaped, for example a crushed brim, loose trim or rain damage, rather than a new one made.",
+   "e": "Customer wants to hire a hat for a single event instead of buying one, asking about availability, deposit and the return date."
+  },
+  "examples": [
+   {"gold": "e", "ctx": [["u", "My cousin's wedding is in June and I need something for my head."], ["a", "Lovely! Are you after something made for you, or would you rather hire a hat for the day?"]], "msg": "Hire, please. I'd only wear it that one day and never again.", "why": "context offers hire; user picks it"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "I run a little boutique on the high street and my customers keep asking where they can find hats like yours.", "why": "hints at wholesale stocking, which no branch covers"},
+   {"gold": "c", "ctx": [["u", "The hat I ordered for my sister's wedding is at the design stage, I believe."], ["a", "That's right. Before we finish it we'd like her to try it on in the studio. Shall we set that up?"]], "msg": "Yes, do you have anything the week after next, preferably a Thursday?", "why": "agrees to book a try-on appointment"},
+   {"gold": "a", "ctx": [], "msg": "Not one word since March about the navy percher I put a deposit on, and race day is eight days away. Starting to wonder if anyone's even working on it, damn it.", "why": "anxious about progress of commissioned hat"},
+   {"gold": "b", "ctx": [], "msg": "hey, I've got a garden wedding in September and want a hat made to go with a dusty rose dress, something small and not too fussy. do you do that?", "why": "wants a new bespoke hat made"},
+   {"gold": "d", "ctx": [["u", "so I sat on my hat in the car this morning and the brim is totally bent"], ["a", "Oh no! If it's only the brim we can try steaming it back into shape. Shall I put you down for that?"]], "msg": "yeah please, I've got a wedding on saturday", "why": "accepts offer to reshape the bent brim"}
+  ]
+ },
+ {
+  "id": "tp_112",
+  "node": {"name": "cart_inbox_sort", "description": "Classify an incoming message to the coffee cart company by what the sender needs."},
+  "conditions": {
+   "a": "Quote request: new event, needs pricing for date/venue/headcount",
+   "b": "Amend confirmed booking (time, venue, headcount) after deposit paid",
+   "c": "Menu + dietary Qs: milk alts, allergen sheet, syrups, decaf",
+   "d": "Billing: deposit, balance due, invoice copy, payment link",
+   "e": "Day-of issue: cart late or no-show, service complaint, post-event feedback"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [], "msg": "so the cart was supposed to be here at nine and it's now quarter past ten and like forty of us are standing in the lobby with no coffee", "why": "cart is late on the event day"},
+   {"gold": "b", "ctx": [["a", "Thanks for contacting us. How can we help with your booking?"]], "msg": "Venue just moved the ceremony to four o'clock, so our original two o'clock set-up is pointless now.", "why": "event time changed, so booking must change"},
+   {"gold": "c", "ctx": [["u", "We confirmed the cart for our firm's away day on the 21st."], ["a", "Great, that's all noted. Is there anything else you need before the day?"]], "msg": "Two of our people can't have dairy and one has a serious nut allergy, so I'm a bit worried about what's on the board.", "why": "worried about dairy and nut allergens on the menu"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "I'm a barista with three years behind a machine. Are you taking on any seasonal staff for the summer festivals?", "why": "job enquiry, not covered by any branch"},
+   {"gold": "d", "ctx": [["u", "I paid the deposit for the June wedding booking last month."], ["a", "Thanks, we have it on file. What can I help you with today?"]], "msg": "Could you send me the remaining balance amount and a link to pay it? I'd like to settle it this week.", "why": "asks for balance due and payment link"}
+  ]
+ },
+ {
+  "id": "tp_113",
+  "node": {"name": "oa_helpdesk_dispatch", "description": "Route a researcher's enquiry to the right open access support topic."},
+  "conditions": {
+   "a": "APC funding request: accepted article, central OA fund to cover charge",
+   "b": "Eligibility check: is the author or journal covered by a read-and-publish or transformative agreement",
+   "c": "Invoice problem: publisher bills APC twice, wrong VAT or amount, credit note needed",
+   "d": "Green OA: AAM deposit in the repository, embargo lengths, publisher self-archiving policy",
+   "e": "Funder compliance: does an output meet the grant funder's OA mandate and deadlines",
+   "f": "Journal vetting: is this journal legitimate, DOAJ-listed or possibly predatory",
+   "g": "Fee waiver or discount: low-income country lists, hardship cases, publisher-side waiver request",
+   "h": "Licence and rights: CC licence choice, copyright transfer, rights retention wording",
+   "i": "Books: OA monograph or chapter funding, BPC support, edited-volume enquiries"
+  },
+  "examples": [
+   {"gold": "i", "ctx": [], "msg": "Our edited volume on medieval trade routes should be open access. What help is there with the book processing charge? Also, my office has moved to room 2.14.", "why": "asks for book processing charge support; office move is noise"},
+   {"gold": "h", "ctx": [], "msg": "Got a CTA from the publisher requiring full copyright transfer, but I'd rather retain rights and publish under CC BY. Who can advise on the wording?", "why": "copyright transfer versus rights retention and CC licence"},
+   {"gold": "c", "ctx": [], "msg": "APC billed twice by the publisher against one DOI, plus VAT on it though we're zero-rated. Needs a credit note.", "why": "double billing and VAT error on invoice"},
+   {"gold": "e", "ctx": [], "msg": "Council behind my grant says outputs must be openly available within six months of publication, and they'll check at the final report. No idea whether my last two papers pass.", "why": "unsure if papers meet funder mandate"},
+   {"gold": "g", "ctx": [], "msg": "Based at a university in a country on the publisher's low-income list, and my paper just got accepted with a charge I obviously can't cover.", "why": "low-income country author facing fee, implies waiver"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Quick question about open access."], ["a", "Of course, go ahead."]], "msg": "How long does a sourdough starter survive in the fridge if I leave for the whole summer?", "why": "baking question, unrelated to open access"}
+  ]
+ },
+ {
+  "id": "tp_114",
+  "node": {"name": "window_dressing_router", "description": "Decide what a caller wants from the curtain and blind workshop."},
+  "conditions": {
+   "a": "The customer wants someone to visit their home and measure the windows.",
+   "b": "The customer wants new made-to-measure curtains and asks about fabrics and prices.",
+   "c": "Customer asks when their placed order will be made and delivered.",
+   "d": "The customer reports a fault in delivered blinds or curtains, such as a snapped cord.",
+   "e": "The customer wants to change an order, such as fabric or width, before production starts.",
+   "f": "Customer wants the maker to come and hang finished curtains or fit blinds."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "Ordered my lounge curtains seven weeks ago and still nothing."], ["a", "I'm sorry about the wait. What would you like me to do about it?"]], "msg": "Tell me when my order is finally getting delivered, that's all I'm asking. Seven weeks, damn it.", "why": "demands a delivery date for a placed order"},
+   {"gold": "d", "ctx": [], "msg": "Roman blind we got last week keeps dropping on one side, and the left cord looks frayed.", "why": "delivered blind is faulty"},
+   {"gold": "b", "ctx": [["a", "Welcome, what can we do for you today?"]], "msg": "i want curtains made to fit my bay window, the thick kind that keep the light out. how much would that be", "why": "wants new made-to-measure blackout curtains priced"},
+   {"gold": "f", "ctx": [], "msg": "We've collected the blinds, but I'd rather not drill into the plaster myself. Do you send someone to fit them, and what does that cost?", "why": "asks for a fitting service"},
+   {"gold": "e", "ctx": [["u", "I placed an order for blinds on Monday."], ["a", "Thanks, I can see it. Is there something you need to do with it?"]], "msg": "Sorry if this is silly, but I think I picked the wrong width for the kitchen one. Is it too late to change it before you start making it?", "why": "wants to change width before production"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Dear team, could you send me a copy of the invoice for the lounge blinds? My insurer has asked for it. Kind regards, Tomasz", "why": "invoice copy request, no branch covers"}
+  ]
+ },
+ {
+  "id": "tp_115",
+  "node": {"name": "billing_call_triage", "description": "Sort a patient's billing enquiry into the correct handling queue."},
+  "conditions": {
+   "a": "Pay in full: patient ready to settle statement balance now (card, portal, phone)",
+   "b": "Payment plan: patient cannot pay in full, wants installments or financial assistance",
+   "c": "Claim status: insurer denial, pending or lost claim, resubmission follow-up",
+   "d": "Statement dispute: duplicate or wrong charge, itemized bill / CPT detail requested"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "My insurer says they never received the claim for my March MRI, and that was two months ago. Sort it out.", "why": "insurer says claim was lost"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d"], "ctx": [["a", "Welcome to the billing office! What can we help with today?"]], "msg": "Good morning! 😊 I have my statement right here and I'd love to just pay the whole balance by card today!", "why": "wants to pay in full (not offered)"},
+   {"gold": "a", "ctx": [], "msg": "Third past due notice this month for $214.60. Fine, take the money already. How do I get this off my back?", "why": "tired of notices, wants to pay balance now"},
+   {"gold": "b", "ctx": [], "msg": "um i can't pay the whole thing in one go uh and i really don't want it going to collections so can we set up monthly payments of like fifty dollars", "why": "cannot pay in full, asks for installments"},
+   {"gold": "d", "ctx": [["a", "Billing office, how may I direct your enquiry?"]], "msg": "Need an itemized bill with CPT codes for DOS 04/09. 99214 shows up twice on my statement.", "why": "duplicate charge and itemized bill request"}
+  ]
+ },
+ {
+  "id": "tp_116",
+  "node": {"name": "rescue_roster_desk", "description": "Decide which roster task a team member is contacting the volunteer desk about."},
+  "conditions": {
+   "a": "The volunteer wants to sign up for a training weekend or course.",
+   "b": "The member wants to book a slot to have their rope and radio kit checked.",
+   "c": "The volunteer wants to withdraw from a training weekend or course they already joined."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [], "msg": "Dear coordinator, please put me down for the avalanche awareness weekend on 8-9 November. Regards, Idris", "why": "wants to sign up for a weekend (not offered)"},
+   {"gold": "c", "ctx": [["u", "I'm on the list for the river rescue weekend."], ["a", "Yes, you're confirmed for that. Did you need something changed?"]], "msg": "I have to pull out, my shift pattern changed and I can't get that Saturday off.", "why": "wants to drop out of a joined weekend"},
+   {"gold": "b", "ctx": [["u", "I haven't looked at my gear since the last callout, I hope that's okay."], ["a", "No problem. What can I do for you?"]], "msg": "Well, the rope feels a bit stiff and I'm not sure the radio battery holds a charge anymore. Is someone able to go through it?", "why": "worried kit needs inspection, asks for a check"},
+   {"gold": "a", "ctx": [["a", "The next training weekend is the 15th and 16th of March and there are six places left. Do you want one?"]], "msg": "Yes, count me in.", "why": "accepts the offered training place"},
+   {"gold": "c", "ctx": [], "msg": "My daughter's school play is on the same Saturday as the training weekend, so I won't be able to make it.", "why": "clash means they must drop out"},
+   {"gold": "c", "ctx": [], "msg": "Please take me off the first aid course list, I've got a knee injury.", "why": "asks to be removed from a course"}
+  ]
+ },
+ {
+  "id": "tp_117",
+  "node": {"name": "carving_answer_reaction", "description": "Decide how the customer reacts to the answer the assistant just gave."},
+  "conditions": {
+   "a": "The customer is content with the answer and has no further questions.",
+   "b": "The customer asks for more detail or a fuller explanation of what the assistant just said.",
+   "c": "The customer thinks the answer is wrong or does not match what they were told before.",
+   "d": "The customer admits their own earlier details were wrong and gives corrected ones."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "so how long does a carved oak panel for the church take"], ["a", "A panel of that size usually takes about two weeks of carving, plus another week for finishing."]], "msg": "huh, the other carver we asked said at least two months for the same thing", "why": "another carver contradicts the stated time"},
+   {"gold": "d", "ctx": [["u", "Could you tell me what the price would be for a pair of carved newel posts?"], ["a", "For a pair of oak newel posts with a simple acanthus design the price is around nine hundred pounds."]], "msg": "I must correct myself: I told you oak, but the staircase is actually walnut and the posts should be taller, around one point two metres. Could you please revisit the figure? Also, is the workshop open on bank holidays?", "why": "corrects wood and height, asks for new figure"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "The usual finish for an exterior oak door surround is a tung-oil based preservative, reapplied every two years or so."]], "msg": "Hello Mr Ashby, our parish also has several cracked pews that need restoring. Do you take on that kind of work? Regards, Ines", "why": "new request about pew restoration"},
+   {"gold": "b", "ctx": [["u", "what wood is best for an outdoor sign"], ["a", "Iroko or oak, treated with a penetrating oil rather than a film varnish."]], "msg": "Can you explain that a bit more? I don't really get the second part.", "why": "asks for fuller explanation of the oil advice"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["a", "Based on what you described, a hand-carved oak sign of 80 by 40 centimetres would be about three weeks of work."]], "msg": "Actually I got the dimensions wrong earlier, it's 120 by 60 centimetres. Can you work that out again?", "why": "corrects own measurements (not offered)"}
+  ]
+ },
+ {
+  "id": "tp_118",
+  "node": {"name": "layout_club_concierge", "description": "Identify what a member or visitor needs from the model railway club."},
+  "conditions": {
+   "a": "Person wants to join the club or renew membership, including asking about fees, junior rates and what a yearly subscription includes.",
+   "b": "Person asks about the dates, times or location of the next member day or public open day at the layout.",
+   "c": "Member wants to borrow equipment from the club's loan pool, such as a DCC controller, test track or tool kit, and asks about availability and loan length.",
+   "d": "Member wants to return borrowed equipment or report that something loaned out was damaged or lost.",
+   "e": "Person wants to volunteer for a layout task, such as scenery building, wiring or running an exhibition stand.",
+   "f": "Person wants to book a group visit, such as a school class or scout pack, outside normal open days, asking about group size and cost.",
+   "g": "Member wants to sell, donate or swap rolling stock or kits through the club's second-hand table or members' sales list.",
+   "h": "Person reports a fault on the layout, such as derailments, a dead section or a short circuit, or asks who to tell about repairs."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "I'm a paid-up member and I'm working on a small shunting yard at home."], ["a", "Sounds like a fun project. How can the club help?"]], "msg": "Does the club have a spare DCC controller I could take home for a fortnight? Also, someone left a blue umbrella at the last member day.", "why": "wants to borrow a controller; umbrella is a side remark"},
+   {"gold": "a", "ctx": [["a", "Welcome to the club's help desk. What brings you here?"]], "msg": "Our boy's nine and obsessed with trains, is there a junior membership and how much does it cost?", "why": "asks about junior membership and fee"},
+   {"gold": "h", "ctx": [], "msg": "uh hi so i was at the layout on saturday and the whole back section by the viaduct is dead, the trains just stop, who should i tell about that, and is the kettle in the clubroom broken too", "why": "reports dead section; kettle is a side question"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Could I send in a short write-up about my loft layout for the club newsletter? Also, totally unrelated, my sister wants to know if anyone sells decent ballast near Ashbridge.", "why": "newsletter article submission, not covered"},
+   {"gold": "f", "ctx": [["u", "I help at the primary school, we're doing a transport topic this term and the children love trains."], ["a", "That sounds great. Was there something about the club you wanted to ask?"]], "msg": "Sorry if it's silly, but could they come on a weekday, do you think? There'd be about thirty of them.", "why": "school class asking for a weekday group visit"}
+  ]
+ },
+ {
+  "id": "tp_119",
+  "node": {"name": "service_intake_reply_type", "description": "Work out what kind of information the customer's reply to the assistant's last question gives."},
+  "conditions": {
+   "a": "The customer gives a date, day or time window for the service visit.",
+   "b": "The customer provides the machine's serial number or registration plate details.",
+   "c": "The customer chooses one of the options the assistant just listed.",
+   "d": "The customer says they do not know the answer or cannot find it."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["a", "Option one is a mobile technician coming to your farm, option two is a drop-off at our workshop. Which would you prefer?"]], "msg": "Whichever is the one where somebody comes out to the yard, if that's what the first option meant. Is that even allowed?", "why": "picks the on-farm technician from the two options"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d"], "ctx": [["a", "Could you give me the serial number of the tractor, please? It is on the plate near the cab."]], "msg": "Certainly. The plate on the left side reads 6KT-30418.", "why": "gives a serial number (not offered)"},
+   {"gold": "d", "ctx": [["u", "My baler is making a knocking noise from the gearbox."], ["a", "Could you tell me the model year of the baler?"]], "msg": "It came with the farm when we bought it, so I'm not the person to ask.", "why": "does not know the model year"},
+   {"gold": "a", "ctx": [["u", "The combine's header won't lift properly."], ["a", "I can send a technician. When would suit you for the visit?"]], "msg": "Anytime from Thursday morning really, we won't start cutting the barley until the weekend. Oh and the dog has been ill, the vet says it's his stomach.", "why": "gives a time window; dog is a side remark"},
+   {"gold": "d", "ctx": [["a", "To look up your lease agreement, could you please give me the agreement number printed at the top of the contract?"]], "msg": "I regret that I do not have the document at hand at present.", "why": "cannot supply the agreement number"},
+   {"gold": "b", "ctx": [["a", "What's the registration plate on the tractor, or the serial number if there's no plate?"]], "msg": "it's on the back, HL09 WRQ, been there forever", "why": "gives the registration plate"}
+  ]
+ }
+]

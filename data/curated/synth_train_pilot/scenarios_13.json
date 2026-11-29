@@ -1,0 +1,186 @@
+[
+ {
+  "id": "tp_130",
+  "node": {"name": "pilot_dispatch_router", "description": "Decide what the caller needs from the harbor pilot dispatch desk."},
+  "conditions": {
+   "a": "New pilotage req (inbound/outbound, ETA or ETD given)",
+   "b": "Amend booked pilot order: ETA/ETD or berth change",
+   "c": "Cancel pilot order, stand pilot down",
+   "d": "PBG / launch location & boarding queries",
+   "e": "Pilotage dues invoice query or dispute",
+   "f": "PEC (pilotage exemption cert) application or renewal status"
+  },
+  "examples": [
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "My cousin keeps asking which laptop is best for uni, and I also can't remember how long the flight from Lisbon to Toronto takes.", "why": "laptops and flights, nothing to do with pilotage"},
+   {"gold": "a", "ctx": [["u", "Hello, is this the pilot dispatch desk?"], ["a", "Yes, pilot dispatch. What can we do for you?"]], "msg": "Good morning, we need a pilot for MV Karelia Star arriving Thursday 14 March at about 0630, draft 9.4 m, bound for Berth 7. Regards, Tomas", "why": "requests pilot for a new inbound arrival"},
+   {"gold": "b", "ctx": [["a", "Harbor pilot dispatch. How may I help?"]], "msg": "Weather has held Ostrava Spirit up at the last port, so she won't reach the Tuesday 0200 slot you gave us, more like Wednesday afternoon.", "why": "existing slot must move to a later time"},
+   {"gold": "d", "ctx": [["a", "Pilot dispatch here, how can I help you?"]], "msg": "Where exactly does the pilot join a vessel coming in from the north, is it the outer boarding ground or the inner one?", "why": "asks where pilot boards the ship"},
+   {"gold": "c", "ctx": [], "msg": "Scrap the pilot for the Marisol, she got sent to a different port and nobody told us until this morning. Crap timing.", "why": "vessel diverted, pilot no longer needed"},
+   {"gold": "e", "ctx": [], "msg": "so we got the pilotage bill for the Cormorant and it's nearly double what we were quoted, can someone look at that", "why": "bill far above quote, wants it checked"}
+  ]
+ },
+ {
+  "id": "tp_131",
+  "node": {"name": "hall_enquiry_triage", "description": "Work out which kind of enquiry a caller has for the banquet hall."},
+  "conditions": {
+   "a": "Check if a date is free and put a provisional hold on the hall for a reception such as a wedding dinner or anniversary party.",
+   "b": "Caller wants out of an existing booking and asks about getting the deposit back, rather than moving the event to another date.",
+   "c": "Move a confirmed event to a different date or time while keeping the booking and the deposit already paid.",
+   "d": "Arrange a menu tasting visit, where the couple or host samples canapes and main courses before choosing the final menu.",
+   "e": "Questions about the deposit: how much is due, the payment deadline, or how to transfer it to the hall.",
+   "f": "Customer wants prices: per-head catering costs, drinks packages or room hire fees, usually before deciding to book.",
+   "g": "Guest or host reports dietary needs or allergies, such as vegan, halal, gluten-free or nut allergy, so the kitchen can plan the menu."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "Welcome to the hall's enquiries desk. What can I do for you?"]], "msg": "hey so my sister's engagement do is in June and we'd love to come try the food first, any chance of a sample evening? also is there parking for like 80 cars", "why": "wants to sample food first; parking is a side note"},
+   {"gold": "a", "ctx": [["u", "hi uh I'm calling about the hall"], ["a", "Of course, what are you looking for?"]], "msg": "um yeah so we're thinking of uh holding my parents' fortieth anniversary dinner on the twelfth of october is that day free and could you hold it for us for a bit", "why": "asks if date is free and wants it held"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Hello, is this the right chat?"], ["a", "This is the enquiries line for the banquet hall. What do you need?"]], "msg": "Does the ingress controller on our staging cluster support gRPC passthrough? Need to know before the release freeze.", "why": "Kubernetes question, unrelated to a banquet hall"},
+   {"gold": "b", "ctx": [["u", "We booked the hall for the 3rd of May."], ["a", "Thanks, I can see that booking. What would you like to do with it?"]], "msg": "We're not looking to change the date, we just don't need the hall any more. Can we get any of the deposit back?", "why": "drops the booking and wants deposit back, not a new date"},
+   {"gold": "g", "ctx": [["a", "Hi, you've reached the hall's enquiries desk. How can I help?"]], "msg": "quick thing, two of my aunties can't touch anything with peanuts and my cousin's fully plant based, will the kitchen sort that out?", "why": "describes allergy and vegan needs for the kitchen"}
+  ]
+ },
+ {
+  "id": "tp_132",
+  "node": {"name": "placement_confirmation", "description": "After a host family match is summarised, decide whether the student accepts, wants another family or withdraws."},
+  "conditions": {
+   "a": "Accept this placement",
+   "b": "Request a different host family",
+   "c": "Withdraw from the programme"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Here is your placement: the Brandt family in Utrecht, arriving 28 August for ten months. Do you want to confirm it?"]], "msg": "Ok but what papers do I need for the visa and where do I get them?", "why": "asks about visa papers, not accept, swap or withdraw"},
+   {"gold": "c", "ctx": [["u", "Hi, I'm Maya, I applied for the exchange year in Canada."], ["a", "Hello Maya. Your placement: the Okafor family in Calgary, arriving 3 September for ten months. Shall I confirm it?"]], "msg": "Dad lost his job last month and the money for the fees is gone, so I don't think this year abroad is going to happen for me.", "why": "cannot afford it, year abroad will not happen"},
+   {"gold": "a", "ctx": [["a", "Your match is the Ruiz family in Valencia, with a host sister aged 16, for the spring term. Do you want me to lock this in?"]], "msg": "Honestly there's nothing wrong with it, I don't need a different family, so go for it.", "why": "happy with the match, tells them to proceed"},
+   {"gold": "c", "ctx": [["u", "Hello, I'm calling about my son Luca's exchange placement."], ["a", "Of course. Luca is matched with the Nilsson family in Gothenburg from 15 January for six months. Should I confirm it?"]], "msg": "Dear team, after talking it over with Luca we have decided he will not go on the exchange this year. Please close his file. Best regards, Elena", "why": "parent says son is not going, close the file"},
+   {"gold": "b", "ctx": [["u", "I have received my placement details."], ["a", "Yes, you are matched with the Hoffmann family in Graz, arriving 1 September for one year. Would you like to confirm?"]], "msg": "I am afraid the family keeps two large dogs, and I am severely allergic to animal dander, so living in that house would not be possible for me.", "why": "allergy makes this household unworkable, needs another"}
+  ]
+ },
+ {
+  "id": "tp_133",
+  "node": {"name": "makeup_enquiry_router", "description": "Work out whether a client wants to book bridal makeup, book a group, or get a group price."},
+  "conditions": {
+   "a": "Client wants to book bridal makeup for the wedding day or a trial.",
+   "b": "Customer asks what makeup would cost for a group, such as a wedding party.",
+   "c": "Client wants to book makeup sessions for a group, like bridesmaids or a hen party."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "Sorry if this is silly, but my friend's hen party has six of us and we'd all like our make-up done at the venue that morning. Is it possible to book you for all of us? I'm not sure how that works.", "why": "wants to book the whole hen party group"},
+   {"gold": "a", "ctx": [], "msg": "My wedding is on 22 August and I've never had professional makeup, so I'd like to try a look beforehand.", "why": "bride wanting a makeup trial before the wedding"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c"], "ctx": [["a", "Hello, thanks for getting in touch with the studio. How can I help?"]], "msg": "Roughly how much would it be if there were five of us getting our faces done for my cousin's wedding? Just a ballpark so I can tell the others.", "why": "wants only a group price, not a booking"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [], "msg": "Can I book you for my four bridesmaids on the morning of the wedding? I've already arranged my own makeup elsewhere.", "why": "books group for bridesmaids, not the bride's own makeup"},
+   {"gold": "b", "ctx": [["u", "Sorry, hope it's ok to ask: there are five of us in the wedding party, the bride and four bridesmaids, and we all want makeup on the day."], ["a", "That sounds lovely! What would you like to know?"]], "msg": "Would you mind telling me what that would come to altogether? I'm so sorry, I'm a bit nervous about the budget.", "why": "asks total cost for the five-person party"}
+  ]
+ },
+ {
+  "id": "tp_134",
+  "node": {"name": "repair_quote_confirmation", "description": "After the yard summarises a repair quote, decide whether the customer approves it, changes it or asks about it."},
+  "conditions": {
+   "a": "Customer approves the quote and wants the repair work scheduled.",
+   "b": "Customer wants to change the scope of the quoted work, such as adding or dropping jobs.",
+   "c": "Customer asks a question about the quote before deciding, such as price, timing or parts."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "hi I got the quote through for the engine rebuild on my ketch"], ["a", "Yes, the quote is 4,860 for a full diesel rebuild, with lift-out on 9 June. Do you want to go ahead?"]], "msg": "um sorry this is a different thing really uh can you resend the invoice from the antifoul job back in march my accountant says she never got it", "why": "wants an old invoice resent, unrelated to this quote"},
+   {"gold": "c", "ctx": [["u", "I got the quote for the mast rigging replacement."], ["a", "Yes: new standing rigging for your 34-foot sloop, 3,150 plus parts, lift-out 21 July. Shall I confirm it?"]], "msg": "And that's with the new shrouds included? Oh, and unrelated, the marina keeps invoicing me for a berth I gave up in March.", "why": "asks if shrouds are included; berth bills are a side issue"},
+   {"gold": "a", "ctx": [["a", "Your quote for the gearbox overhaul is 2,740, with work starting Monday 3 November. Can I confirm it?"]], "msg": "Nothing to change and no more questions, just book the damn work in, I've waited two weeks already.", "why": "no changes or questions, wants the work booked"},
+   {"gold": "c", "ctx": [["u", "Is my quote ready?"], ["a", "Yes: hull blister repair and two coats of antifouling, 5,320, haul-out on 12 August. Do you want to confirm?"]], "msg": "Could you explain what a blister repair actually involves before I say anything? I can't see any bubbles on my boat.", "why": "wants an explanation of a line item first"},
+   {"gold": "b", "ctx": [["a", "Your quote: replace the cutlass bearing and service the saildrive, 1,980 in total. Shall I confirm it for 14 October?"]], "msg": "Don't include the saildrive service, I had that done in the spring, just the bearing please.", "why": "removes one job from the quoted work"}
+  ]
+ },
+ {
+  "id": "tp_135",
+  "node": {"name": "waste_enquiry_router", "description": "Decide which type of waste or recycling enquiry a resident has called the council about."},
+  "conditions": {
+   "a": "A resident's bin was out on the correct day but the crew skipped it, so they want it emptied.",
+   "b": "Which weekday the bins are collected at a given address, or whether the schedule moves around public holidays such as Christmas.",
+   "c": "Needs a new, extra or replacement wheelie bin because the old one is cracked, stolen, too small or never delivered.",
+   "d": "Wants a bulky waste collection for large items like sofas, mattresses or fridges, including how much it costs and when.",
+   "e": "Is unsure what belongs in which bin, for example whether pizza boxes, batteries or plastic film can be recycled.",
+   "f": "Reporting rubbish dumped illegally on a street, verge or park, with details of where it is and what was left.",
+   "g": "Joining or renewing the paid garden waste scheme, or asking about its yearly price and delivery of the brown bin.",
+   "h": "Asks about household recycling centre opening times and the permit needed to bring a van or trailer to the site."
+  },
+  "examples": [
+   {"gold": "h", "ctx": [], "msg": "Do I need a permit to bring a trailer to the recycling centre, and what time does it shut on Saturdays?", "why": "permit for trailer and centre closing time"},
+   {"gold": "b", "ctx": [], "msg": "so it's not like anyone missed us or whatever, I just can't remember if our bins go out Tuesday or Wednesday after the Easter shuffle", "why": "asks collection day after holiday change, nothing was missed"},
+   {"gold": "a", "ctx": [["a", "Council waste helpdesk. What can I do for you?"]], "msg": "Reporting a missed lift on Alder Close, grey bin, presented kerbside by 6am, crew passed it. Please log an assisted re-collection.", "why": "bin presented on time but not emptied"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Hello, could you recommend a reliable plumber in town? Our boiler stopped working on Monday and nobody I call picks up. Kind regards, Priya", "why": "plumber request, nothing to do with waste"},
+   {"gold": "d", "ctx": [["u", "I am clearing out my late mother's house and have a great deal to dispose of."], ["a", "I'm sorry for your loss. Is it mostly large furniture, or general household rubbish?"]], "msg": "The former, I am afraid. Could you tell me how soon someone could come, and what the charge would be?", "why": "large furniture, asks when and how much to collect"}
+  ]
+ },
+ {
+  "id": "tp_136",
+  "node": {"name": "supply_slot_reply_type", "description": "Classify what kind of information the customer's reply to the assistant's last question supplies."},
+  "conditions": {
+   "a": "Give a delivery date",
+   "b": "Provide an order reference",
+   "c": "Choose from listed options",
+   "d": "Say they don't know"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "I'd like to order two nucleus colonies for spring."], ["a", "Great. What delivery date would suit you?"]], "msg": "Does the nuc come with a marked queen, and is she this year's?", "why": "asks a product question instead of answering"},
+   {"gold": "b", "ctx": [["u", "I want to chase an order I placed last week."], ["a", "Sure. What is the order reference number?"]], "msg": "It's BK-40781-R, and while I have you the gloves I got were a size too large.", "why": "gives the reference; gloves are a side remark"},
+   {"gold": "c", "ctx": [["u", "I need a new brood box."], ["a", "Which would you like: the 10-frame standard, the 12-frame extra deep, or the 6-frame nuc size?"]], "msg": "Twelve-frame extra deep, please.", "why": "picks one of the offered box sizes"},
+   {"gold": "d", "ctx": [["a", "Which varroa treatment did you use on those colonies last autumn?"]], "msg": "Couldn't tell you offhand, the apiary records are with my brother and he's away till the main flow starts.", "why": "cannot recall, records unavailable"},
+   {"gold": "a", "ctx": [["u", "I want to buy a package of bees."], ["a", "Lovely, when would you like them delivered?"]], "msg": "Whenever the cherry trees finish blossoming, which my neighbour says is usually the last week of April, though I'm not sure what you call that.", "why": "gives approximate delivery time as late April"}
+  ]
+ },
+ {
+  "id": "tp_137",
+  "node": {"name": "lot_registration_slot_reply", "description": "Determine what kind of detail the farmer's reply provides while registering lots at the auction mart."},
+  "conditions": {
+   "a": "Consignor supplies an ear tag or holding number identifying the animals.",
+   "b": "Seller states how many head of cattle or sheep are being entered.",
+   "c": "Vendor picks how they want to be paid, such as bank transfer, cheque or cash.",
+   "d": "Farmer names the day the animals will arrive at the mart.",
+   "e": "Caller says they cannot or will not give the requested information."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "How many head are you entering in Saturday's sale?"]], "msg": "Last month's sale money still hasn't landed in my account, and it's been three weeks now.", "why": "complains about a late payment, answers nothing asked"},
+   {"gold": "c", "ctx": [["a", "How would you like the sale proceeds paid to you?"]], "msg": "Bank transfer please, same account as last time.", "why": "chooses bank transfer as payment method"},
+   {"gold": "a", "ctx": [["u", "I'm bringing some ewes next week."], ["a", "Thanks. What is the holding number or ear tag for them?"]], "msg": "Oh is that the number on the little yellow tag in the ear? Mine says 582190, I think.", "why": "reads out the ear tag number"},
+   {"gold": "b", "ctx": [["u", "Registering a consignment for the spring sale."], ["a", "How many head are you bringing in?"]], "msg": "Forty-two, give or take one or two.", "why": "number answers how many animals"},
+   {"gold": "d", "ctx": [["u", "Can you put us down for the spring store sale? 🐑"], ["a", "Of course! What day will the animals arrive at the mart?"]], "msg": "Thursday the 6th works perfectly for us! 😊", "why": "gives the arrival day at the mart"},
+   {"gold": "e", "ctx": [["u", "I want to register a lot of bullocks."], ["a", "Sure. What are the ear tag numbers for them?"]], "msg": "Well uh I haven't got them on me right now they're all written up back in the office and I'm out in the lorry so I can't really say", "why": "cannot give tag numbers at the moment"}
+  ]
+ },
+ {
+  "id": "tp_138",
+  "node": {"name": "florist_front_desk", "description": "Route an incoming florist customer to the right order workflow."},
+  "conditions": {
+   "a": "Order bouquet, C&C",
+   "b": "Send bouquet to address, same-day ok",
+   "c": "Amend open order: card msg, date, stems",
+   "d": "Cancel order / refund request",
+   "e": "Wedding + event florals enquiry (consult)",
+   "f": "Funeral / sympathy tributes (urgent lane)",
+   "g": "Weekly sub mgmt: skip, pause, cancel",
+   "h": "Complaint: wilted, damaged or wrong arrangement"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [], "msg": "Plans fell through, so I need to call off yesterday's tulip order. Money back possible?", "why": "wants order called off and money returned"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Sorry if this is silly, but are you hiring at the moment? I did a floristry diploma last year and I'm worried the position might already be taken.", "why": "job enquiry, no candidate covers it"},
+   {"gold": "b", "ctx": [], "msg": "Could you send a bouquet of peonies to my aunt at 14 Quillon Road on Friday? Budget is about forty pounds.", "why": "new bouquet to be delivered to an address"},
+   {"gold": "g", "ctx": [["a", "Hi, welcome to Wren Lane Florist! What can we do for you today?"]], "msg": "Can you skip my weekly flowers next week, we're away and I don't want them dying on the doorstep", "why": "skip one delivery of the weekly subscription"},
+   {"gold": "h", "ctx": [["u", "Hello, I need help with an order."], ["a", "Of course. What's happened with it?"]], "msg": "Those roses that came yesterday were all droopy and brown at the edges, and the driver was really rude to my neighbour too.", "why": "roses arrived wilted; driver rudeness is a side note"}
+  ]
+ },
+ {
+  "id": "tp_139",
+  "node": {"name": "tenancy_clean_request_router", "description": "Decide what the customer wants to do about an end-of-tenancy cleaning job."},
+  "conditions": {
+   "a": "Book an end-of-tenancy clean",
+   "b": "Get a price estimate",
+   "c": "Claim the re-clean guarantee",
+   "d": "Reschedule a booked clean",
+   "e": "Cancel a booked clean"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [["a", "Thanks for calling Brightmove Cleaners. What can I do for you today?"]], "msg": "I'm not moving it to another day, I want the Thursday booking gone completely. Landlord gave us another month so it's pointless, damn it.", "why": "wants the booking dropped, explicitly not moved"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e"], "ctx": [["u", "Hi, I need some help with a cleaning job."], ["a", "Happy to help. What do you need?"]], "msg": "We move out of the flat on 30 June and the letting agent wants it professionally cleaned before the check-out inspection. Can you do the 28th?", "why": "wants a new clean booked, not offered"},
+   {"gold": "a", "ctx": [], "msg": "Good afternoon. My tenancy at Harcourt Mews ends on 14 March, and I should like to arrange for the two-bedroom flat to be professionally cleaned beforehand.", "why": "arranges a clean before tenancy ends"},
+   {"gold": "c", "ctx": [["u", "I had my flat cleaned by you last week."], ["a", "Thanks for choosing us. How can I help today?"]], "msg": "Estate agent came for the check-out and says the oven is still caked in grease and there's limescale all over the bath, and they're going to knock it off my deposit.", "why": "cleaning judged inadequate, needs it redone"},
+   {"gold": "d", "ctx": [], "msg": "Hi! 😊 Any chance we can move our clean from Friday the 9th to Monday the 12th? The removal van got pushed back! Also, do you do outside windows?", "why": "wants existing clean moved to another day"}
+  ]
+ }
+]

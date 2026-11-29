@@ -1,0 +1,561 @@
+[
+ {
+  "id": "tp_150",
+  "node": {
+   "name": "hedge_round_escalation_check",
+   "description": "Decide whether the customer can keep dealing with the assistant or needs the crew supervisor."
+  },
+  "conditions": {
+   "a": "The customer is happy to keep sorting round dates and seasonal trimming rates in this chat.",
+   "b": "Customer needs the crew supervisor to inspect their hedges or phone them back personally."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [["a", "Welcome to the hedge round desk. What can I do for you?"]],
+    "msg": "hey, random one, who won the cricket last night? my kid keeps asking me",
+    "why": "sports chit-chat unrelated to hedge trimming"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I would be grateful if the supervisor could telephone me about the damage done to my laurel border during yesterday's visit.",
+    "why": "asks supervisor to call about damage"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "My beech hedge looks a bit scorched after the last trim, is that normal?"],
+     ["a", "Cut leaves can turn brown for a couple of weeks after trimming. Would you like me to log it?"]
+    ],
+    "msg": "Sorry if this is silly, but I think it's more than that. Could someone from the crew actually come and look at it? I'm really worried it's dying.",
+    "why": "wants crew to inspect the damaged hedge"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Just tell me the winter rate per metre, I don't need a damn phone call.",
+    "why": "wants the rate here, refuses a call"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "The crew who did the leylandii on Elm Road left a big bare gap by my gate."],
+     ["a", "I'm sorry about that. I can note it on your file for the next round, or have the supervisor call you back. Which would you prefer?"]
+    ],
+    "msg": "option two please, after four is best",
+    "why": "second option is the supervisor call back"
+   }
+  ]
+ },
+ {
+  "id": "tp_151",
+  "node": {
+   "name": "forge_enquiry_desk",
+   "description": "Work out what the person contacting the smithy wants to do next."
+  },
+  "conditions": {
+   "a": "The customer wants a price for a one-off gate, railing or fire basket.",
+   "b": "Buyer wishes to cancel an order that is already booked into the forge queue.",
+   "c": "Client wants to alter the size, finish or design of an order already placed.",
+   "d": "Someone is asking when their finished piece will be ready to collect.",
+   "e": "Customer wants finished ironwork delivered to, or fitted at, their property.",
+   "f": "Owner has a broken or bent old iron item and wants it mended.",
+   "g": "Visitor wants to book a taster day to learn forging.",
+   "h": "Caller asks about opening hours, directions or parking at the workshop.",
+   "i": "Customer wants to pay the deposit or settle the invoice for finished work.",
+   "j": "Trader or business wants to order a large batch of identical forged items."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Hello, our order for two firepit grates went in during early September and we have heard nothing since. The cold is arriving and we were hoping to use them. Regards, Tomasz",
+    "why": "waiting long for finished grates, wants a ready date"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "The hinge on my barn door pulled clean out of the old iron strap yesterday and now the door just hangs there.",
+    "why": "describes broken old ironwork needing repair"
+   },
+   {
+    "gold": "j",
+    "ctx": [],
+    "msg": "We run a small boutique hotel and need thirty-six matching coat hooks forged to a single pattern before our March reopening. Incidentally, could you tell me whether the lane to your workshop is passable for a transit van?",
+    "why": "bulk order of identical hooks; lane question is secondary"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e", "f", "g", "h", "i", "j"],
+    "ctx": [["a", "Good morning, you have reached the forge order line."]],
+    "msg": "Having remeasured the side passage, I find that the gate I ordered ought to be twenty centimetres narrower than I first specified.",
+    "why": "wants to change an order, not cancel it"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     ["u", "I am planning to call at the workshop on Friday afternoon."],
+     ["a", "Lovely. How can I help with your visit?"]
+    ],
+    "msg": "Travelling from the coast on Friday, I would rather not arrive while the forge is shut for lunch or the lane is blocked.",
+    "why": "worries about closing times and access to workshop"
+   },
+   {
+    "gold": "c",
+    "ctx": [["a", "Your garden gate is booked into the forge queue and starts on the 9th. Is there anything you would like to do with the order?"]],
+    "msg": "Could we make it ten centimetres taller?",
+    "why": "wants the placed gate order altered"
+   }
+  ]
+ },
+ {
+  "id": "tp_152",
+  "node": {
+   "name": "permit_readback_check",
+   "description": "After reading back the extraction permit application, decide whether the applicant accepts it or wants a correction."
+  },
+  "conditions": {
+   "a": "The applicant spots a mistake or wants to modify a detail of the summarised application, such as the quarry parcel, yearly tonnage or start date, before it is filed.",
+   "b": "The applicant agrees the summary is accurate and wants the application filed exactly as read out, including brief approvals such as go ahead or that is right."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "Renewing my sand extraction permit for the Birch Lane pit, please."],
+     ["a", "So that's a renewal for Birch Lane pit, 40,000 tonnes a year, starting 1 March. Shall I file it?"]
+    ],
+    "msg": "ha, sorry, totally off topic, but how long does a roast chicken need in the oven?",
+    "why": "cooking question unrelated to the permit"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I wish to apply for a gravel extraction permit on parcel 88-C."],
+     ["a", "To confirm: a gravel extraction permit for parcel 88-C, 25,000 tonnes per year, running from 1 June. Is this correct?"]
+    ],
+    "msg": "That is correct in every respect; kindly submit it.",
+    "why": "accepts the summary and asks to submit"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "need to renew the permit for my limestone digging place"],
+     ["a", "I have a renewal for the limestone quarry at Hollin Ridge, 60,000 tonnes a year, starting 2 April. Do you want me to file that?"]
+    ],
+    "msg": "yeah that's the one, sounds fine to me",
+    "why": "agrees with the read-back"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I'm applying for a clay extraction permit for the Mill Farm field, sorry if I'm doing this wrong."],
+     ["a", "Here is what I have: clay extraction at Mill Farm field, 15,000 tonnes a year, starting 10 August. Shall I file it?"]
+    ],
+    "msg": "Oh no, I think I told you the wrong amount earlier, I'm so sorry. We only have machinery for about half of that, and I'm worried we'd breach the permit terms.",
+    "why": "tonnage is wrong, needs correcting"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I'm applying to extend my granite extraction permit."],
+     ["a", "Just checking: a two-year extension for the Carrow granite quarry, same 30,000 tonne limit, from 1 October. All good?"]
+    ],
+    "msg": "Looks fine from my side.",
+    "why": "approves the summary just read out"
+   }
+  ]
+ },
+ {
+  "id": "tp_153",
+  "node": {
+   "name": "sail_loft_handoff",
+   "description": "Decide whether the yacht owner can continue with the assistant or needs to reach the head sailmaker."
+  },
+  "conditions": {
+   "a": "The owner only wants a repair quote, a drop-off or collection time, or the loft's opening hours, and is fine with the assistant answering.",
+   "b": "The owner needs the head sailmaker directly, for example about a sail that failed after repair, a complaint about finished work, or an urgent job before a regatta."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "My genoa was recut in May and the leech has started to flutter badly."],
+     ["a", "I am sorry to hear that. Would you like me to log a warranty ticket, or is it something else?"]
+    ],
+    "msg": "Might I speak with the head sailmaker in person? I believe the cut itself is at fault.",
+    "why": "complaint about finished work, wants the sailmaker"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I'm racing in the Solent regatta this weekend and my mainsail has a tear along the foot, sorry to bother you."],
+     ["a", "Our standard repair turnaround is ten working days. Does that suit you?"]
+    ],
+    "msg": "Ten days is far too late, sorry! Is there any way someone could look at it today? I'm so stressed, the race is Saturday.",
+    "why": "urgent job before regatta needs the sailmaker"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "is this the sail loft"],
+     ["a", "Yes, this is the loft assistant. What can I do for you?"]
+    ],
+    "msg": "Do you ever sell your offcuts of old dacron by the kilo? I make canvas bags.",
+    "why": "scrap material purchase, neither routine query nor escalation"
+   },
+   {
+    "gold": "a",
+    "ctx": [["a", "Good afternoon, you've reached the sail loft assistant. What can I do for you?"]],
+    "msg": "um yeah hi so I need a quote to repair the stitching on my spinnaker, it's a thirty two footer, and uh also my neighbour keeps parking in front of my boat shed but anyway just the quote please",
+    "why": "asks for a repair quote; parking is a side remark"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "My sail cover zip has packed in, and your loft happens to be on my way to the marina on Thursdays.",
+    "why": "implies a drop-off for repair on Thursdays"
+   }
+  ]
+ },
+ {
+  "id": "tp_154",
+  "node": {
+   "name": "club_desk_triage",
+   "description": "Decide what the member wants from the tennis club desk."
+  },
+  "conditions": {
+   "a": "Member wants to reserve a court for a specific day and time.",
+   "b": "A player asks to book a lesson or coaching session with a club pro.",
+   "c": "The member wants to arrange, score or sort out a problem with a ladder match."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "My ladder match against Dario still hasn't happened."],
+     ["a", "I'm sorry about that. What would you like to do about it?"]
+    ],
+    "msg": "he's ghosted me for two weeks, just give me the win already, damn it",
+    "why": "wants ladder match resolved by walkover"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hello, I'm new to the club."],
+     ["a", "Welcome! What can I do for you today?"]
+    ],
+    "msg": "I'd like to take a few lessons with Coach Petrova to fix my backhand. By the way, the heater in the clubhouse has been broken since Monday.",
+    "why": "wants coaching lessons; heater is a side remark"
+   },
+   {
+    "gold": "c",
+    "ctx": [["a", "Hi, welcome to the club desk. What do you need?"]],
+    "msg": "so me and Kasia finally played our ladder game, I won 6-3 6-4, where do I put that",
+    "why": "reports a ladder match result"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "hey there"],
+     ["a", "Hey! What can I do for you?"]
+    ],
+    "msg": "Can I grab court 4 on Thursday around seven? Doubles with the usual crew.",
+    "why": "asks to reserve a court"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["a", "Good morning, tennis club desk. How may I help?"]],
+    "msg": "My racket needs restringing, how much do you charge and how long does it take?",
+    "why": "racket restringing is not booking, lessons or ladder"
+   }
+  ]
+ },
+ {
+  "id": "tp_155",
+  "node": {
+   "name": "locker_help_menu",
+   "description": "Find out which locker problem or request the user needs help with."
+  },
+  "conditions": {
+   "a": "Someone is standing at a locker whose door will not open with their pickup code.",
+   "b": "The customer cannot collect in time and wants the pickup deadline pushed back.",
+   "c": "Recipient wants an incoming parcel moved to a different locker site than the one chosen.",
+   "d": "The sender cannot drop off a parcel because every compartment at the locker is taken."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Sorry if this is silly, but is chicken still safe to eat after five days in the fridge? I'm a bit worried.",
+    "why": "food safety question unrelated to lockers"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I'm in hospital until Friday, is there any way to stop my parcel being sent back before then? It's locker 1138 at Maple Street station.",
+    "why": "needs more time before parcel is returned"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "The Eastgate Mall locker bank shows no free compartments at all and I have a parcel to post. Separately, your app logs me out every time I open it.",
+    "why": "full locker blocks drop-off; app logout is secondary"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [],
+    "msg": "Hi! 😊 I'm off to the coast until the 20th, so could my parcel stay in the locker a few extra days? Thank you so much! 🎉",
+    "why": "wants a longer pickup window, not offered"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Dear team, my parcel is due at the Dock Street locker, but that's a twenty-minute walk from my new flat while the Linden Library one is next door. Regards, Ines",
+    "why": "implies wanting the parcel sent to another site"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Bay 14 on the Fenwick bank keeps throwing an invalid OTP error even with the fresh SMS PIN, and the QR scan does nothing either.",
+    "why": "code rejected at the locker door"
+   }
+  ]
+ },
+ {
+  "id": "tp_156",
+  "node": {
+   "name": "furniture_job_sorter",
+   "description": "Classify the incoming request by the kind of upholstery work it needs."
+  },
+  "conditions": {
+   "a": "Re-cover a whole piece",
+   "b": "Patch a tear or burn",
+   "c": "Refill flat cushions",
+   "d": "Repair a loose frame"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hello, I have an armchair that needs some work."],
+     ["a", "Happy to help. What kind of work does it need?"]
+    ],
+    "msg": "Our dog chewed a hole in the arm of our corduroy chair, about the size of a coin. On another note, your shop sign is lovely, it made my neighbour smile.",
+    "why": "small hole to patch; sign compliment is a side remark"
+   },
+   {
+    "gold": "a",
+    "ctx": [["a", "Welcome to the upholstery workshop. Tell me about the piece."]],
+    "msg": "It's a three-seater from the seventies, the orange velvet is faded and shiny where we sit, and honestly we're sick of the colour. We're thinking of something in green.",
+    "why": "wants new fabric over the whole sofa"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Two legs of our dining chair wobble badly and one joint has come apart at the back.",
+    "why": "loose legs and open joint in the frame"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Hey! Our sofa cushions have gone completely flat and lumpy 😅 can they be plumped back to life? Also, are you open on bank holidays? 🌞",
+    "why": "flat cushions need refilling; opening hours are secondary"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "Hi, quick question."],
+     ["a", "Of course, go ahead."]
+    ],
+    "msg": "What's the tallest mountain in South America?",
+    "why": "geography question unrelated to upholstery"
+   }
+  ]
+ },
+ {
+  "id": "tp_157",
+  "node": {
+   "name": "staffing_answer_reaction",
+   "description": "Decide how the client reacts after the assistant answered their staffing question."
+  },
+  "conditions": {
+   "a": "Wants more on min. shift length or break rules (T&Cs detail)",
+   "b": "Says quoted hourly rate is wrong vs. earlier PO or quote",
+   "c": "New topic: emergency cover after a no-show or drop-out",
+   "d": "Happy w/ answer, ready to book FOH/KP headcount"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [["a", "A waiter is 17 pounds an hour, with a four-hour minimum per shift, and kitchen porters are 15 pounds. Does that work for you?"]],
+    "msg": "fine by me, let's book six waiters and two porters for the 14th",
+    "why": "accepts the rates and books headcount"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "What's your minimum shift length for waiting staff?"],
+     ["a", "Our minimum is four hours per shift, with a 20 minute paid break once a shift passes six hours."]
+    ],
+    "msg": "Slightly random question: could you recommend a good paperback on Roman history? Regards, Paul",
+    "why": "book recommendation unrelated to staffing"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "um what's the dress code for your waiting staff"],
+     ["a", "Black trousers, white shirt and black apron, all supplied by us. Is there anything else, or do you need emergency cover for a shift?"]
+    ],
+    "msg": "second thing please, um, it's for tonight",
+    "why": "picks the emergency cover offer from the answer"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "um what's the hourly rate for kitchen porters"],
+     ["a", "Kitchen porters are fifteen pounds an hour on a standard weekday booking."]
+    ],
+    "msg": "um that's not what the last quote said, I'm pretty sure it was thirteen fifty",
+    "why": "disputes the rate against an earlier quote"
+   },
+   {
+    "gold": "a",
+    "ctx": [["a", "Waiting staff are booked for a minimum of four hours per shift."]],
+    "msg": "Does the four hours include setup time before the guests arrive, and when are breaks due?",
+    "why": "asks for detail on shift length and breaks"
+   },
+   {
+    "gold": "c",
+    "ctx": [["a", "Our standard notice for banquet staff is seventy-two hours."]],
+    "msg": "Right, my wedding is on Saturday and the girl who was meant to serve the drinks has just told me she's got flu.",
+    "why": "describes a staff drop-out needing cover"
+   }
+  ]
+ },
+ {
+  "id": "tp_158",
+  "node": {
+   "name": "alumni_summary_confirm",
+   "description": "After summarising a registration or pledge, decide whether the alum confirms, amends or drops it."
+  },
+  "conditions": {
+   "a": "The alum accepts the read-back of their registration or pledge as correct and wants it submitted as it stands, including brief approvals such as go ahead.",
+   "b": "The alum wants to modify a detail in the read-back, such as the number of guests, the pledge amount or a meal choice, but still wants to proceed.",
+   "c": "The alum no longer wants the registration, pledge or programme place at all and asks to drop it entirely instead of finishing the booking."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [["a", "Just to confirm: two tickets for the Class of 2004 reunion dinner on 12 October, vegetarian for one guest, total $140. Shall I complete your registration?"]],
+    "msg": "yep, sounds good to me",
+    "why": "agrees with the summarised registration"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I want to pledge to the scholarship fund."],
+     ["a", "I have a pledge of $250 to the Hartley scholarship fund, paid in one go by card. Is that right?"]
+    ],
+    "msg": "Make it four hundred instead.",
+    "why": "changes the pledge amount"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Sign me up for the mentoring programme as a mentor."],
+     ["a", "To confirm, you would mentor two engineering graduates for twelve months, starting in January. Shall I submit this?"]
+    ],
+    "msg": "Work just told me I'm moving abroad in December, so I won't be around for any of it.",
+    "why": "cannot take part at all, so drops it"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "put me down for the homecoming barbecue"],
+     ["a", "I have one adult ticket for the homecoming barbecue on 5 September, $30. Is that correct?"]
+    ],
+    "msg": "Do you know why a washing machine would start banging loudly when it spins?",
+    "why": "appliance question unrelated to alumni office"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c"],
+    "ctx": [["a", "To confirm: two tickets for the Class of 1998 homecoming lunch on 20 June, one vegetarian meal, total $90. Shall I complete the registration?"]],
+    "msg": "Oh wait, we're actually going to be three people not two, and by the way did the choir society ever reply about their rehearsal room?",
+    "why": "wants to change guest count, not offered"
+   }
+  ]
+ },
+ {
+  "id": "tp_159",
+  "node": {
+   "name": "retreat_enquiry_triage",
+   "description": "Classify the guest enquiry by the type of help the retreat centre must give."
+  },
+  "conditions": {
+   "a": "Describe a retreat programme",
+   "b": "Cancel a booked stay",
+   "c": "Check dates are free"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hello, I have a question about my stay in early March."],
+     ["a", "Of course. What would you like to know?"]
+    ],
+    "msg": "Good evening, could you tell me whether you arrange airport transfers from Faro? I will be arriving on the 3rd. Regards, Helena",
+    "why": "transfer arrangements are not programme, cancel or dates"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "okay so uh I wanted to buy a gift voucher for my sister's birthday, like a hundred and fifty pounds or something, can I do that",
+    "why": "gift voucher purchase matches no candidate"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "thinking of coming in October"],
+     ["a", "Lovely! Which dates are you thinking of, and how many guests?"]
+    ],
+    "msg": "October 14th to the 19th, just me.",
+    "why": "gives dates so availability can be checked"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I've come down with something awful and my doctor says I can't travel next week, so there's no way I'll make my stay.",
+    "why": "illness means they cannot attend the booked stay"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Tell me about your yoga weeks."],
+     ["a", "We run several, from gentle hatha weeks to an intensive vinyasa one. Would you like details of one?"]
+    ],
+    "msg": "Well obviously yes, what does the intensive one actually include? A proper brochure would be better than this vague answer, damn it.",
+    "why": "wants contents of the intensive programme"
+   }
+  ]
+ }
+]

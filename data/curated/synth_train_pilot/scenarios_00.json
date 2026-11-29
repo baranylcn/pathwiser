@@ -1,0 +1,180 @@
+[
+ {
+  "id": "tp_000",
+  "node": {"name": "licence_answer_reaction", "description": "Decide how the user reacts to the licence information the assistant has just given."},
+  "conditions": {
+   "a": "Is the user content with the answer and ready to finish?",
+   "b": "Does the user want extra detail or have a related follow-up question about the same licence matter?",
+   "c": "Is the user pushing back because the answer seems wrong, outdated or different from what they were told?"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "A street trading licence renewal costs £184 and must be submitted at least 28 days before the current one expires."]], "msg": "Does the 28 days include weekends? Separately, the bins outside the market hall haven't been emptied since Tuesday, somebody should look at that.", "why": "asks follow-up about the deadline; bins are a side remark"},
+   {"gold": "a", "ctx": [["a", "Mobile food traders can renew online through the council portal; the new licence arrives by post within ten working days."]], "msg": "That covers everything I was worried about. I'll sort it tonight.", "why": "signals the answer was enough, no further question"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [["a", "The fee for a pavement café licence this year is £310 for up to six tables."]], "msg": "Funny, the café two doors down told me they paid under two hundred for the same thing in March.", "why": "implies the quoted fee is wrong (dispute not offered)"},
+   {"gold": "c", "ctx": [["a", "Your licence is valid until 31 March, and renewals open ninety days before that."]], "msg": "My certificate here says it runs out on 30 June, though.", "why": "points out a date conflicting with the answer"},
+   {"gold": "c", "ctx": [["u", "How much is a hackney carriage plate renewal?"], ["a", "A hackney carriage plate renewal is £226, payable at the time of application."]], "msg": "Hmm, I was quoted something completely different.", "why": "says the quoted fee differs from what they were told"},
+   {"gold": "a", "ctx": [["a", "You can drop your signed renewal form into the box at the Civic Centre reception any weekday before 4 pm."]], "msg": "Yeah that works, cheers.", "why": "accepts the instruction and wraps up"}
+  ]
+ },
+ {
+  "id": "tp_001",
+  "node": {"name": "nail_followup_reaction", "description": "Work out how the client reacts after the assistant answered a salon question."},
+  "conditions": {
+   "a": "Accept the answer",
+   "b": "Request more detail",
+   "c": "Dispute the answer",
+   "d": "Move to another topic"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d"], "ctx": [["a", "A gel manicure takes about 50 minutes and costs £34."]], "msg": "Hi, could you break down what is included in those fifty minutes, soak-off and cuticle work as well? Best, Marta", "why": "asks to elaborate on the same answer (not offered)"},
+   {"gold": "c", "ctx": [["a", "Group bookings for up to eight people get 10% off acrylic sets."]], "msg": "But the poster in your window says 15% off for six or more. By the way, the car park behind the shop is always full, just so you know.", "why": "contradicts the stated discount; parking is a side remark"},
+   {"gold": "b", "ctx": [["a", "We recommend a rebalance every three weeks for acrylic extensions."]], "msg": "Would you kindly explain the reasoning behind that interval?", "why": "asks for the reasoning behind the answer"},
+   {"gold": "d", "ctx": [["a", "The chrome powder finish is £8 extra on top of the standard gel price."]], "msg": "While I have you, how do I move my Friday booking to the afternoon?", "why": "switches to rescheduling a booking"},
+   {"gold": "a", "ctx": [["u", "how long do the stick on nails last"], ["a", "Press-on sets last about two weeks; salon-applied gel extensions usually last four to five weeks."]], "msg": "Oh right, so the salon ones last longer. That's clear now, I'll stop asking.", "why": "understood and satisfied with the answer"}
+  ]
+ },
+ {
+  "id": "tp_002",
+  "node": {"name": "lane_slot_reply_type", "description": "Classify what kind of information the swimmer's reply gives to the question just asked."},
+  "conditions": {
+   "a": "Give a date or time",
+   "b": "Pick an offered option",
+   "c": "Provide a booking reference",
+   "d": "Say they don't know",
+   "e": "Refuse to answer"
+  },
+  "examples": [
+   {"gold": null, "nm": "oos", "ctx": [["u", "I want a lane on Saturday morning."], ["a", "Sure. Which day would you like the lane?"]], "msg": "My cat has been sick all morning, any idea what I should feed her?", "why": "pet care, unrelated to the pool"},
+   {"gold": "d", "ctx": [["u", "I'd like to book a lesson for my son."], ["a", "Which swim level is he in at the moment?"]], "msg": "No idea, his mum handles all that.", "why": "does not know the level"},
+   {"gold": "b", "ctx": [["u", "Can I reserve a lane for tomorrow?"], ["a", "Sure. Which lane would you like: the fast lane, the medium lane or the family lane?"]], "msg": "Ooh, the second one please! 🏊", "why": "selects the second offered lane, medium"},
+   {"gold": "a", "ctx": [["a", "Which day and time would you like the lane?"]], "msg": "The 14th of March, around half past seven in the evening.", "why": "supplies a date and a time"},
+   {"gold": "c", "ctx": [["u", "I need to cancel my lane booking."], ["a", "Please give me the booking reference from your confirmation email."]], "msg": "LN-60385", "why": "bare code answering the reference request"}
+  ]
+ },
+ {
+  "id": "tp_003",
+  "node": {"name": "award_summary_confirmation", "description": "Decide whether the applicant confirms the award summary, wants a correction or withdraws."},
+  "conditions": {
+   "a": "Is the user agreeing that the summary is right?",
+   "b": "Does the user want to correct or alter one of the details?",
+   "c": "Is the user pulling out of the application or award altogether?"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["a", "Here is what I have: application to the Hartwell Merit Award for Ines Okafor, requested amount £2,400, ready to submit today. Shall I send it?"]], "msg": "Another foundation came through this morning with more money and a quicker start, so this one has become pointless.", "why": "makes the application moot, implying withdrawal"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Can you check when my award payment lands?"], ["a", "Your award payment is set for 3 December to the account ending 5521. Is that right?"]], "msg": "Haha, totally random, but do you know when the next total eclipse is? 🌑 So curious!", "why": "astronomy question, unrelated to awards"},
+   {"gold": "a", "ctx": [["u", "I want to update where my award goes."], ["a", "Got it, so the Fenwick Award payout of £1,800 will go to the account ending 4402 starting in January. Should I save that?"]], "msg": "Yep, go for it.", "why": "agrees to save the summarised change"},
+   {"gold": "b", "ctx": [["a", "Just to confirm, your application lists a deadline extension until 15 February and your tutor as Dr Ravi Menon. Is that all correct?"]], "msg": "Sorry, I think my tutor changed last month, it's Dr Eliza Pryce now. Is that a big problem, sorry?", "why": "points out a wrong tutor name to be updated"},
+   {"gold": "c", "ctx": [["u", "i want to hand in my form for the grant"], ["a", "Ok, I have your grant application for the Coldwater Trades Bursary, £950 towards tool costs. Shall I submit it?"]], "msg": "Scrap the lot, I've decided not to go for the grant any more.", "why": "drops the whole application"},
+   {"gold": "b", "ctx": [["a", "So that's the £3,100 award instalment, paid on 20 April to Jonas Lindqvist. Is that right?"]], "msg": "Close, but the date's wrong. Can it be the 27th?", "why": "requests a different payment date"}
+  ]
+ },
+ {
+  "id": "tp_004",
+  "node": {"name": "fence_handoff_decision", "description": "Decide whether the customer needs a staff member or can continue with the automated assistant."},
+  "conditions": {
+   "a": "Hand over to staff",
+   "b": "Stay with the assistant"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "Hi, I'm the virtual assistant for the fencing team. What can I do for you?"]], "msg": "How tall can a fence be before I need planning permission?", "why": "general question the assistant can answer itself"},
+   {"gold": "a", "ctx": [["u", "What's the price for 20m of closeboard fence?"], ["a", "Closeboard fencing usually starts around £65 per metre installed, depending on height and posts. Would you like to fill in the quote form?"]], "msg": "Three forms now, three crashes. Somebody who actually works there would be handy about now.", "why": "hints the self-service flow failed, wants a person"},
+   {"gold": "a", "ctx": [], "msg": "Good afternoon. Please put me through to a member of staff regarding the invoice for my driveway barrier. Incidentally, your van blocked the lane on Tuesday.", "why": "explicitly asks for staff; the van is a side remark"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "What is the capital of Portugal?", "why": "geography trivia, unrelated"},
+   {"gold": "a", "ctx": [["a", "I can email you the quote, or I can connect you to one of our surveyors. Which do you prefer?"]], "msg": "Yeah, second one's better, thanks.", "why": "picks the surveyor connection, the second option"},
+   {"gold": "a", "ctx": [], "msg": "um so the gate you fitted last week keeps swinging back and it has already hit my car twice and nobody has rung me back and I honestly do not know what to do now", "why": "unresolved fault and no callback, needs a person"}
+  ]
+ },
+ {
+  "id": "tp_005",
+  "node": {"name": "alert_service_router", "description": "Work out what the resident wants regarding their emergency alert subscription."},
+  "conditions": {
+   "a": "Does the user want warnings to start going to an extra phone number or covering another home address?",
+   "b": "Is someone complaining that a recent warning never reached their phone?",
+   "c": "Is the user asking for alerts to be switched off or paused on a number already enrolled?"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "Mum and dad just moved to Elm Court and never hear about floods or anything, they don't even have the app.", "why": "relatives at a new address need to receive warnings"},
+   {"gold": "c", "ctx": [["u", "The alerts on my work mobile are getting too much."], ["a", "I understand. Which number are they going to, and what would you like done?"]], "msg": "The 07 one ending 4416. Can you silence it until the end of the month?", "why": "wants alerts paused on an enrolled number"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [], "msg": "Please add a second MSISDN to the Eastgate flood-warning geofence, same account holder.", "why": "wants to enrol an extra number (not offered)"},
+   {"gold": "b", "ctx": [["u", "hey"], ["a", "Hello, this is the emergency alert helpdesk. What can I do for you today?"]], "msg": "So there was a storm warning on the news last night but my phone stayed silent, everyone at work got something.", "why": "describes a warning that never arrived"},
+   {"gold": "c", "ctx": [["a", "Welcome to the County Alert helpline. What do you need?"]], "msg": "Can you take my landline off the list? We cancelled it in August.", "why": "wants alerts stopped on an enrolled number"}
+  ]
+ },
+ {
+  "id": "tp_006",
+  "node": {"name": "lesson_slot_reply_kind", "description": "Identify what kind of answer the learner gives to the assistant's question."},
+  "conditions": {
+   "a": "Give a lesson date",
+   "b": "Choose an offered option",
+   "c": "State a time of day",
+   "d": "Say they don't know",
+   "e": "Decline to share it"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "Which instructor would you prefer: Mr Okonkwo, Ms Liebermann or Mr Dalca?"]], "msg": "Hello, the second one please. Thanks, Tomas", "why": "picks the second listed instructor"},
+   {"gold": "e", "ctx": [["u", "I would like to book my theory test."], ["a", "Could you give me your provisional licence number so I can check your eligibility?"]], "msg": "I would rather not share that, if it is all the same to you.", "why": "refuses to give the number"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e"], "ctx": [["a", "Which day would suit you for your first lesson?"]], "msg": "Once my exams are over, so the 18th of June.", "why": "gives a lesson date (not offered)"},
+   {"gold": "d", "ctx": [["a", "Which test centre did you book your practical test at?"]], "msg": "Ugh, my dad booked all of that and I just chucked the letter somewhere.", "why": "does not know the centre"},
+   {"gold": "c", "ctx": [["a", "What time of day suits you best for your weekly lesson?"]], "msg": "Warehouse finishes at half past five for me, so after that really, evenings.", "why": "names evenings as preferred time of day"}
+  ]
+ },
+ {
+  "id": "tp_007",
+  "node": {"name": "seed_desk_router", "description": "Decide which part of the seed supplier the farmer's message belongs to."},
+  "conditions": {
+   "a": "The farmer wants a price or stock check on certified seed for a named crop and variety, such as winter barley, before committing to buy anything.",
+   "b": "The customer is ready to confirm a purchase or alter the quantity or product on an order already agreed, as opposed to merely asking for prices.",
+   "c": "Asks where a consignment of seed or chemicals is, when the lorry will reach the yard, or why a promised delivery has not turned up.",
+   "d": "Reports that seed already drilled is emerging badly, for example patchy or very thin stands or failed germination, and wants it looked into or a quality claim started.",
+   "e": "Needs agronomy advice on controlling a weed, disease or pest in a growing crop, including which product, what rate and how long before harvest it may be sprayed.",
+   "f": "Wants paperwork for goods already bought: official seed certification labels, germination test results, plant passports or safety data sheets for crop protection products.",
+   "g": "Asks about their trade account: invoices, statements, credit limit, payment terms or opening a new account, but not about the goods themselves.",
+   "h": "Wants to send back sealed, unused bags or swap products bought by mistake, and asks whether a refund or credit note is possible.",
+   "i": "Would like to register for an on-farm demonstration, variety trial walk, open day or training session hosted by the company, and asks for dates or places."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [], "msg": "Drilled the spring beans three weeks ago and half the field is still bare soil with a few thin green lines.", "why": "describes poor emergence of drilled seed"},
+   {"gold": "e", "ctx": [["u", "hi I've got a problem in my wheat"], ["a", "Sorry to hear that. Tell me what you're seeing in the crop and I'll see what I can do."]], "msg": "um so it's got these yellow stripes on the leaves uh I think it's rust and I was wondering what to spray and how long before harvest I have to stop", "why": "disease symptoms, asks which spray and harvest interval"},
+   {"gold": "c", "ctx": [], "msg": "Haulier's Thursday slot has come and gone and there's still nothing on the yard, and we start drilling Monday.", "why": "promised delivery has not arrived"},
+   {"gold": "i", "ctx": [["a", "Welcome to the seed desk. What can I help with?"]], "msg": "Good morning, could you reserve two places for the variety trial walk at the Kessler site on 19 June? Regards, Hanne", "why": "books places at a trial walk"},
+   {"gold": "h", "ctx": [], "msg": "I ordered too many of the, um, seed sacks for the pasture mix and they're still sealed, is it even possible to send them back? Also my neighbour says rain is coming Friday, is that bad?", "why": "wants to return sealed bags; weather is a side remark"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Hello"], ["a", "Good afternoon, how can I help with your seed or crop protection needs?"]], "msg": "Do you hire out seed drills by the day? We need one for ten days in April.", "why": "equipment hire, which no condition covers"}
+  ]
+ },
+ {
+  "id": "tp_008",
+  "node": {"name": "rescue_handoff_check", "description": "Decide whether the sender needs an immediate human response, a person's judgement, or can stay with the assistant."},
+  "conditions": {
+   "a": "The volunteer asks to speak with a person, such as the training officer or boat crew coordinator, because the matter needs judgement, a decision or an exception.",
+   "b": "The question is routine, such as checking a roster, finding a training date or a boat maintenance schedule, and the automated assistant can handle it without staff.",
+   "c": "Someone reports an active emergency at sea or on the shore, or a vessel in trouble right now, and must be passed to the duty coordinator immediately."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "Morning, quick question about the roster."], ["a", "Sure, go ahead. What would you like to know about the roster?"]], "msg": "Pan-pan on channel 16, small yacht dragging anchor off the north mole, two POB, F7 gusting. Also my pager battery is flat, ignore that for now.", "why": "live vessel in trouble reported; pager is a side remark"},
+   {"gold": "a", "ctx": [["u", "I got a letter saying my first aid certificate is not valid."], ["a", "I can see your certificate record. Refresher dates are on the schedule, shall I show you?"]], "msg": "No, I think they got it wrong and I need to sort it with an actual person, I did the course in May.", "why": "disputes a record, wants a person to decide"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Birthday shopping for my mother is driving me mad, vase or scarf? And how long do you roast a lamb shank?", "why": "gift and cooking questions, unrelated"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "How many moons does Jupiter have?", "why": "astronomy trivia, unrelated"},
+   {"gold": "b", "ctx": [], "msg": "Hi, I'm trying to plan my leave and don't know which weekend the Tern comes out of the water for its engine service. Thanks, Karl", "why": "routine maintenance schedule lookup"},
+   {"gold": "c", "ctx": [], "msg": "Hello, there is a capsized dinghy off the breakwater with two people holding onto the hull right now. Regards, Mats", "why": "describes people in danger at sea right now"}
+  ]
+ },
+ {
+  "id": "tp_009",
+  "node": {"name": "shop_donation_intent", "description": "Figure out what the visitor wants from the charity shop's donation line."},
+  "conditions": {
+   "a": "Person asks which items the shop accepts and which are refused, such as electricals or mattresses.",
+   "b": "Donor asks for a gift aid declaration or a receipt for goods already donated.",
+   "c": "Donor asks when the shop is open and where to bring bags of donations.",
+   "d": "Donor wants a volunteer van to collect bulky furniture or boxes from their home.",
+   "e": "Would-be volunteer wants to join the rota or swap a shift.",
+   "f": "Donor wants an item valued because it might be an antique or collectable."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e", "f"], "ctx": [], "msg": "Our late father's wardrobe and two bookcases need to go, can your van come and fetch them from the house?", "why": "wants a collection van (not offered)"},
+   {"gold": "d", "ctx": [["a", "Do you wish to bring the items to our shop yourself, or would you rather we sent a van?"]], "msg": "Second option, please. I do not have a car.", "why": "chooses the van, the second option"},
+   {"gold": "c", "ctx": [], "msg": "hey so when are you guys open on saturdays? got like four bags of kids clothes to drop off", "why": "asks opening hours and drop-off"},
+   {"gold": "f", "ctx": [], "msg": "Found my nan's old china tea set in the loft, can someone tell me if it's worth anything before I hand it over? Also do you still have that blue sofa in the window?", "why": "wants a valuation; sofa is a side question"},
+   {"gold": "b", "ctx": [["u", "I dropped off six boxes of books and a coat last month."], ["a", "Thanks for your generosity. How can I help with that donation?"]], "msg": "Tax office wants paperwork for all that and nobody here ever gave me any, damn it. What am I supposed to show them?", "why": "needs proof of donation for tax purposes"}
+  ]
+ }
+]

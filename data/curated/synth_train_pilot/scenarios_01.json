@@ -1,0 +1,178 @@
+[
+ {
+  "id": "tp_010",
+  "node": {"name": "collections_intent_router", "description": "Work out what the debtor wants to do about the overdue invoice."},
+  "conditions": {
+   "a": "Debtor asks to spread the overdue balance over several smaller scheduled payments.",
+   "b": "The customer wants to clear the entire overdue amount immediately in a single payment.",
+   "c": "Client contests the invoice itself, saying goods never arrived or the amount is wrong.",
+   "d": "The payer insists the invoice was already settled and wants the account record corrected."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d"], "ctx": [], "msg": "Need to restructure the past-due AR into a monthly schedule, we can't do a bullet payment before Q2.", "why": "wants instalment plan, only lump-sum payment offered"},
+   {"gold": "c", "ctx": [["a", "Hello, this is the accounts recovery team. What can I do for you today?"]], "msg": "Your letter says I owe for forty crates of fittings. We never got a single one, so stop sending me this crap.", "why": "denies receiving the goods, disputes the invoice"},
+   {"gold": "a", "ctx": [["a", "Welcome. Please tell me what you need regarding your account."]], "msg": "Paying 18,400 in one go is impossible for us right now, but 2,000 a month starting in March is doable.", "why": "proposes monthly payments instead of lump sum"},
+   {"gold": "d", "ctx": [["a", "Good afternoon, how can I assist with your outstanding account?"]], "msg": "Third reminder this week, and my bank shows the transfer left on the 9th. Damn, how many times do I have to prove it?", "why": "says payment already made, wants reminders to stop"},
+   {"gold": "b", "ctx": [["u", "Got a letter about the unpaid rack thing, the pallet racking invoice I think."], ["a", "Yes, the balance is 7,350. I can take the full amount today by card or transfer, or we can look at spreading it over time. Which do you prefer?"]], "msg": "Hmm, the first thing you said, can I do that with my debit card thing?", "why": "picks paying in full now, by card"}
+  ]
+ },
+ {
+  "id": "tp_011",
+  "node": {"name": "delivery_slot_reply_type", "description": "Decide what kind of information the customer's reply supplies in answer to the assistant's last question."},
+  "conditions": {
+   "a": "Give delivery date",
+   "b": "State load quantity",
+   "c": "Provide drop-off address",
+   "d": "Say they don't know"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "I need a drop of crushed stone for a driveway."], ["a", "Sure. How many tonnes would you like?"]], "msg": "No clue honestly, my brother-in-law measured the yard. Anyway, do you guys deliver out to the hills side?", "why": "does not know the amount, side question about delivery area"},
+   {"gold": "c", "ctx": [["u", "Reordering the 20mm crushed rock."], ["a", "Happy to. Where would you like the truck to unload?"]], "msg": "Same place as last month's drop, the one by the grain silo.", "why": "refers to a previous drop-off location"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "How many tonnes would you like to have delivered?"]], "msg": "uh sorry before that um can i get the price per tonne for the crushed limestone, the grey one", "why": "asks for a price, answers none of the options"},
+   {"gold": "b", "ctx": [["u", "Booking sand for a retaining wall. I told your colleague all this yesterday, you know."], ["a", "Sorry about that, I can't see his notes. How many tonnes will you need?"]], "msg": "Ten. Same as I said yesterday. Crap.", "why": "gives ten tonnes as the amount"},
+   {"gold": "a", "ctx": [["a", "What day would you like the gravel delivered?"]], "msg": "Thursday the 14th, before nine if you can manage. The crew pours concrete at ten.", "why": "gives a delivery day and time"},
+   {"gold": "c", "ctx": [["u", "Can I get four tonnes of pea gravel next week?"], ["a", "Of course. What address should the driver deliver to?"]], "msg": "Just use the billing one.", "why": "tells to deliver to the billing address"}
+  ]
+ },
+ {
+  "id": "tp_012",
+  "node": {"name": "league_office_dispatch", "description": "Determine why the person is contacting the amateur league office."},
+  "conditions": {
+   "a": "Someone wants to withdraw a team or player from the league for the rest of the season, for instance after injuries or money trouble.",
+   "b": "Caller needs to move or postpone one specific fixture because the squad can't field enough players that day, e.g. shifting a Saturday game to Sunday.",
+   "c": "Message is about signing a new team or single player up for the coming season, including fees, deadlines, age brackets and the waiting list.",
+   "d": "Referee, or someone keen to become one, asking how to get match assignments, when officials get paid, or how to sign up to officiate."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "my buddy and i want to get a team going for the fall league, what do we need to do and is there like an age cutoff?", "why": "wants to register a new team"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d"], "ctx": [], "msg": "Our sponsor bailed on us and we can't swing the fee for the second half, so how do we get our team out of the league?", "why": "wants to withdraw team for the season, not offered"},
+   {"gold": "b", "ctx": [], "msg": "Half the team is stuck at a wedding on Saturday night, so we're gonna be short for the six o'clock game.", "why": "cannot field a team for one specific game"},
+   {"gold": "d", "ctx": [], "msg": "So I ref a few games on weekends. Who do I talk to about getting on the Sunday schedule, and when do we get paid?", "why": "referee asks about assignments and pay"},
+   {"gold": "a", "ctx": [], "msg": "Dear Dana,\nOur goalkeeper tore a knee ligament and three others have moved out of town, so I don't see how we finish the season.\nMarcus", "why": "team cannot continue the season, implies withdrawal"}
+  ]
+ },
+ {
+  "id": "tp_013",
+  "node": {"name": "club_handoff_gate", "description": "Decide whether the member can keep using the automated assistant or needs a human agent."},
+  "conditions": {
+   "a": "Self-serve OK: renewal status, card reprint, ord tracking, no exceptions",
+   "b": "Live agent: billing dispute, double-charge, fraud flag, member asks for human"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "My card was charged twice for the renewal and nobody has fixed it. Also, do you still stock the 24-pack of paper towels?", "why": "double-charge needs a human, towels are a side topic"},
+   {"gold": "b", "ctx": [["a", "Would you like to continue with the automated assistant or be connected to a member of staff?"]], "msg": "Second one, thanks.", "why": "chooses the member of staff"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Welcome to the club assistant. What can I help you with?"]], "msg": "Hello Priya,\nWe run a catering firm and need a quote for forty pallets of canned tomatoes delivered to our depot in March.\nRegards, Anil", "why": "bulk quote request, neither self-serve item nor escalation"},
+   {"gold": "a", "ctx": [], "msg": "ETA on PO 70418? Also when does my Exec tier roll over?", "why": "order tracking and renewal date lookup"},
+   {"gold": "a", "ctx": [["a", "Welcome to the club assistant. What can I help with?"]], "msg": "I lost the little plastic card with my photo on it, is it possible to get another one? Also the lot lights were off last Tuesday.", "why": "card reprint, lights are a side remark"}
+  ]
+ },
+ {
+  "id": "tp_014",
+  "node": {"name": "registrar_topic_selector", "description": "Pick the support topic the customer needs help with."},
+  "conditions": {
+   "a": "Is the user asking to move a domain in from another registrar?",
+   "b": "Does the user want to add or edit DNS records such as A, MX or CNAME?",
+   "c": "Is the customer trying to renew a domain before its expiry date?",
+   "d": "Does someone need an auth code to take a domain away to a different registrar?",
+   "e": "Has the domain already lapsed, with the owner wanting it back?",
+   "f": "Is the question about WHOIS contact details or privacy protection?",
+   "g": "Is the user reporting that their website or email stopped working?"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "Good afternoon. I have recently acquired harborlightbakery.example and have a few questions."], ["a", "Welcome. Would you like to bring that domain over to us from its current registrar, or send it away from us to another one?"]], "msg": "The former, please. Kindly send me the steps.", "why": "chooses bringing the domain in to us"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Do you also sell web hosting, or only domains? I need a cheap plan for a hobby blog.", "why": "asks about hosting products, no candidate covers it"},
+   {"gold": "e", "ctx": [["u", "I forgot to pay for cartographers-guild.example."], ["a", "I can look into that. When did it expire?"]], "msg": "Around three weeks ago, I think. Is there still any way to get it back?", "why": "expired three weeks ago, wants it restored"},
+   {"gold": "f", "ctx": [["a", "Do you mean the contact details that are shown publicly for your domain, or the nameserver settings?"]], "msg": "First one please! 😊 Thank you so much!", "why": "picks the public contact details"},
+   {"gold": "b", "ctx": [["u", "Migrated the site to a new host this week."], ["a", "Understood. What do you need on the domain side?"]], "msg": "Apex A record has to point at the new IP, and I want the TTL dropped to 300 before the switch.", "why": "edit A record and TTL"}
+  ]
+ },
+ {
+  "id": "tp_015",
+  "node": {"name": "swatch_followup_reply_kind", "description": "Classify what kind of information the shopper's reply gives to the question just asked."},
+  "conditions": {
+   "a": "Customer reports the stitch and row gauge measured on their finished swatch.",
+   "b": "Shopper names the yarn or fibre they are considering as a substitute.",
+   "c": "Buyer provides an order number or checkout email so the purchase can be found.",
+   "d": "Knitter gives body measurements, such as chest or hip circumference, to pick a size.",
+   "e": "Person admits they have not knitted a swatch or simply does not know.",
+   "f": "Customer refuses to answer and wants to move on to another topic."
+  },
+  "examples": [
+   {"gold": "f", "ctx": [["a", "What gauge did you get on your swatch?"]], "msg": "Skip that one, please. I only wanted to ask about shipping.", "why": "declines to answer, moves to shipping"},
+   {"gold": "c", "ctx": [["a", "Could you give me something to find your purchase with?"]], "msg": "There is a paper in the box with a number on it, KP-90417.", "why": "reads out an order number"},
+   {"gold": "d", "ctx": [["a", "To pick the right size, what are your chest and hip measurements?"]], "msg": "Chest is 96 cm and hips 104. Oh and my parcel from last week still hasn't arrived, super annoying.", "why": "gives chest and hip, parcel is a side complaint"},
+   {"gold": "a", "ctx": [["a", "Once you have knitted your swatch, what gauge did you obtain?"]], "msg": "I obtained 22 stitches and 30 rows over ten centimetres in stocking stitch. Incidentally, do you ship to Norway?", "why": "states gauge, shipping question is a side topic"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e", "f"], "ctx": [["u", "I'm trying to work out which size of the Fjord cardigan to knit."], ["a", "No problem, I'll need a couple of numbers from you first."]], "msg": "Is it the measuring-tape-around-me number? Mine comes to 102 centimetres, I think.", "why": "gives a body measurement, not gauge or other options"}
+  ]
+ },
+ {
+  "id": "tp_016",
+  "node": {"name": "foundation_inbox_triage", "description": "Classify an incoming message to the foundation office by category."},
+  "conditions": {
+   "a": "Flag trademark misuse",
+   "b": "Answer membership question",
+   "c": "Apply to host project",
+   "d": "Cancel pending project application"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "Some clown on a marketplace is selling shirts with our logo and claiming they're official. Not cool.", "why": "someone misusing the project logo for sales"},
+   {"gold": "b", "ctx": [], "msg": "How much are the annual dues for a corporate member, and is there a nonprofit discount?", "why": "asks about membership dues"},
+   {"gold": "c", "ctx": [], "msg": "We would like to bring our static site generator under the foundation. What is the process?", "why": "wants the project hosted, asks how to apply"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["a", "Foundation office here. What can I help you with?"]], "msg": "Last month we submitted a project application, but the maintainers decided to pull it. Who do I tell?", "why": "wants to withdraw an application, not offered"},
+   {"gold": "d", "ctx": [], "msg": "Maintainers voted last night and we're going another way, so no need to keep the review going.", "why": "project no longer wants the pending review"}
+  ]
+ },
+ {
+  "id": "tp_017",
+  "node": {"name": "fleet_help_branching", "description": "Decide which kind of help the fleet manager is looking for."},
+  "conditions": {
+   "a": "Report tracker malfunction",
+   "b": "Book vehicle maintenance",
+   "c": "Export fleet reports"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "Hey, got a question about last month."], ["a", "Sure, go ahead. What do you need?"]], "msg": "Boss wants to know how many miles each truck did in October, she's asking for it by Friday.", "why": "needs per-truck mileage figures for a report"},
+   {"gold": "b", "ctx": [], "msg": "That orange delivery van is making a grinding noise when I brake, and it's due for its check anyway. Can someone sort it?", "why": "van needs a brake check and service"},
+   {"gold": "b", "ctx": [["u", "Good morning, I run maintenance planning for a forty-truck fleet."], ["a", "Welcome. How can I help with your fleet?"]], "msg": "Good morning,\nPlease arrange an oil change and brake inspection for unit 31 at the Leeds depot next week.\nHannah", "why": "asks to schedule oil change and inspection"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "How do I add two new drivers and set their permission levels?", "why": "driver account management, not covered"},
+   {"gold": "c", "ctx": [], "msg": "Fuel and idle-time summary for the whole fleet for last quarter, as a spreadsheet, please. Also the March invoice looked higher than usual.", "why": "wants a fleet report export, invoice is a side remark"},
+   {"gold": "a", "ctx": [["a", "Fleet support, how can I help today?"]], "msg": "Sorry if this is silly, but truck 14 shows as parked at the depot on my map and I'm fairly sure it's on the motorway. Is the tracker broken? I'm a bit worried.", "why": "tracker shows wrong position"}
+  ]
+ },
+ {
+  "id": "tp_018",
+  "node": {"name": "seedlib_report_classifier", "description": "Classify what the member's report or question to the seed library is about."},
+  "conditions": {
+   "a": "Complaint that seeds borrowed from the library never sprouted or grew into a different variety than the label promised (not a pest or disease report).",
+   "b": "Question about how many packets a member may borrow at once, when to return seeds, and how to give back seeds saved from the harvest.",
+   "c": "Report of pests, plant disease or invasive weeds found in library seeds or swapped plants that could spread to other members' gardens.",
+   "d": "Enquiry about the spring swap day, such as booking a table, volunteering, dates and times, or what members should bring."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "Tiny white insects are all over the leaves of the squash I grew from your packet, and my neighbor's beans are starting to look sickly too.", "why": "pests that may spread to neighbouring gardens"},
+   {"gold": "a", "ctx": [], "msg": "Dwarf marigold, the packet said, and what I've got is taller than my fence. Also, is the library open on bank holidays?", "why": "plant is not the labelled variety, hours are a side question"},
+   {"gold": "d", "ctx": [["a", "Welcome to the seed library. What can we do for you?"]], "msg": "Want to bring a table of tomato starts to the swap day on the 18th, and also my library card expired last month, what do I do.", "why": "wants a table at swap day, card is a side topic"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d"], "ctx": [], "msg": "Planted your carrot seeds in two rows three weeks ago and zero came up. Super disappointing, they must have been old.", "why": "seeds did not sprout, no matching complaint offered"},
+   {"gold": "b", "ctx": [["u", "I want to take more seeds home with me."], ["a", "Happy to help. What would you like to know?"]], "msg": "Is there a limit on how many little paper envelopes I can get, and do I have to give something back at the end, I'm not sure what it's called, harvesting? Also the roof leaks in your reading room.", "why": "asks about borrowing limit and giving back seeds"},
+   {"gold": "a", "ctx": [], "msg": "Three out of thirty. That's all that came up from the bean packet I borrowed, and now I'm panicking that I ruined it somehow.", "why": "most seeds failed to sprout"}
+  ]
+ },
+ {
+  "id": "tp_019",
+  "node": {"name": "swap_shop_front_door", "description": "Work out what the visitor wants from the free swap shop."},
+  "conditions": {
+   "a": "Drop off items to give away",
+   "b": "Ask about opening days and hours",
+   "c": "Reserve a bulky item",
+   "d": "Ask about per-visit take limits",
+   "e": "Sign up to volunteer"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "I'm clearing out my late mother's house and there are boxes of pans and coats, I don't know if you even want that kind of stuff.", "why": "has belongings to hand over to the shop"},
+   {"gold": "d", "ctx": [["u", "I came by yesterday and took a few things."], ["a", "Thanks for stopping by! What would you like to ask?"]], "msg": "Can I come back today and take more, or is there a cap per day?", "why": "asks if there is a daily limit on taking"},
+   {"gold": "c", "ctx": [], "msg": "Last week my niece moved into an empty flat, and I noticed a green sofa in your photos from Tuesday. I'm just worried it will be gone by the time we find a van.", "why": "wants the sofa held until pickup"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Anyone know a decent way to tune GC pauses on a JVM running in Kubernetes pods?", "why": "unrelated programming question"},
+   {"gold": "b", "ctx": [], "msg": "Could you kindly tell me until what hour the shop is open on Sundays during the winter months?", "why": "asks for Sunday winter opening hours"}
+  ]
+ }
+]
