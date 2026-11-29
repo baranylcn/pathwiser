@@ -52,6 +52,39 @@ SETS = {
         "generator": "claude-opus (subagents)",
         "references": ["v1", "realistic-v1"],
     },
+    "synth_val_v1": {
+        "src": DATA_DIR / "curated" / "synth_val_v1",
+        "out": DATA_DIR / "model" / "synth-val-v1",
+        "version": "synth-val-v1",
+        "id_prefix": "sv",
+        "dataset": "synth_val",
+        "tier": "S",
+        "model_split": "test",
+        "specs": True,
+        "criteria": "synthetic",
+        "min_scenarios": 30,
+        "purpose": "validation set on held-out business groups, used to gate synthetic training data; never used to fit",
+        "generator": "claude-sonnet-5-5 (subagents, one batch each)",
+        "references": ["v1", "realistic-v1", "realistic-v2"],
+        "leak_policy": "drop",
+    },
+    "synth_train_pilot": {
+        "src": DATA_DIR / "curated" / "synth_train_pilot",
+        "out": DATA_DIR / "model" / "synth-train-pilot-v1",
+        "version": "synth-train-pilot-v1",
+        "id_prefix": "tp",
+        "dataset": "synth_train",
+        "tier": "S",
+        "model_split": "train",
+        "specs": True,
+        "criteria": "synthetic",
+        "min_scenarios": 140,
+        "purpose": "pilot of the synthetic training data (diverse business contexts, seen styles only); training only",
+        "generator": "claude-sonnet-5-5 (subagents, one batch each)",
+        "references": ["v1", "realistic-v1", "realistic-v2", "synth-val-v1"],
+        "reference_splits": {"v1": ["val", "test"]},
+        "leak_policy": "drop",
+    },
 }
 
 
@@ -75,6 +108,35 @@ def acceptance(manifest: dict) -> dict:
     }
     checks["all"] = all(checks.values())
     return checks
+
+
+def acceptance_synthetic(manifest: dict, min_scenarios: int) -> dict:
+    """Acceptance criteria of a synthetic training or validation set (same spirit as ``acceptance``, sized for its purpose)."""
+    verified = manifest["quality"]["blind_verified"]
+    leak = manifest["leakage"]
+    n = manifest["n_examples"]
+    heldout_noise = sum(manifest["noise_applied_counts"].get(x, 0) for x in S.NOISE_HELDOUT)
+    heldout_personas = sum(manifest["persona_counts"].get(p, 0) for p in S.HELDOUT_PERSONAS)
+    first_round = manifest["annotation"]["first_round_agreement"]
+    checks = {
+        "enough_scenarios": manifest["n_scenarios"] >= min_scenarios,
+        "no_held_out_styles": heldout_noise == 0 and heldout_personas == 0,
+        "no_leakage_left": not (leak["exact_messages"] or leak["exact_conditions"] or leak["duplicate_messages_within"])
+        and leak["near_messages_flagged"] == 0
+        and leak["near_conditions_flagged"] in (0, None),
+        "all_examples_blind_verified": verified["status_counts"].get("blind_verified", 0) == n,
+        "all_passes_agree_with_intended": n > 0 and verified["all_passes_agree_with_intended"] == n,
+        "first_round_agreement_at_least_95pct": first_round is not None and first_round >= 0.95,
+    }
+    checks["all"] = all(checks.values())
+    return checks
+
+
+def _leaky_ids(leak: dict) -> tuple[set[str], set[str]]:
+    """Example ids and scenario ids that a leakage report flags (exact or near duplicates of protected reference texts)."""
+    examples = {x["id"] for key in ("exact_messages", "near_messages", "duplicate_messages_within") for x in leak[key]}
+    scenarios = {x["id"].split(".")[0] for key in ("exact_conditions", "near_conditions") for x in (leak[key] or [])}
+    return examples, scenarios
 
 
 def _read_json(path: Path, default):
@@ -124,19 +186,56 @@ def build_set(
         validate_scenarios(scenarios)
     model_cfg = ModelDataConfig()
     records = build_records(scenarios, model_cfg)
-    blind = attach_verification(records, _read_json(verification_path, None))
+    verification = _read_json(verification_path, None)
     for f in (src / "specs.json", src / "generation.json", verification_path, dropped_path):
         if f.exists():
             hashes[f.name] = sha256_file(f)
 
-    messages = {r["example_id"]: r["meta"].get("clean_message", r["input"]["message"]) for r in records}
-    conditions = {f"{sc['id']}.{c}": t for sc in scenarios for c, t in sc["conditions"].items()}
     refs = (
         reference_dirs
         if reference_dirs is not None
         else [DATA_DIR / "model" / r for r in cfg["references"] if (DATA_DIR / "model" / r).exists()]
     )
-    leak = leakage.leakage_report(messages, conditions, refs, encoder=encoder, use_embeddings=use_embeddings)
+
+    def check_leakage(recs: list[dict], scs: list[dict]) -> dict:
+        messages = {r["example_id"]: r["meta"].get("clean_message", r["input"]["message"]) for r in recs}
+        conditions = {f"{sc['id']}.{c}": t for sc in scs for c, t in sc["conditions"].items()}
+        return leakage.leakage_report(
+            messages,
+            conditions,
+            refs,
+            encoder=encoder,
+            use_embeddings=use_embeddings,
+            reference_splits=cfg.get("reference_splits"),
+        )
+
+    leak = check_leakage(records, scenarios)
+    leak_dropped = None
+    if cfg.get("leak_policy") == "drop":
+        # a training or validation set loses what resembles protected evaluation text instead of asking for a manual fix
+        ex_ids, sc_ids = _leaky_ids(leak)
+        scenario_of = {r["example_id"]: r["meta"]["dialogue_id"].split(":", 1)[1] for r in records}
+        lost = {e for e in scenario_of if e in ex_ids or scenario_of[e] in sc_ids}
+        leak_dropped = {
+            "examples": len(lost),
+            "scenarios_with_flagged_conditions": sorted(sc_ids),
+            "examples_flagged_messages": len(ex_ids & set(scenario_of)),
+            "first_pass": {
+                "exact_messages": len(leak["exact_messages"]),
+                "exact_conditions": len(leak["exact_conditions"]),
+                "near_messages": len(leak["near_messages"]),
+                "near_conditions": len(leak["near_conditions"] or []),
+                "duplicate_messages_within": len(leak["duplicate_messages_within"]),
+            },
+        }
+        if lost:
+            records = [r for r in records if r["example_id"] not in lost]
+            kept_scenarios = {scenario_of[r["example_id"]] for r in records}
+            scenarios = [sc for sc in scenarios if sc["id"] in kept_scenarios]
+            leak = check_leakage(records, scenarios)
+    blind = attach_verification(records, verification)
+    annotated = len((verification or {}).get("examples", {}))
+    contested = sum(1 for d in dropped if str(d.get("reason", "")).startswith("annotator disagreement"))
     meta = [r["meta"] for r in records]
     manifest = {
         "version": cfg["version"],
@@ -158,7 +257,14 @@ def build_set(
         "context_counts": dict(Counter(next(s for s in m["slices"] if s.startswith("ctx:")) for m in meta)),
         "domains": sorted({sc["domain"] for sc in scenarios}),
         "options": {"preprocessing": model_cfg.__dict__},
+        "annotation": {
+            "annotated_examples": annotated,
+            "dropped_for_disagreement": contested,
+            "first_round_agreement": round((annotated - contested) / annotated, 4) if annotated else None,
+        },
+        "leakage_dropped": leak_dropped,
         "leakage": {
+            "references": list(cfg["references"]),
             "reference_messages": leak["reference_messages"],
             "reference_conditions": leak["reference_conditions"],
             "exact_messages": leak["exact_messages"],
@@ -174,14 +280,19 @@ def build_set(
     }
     if specs is not None:
         generation = _read_json(src / "generation.json", {})
+        kept = {sc["id"] for sc in scenarios}
+        specs = [sp for sp in specs if sp["id"] in kept]
         manifest.update(
             _style_summary(meta),
             sampler_version=generation.get("sampler_version"),
             archetype_counts=dict(Counter(sp["archetype"] for sp in specs)),
             groups=sorted({sp["group"] for sp in specs}),
         )
-    if cfg["criteria"]:
+    criteria = {True: "eval_v2", False: None}.get(cfg["criteria"], cfg["criteria"])
+    if criteria == "eval_v2":
         manifest["acceptance"] = acceptance(manifest)
+    elif criteria == "synthetic":
+        manifest["acceptance"] = acceptance_synthetic(manifest, cfg["min_scenarios"])
     out.mkdir(parents=True, exist_ok=True)
     _write_atomic(
         out,
@@ -189,13 +300,15 @@ def build_set(
         "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records),
     )
     _write_atomic(out, "manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
-    status = f"  acceptance: {manifest['acceptance']['all']}" if cfg["criteria"] else ""
+    status = f"  acceptance: {manifest['acceptance']['all']}" if criteria else ""
     log(f"{cfg['version']}: {len(records)} examples from {len(scenarios)} scenarios -> {out}{status}")
     return manifest
 
 
 def main(argv: list[str] | None = None, prog: str | None = None) -> int:
-    parser = argparse.ArgumentParser(prog=prog, description="Build an evaluation set from authored scenarios.")
+    parser = argparse.ArgumentParser(
+        prog=prog, description="Build an evaluation, validation or training set from authored scenarios."
+    )
     parser.add_argument("--set", choices=sorted(SETS), required=True)
     parser.add_argument(
         "--no-embeddings", action="store_true", help="skip the condition embedding near-duplicate check"

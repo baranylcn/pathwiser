@@ -22,12 +22,19 @@ def norm(text: str) -> str:
     return " ".join(text.lower().split())
 
 
-def read_reference(*model_dirs: Path) -> tuple[list[str], list[str]]:
-    """Unique messages and conditions of every ``*.jsonl`` split found in the given model-data directories."""
+def read_reference(*model_dirs: Path, splits: dict[str, list[str]] | None = None) -> tuple[list[str], list[str]]:
+    """Unique messages and conditions of the ``*.jsonl`` splits found in the given model-data directories.
+
+    ``splits`` maps a directory name to the split files to read (e.g. ``{"v1": ["val", "test"]}``); other directories are read whole.
+    """
     msgs: dict[str, str] = {}
     conds: dict[str, str] = {}
     for d in model_dirs:
-        for f in sorted(Path(d).glob("*.jsonl")):
+        wanted = (splits or {}).get(Path(d).name)
+        files = sorted(Path(d).glob("*.jsonl"))
+        if wanted is not None:
+            files = [f for f in files if f.stem in wanted]
+        for f in files:
             with open(f, encoding="utf-8") as fh:
                 for line in fh:
                     r = json.loads(line)
@@ -114,9 +121,10 @@ def leakage_report(
     reference_dirs: list[Path],
     encoder=None,
     use_embeddings: bool = True,
+    reference_splits: dict[str, list[str]] | None = None,
 ) -> dict:
     """``messages`` / ``conditions``: id -> text of the set under test (use the clean, pre-noise message)."""
-    ref_msgs, ref_conds = read_reference(*reference_dirs)
+    ref_msgs, ref_conds = read_reference(*reference_dirs, splits=reference_splits)
     report = {
         "reference_messages": len(ref_msgs),
         "reference_conditions": len(ref_conds),

@@ -91,6 +91,38 @@ class TestExportSet(unittest.TestCase):
         m = B.build_set("toy", log=lambda s: None, encoder=FakeEncoder(), reference_dirs=[self.ref])
         self.assertFalse(m["acceptance"]["no_exact_leakage"])
 
+    def test_drop_policy_removes_leaky_examples_and_whole_scenarios_with_leaky_conditions(self):
+        B.SETS["toy"].update(leak_policy="drop", criteria="synthetic", min_scenarios=1)
+        before = B.build_set("toy", log=lambda s: None, encoder=FakeEncoder(), reference_dirs=[self.ref])
+        self.assertEqual(before["leakage_dropped"]["examples"], 0)
+
+        leaked = json.loads((self.ref / "train.jsonl").read_text(encoding="utf-8"))
+        leaked["input"]["message"] = self.scenarios[0]["examples"][0]["msg"]
+        leaked["input"]["conditions"] = [self.scenarios[1]["conditions"]["a"]]
+        (self.ref / "train.jsonl").write_text(json.dumps(leaked) + "\n", encoding="utf-8")
+        m = B.build_set("toy", log=lambda s: None, encoder=FakeEncoder(), reference_dirs=[self.ref])
+        lost = m["leakage_dropped"]
+        self.assertGreaterEqual(lost["examples"], 1 + len(self.scenarios[1]["examples"]))
+        self.assertIn(self.scenarios[1]["id"], lost["scenarios_with_flagged_conditions"])
+        self.assertEqual(m["n_examples"], before["n_examples"] - lost["examples"])
+        self.assertEqual(m["leakage"]["exact_messages"], [])
+        self.assertEqual(m["leakage"]["exact_conditions"], [])
+        records = [json.loads(line) for line in (self.out / "test.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertFalse(any(r["meta"]["dialogue_id"].endswith(self.scenarios[1]["id"]) for r in records))
+        self.assertEqual(len(records), m["n_examples"])
+
+    def test_synthetic_acceptance_requires_verification_and_agreement(self):
+        B.SETS["toy"].update(criteria="synthetic", min_scenarios=1)
+        m = B.build_set("toy", log=lambda s: None, encoder=FakeEncoder(), reference_dirs=[self.ref])
+        acc = m["acceptance"]
+        self.assertTrue(acc["enough_scenarios"])
+        self.assertFalse(
+            acc["no_held_out_styles"]
+        )  # the toy specs come from the eval split, which uses held-out styles
+        self.assertFalse(acc["all_examples_blind_verified"])  # nobody annotated the toy set
+        self.assertFalse(acc["first_round_agreement_at_least_95pct"])
+        self.assertFalse(acc["all"])
+
 
 if __name__ == "__main__":
     unittest.main()
