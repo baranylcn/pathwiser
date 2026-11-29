@@ -4,6 +4,9 @@ Splits are made by *group* (industry cluster), never by example and never by dom
 a close sibling of a training domain. Groups flagged ``near`` are adjacent to benchmark or ``realistic-v1`` topics and are training-only.
 The assignment is made once with a seeded shuffle (``assign_splits``) and stored in the taxonomy file (``write_splits``), so the committed
 file, not a random call at run time, is the source of truth.
+
+Groups flagged ``extension`` were added after the split was frozen. They are always training-only and take no part in the shuffle, so the
+held-out groups and their domains never change when the training side grows.
 """
 
 from __future__ import annotations
@@ -86,6 +89,8 @@ def validate(tax: dict, blocked: set[str] | None = None) -> None:
         group_ids.add(g["id"])
         if not isinstance(g.get("near"), bool):
             problems.append(f"{g['id']}: 'near' must be true or false")
+        if g.get("extension") and g.get("split", "train") != "train":
+            problems.append(f"{g['id']}: an extension group can only be used for training")
         if "split" in g and g["split"] not in SPLITS:
             problems.append(f"{g['id']}: unknown split {g['split']!r}")
         if g.get("near") and g.get("split", "train") != "train":
@@ -109,7 +114,7 @@ def validate(tax: dict, blocked: set[str] | None = None) -> None:
 def assign_splits(tax: dict, seed: int = SEED, counts: dict[str, int] | None = None) -> dict[str, str]:
     """Group id -> split. Far groups are shuffled with ``seed`` and dealt to eval_v2, synth_test, synth_val; the rest and all near groups train."""
     counts = SPLIT_COUNTS if counts is None else counts
-    far = sorted(g["id"] for g in tax["groups"] if not g["near"])
+    far = sorted(g["id"] for g in tax["groups"] if not g["near"] and not g.get("extension"))
     if sum(counts.values()) >= len(far):
         raise ValueError("not enough far groups to leave any for training")
     random.Random(seed).shuffle(far)
