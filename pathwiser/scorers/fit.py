@@ -4,9 +4,11 @@
     pathwiser scorers fit --baseline st_lgbm --splits test realistic --final --extra realistic=data/model/realistic-v1
     pathwiser scorers fit --baseline cross_encoder --load models/cross_encoder --splits val test --final
     pathwiser scorers fit --baseline cross_encoder --tag hn --param negatives=hard --param save_dir=models/ce_hn --splits val
+    pathwiser scorers fit --baseline st_lgbm --tag synth --train-extra data/model/synth-train-pilot-v1 --splits val synth_val ...
 
 Scores go to ``data/cache/scores/<data version>/<scorer>[__<tag>]/<split>.npz`` (see ``pathwiser.storage.scores``).
-A trained scorer fits on the train split only. ``test`` is scored only with ``--final``. Extra sets (``--extra NAME=DIR`` reads
+A trained scorer fits on the train split only (plus ``--train-extra DIR``: the ``train.jsonl`` of a synthetic training set, always used
+and weighted to ``--train-extra-share`` of the total training weight; ``--train-extra-fraction`` keeps a nested subset of its scenarios). ``test`` is scored only with ``--final``. Extra sets (``--extra NAME=DIR`` reads
 ``DIR/test.jsonl``) are external evaluation sets: they are scored and never used to fit or tune. Existing score files are kept
 unless ``--force`` is given.
 """
@@ -21,6 +23,7 @@ from pathlib import Path
 from pathwiser.evaluation.metrics import predictions, summarize
 from pathwiser.runtime import environment, parse_params
 from pathwiser.scorers.registry import ALL_BASELINES, DEFAULT_ST_MODEL, build
+from pathwiser.scorers.training import mix_extra, pick_scenarios
 from pathwiser.storage.dataset import DEFAULT_DATA_DIR, load_manifest, load_split, main_examples
 from pathwiser.storage.scores import DEFAULT_ROOT, save_scores, score_path
 
@@ -42,6 +45,9 @@ def run(
     force: bool = False,
     st_model: str = DEFAULT_ST_MODEL,
     log=print,
+    train_extra: Path | None = None,
+    train_extra_share: float = 0.2,
+    train_extra_fraction: float = 1.0,
 ) -> dict[str, Path]:
     for s in splits:
         if s not in ("val", "test") and s not in extras:
@@ -60,10 +66,13 @@ def run(
     if not todo:
         return paths
 
+    if train_extra is not None and not getattr(build(baseline, st_model, params), "needs_train", False):
+        raise ValueError(f"{baseline} does not train, so --train-extra has no effect")
     scorer = build(baseline, st_model, params)
     if hasattr(scorer, "log"):
         scorer.log = log
     fit_info: dict = {}
+    extra_info = None
     t0 = time.perf_counter()
     if load is not None:
         if not hasattr(scorer, "load"):
@@ -72,6 +81,20 @@ def run(
         log(f"  loaded weights from {load}")
     else:
         train = main_examples(load_split("train", data_dir)) if getattr(scorer, "needs_train", False) else []
+        if train_extra is not None:
+            extra = pick_scenarios(load_split("train", train_extra), train_extra_fraction)
+            train = mix_extra(train, extra, train_extra_share, scorer.params.get("train_examples"))
+            extra_info = {
+                "dir": str(train_extra),
+                "examples": len(extra),
+                "scenarios": len({r["meta"]["dialogue_id"] for r in extra}),
+                "share": train_extra_share,
+                "fraction": train_extra_fraction,
+                "version": load_manifest(train_extra)["version"],
+            }
+            log(
+                f"  training data: benchmark + {extra_info['examples']} synthetic examples ({extra_info['scenarios']} scenarios)"
+            )
         val_for_fit = main_examples(load_split("val", data_dir)) if getattr(scorer, "needs_val", False) else None
         scorer.fit(train, val_for_fit)
         del train
@@ -83,6 +106,7 @@ def run(
         "training": getattr(scorer, "info", {}),
         "environment": environment(),
         "data_version": version,
+        "train_extra": extra_info,
         **fit_info,
     }
     for s in todo:
@@ -126,6 +150,11 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     )
     p.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="score store root (default: data/cache/scores)")
     p.add_argument("--st-model", default=DEFAULT_ST_MODEL)
+    p.add_argument("--train-extra", type=Path, metavar="DIR", help="synthetic training set (reads DIR/train.jsonl)")
+    p.add_argument("--train-extra-share", type=float, default=0.2, help="share of the training weight (default: 0.2)")
+    p.add_argument(
+        "--train-extra-fraction", type=float, default=1.0, help="nested fraction of its scenarios to use (default: 1)"
+    )
     a = p.parse_args(argv)
     extras = {}
     for item in a.extra:
@@ -147,6 +176,9 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
             a.force,
             a.st_model,
             log=lambda s: print(s, file=sys.stderr, flush=True),
+            train_extra=a.train_extra,
+            train_extra_share=a.train_extra_share,
+            train_extra_fraction=a.train_extra_fraction,
         )
     except ValueError as e:
         p.error(str(e))
