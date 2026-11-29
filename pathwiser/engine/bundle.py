@@ -47,9 +47,11 @@ def _scorer_kind(scorer) -> str:
 
 def _empty_scorer(kind: str):
     if kind.startswith("embedding_pair:"):
-        return EmbeddingPairModel(learner=kind.split(":", 1)[1])
+        return EmbeddingPairModel(
+            learner=kind.split(":", 1)[1], cache_dir=None
+        )  # serving never writes embedding caches
     if kind == "embedding_head":
-        return EmbeddingHead()
+        return EmbeddingHead(cache_dir=None)
     raise BundleError(f"unsupported scorer kind {kind!r} (a newer bundle format?)")
 
 

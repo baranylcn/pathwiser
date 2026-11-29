@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from pathwiser.decision.system import System
-from pathwiser.scorers.embedding_pair import EmbeddingPairModel
+from pathwiser.scorers.embedding_pair import EmbeddingPairModel, embed_cached
 from pathwiser.scorers.registry import VARIANTS, build_named
 from tests.helpers import FakeEncoder, synth
 
@@ -44,6 +44,24 @@ class TestNamedVariants(unittest.TestCase):
     def test_variants_do_not_share_state(self):
         build_named("st_lgbm__bge_small").params["x"] = 1
         self.assertNotIn("x", VARIANTS["bge_small"]["params"])
+
+
+class TestEmbeddingCache(unittest.TestCase):
+    def test_no_cache_directory_means_nothing_is_written_and_values_are_the_same(self):
+        texts = ["cancel my order", "where is my parcel"]
+        with tempfile.TemporaryDirectory() as tmp:
+            cached = embed_cached(FakeEncoder(), "toy", texts, Path(tmp))
+            self.assertEqual(len(list(Path(tmp).glob("emb_*.npy"))), 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            plain = embed_cached(FakeEncoder(), "toy", texts, None)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+        np.testing.assert_array_equal(cached, plain)
+
+    def test_scorers_loaded_for_serving_have_no_cache(self):
+        from pathwiser.engine.bundle import _empty_scorer
+
+        self.assertIsNone(_empty_scorer("embedding_pair:lr").cache_dir)
+        self.assertIsNone(_empty_scorer("embedding_head").cache_dir)
 
 
 class TestScorerPersistence(unittest.TestCase):

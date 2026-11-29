@@ -42,7 +42,7 @@ class EmbeddingHead:
         epochs: int = 6,
         batch_examples: int = 64,
         seed: int = 42,
-        cache_dir: str | Path = "data/cache",
+        cache_dir: str | Path | None = "data/cache",
         query_prefix: str = "",
         doc_prefix: str = "",
         threads: int | None = None,
@@ -51,7 +51,7 @@ class EmbeddingHead:
         self.hidden, self.dropout, self.lr, self.weight_decay = hidden, dropout, lr, weight_decay
         self.epochs, self.batch_examples, self.threads = epochs, batch_examples, threads
         self.query_prefix, self.doc_prefix = query_prefix, doc_prefix
-        self.cache_dir = Path(cache_dir)
+        self.cache_dir = Path(cache_dir) if cache_dir is not None else None
         self.name = "st_head"
         self.params = {
             "embedding_model": model_name,

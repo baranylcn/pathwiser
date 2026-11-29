@@ -20,18 +20,21 @@ from pathwiser.scorers.training import (
 )
 
 
-def embed_cached(model, model_name: str, texts: list[str], cache_dir: Path, batch_size: int = 128) -> np.ndarray:
+def embed_cached(model, model_name: str, texts: list[str], cache_dir: Path | None, batch_size: int = 128) -> np.ndarray:
     """Normalised embeddings of ``texts`` (row i = texts[i]), cached on disk as float16 (also used on first computation,
-    so cached and uncached runs are numerically identical)."""
-    key = hashlib.sha256((model_name + "\x00" + "\x00".join(texts)).encode("utf-8")).hexdigest()[:20]
-    path = cache_dir / f"emb_{key}.npy"
-    if path.exists():
-        return np.load(path).astype(np.float32)
+    so cached and uncached runs are numerically identical). ``cache_dir=None`` computes without touching the disk."""
+    path = None
+    if cache_dir is not None:
+        key = hashlib.sha256((model_name + "\x00" + "\x00".join(texts)).encode("utf-8")).hexdigest()[:20]
+        path = cache_dir / f"emb_{key}.npy"
+        if path.exists():
+            return np.load(path).astype(np.float32)
     emb = model.encode(
         texts, batch_size=batch_size, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False
     ).astype(np.float16)
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    np.save(path, emb)
+    if path is not None:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        np.save(path, emb)
     return emb.astype(np.float32)
 
 
@@ -48,7 +51,7 @@ class EmbeddingPairModel:
         model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
         train_examples: int | None = 30000,
         seed: int = 42,
-        cache_dir: str | Path = "data/cache",
+        cache_dir: str | Path | None = "data/cache",
         query_prefix: str = "",
         doc_prefix: str = "",
     ) -> None:
@@ -56,7 +59,7 @@ class EmbeddingPairModel:
             raise ValueError("learner must be 'lr' or 'lgbm'")
         self.learner, self.model_name, self.train_examples, self.seed = learner, model_name, train_examples, seed
         self.query_prefix, self.doc_prefix = query_prefix, doc_prefix
-        self.cache_dir = Path(cache_dir)
+        self.cache_dir = Path(cache_dir) if cache_dir is not None else None
         self.name = f"st_{learner}"
         self.params = {
             "learner": learner,
