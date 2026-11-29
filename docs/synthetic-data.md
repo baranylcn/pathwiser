@@ -127,3 +127,118 @@ the 8,000-example cross-encoder 0.637.
 * **Stereotyped style.** LLM slang is repetitive ("freaking" occurs in 14 messages); simulated slang is not real slang. Noise is character-level and mild.
 * Per-slice numbers rest on 17 to 60 examples; report intervals (scenario-bootstrap), not point values.
 * **Scored:** the fixed systems were evaluated on it without any change; results and their interpretation are in [decision-layer.md](decision-layer.md) (selected system: Top-1 0.693, decision accuracy 0.523).
+
+---
+
+# Training data: design and gate (fixed before generation)
+
+The central finding behind this section: on business contexts the models have never seen, the selected system routes correctly on 69% of
+route examples (`realistic-v2`) against 89% on the benchmark, and a trained scoring layer barely improves the ranking of a zero-shot encoder
+there (Top-1 0.658 vs 0.643). The benchmark teaches 302 distinct conditions. The lever is condition and context diversity, so the training
+data consists of many scenarios with few examples each.
+
+## What is added to the machinery
+
+* **Taxonomy v1.1.** The 21 training groups grew from 6 to 12 business contexts each, and five training-only `extension` groups were added
+  (beauty and wellness, waste services, cleaning services, wholesale markets, landscaping): 294 training contexts instead of 126. The held-out groups
+  (`eval_v2`, `synth_val`, `synth_test`) and their domains are frozen (a test pins their hash). No new context reuses a benchmark topic or a
+  `realistic-v1` context, and the closest new context to a held-out one has a TF-IDF cosine of 0.49 (a test caps it at 0.6).
+* **Three more seen personas**: `voice_transcript` (speech as a voice assistant transcribes it), `email_style` (short business email) and
+  `emoji_chatty`. They are close to no held-out style (`fragment_texter`, `slang_heavy`, `rambling_polite`, `non_native`), which stay out of training.
+* **Variety rules in the writer prompt** (`--profile train`): varied openers, domain vocabulary, distinct names and amounts, condition wording that
+  differs inside a scenario.
+* **Leakage policy `drop`.** A training or validation set loses every example that matches a protected text (benchmark validation and test,
+  `realistic-v1`, `realistic-v2`, the synthetic validation set) exactly or nearly, and every scenario with such a condition, instead of
+  asking for a manual fix. The counts are in the manifest.
+* **Mixing** (`pathwiser scorers fit --train-extra DIR`): the synthetic examples are always part of the training sample and carry a chosen share of the
+  total training weight; `--train-extra-fraction` keeps a nested subset of scenarios (25% is contained in 50%), which gives learning-curve points.
+
+## Sets
+
+| Set | Source | Use |
+|---|---|---|
+| `synth-val-v1` | 40 scenarios from the 3 `synth_val` groups (18 contexts), seen styles only | gate: gain on held-out business groups; never fitted |
+| `synth-train-pilot-v1` | 150 scenarios from the 26 training groups, one scenario per context at most, seen styles only | training |
+
+Writer: Claude Sonnet 5.5 (one subagent per batch of at most 10 specifications, which sees only its own batch). Annotators: two blind passes by
+Claude Sonnet 5.5 with different wording and reversed candidate order in pass B. The writer and the annotators therefore share a model, and
+`realistic-v1` was also written by Sonnet 5.5, so it is not independent of this training data in that respect; `realistic-v2` was written by a
+different model (Opus). Held-out personas, noise and business groups are the safeguards, not model independence.
+
+## Quality control of a training set
+
+Specification conformance (`pathwiser sets check`), blind verification of every example (pass A and pass B), examples on which an annotator
+disagrees are dropped (not rewritten, which keeps the set simple, but biases it towards agreeable examples; the dropped share by label kind is
+reported), leakage policy above, shortcut probes. Acceptance (`criteria: synthetic`): enough scenarios, no held-out style, no leakage left, every
+example verified with all passes agreeing, first-round agreement of at least 95%.
+
+## Gate (fixed before generation)
+
+The same scorer (`st_lgbm`) is trained on the benchmark alone (reference) and on the benchmark plus 25%, 50% and 100% of the pilot scenarios
+(`--train-extra-share 0.2`). The largest candidate passes the gate only if all of the following hold (`pathwiser report gate`; the rule is in
+`pathwiser/reports/gate.py`):
+
+1. Top-1 on `synth-val-v1` is above the reference (point estimate; the scenario-bootstrap interval is reported).
+2. Top-1 on `synth-val-v1` never falls by more than 0.005 from one candidate to the next larger one.
+3. Benchmark validation Top-1 is at least the reference minus 0.005.
+4. Benchmark validation unseen-service Top-1 is at least the reference minus 0.01.
+
+The benchmark test split and `realistic-v1` / `realistic-v2` are not read for the gate. They are read at most twice for the synthetic-data work
+(after the pilot and after a scale-up), every read is documented, and nothing is changed between reads because of them. `realistic-v1` and
+`realistic-v2` are never used for training.
+
+# Results: synthetic training data pilot (built and gated 2026-11-22)
+
+## What was built
+
+| | `synth-val-v1` | `synth-train-pilot-v1` |
+|---|---:|---:|
+| Scenarios / examples | 38 / 200 | 164 / 858 |
+| Business contexts / groups | 18 / 3 (held-out groups) | 164 / 26 (training groups, one scenario per context) |
+| Distinct condition texts | 197 | 787 (the benchmark training split has 302) |
+| `no_match` | 42 (20 uncovered, 15 sibling removed, 7 out of scope) | 176 (62 uncovered, 76 sibling removed, 38 out of scope) |
+| Context none / first turn / later turn | 74 / 56 / 70 | 322 / 233 / 303 |
+| Personas | 13 seen personas, no held-out style | 13 seen personas, no held-out style |
+| Blind agreement, first round | 99.0% (202 annotated, 2 dropped) | 99.1% (866 annotated, 8 dropped) |
+| Acceptance (`criteria: synthetic`) | all met | all met |
+
+How it came about, including the corrections:
+
+* The leakage policy removed 2 of 40 validation scenarios and 16 of the first 150 training scenarios. Stock conditions of follow-up, slot-reply and handoff nodes
+  ("Request more detail", "Dispute the answer", "Pick an offered option") equal conditions of `realistic-v2` or the benchmark. Dropping them would have thinned
+  those archetypes, so 30 replacement scenarios (`tp_150` to `tp_179`) were written with an added writer rule that forbids such stock labels and with the
+  business contexts of the first round excluded. The first 150 scenarios were written without that rule; this is recorded in `generation.json`.
+* Contested examples were dropped, not rewritten: 2 of 202 for validation and 8 of 866 for the pilot. Six of those eight are `no_match` examples, so the set leans
+  slightly towards what annotators agree on.
+* Writer and annotators are the same model (Claude Sonnet 5.5). Agreement of 99% shows that the labels are consistent for that model family, which is weaker
+  evidence than the 97.7% of `realistic-v2`, whose writer was a different model.
+
+## Gate (`reports/synthetic/v1/gate_synth_val.md`)
+
+Same scorer (`st_lgbm`), trained on the benchmark alone and on the benchmark plus a nested 25%, 50% and 100% of the pilot scenarios, the synthetic examples
+carrying 20% of the training weight.
+
+| | benchmark validation Top-1 | validation unseen-service Top-1 | `synth-val-v1` Top-1 | difference to reference | `synth-val-v1` decision acc. |
+|---|---:|---:|---:|---|---:|
+| reference | 0.893 | 0.902 | 0.683 [0.608, 0.758] | | 0.530 |
+| + 25% (41 scenarios) | 0.889 | 0.892 | 0.683 | 0.000 [-0.037, 0.033] | 0.505 |
+| + 50% (82 scenarios) | 0.888 | 0.891 | 0.665 | -0.019 [-0.056, 0.019] | 0.500 |
+| + 100% (164 scenarios) | 0.888 | 0.893 | 0.690 | +0.006 [-0.013, 0.026] | 0.545 |
+
+**The gate failed.** The learning curve is not monotone (0.683, 0.665, 0.690), and benchmark validation Top-1 fell by 0.0053, just beyond the allowed 0.005.
+The point estimate of the full pilot is above the reference, which is the weakest possible reading of the first condition: the difference is +0.006 with an interval
+of [-0.013, 0.026]. Per the rule fixed in advance, the data was not scaled up.
+
+An exploratory run outside the gate (not used for any decision): the full pilot with 50% of the training weight gives validation Top-1 0.879 (-0.014) and
+`synth-val-v1` Top-1 0.683 (no change). More weight on the synthetic data costs benchmark accuracy and gains nothing on the held-out business groups.
+
+## What this does and does not say
+
+* For this scorer, 858 examples with 787 distinct conditions did not improve ranking on unseen business groups. `st_lgbm` works on frozen-embedding pair
+  features (cosine, product, absolute difference) and learns from them a mapping that depends on the benchmark's distribution. A pilot of this size does not shift it.
+* The test has limited power. `synth-val-v1` has 38 scenarios, and the interval of a Top-1 difference is about +/-0.03 to +/-0.05. An effect of a few points
+  cannot be excluded; an effect of ten points is unlikely.
+* It does not show that diverse data cannot help. It shows that this learner, at this data size, cannot use it. A model that is fine-tuned end to end (a cross-encoder or
+  a bi-encoder with a listwise loss) or a trainable head on frozen embeddings could, and has not been tested. The realistic sets were not read for this work.
+* The data and the machinery stay in the repository (taxonomy v1.1, personas, leakage policy, mixing, gate), so the same pilot can be re-run against a better learner
+  without regenerating anything.

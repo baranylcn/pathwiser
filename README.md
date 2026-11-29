@@ -120,7 +120,7 @@ tests/          unit and end-to-end tests
 
 ## Roadmap
 
-1. Generate training scenarios with the synthetic-data machinery and test whether condition diversity improves unseen-condition accuracy.
+1. Test a learner that can use diverse training data. A pilot of 164 synthetic scenarios (787 distinct conditions) did not improve the frozen-embedding LightGBM scorer on held-out business groups ([docs/synthetic-data.md](docs/synthetic-data.md)); fine-tuning end to end is the open question.
 2. Human audit of a sample of the LLM-authored sets.
 3. Packaged inference engine with a typed Python API, then a REST service.
 
