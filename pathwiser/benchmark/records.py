@@ -144,14 +144,29 @@ class Preprocessor:
         parts.append(f"Current user message: {message}")
         return "\n".join(parts)
 
+    def input_block(self, node: dict, context: list[dict], message: str, conditions: list[str]) -> dict:
+        """The model input of one example: normalised text, bounded context, rendered query and candidate descriptions.
+
+        Training records and live requests (``pathwiser.engine``) both go through this method, so a model sees the same text policy in both.
+        """
+        cfg = self.cfg
+        ctx = self.context(context)
+        msg = self._cap(self.norm(message), cfg.max_message_words, "head", "message_truncated")
+        conds = [self._cap(self.norm(c), cfg.max_condition_words, "head", "condition_truncated") for c in conditions]
+        return {
+            "node": {"name": node["name"], "description": self.norm(node["description"])},
+            "context": ctx,
+            "message": msg,
+            "query": self.query(node, ctx, msg),
+            "conditions": conds,
+        }
+
     def record(self, raw: dict, weight: float, train_gold_uids: set[str]) -> dict:
         cfg = self.cfg
-        ctx = self.context(raw["context"])
-        msg = self._cap(self.norm(raw["current_message"]), cfg.max_message_words, "head", "message_truncated")
-        conds = [
-            self._cap(self.norm(c["description"]), cfg.max_condition_words, "head", "condition_truncated")
-            for c in raw["candidates"]
-        ]
+        block = self.input_block(
+            raw["node"], raw["context"], raw["current_message"], [c["description"] for c in raw["candidates"]]
+        )
+        msg, conds = block["message"], block["conditions"]
         cids = [c["cid"] for c in raw["candidates"]]
         meta = raw["candidate_meta"]
         k = len(conds)
@@ -165,13 +180,7 @@ class Preprocessor:
         return {
             "example_id": raw["example_id"],
             "split": raw["split"],
-            "input": {
-                "node": {"name": raw["node"]["name"], "description": self.norm(raw["node"]["description"])},
-                "context": ctx,
-                "message": msg,
-                "query": self.query(raw["node"], ctx, msg),
-                "conditions": conds,
-            },
+            "input": block,
             "target": {"label": label, "label_null": label if label >= 0 else k, "has_match": int(label >= 0)},
             "weight": round(weight, 6),
             "meta": {  # never fed to a model: error analysis and slice reporting only
