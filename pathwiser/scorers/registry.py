@@ -9,7 +9,7 @@ from pathwiser.scorers.lexical import LexicalOverlap, RandomScorer, TfidfCosine
 DEFAULT_ST_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 BASELINES = ("random", "lexical", "lexical_ctx", "tfidf", "tfidf_ctx", "st_message", "st_query")  # training-free
-TRAINED_BASELINES = ("tfidf_lr", "st_lr", "st_lgbm", "cross_encoder")
+TRAINED_BASELINES = ("tfidf_lr", "st_lr", "st_lgbm", "st_head", "cross_encoder")
 ALL_BASELINES = BASELINES + TRAINED_BASELINES
 
 
@@ -27,6 +27,10 @@ def build(name: str, st_model: str = DEFAULT_ST_MODEL, params: dict | None = Non
             return EmbeddingPairModel(
                 learner=name.split("_")[1], model_name=params.pop("model_name", st_model), **params
             )
+        if name == "st_head":
+            from pathwiser.scorers.embedding_head import EmbeddingHead
+
+            return EmbeddingHead(model_name=params.pop("model_name", st_model), **params)
         from pathwiser.scorers.cross_encoder import CrossEncoderScorer
 
         return CrossEncoderScorer(**params)
