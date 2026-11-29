@@ -10,6 +10,7 @@ from pathlib import Path
 from pathwiser.reports.encoders import adoption_verdict
 from pathwiser.reports.external import external_report, render_external
 from pathwiser.reports.final import final_report
+from pathwiser.reports.gate import gate_verdict, synthetic_gate
 from pathwiser.reports.selection import candidate_systems, dev_selection, system_from_label
 from pathwiser.reports.store import Store
 from pathwiser.storage.scores import save_scores, score_path
@@ -95,6 +96,38 @@ class TestReportLayer(unittest.TestCase):
         self.assertIn("st_lgbm", out["bootstrap"]["vs_reference"])
         self.assertIn("Transfer", render_external(out))
         self.assertTrue((self.out / "realistic_baselines.md").exists())
+
+    def test_gate_report_compares_candidates_with_the_reference_and_writes_files(self):
+        out = synthetic_gate(self.store, "st_message", ["st_lgbm"], "realistic", 50, self.out, "gate_realistic")
+        self.assertEqual(
+            set(out["verdict"]),
+            {"synthetic_gain", "learning_curve", "benchmark_not_worse", "unseen_service_not_worse", "pass"},
+        )
+        self.assertIn("st_lgbm", out["realistic_difference_to_reference"])
+        self.assertIn("Verdict", (self.out / "gate_realistic.md").read_text(encoding="utf-8"))
+        self.assertTrue((self.out / "gate_realistic.json").exists())
+
+
+class TestGateRule(unittest.TestCase):
+    ref = {"val_top1": 0.90, "val_svc_unseen_top1": 0.80, "ext_top1": 0.60}
+
+    def cand(self, **kw):
+        return dict(self.ref, **kw)
+
+    def test_passes_when_synthetic_data_helps_and_the_benchmark_holds(self):
+        v = gate_verdict(self.ref, [self.cand(ext_top1=0.65), self.cand(ext_top1=0.70, val_top1=0.897)])
+        self.assertTrue(v["pass"])
+
+    def test_each_condition_can_fail_on_its_own(self):
+        self.assertFalse(gate_verdict(self.ref, [self.cand(ext_top1=0.60)])["synthetic_gain"])
+        self.assertFalse(gate_verdict(self.ref, [self.cand(ext_top1=0.70), self.cand(ext_top1=0.66)])["learning_curve"])
+        self.assertFalse(gate_verdict(self.ref, [self.cand(ext_top1=0.7, val_top1=0.89)])["benchmark_not_worse"])
+        self.assertFalse(
+            gate_verdict(self.ref, [self.cand(ext_top1=0.7, val_svc_unseen_top1=0.78)])["unseen_service_not_worse"]
+        )
+
+    def test_a_small_dip_within_tolerance_does_not_break_the_curve(self):
+        self.assertTrue(gate_verdict(self.ref, [self.cand(ext_top1=0.70), self.cand(ext_top1=0.696)])["learning_curve"])
 
 
 class TestAdoptionRule(unittest.TestCase):

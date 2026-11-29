@@ -1,4 +1,4 @@
-"""Command line of the reports: ``external``, ``dev``, ``final``, ``encoders``, ``diagnose`` and ``compare``."""
+"""Command line of the reports: ``external``, ``dev``, ``final``, ``encoders``, ``diagnose``, ``compare`` and ``gate``."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from pathwiser.reports.diagnostics import threshold_diagnostic
 from pathwiser.reports.encoders import compare_candidate, encoder_scan
 from pathwiser.reports.external import external_report
 from pathwiser.reports.final import final_report
+from pathwiser.reports.gate import synthetic_gate
 from pathwiser.reports.selection import dev_selection
 from pathwiser.reports.store import BASELINE_MODELS, Store
 from pathwiser.storage.dataset import DEFAULT_DATA_DIR
@@ -20,7 +21,7 @@ from pathwiser.storage.scores import DEFAULT_ROOT
 
 def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     p = argparse.ArgumentParser(prog=prog, description="Reports built from stored scores.")
-    p.add_argument("command", choices=("external", "dev", "final", "encoders", "diagnose", "compare"))
+    p.add_argument("command", choices=("external", "dev", "final", "encoders", "diagnose", "compare", "gate"))
     p.add_argument(
         "--extra", action="append", default=[], metavar="NAME=DIR", help="external set (reads DIR/test.jsonl)"
     )
@@ -55,6 +56,16 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
         r = compare_candidate(store, a.models[0], a.models[1], next(iter(extras)), a.n_boot, out)
         print(json.dumps(r["verdict"], indent=2))
         print(out / f"compare_{a.models[0]}_vs_{a.models[1]}.md")
+    elif a.command == "gate":
+        if len(a.models) < 2 or len(extras) != 1:
+            p.error(
+                "gate needs --models REFERENCE CANDIDATE... (smallest synthetic share first) and exactly one --extra"
+            )
+        out = REPORTS_DIR / "synthetic" / store.source_version
+        name = next(iter(extras))
+        r = synthetic_gate(store, a.models[0], a.models[1:], name, a.n_boot, out, f"gate_{name}")
+        print(json.dumps(r["verdict"], indent=2))
+        print(out / f"gate_{name}.md")
     elif a.command == "diagnose":
         out = REPORTS_DIR / "decision" / store.source_version
         for m in a.models:

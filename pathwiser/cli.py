@@ -16,7 +16,7 @@ COMMANDS: dict[tuple[str, str], tuple[str, str]] = {
     ("scorers", "fit"): ("pathwiser.scorers.fit", "fit or load one scorer and store its scores"),
     ("baselines", "run"): ("pathwiser.reports.baselines", "run baselines under the evaluation protocol"),
 }
-REPORT_COMMANDS = ("external", "dev", "final", "encoders", "diagnose", "compare")
+REPORT_COMMANDS = ("external", "dev", "final", "encoders", "diagnose", "compare", "gate")
 
 
 def usage() -> str:
