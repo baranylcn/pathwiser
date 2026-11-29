@@ -44,6 +44,21 @@ class TestSampler(unittest.TestCase):
         self.assertEqual(len(counts), 36)
         self.assertLessEqual(max(counts.values()) - min(counts.values()), 1)
 
+    def test_excluded_contexts_are_skipped_and_start_index_continues_the_ids(self):
+        first = SP.sample_specs("train", 20, 5, S.TRAIN_PERSONA_WEIGHTS, "x")
+        more = SP.sample_specs(
+            "train",
+            20,
+            6,
+            S.TRAIN_PERSONA_WEIGHTS,
+            "x",
+            start_index=20,
+            exclude_domains={s["domain"] for s in first},
+        )
+        self.assertFalse({s["domain"] for s in first} & {s["domain"] for s in more})
+        self.assertEqual([s["id"] for s in more][:2], ["x_020", "x_021"])
+        self.assertEqual(len({s["id"] for s in first + more}), 40)
+
     def test_requested_mix_appears(self):
         info = SP.summary(self.specs)
         self.assertEqual(info["scenarios"], 80)

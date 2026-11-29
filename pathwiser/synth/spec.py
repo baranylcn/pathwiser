@@ -73,10 +73,14 @@ def sample_specs(
     id_prefix: str,
     taxonomy: dict | None = None,
     start_index: int = 0,
+    exclude_domains: set[str] | None = None,
 ) -> list[dict]:
-    """Specifications for ``n_scenarios`` scenarios in the domains of ``split``. Deterministic in all arguments."""
+    """Specifications for ``n_scenarios`` scenarios in the domains of ``split``. Deterministic in all arguments.
+
+    ``exclude_domains`` leaves out business contexts that earlier scenarios already cover (used when adding a batch to an existing set).
+    """
     tax = taxonomy or T.load()
-    domains = T.domains_by_split(tax, split)
+    domains = [(g, d) for g, d in T.domains_by_split(tax, split) if d["id"] not in (exclude_domains or set())]
     if not domains:
         raise ValueError(f"no domains for split {split!r}")
     heldout_ok = split in HELDOUT_STYLE_SPLITS
@@ -259,10 +263,37 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
         "--personas", choices=("eval", "train"), default="train", help="persona mix (held-out styles only for eval)"
     )
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--start-index", type=int, default=0, help="first scenario number (ids are <prefix>_<number>)")
+    parser.add_argument(
+        "--exclude-domains-of", type=Path, help="specifications file whose business contexts are left out"
+    )
+    parser.add_argument("--purpose", help="also write generation.json next to --out with this purpose")
+    parser.add_argument(
+        "--generator", default="unspecified", help="model that will write the scenarios (generation.json)"
+    )
     args = parser.parse_args(argv)
     weights = S.EVAL_PERSONA_WEIGHTS if args.personas == "eval" else S.TRAIN_PERSONA_WEIGHTS
-    specs = sample_specs(args.split, args.count, args.seed, weights, args.prefix)
+    exclude = None
+    if args.exclude_domains_of:
+        exclude = {sp["domain"] for sp in json.loads(args.exclude_domains_of.read_text(encoding="utf-8"))}
+    specs = sample_specs(
+        args.split, args.count, args.seed, weights, args.prefix, start_index=args.start_index, exclude_domains=exclude
+    )
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(specs, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    if args.purpose:
+        record = {
+            "purpose": args.purpose,
+            "split": args.split,
+            "sampler_version": SAMPLER_VERSION,
+            "seed": args.seed,
+            "persona_weights": weights,
+            "n_scenarios": len(specs),
+            "summary": summary(specs),
+            "generator": args.generator,
+        }
+        text = json.dumps(record, indent=1, ensure_ascii=False) + "\n"
+        (args.out.parent / "generation.json").write_text(text, encoding="utf-8", newline="\n")
     print(json.dumps(summary(specs), indent=1))
     return 0
 
