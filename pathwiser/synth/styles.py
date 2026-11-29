@@ -37,6 +37,19 @@ PERSONAS: dict[str, tuple[str, str]] = {
         "seen",
         "mentions a second, side topic or complaint, but the main request is still clearly the target",
     ),
+    "voice_transcript": (
+        "seen",
+        "speech transcribed by a voice assistant: spoken rhythm, fillers such as 'um' or 'uh', restarts and run-on sentences, "
+        "numbers spelled out, no formatting",
+    ),
+    "email_style": (
+        "seen",
+        "short business email: a greeting, one or two clear sentences, a sign-off with a first name; concise, never rambling",
+    ),
+    "emoji_chatty": (
+        "seen",
+        "upbeat friendly chat with one or two emoji and exclamation marks; no abbreviations (typos are added later by code)",
+    ),
     "slang_heavy": (
         "heldout",
         "heavy colloquial slang and idioms, very informal, swearing allowed in a casual way (e.g. 'freaking', 'hell', 'crap'); "
@@ -79,16 +92,19 @@ EVAL_PERSONA_WEIGHTS = {
 }
 # training sets only use seen personas (heldout styles are kept for evaluation)
 TRAIN_PERSONA_WEIGHTS = {
-    "neutral": 0.27,
-    "casual": 0.19,
-    "formal": 0.10,
-    "frustrated": 0.10,
-    "anxious": 0.06,
-    "confused": 0.06,
+    "neutral": 0.25,
+    "casual": 0.15,
+    "formal": 0.08,
+    "frustrated": 0.08,
+    "anxious": 0.05,
+    "confused": 0.05,
     "hinting": 0.07,
     "lay": 0.06,
     "jargon": 0.04,
     "multi_topic": 0.05,
+    "voice_transcript": 0.05,
+    "email_style": 0.04,
+    "emoji_chatty": 0.03,
 }
 
 # Noise (applied by code, see noise.py)
@@ -119,6 +135,9 @@ NOISE_BY_PERSONA: dict[str, dict[str, float]] = {
     "lay": {"none": 0.55, "keyboard_typos": 0.20, "no_punct_lower": 0.15, "autocorrect": 0.10},
     "jargon": {"none": 0.80, "keyboard_typos": 0.20},
     "multi_topic": {"none": 0.60, "keyboard_typos": 0.20, "no_punct_lower": 0.20},
+    "voice_transcript": {"none": 0.75, "no_punct_lower": 0.25},
+    "email_style": {"none": 0.85, "keyboard_typos": 0.15},
+    "emoji_chatty": {"none": 0.70, "keyboard_typos": 0.20, "no_punct_lower": 0.10},
     "slang_heavy": {
         "none": 0.25,
         "keyboard_typos": 0.15,
