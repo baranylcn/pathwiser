@@ -10,14 +10,21 @@ It wraps the scorers and the decision layer of the research code behind one type
 ## Quick start
 
 ```bash
-pip install -e ".[train]"                       # numpy, scikit-learn, sentence-transformers, lightgbm
-pathwiser engine build --out models/engine-v1   # fits the selected system on the benchmark (needs data/model/v1, see data/README.md)
+pip install -e ".[train]"      # numpy, scikit-learn, sentence-transformers, lightgbm
 ```
+
+Three ways in, from the quickest to the most complete:
+
+| | Needs | Accuracy (decision accuracy: benchmark test / `realistic-v2`) |
+|---|---|---|
+| `Engine.zero_shot()` | the pretrained MiniLM encoder (about 90 MB) | 0.73 / 0.41; ignores conversation and node |
+| `Engine.pretrained()` | the encoder files plus a bundle download of about 1 MB | 0.80 / 0.52 |
+| `pathwiser engine build` | the raw datasets (about 1 GB) and about 15 minutes of CPU | 0.80 / 0.52 (the same system) |
 
 ```python
 from pathwiser import Engine
 
-engine = Engine.load("models/engine-v1")
+engine = Engine.pretrained()     # downloads engine-v1 into models/ once; Engine.zero_shot() or Engine.load("models/engine-v1") also work
 result = engine.route(
     conversation_context=[{"role": "assistant", "content": "How can I help you with your order?"}],
     current_message="I don't want this order anymore.",
@@ -33,7 +40,13 @@ result.selected_condition   # "cancel_order"
 result.to_dict()            # the JSON shape below
 ```
 
-From the shell: `pathwiser engine route --bundle models/engine-v1 --request request.json` (use `--request -` for standard input).
+From the shell: `pathwiser engine route --bundle models/engine-v1 --request request.json`, or `--zero-shot` instead of `--bundle`
+(`--request -` reads standard input). Building from scratch:
+
+```bash
+pathwiser data fetch && pathwiser benchmark build && pathwiser benchmark records   # see data/README.md
+pathwiser engine build --out models/engine-v1
+```
 
 ## Request
 
@@ -98,6 +111,17 @@ supported in bundles for now.
   them in the Hugging Face cache). The engine writes no embedding cache to disk.
 * **Same text policy as training.** Requests pass through the same normalisation, context bounding and query rendering as the training records
   (`Preprocessor.input_block`).
+
+## Pretrained bundles
+
+`pathwiser engine fetch engine-v1` (or `Engine.pretrained()`) downloads the archive from the GitHub release `engine-v1`, compares its SHA-256 with the one
+pinned in the code (`KNOWN_BUNDLES` in `pathwiser/engine/release.py`) and unpacks it into `models/`. Nothing is unpacked when the checksum differs.
+`pathwiser engine pack --bundle models/engine-v1 --out dist/engine-v1.zip` writes the model card (`MODEL_CARD.md`) and a reproducible zip: packing the
+same bundle twice gives the same SHA-256.
+
+The **model card** inside the bundle states the system, the measured results, the limits and the training data. Read its license section before
+using the weights: the code is MIT, the data keeps the licenses of its sources, and SGD (CC BY-SA 4.0) has a share-alike condition whose effect on
+trained weights is not settled. The weights are offered for research and evaluation with attribution to the sources.
 
 ## Behaviour you can rely on
 

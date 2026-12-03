@@ -68,16 +68,17 @@ pip install -e ".[dev]"             # + ruff
 
 ## Quick start
 
-Route a request with the Python engine ([docs/engine.md](docs/engine.md)); the bundle is built once from the benchmark data:
+Three ways to run the decision engine, from the quickest to the most complete ([docs/engine.md](docs/engine.md) has the details). All of them need
+Python 3.10+ and `pip install -e ".[train]"`.
 
-```bash
-pathwiser engine build --out models/engine-v1
-```
+**1. Zero-shot, nothing to download but the sentence encoder.** The cosine similarity between the message and each condition, with a fixed
+threshold. A measured baseline and a way to see the interface, not the recommended model: it ignores the conversation, and its decision accuracy
+is 0.73 on the benchmark test split and 0.41 on `realistic-v2`.
 
 ```python
 from pathwiser import Engine
 
-engine = Engine.load("models/engine-v1")
+engine = Engine.zero_shot()
 result = engine.route(
     conversation_context=[{"role": "assistant", "content": "How can I help you with your order?"}],
     current_message="I don't want this order anymore.",
@@ -90,8 +91,30 @@ result = engine.route(
 result.decision, result.selected_condition      # ("route", "cancel_order")
 ```
 
-The third-party datasets are not redistributed. Fetch them as described in [data/raw/README.md](data/raw/README.md); the pipeline verifies
-them against `SHA256SUMS.txt`. Everything runs from the repository root through one command:
+From the shell: `pathwiser engine route --zero-shot --request request.json`.
+
+**2. The pretrained bundle** (about 1 MB, the system measured under [Results](#results)). The first call downloads it, checks its SHA-256 and unpacks
+it into `models/`; read its [model card](docs/engine.md#pretrained-bundles) first, including the license note.
+
+```python
+engine = Engine.pretrained()          # or: pathwiser engine fetch engine-v1
+```
+
+**3. Build everything yourself** from the public datasets (about 1 GB, a few minutes to download, then about 15 minutes of CPU):
+
+```bash
+pathwiser data fetch                          # raw datasets at pinned commits, verified against data/raw/SHA256SUMS.txt
+pathwiser benchmark build                     # -> data/processed/v1   (validated benchmark)
+pathwiser benchmark records                   # -> data/model/v1       (model-ready records)
+pathwiser engine build --out models/engine-v1
+```
+
+Reproduction is checked: a benchmark built from freshly fetched data is byte-identical to the one the results were computed on.
+
+## Experiments
+
+The research pipeline runs from the repository root through one command (`pathwiser data fetch` first; the datasets are not redistributed, see
+[data/raw/README.md](data/raw/README.md)):
 
 ```bash
 pathwiser benchmark build                    # data/raw + data/curated -> data/processed/v1   (validated benchmark)
