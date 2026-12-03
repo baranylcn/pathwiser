@@ -49,7 +49,7 @@ The cross-encoder was not part of the selection (its validation scores were not 
 **Fusion of `st_lgbm` (MiniLM-L6) and `st_lgbm` (bge-small) + global threshold.** Results (details and slices:
 [`reports/decision/v1/summary.md`](../reports/decision/v1/summary.md)):
 
-| Test (19,567 examples) | Top-1 | Decision acc. | no_match F1 | False routing |
+| Test (30,717 examples from 19,567 dialogues) | Top-1 | Decision acc. | no_match F1 | False routing |
 |---|---:|---:|---:|---:|
 | `st_message` + threshold (zero-shot) | 0.846 | 0.725 | 0.613 | 0.173 |
 | `st_lgbm` + threshold | 0.875 | 0.783 | 0.660 | 0.159 |

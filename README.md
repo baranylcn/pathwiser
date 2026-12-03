@@ -24,8 +24,8 @@ behind this repository, and every result below is reported with that in mind.
 
 ## Results
 
-Systems are compared on a benchmark built from six public datasets (SGD, STAR, ABCD, Banking77, CLINC150, HWU64; 19,567 test
-examples, conditions and services held out from training) and on two external stress tests of LLM-authored examples from business
+Systems are compared on a benchmark built from six public datasets (SGD, STAR, ABCD, Banking77, CLINC150, HWU64; 30,717 test
+examples from 19,567 dialogues, conditions and services held out from training) and on two external stress tests of LLM-authored examples from business
 contexts none of those datasets cover (`realistic-v1`: 344 examples; `realistic-v2`: 434 examples in 36 unseen contexts and 14 writing styles). Details, slices and intervals: [reports/](reports/) and [docs/decision-layer.md](docs/decision-layer.md).
 
 | System | Benchmark Top-1 | Benchmark decision acc. | `realistic-v1` Top-1 / decision acc. | `realistic-v2` Top-1 / decision acc. |

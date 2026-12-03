@@ -44,7 +44,7 @@ SOURCES = (
 # Measured results of the system in `engine-v1` (docs/decision-layer.md); other bundles get no table.
 RESULTS = {
     "engine-v1": (
-        ("benchmark test (19,567 held-out conditions and services)", 0.888, 0.802),
+        ("benchmark test split (30,717 examples; held-out conditions and services)", 0.888, 0.802),
         ("`realistic-v1` (LLM-authored, new business contexts)", 0.792, 0.657),
         ("`realistic-v2` (LLM-authored, 36 unseen contexts, 14 styles)", 0.693, 0.523),
     )
