@@ -28,6 +28,16 @@ Integrity: see `SHA256SUMS.txt` (verify with `sha256sum -c SHA256SUMS.txt` from 
 
 ## Reproducing this directory
 
-For each row: `git clone <source>`, `git checkout <commit>`, copy the directories listed under *Kept* into `data/raw/<dir>/`, drop the `.git`
-directory. Then verify from this directory with `sha256sum -c SHA256SUMS.txt` (the pipeline also verifies it before every build unless
-`--skip-verify-raw` is given).
+```bash
+pathwiser data fetch                  # all datasets the benchmark uses, about 1 GB, needs git and network (a few minutes)
+pathwiser data fetch --source sgd     # one dataset
+pathwiser data fetch --with-multiwoz  # also MultiWOZ, which the benchmark does not use
+```
+
+For each dataset the command fetches the pinned commit from the table above (partial, shallow and sparse, so only the listed directories), copies
+the files listed in `SHA256SUMS.txt` and checks every file against its SHA-256. A dataset that is already complete is skipped.
+
+The checksums were recorded from a checkout made with `core.autocrlf=true`, so git stores text files with CRLF line endings; the command
+uses the same setting and therefore reproduces the recorded bytes on any operating system. The benchmark verifies the files again before every
+build unless `--skip-verify-raw` is given. A build from freshly fetched data gives byte-identical `train`, `val`, `test`, `conditions` and
+`moments` files (checked on 2026-12-03).
