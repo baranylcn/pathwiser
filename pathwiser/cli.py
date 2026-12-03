@@ -6,6 +6,7 @@ import importlib
 import sys
 
 COMMANDS: dict[tuple[str, str], tuple[str, str]] = {
+    ("data", "fetch"): ("pathwiser.benchmark.fetch", "download the raw datasets at pinned commits and verify them"),
     ("benchmark", "build"): ("pathwiser.benchmark.__main__", "build the benchmark from data/raw"),
     ("benchmark", "records"): ("pathwiser.benchmark.records", "export model-ready records from the benchmark"),
     ("sets", "specs"): ("pathwiser.synth.spec", "sample scenario specifications"),
