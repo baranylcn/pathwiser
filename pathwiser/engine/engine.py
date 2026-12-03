@@ -52,6 +52,16 @@ class Engine:
         return engine
 
     @classmethod
+    def pretrained(cls, name: str = "engine-v1", directory: str | Path = "models") -> Engine:
+        """Load the pretrained bundle ``name`` from ``directory``, downloading it first if it is not there (see ``pathwiser.engine.release``)."""
+        from pathwiser.engine.release import fetch_bundle
+
+        path = Path(directory) / name
+        if not (path / "bundle.json").exists():
+            path = fetch_bundle(name, directory)
+        return cls.load(path)
+
+    @classmethod
     def zero_shot(cls, threshold: float = ZERO_SHOT_THRESHOLD, model_name: str = ZERO_SHOT_MODEL) -> Engine:
         """An engine that needs no training data and no bundle: the cosine similarity between the message and each condition description
         under a pretrained sentence encoder, and a fixed threshold.

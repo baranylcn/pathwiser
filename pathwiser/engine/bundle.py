@@ -59,7 +59,8 @@ def _files(root: Path) -> dict[str, str]:
     return {
         p.relative_to(root).as_posix(): _sha256(p)
         for p in sorted(root.rglob("*"))
-        if p.is_file() and p.name != MANIFEST
+        if p.is_file()
+        and p.name not in (MANIFEST, "MODEL_CARD.md")  # the card is documentation, written after the bundle
     }
 
 

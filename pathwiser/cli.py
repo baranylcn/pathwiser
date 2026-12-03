@@ -16,6 +16,8 @@ COMMANDS: dict[tuple[str, str], tuple[str, str]] = {
     ("sets", "verify"): ("pathwiser.synth.verify", "turn blind annotations into a verification record"),
     ("scorers", "fit"): ("pathwiser.scorers.fit", "fit or load one scorer and store its scores"),
     ("engine", "build"): ("pathwiser.engine.build", "build a model bundle for the decision engine"),
+    ("engine", "pack"): ("pathwiser.engine.pack", "write the model card and pack a bundle as a reproducible zip"),
+    ("engine", "fetch"): ("pathwiser.engine.fetch", "download a pretrained bundle, verify its SHA-256 and unpack it"),
     ("engine", "route"): ("pathwiser.engine.cli", "route one request with a model bundle"),
     ("baselines", "run"): ("pathwiser.reports.baselines", "run baselines under the evaluation protocol"),
 }
