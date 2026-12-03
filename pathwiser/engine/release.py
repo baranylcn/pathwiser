@@ -14,6 +14,7 @@ import json
 import shutil
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -24,7 +25,13 @@ from pathwiser.storage.hashing import sha256_file
 
 RELEASES = "https://github.com/baranylcn/pathwiser/releases/download"
 # name -> where the archive lives and its SHA-256 (made by `pathwiser engine pack`)
-KNOWN_BUNDLES: dict[str, dict] = {}
+KNOWN_BUNDLES: dict[str, dict] = {
+    "engine-v1": {
+        "url": f"{RELEASES}/engine-v1/engine-v1.zip",
+        "sha256": "1d1f553372a4ecfde3b083da78d7cff0e515d9c72e78f9ac6cb82e6c4e1cfb66",
+        "size": 990220,
+    }
+}
 ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 CARD = "MODEL_CARD.md"
 
@@ -148,6 +155,9 @@ def _download(url: str, to: Path) -> None:
     try:
         with urllib.request.urlopen(url, timeout=60) as response, open(to, "wb") as f:  # noqa: S310 - scheme checked above
             shutil.copyfileobj(response, f)
+    except urllib.error.HTTPError as e:
+        hint = " (the release asset does not exist yet; has the release been published?)" if e.code == 404 else ""
+        raise BundleError(f"could not download {url}: HTTP {e.code}{hint}") from e
     except OSError as e:
         raise BundleError(f"could not download {url}: {e}") from e
 

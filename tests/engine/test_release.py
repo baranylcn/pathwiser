@@ -153,6 +153,23 @@ class TestFetch(ReleaseCase):
         self.assertEqual(first.model_version, again.model_version)
 
 
+class TestRegistry(unittest.TestCase):
+    def test_registered_bundles_point_at_the_release_page_with_a_full_checksum(self):
+        self.assertIn("engine-v1", R.KNOWN_BUNDLES)
+        for name, spec in R.KNOWN_BUNDLES.items():
+            self.assertTrue(spec["url"].startswith(f"{R.RELEASES}/{name}/"), name)
+            self.assertRegex(spec["sha256"], r"^[0-9a-f]{64}$")
+            self.assertGreater(spec["size"], 0)
+
+    def test_a_missing_release_asset_explains_itself(self):
+        import urllib.error
+
+        error = urllib.error.HTTPError("https://x/y.zip", 404, "Not Found", {}, None)
+        with mock.patch("urllib.request.urlopen", side_effect=error), self.assertRaises(BundleError) as cm:
+            R.fetch_bundle("https://x/y.zip", tempfile.gettempdir(), "0" * 64, log=lambda s: None)
+        self.assertIn("published", str(cm.exception))
+
+
 class TestCommandLine(ReleaseCase):
     def test_pack_and_fetch_commands(self):
         path = self.bundle("cli_a")
