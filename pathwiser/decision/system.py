@@ -63,6 +63,15 @@ class Pipeline:
     def __init__(self, system: System, fusion_C: float = 1.0, abstention_C: float = 1.0) -> None:
         self.system, self.fusion_C, self.abstention_C = system, fusion_C, abstention_C
 
+    @classmethod
+    def with_threshold(cls, system: System, tau: float) -> Pipeline:
+        """A single-model threshold pipeline with a given threshold instead of one fitted on data (for training-free scorers)."""
+        if len(system.models) != 1 or system.fuse or system.abstention != "tau":
+            raise ValueError("a fixed threshold needs one model, no fusion and the plain threshold rule")
+        pipeline = cls(system)
+        pipeline.tau = float(tau)
+        return pipeline
+
     def _scores(self, by_model: dict[str, list[np.ndarray]]) -> list[np.ndarray]:
         return self.fusion.transform(by_model) if self.system.fuse else by_model[self.system.models[0]]
 

@@ -9,10 +9,15 @@ from typing import Any
 import numpy as np
 
 from pathwiser.benchmark.records import ModelDataConfig, Preprocessor
-from pathwiser.decision.system import Pipeline
+from pathwiser.decision.system import Pipeline, System
 from pathwiser.engine.bundle import load_bundle
 from pathwiser.engine.errors import InvalidRequestError
 from pathwiser.engine.types import Node, RouteRequest, RouteResult, parse_request
+from pathwiser.scorers.encoder import SentenceEncoder
+
+ZERO_SHOT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+# validation-tuned threshold of the zero-shot cosine scorer (reports/baselines/v1/st_message.json, key threshold.global)
+ZERO_SHOT_THRESHOLD = 0.2781956
 
 
 class Engine:
@@ -44,6 +49,26 @@ class Engine:
         scorers, pipeline, preprocessing, manifest = load_bundle(path, verify=verify)
         engine = cls(scorers, pipeline, preprocessing, manifest["model_version"])
         engine.manifest = manifest
+        return engine
+
+    @classmethod
+    def zero_shot(cls, threshold: float = ZERO_SHOT_THRESHOLD, model_name: str = ZERO_SHOT_MODEL) -> Engine:
+        """An engine that needs no training data and no bundle: the cosine similarity between the message and each condition description
+        under a pretrained sentence encoder, and a fixed threshold.
+
+        It is the quickest way to try the interface and a measured baseline, not the recommended model: it ignores the conversation context and
+        the node, and on the benchmark test split its decision accuracy is 0.725 against 0.802 for the trained system (0.41 against 0.52 on
+        ``realistic-v2``). Scores are cosine similarities, so the threshold is on that scale.
+        """
+        system = System(("st_message",))
+        scorer = SentenceEncoder(model_name, "message")
+        engine = cls(
+            {"st_message": scorer},
+            Pipeline.with_threshold(system, threshold),
+            ModelDataConfig(),
+            f"zero-shot@{model_name.rsplit('/', 1)[-1]}@tau{threshold:.4f}",
+        )
+        engine.manifest = {"system": {"label": system.label}, "notes": {"intended_use": "quick try-out, no training"}}
         return engine
 
     @property
