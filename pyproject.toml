@@ -1,26 +1,37 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pathwiser"
 version = "0.1.0"
-description = "Context-aware workflow-branch selection from natural-language conditions: data, scorers, decision layer and evaluation"
+description = "Context-aware branch selection for conversational workflows, driven by natural-language conditions defined at runtime"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Baran Yalcin" }]
-keywords = ["intent routing", "dialogue", "candidate ranking", "cross-encoder", "evaluation"]
+keywords = [
+    "conversational ai",
+    "intent routing",
+    "dialogue systems",
+    "candidate ranking",
+    "out-of-scope detection",
+    "workflow automation",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
 ]
 dependencies = [
     "numpy>=1.26",
@@ -30,12 +41,16 @@ dependencies = [
 [project.optional-dependencies]
 embeddings = ["sentence-transformers>=3.0"]
 gbm = ["lightgbm>=4.0"]
+engine = ["pathwiser[embeddings,gbm]"]  # everything Engine.zero_shot, Engine.pretrained and Engine.load need
 train = ["pathwiser[embeddings,gbm]"]
 notebooks = ["pathwiser[train]", "pandas>=2.2", "matplotlib>=3.8", "jupyter", "nbconvert", "ipykernel"]
 dev = ["ruff>=0.6"]
 
 [project.urls]
 Homepage = "https://github.com/baranylcn/pathwiser"
+Documentation = "https://github.com/baranylcn/pathwiser/blob/main/docs/engine.md"
+Source = "https://github.com/baranylcn/pathwiser"
+Changelog = "https://github.com/baranylcn/pathwiser/blob/main/CHANGELOG.md"
 Issues = "https://github.com/baranylcn/pathwiser/issues"
 
 [project.scripts]
