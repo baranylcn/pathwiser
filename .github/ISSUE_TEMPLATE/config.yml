@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/baranylcn/pathwiser/security/advisories/new
+    about: Report security problems privately, not as a public issue.
+  - name: Documentation
+    url: https://github.com/baranylcn/pathwiser/blob/main/README.md
+    about: Start with the README and docs/engine.md.

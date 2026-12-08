@@ -1,0 +1,44 @@
+name: Bug report
+description: Something does not work, or a result does not match the documentation
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a **security** problem do not open an issue; see [SECURITY.md](https://github.com/baranylcn/pathwiser/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `python -c "import pathwiser; print(pathwiser.__version__)"`, or the commit.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: What you ran
+      description: The exact command or code, and a request JSON if it is about `Engine.route`.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+      description: Include the full error message or output.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, and `pip list | grep -i -E "torch|sentence|lightgbm|scikit|numpy"`.
+    validations:
+      required: false
+  - type: input
+    id: data
+    attributes:
+      label: Data or bundle
+      description: For data problems the example id and data version; for engine problems the `model_version` of the result.
+    validations:
+      required: false
