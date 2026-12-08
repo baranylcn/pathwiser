@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Pathwiser in your work, please cite it as below."
+title: "Pathwiser: dynamic, context-aware workflow-branch selection from natural-language conditions"
+type: software
+authors:
+  - family-names: "Yalcin"
+    given-names: "Baran"
+repository-code: "https://github.com/baranylcn/pathwiser"
+url: "https://github.com/baranylcn/pathwiser"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-09
+abstract: >-
+  Pathwiser selects the workflow branch that fits a conversation from candidate conditions described in natural language at request time, or
+  abstains when none fits. It is a research preview built on frozen sentence encoders, gradient boosting and a validated decision layer, with a
+  reproducible benchmark and evaluation protocol.
+keywords:
+  - conversational AI
+  - intent routing
+  - candidate ranking
+  - dialogue systems
+  - out-of-scope detection
