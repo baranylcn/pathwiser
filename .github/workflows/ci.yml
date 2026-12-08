@@ -44,7 +44,7 @@ jobs:
       - run: python -m twine check --strict dist/*
       - name: The wheel installs and the interface imports without the repository
         run: |
-          python -m pip install --no-deps dist/*.whl
+          python -m pip install dist/*.whl   # the core dependencies only; the encoders come with the engine extra
           cd "$(mktemp -d)"
           python -c "import pathwiser; from pathwiser import Engine; print(pathwiser.__version__, pathwiser.__file__)"
           pathwiser --help
