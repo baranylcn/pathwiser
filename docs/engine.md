@@ -10,7 +10,7 @@ It wraps the scorers and the decision layer of the research code behind one type
 ## Quick start
 
 ```bash
-pip install -e ".[train]"      # numpy, scikit-learn, sentence-transformers, lightgbm
+pip install "pathwiser[engine]"      # numpy, scikit-learn, sentence-transformers, lightgbm (in a checkout: pip install -e ".[train]")
 ```
 
 Three ways in, from the quickest to the most complete:

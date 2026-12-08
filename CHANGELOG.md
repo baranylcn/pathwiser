@@ -26,6 +26,8 @@ First public version, a **research preview**.
   specifications, writer and annotator prompts, leakage policy, blind-verification merge and a gate report for synthetic training data.
 - **Decision engine** (`pathwiser.engine`, `pathwiser engine ...`): typed requests with strict validation, `Engine.route` and `route_many`, checksummed model
   bundles, a training-free `Engine.zero_shot()`, a downloadable pretrained bundle `engine-v1` with a model card, and `pathwiser engine build|route|pack|fetch`.
+- **PyPI package** `pathwiser` (code only; extras `engine`, `train`, `notebooks`, `dev`), built and checked on every push and published from a GitHub release through
+  trusted publishing. Without a checkout the research commands use the current directory.
 
 ### Results
 Decision accuracy of the selected system (fusion of two LightGBM scorers on MiniLM and bge-small embeddings, with a validation-tuned threshold): 0.802 on the

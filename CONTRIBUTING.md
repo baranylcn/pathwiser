@@ -51,6 +51,9 @@ A release is made by the maintainer:
 1. Move the entries under *Unreleased* in `CHANGELOG.md` to a new `## [x.y.z] - date` section and update the compare links at the bottom.
 2. Set the same version in `pyproject.toml`, `pathwiser/__init__.py` and `CITATION.cff` (`tests/test_metadata.py` checks that they agree).
 3. Make sure CI is green on `main`, then tag the commit `vX.Y.Z` and publish a GitHub release with the changelog section as its notes.
+   Publishing a release whose tag starts with `v` runs `.github/workflows/publish.yml`, which builds the package, checks that the tag equals the
+   package version and uploads it to PyPI through trusted publishing (no token is stored). A PyPI version cannot be replaced: if something is wrong,
+   fix it and release the next version.
 4. A pretrained bundle is a separate release named after the bundle (for example `engine-v1`): build it, `pathwiser engine pack`, pin the printed
    SHA-256 in `KNOWN_BUNDLES` (`pathwiser/engine/release.py`), push, then upload the zip. Never replace an archive under an existing tag.
 

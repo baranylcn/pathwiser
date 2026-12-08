@@ -1,7 +1,7 @@
 # Pathwiser
 
 [![CI](https://github.com/baranylcn/pathwiser/actions/workflows/ci.yml/badge.svg)](https://github.com/baranylcn/pathwiser/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/baranylcn/pathwiser/blob/main/LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
 **Dynamic routing for conversational workflows, with machine learning instead of hand-written conditions.**
@@ -19,14 +19,14 @@ the model reads their descriptions, so it should work on branches it has never s
 behind this repository, and every result below is reported with that in mind.
 
 > **Status: research preview (v0.1).** The data pipeline, scorers, decision layer, evaluation tooling and a Python decision engine
-> ([docs/engine.md](docs/engine.md)) are implemented and tested. Accuracy on business contexts the models have not seen is still modest
+> ([docs/engine.md](https://github.com/baranylcn/pathwiser/blob/main/docs/engine.md)) are implemented and tested. Accuracy on business contexts the models have not seen is still modest
 > (see [Results](#results)). A REST service is planned, not built. See [Roadmap](#roadmap).
 
 ## Results
 
 Systems are compared on a benchmark built from six public datasets (SGD, STAR, ABCD, Banking77, CLINC150, HWU64; 30,717 test
 examples from 19,567 dialogues, conditions and services held out from training) and on two external stress tests of LLM-authored examples from business
-contexts none of those datasets cover (`realistic-v1`: 344 examples; `realistic-v2`: 434 examples in 36 unseen contexts and 14 writing styles). Details, slices and intervals: [reports/](reports/) and [docs/decision-layer.md](docs/decision-layer.md).
+contexts none of those datasets cover (`realistic-v1`: 344 examples; `realistic-v2`: 434 examples in 36 unseen contexts and 14 writing styles). Details, slices and intervals: [reports/](https://github.com/baranylcn/pathwiser/tree/main/reports/) and [docs/decision-layer.md](https://github.com/baranylcn/pathwiser/blob/main/docs/decision-layer.md).
 
 | System | Benchmark Top-1 | Benchmark decision acc. | `realistic-v1` Top-1 / decision acc. | `realistic-v2` Top-1 / decision acc. |
 |---|---:|---:|---:|---:|
@@ -48,28 +48,34 @@ What the results support, and what they do not:
   unfamiliar domains is a ranking problem.
 * **Accuracy on new business contexts is much lower than on the benchmark** (decision accuracy 0.80 vs 0.52 on `realistic-v2`), and the
   fusion's decision advantage over a single LightGBM scorer shows on the benchmark and `realistic-v1` but not on `realistic-v2`
-  ([details](docs/decision-layer.md)). Do not expect benchmark numbers on your own workflows yet.
+  ([details](https://github.com/baranylcn/pathwiser/blob/main/docs/decision-layer.md)). Do not expect benchmark numbers on your own workflows yet.
 * Both external sets are LLM-authored, blind-verified by model annotators and **not human-audited**.
 * The benchmark's `no_match` examples are largely constructed, and non-SGD condition descriptions are unreviewed drafts
-  ([dataset card](data/processed/v1/DATASET_CARD.md)).
+  ([dataset card](https://github.com/baranylcn/pathwiser/blob/main/data/processed/v1/DATASET_CARD.md)).
 
 ## Install
 
 Python 3.10 or newer.
 
 ```bash
+pip install "pathwiser[engine]"      # the decision engine: numpy, scikit-learn, sentence-transformers, lightgbm
+```
+
+The PyPI package holds the code only. The research pipeline (benchmark, scorers, reports, notebooks, tests) works on the repository's data and
+configuration, so use a checkout for it:
+
+```bash
 git clone https://github.com/baranylcn/pathwiser
 cd pathwiser
-pip install -e .                    # core: numpy, scikit-learn
-pip install -e ".[train]"           # + sentence-transformers, lightgbm (embedding scorers, cross-encoder)
+pip install -e ".[train]"           # + the embedding scorers and the cross-encoder
 pip install -e ".[notebooks]"       # + pandas, matplotlib, jupyter
 pip install -e ".[dev]"             # + ruff
 ```
 
 ## Quick start
 
-Three ways to run the decision engine, from the quickest to the most complete ([docs/engine.md](docs/engine.md) has the details). All of them need
-Python 3.10+ and `pip install -e ".[train]"`.
+Three ways to run the decision engine, from the quickest to the most complete ([docs/engine.md](https://github.com/baranylcn/pathwiser/blob/main/docs/engine.md) has the details). All of them need
+Python 3.10+ and `pip install "pathwiser[engine]"` (or `pip install -e ".[train]"` in a checkout).
 
 **1. Zero-shot, nothing to download but the sentence encoder.** The cosine similarity between the message and each condition, with a fixed
 threshold. A measured baseline and a way to see the interface, not the recommended model: it ignores the conversation, and its decision accuracy
@@ -94,7 +100,7 @@ result.decision, result.selected_condition      # ("route", "cancel_order")
 From the shell: `pathwiser engine route --zero-shot --request request.json`.
 
 **2. The pretrained bundle** (about 1 MB, the system measured under [Results](#results)). The first call downloads it, checks its SHA-256 and unpacks
-it into `models/`; read its [model card](docs/engine.md#pretrained-bundles) first, including the license note.
+it into `models/`; read its [model card](https://github.com/baranylcn/pathwiser/blob/main/docs/engine.md#pretrained-bundles) first, including the license note.
 
 ```python
 engine = Engine.pretrained()          # or: pathwiser engine fetch engine-v1
@@ -114,7 +120,7 @@ Reproduction is checked: a benchmark built from freshly fetched data is byte-ide
 ## Experiments
 
 The research pipeline runs from the repository root through one command (`pathwiser data fetch` first; the datasets are not redistributed, see
-[data/raw/README.md](data/raw/README.md)):
+[data/raw/README.md](https://github.com/baranylcn/pathwiser/blob/main/data/raw/README.md)):
 
 ```bash
 pathwiser benchmark build                    # data/raw + data/curated -> data/processed/v1   (validated benchmark)
@@ -132,7 +138,7 @@ pathwiser engine build --out models/engine-v1   # package the selected system fo
 ```
 
 `pathwiser --help` lists every command. The evaluation rules behind these commands (test is read once, external sets are never used to
-tune) are in [docs/evaluation-protocol.md](docs/evaluation-protocol.md).
+tune) are in [docs/evaluation-protocol.md](https://github.com/baranylcn/pathwiser/blob/main/docs/evaluation-protocol.md).
 
 ## Repository layout
 
@@ -159,18 +165,18 @@ tests/          unit and end-to-end tests
 
 | | |
 |---|---|
-| [docs/dataset-pipeline.md](docs/dataset-pipeline.md) | the two deterministic data stages and their guarantees |
-| [docs/evaluation-protocol.md](docs/evaluation-protocol.md) | splits, metrics, slices, what may and may not be tuned |
-| [docs/engine.md](docs/engine.md) | the Python decision engine: request, result, errors, bundles |
-| [docs/decision-layer.md](docs/decision-layer.md) | route / no_match policies, selection, results |
-| [docs/realistic-eval-set.md](docs/realistic-eval-set.md) | the external stress test `realistic-v1` and its limits |
-| [docs/synthetic-data.md](docs/synthetic-data.md) | synthetic scenario design and the evaluation set `realistic-v2` |
-| [data/README.md](data/README.md) | what lives where under `data/` |
+| [docs/dataset-pipeline.md](https://github.com/baranylcn/pathwiser/blob/main/docs/dataset-pipeline.md) | the two deterministic data stages and their guarantees |
+| [docs/evaluation-protocol.md](https://github.com/baranylcn/pathwiser/blob/main/docs/evaluation-protocol.md) | splits, metrics, slices, what may and may not be tuned |
+| [docs/engine.md](https://github.com/baranylcn/pathwiser/blob/main/docs/engine.md) | the Python decision engine: request, result, errors, bundles |
+| [docs/decision-layer.md](https://github.com/baranylcn/pathwiser/blob/main/docs/decision-layer.md) | route / no_match policies, selection, results |
+| [docs/realistic-eval-set.md](https://github.com/baranylcn/pathwiser/blob/main/docs/realistic-eval-set.md) | the external stress test `realistic-v1` and its limits |
+| [docs/synthetic-data.md](https://github.com/baranylcn/pathwiser/blob/main/docs/synthetic-data.md) | synthetic scenario design and the evaluation set `realistic-v2` |
+| [data/README.md](https://github.com/baranylcn/pathwiser/blob/main/data/README.md) | what lives where under `data/` |
 
 ## Roadmap
 
 1. A learner that can use diverse training data. Synthetic scenarios (164 scenarios, 787 distinct conditions) did not help the frozen-embedding
-   LightGBM scorer and moved a trainable head on frozen embeddings only within noise ([docs/synthetic-data.md](docs/synthetic-data.md)); end-to-end
+   LightGBM scorer and moved a trainable head on frozen embeddings only within noise ([docs/synthetic-data.md](https://github.com/baranylcn/pathwiser/blob/main/docs/synthetic-data.md)); end-to-end
    fine-tuning is the open question.
 2. Human audit of a sample of the LLM-authored sets.
 3. A REST service around the engine, with batch endpoints and health checks.
@@ -178,11 +184,11 @@ tests/          unit and end-to-end tests
 
 ## Contributing, security and citation
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks and the commit style, [CHANGELOG.md](CHANGELOG.md) for what changed, and [SECURITY.md](SECURITY.md)
-to report a vulnerability (model bundles are pickles; load only bundles you trust). If you use Pathwiser, please cite it with [CITATION.cff](CITATION.cff)
+See [CONTRIBUTING.md](https://github.com/baranylcn/pathwiser/blob/main/CONTRIBUTING.md) for the checks and the commit style, [CHANGELOG.md](https://github.com/baranylcn/pathwiser/blob/main/CHANGELOG.md) for what changed, and [SECURITY.md](https://github.com/baranylcn/pathwiser/blob/main/SECURITY.md)
+to report a vulnerability (model bundles are pickles; load only bundles you trust). If you use Pathwiser, please cite it with [CITATION.cff](https://github.com/baranylcn/pathwiser/blob/main/CITATION.cff)
 (GitHub shows a "Cite this repository" button).
 
 ## License
 
-Code: [MIT](LICENSE). The datasets keep the licenses of their sources, listed in [data/raw/README.md](data/raw/README.md); note that
+Code: [MIT](https://github.com/baranylcn/pathwiser/blob/main/LICENSE). The datasets keep the licenses of their sources, listed in [data/raw/README.md](https://github.com/baranylcn/pathwiser/blob/main/data/raw/README.md); note that
 SGD is CC BY-SA 4.0 (share-alike).
