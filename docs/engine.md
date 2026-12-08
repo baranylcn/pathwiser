@@ -43,6 +43,25 @@ result.to_dict()            # the JSON shape below
 From the shell: `pathwiser engine route --bundle models/engine-v1 --request request.json`, or `--zero-shot` instead of `--bundle`
 (`--request -` reads standard input). Building from scratch:
 
+A request file is the JSON of the [Request](#request) table. PowerShell:
+
+```powershell
+@'
+{
+  "conversation_context": [{"role": "assistant", "content": "How can I help you with your order?"}],
+  "current_message": "I don't want this order anymore.",
+  "current_node": {"name": "order_routing", "description": "Determine which operation the user wants on an existing order."},
+  "conditions": [
+    {"id": "cancel_order", "description": "The user wants to cancel an existing order."},
+    {"id": "track_order", "description": "The user wants to check the delivery status of an order."}
+  ]
+}
+'@ | Set-Content -Encoding utf8 request.json
+pathwiser engine route --zero-shot --request request.json
+```
+
+In bash use `cat > request.json <<'EOF' ... EOF`. A byte order mark at the start of the file (Windows PowerShell adds one) is accepted.
+
 ```bash
 pathwiser data fetch && pathwiser benchmark build && pathwiser benchmark records   # see data/README.md
 pathwiser engine build --out models/engine-v1
