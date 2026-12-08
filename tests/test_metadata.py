@@ -33,7 +33,7 @@ class TestPaths(unittest.TestCase):
             os.chdir(tmp)
             try:
                 with mock.patch.object(paths, "__file__", str(Path(tmp) / "site-packages" / "pathwiser" / "paths.py")):
-                    self.assertEqual(paths.find_repo_root(), Path(tmp).resolve())
+                    self.assertEqual(paths.find_repo_root().resolve(), Path(tmp).resolve())
             finally:
                 os.chdir(old)
 
