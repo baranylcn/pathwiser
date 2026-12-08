@@ -68,6 +68,24 @@ class TestFixedThreshold(unittest.TestCase):
 
 
 class TestCommandLineSource(unittest.TestCase):
+    def test_a_request_file_with_a_byte_order_mark_is_read(self):
+        import tempfile
+        from pathlib import Path
+
+        request = json.dumps({"current_message": MESSAGES["pizza"], "conditions": CONDS})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "request.json"
+            path.write_bytes(
+                b"\xef\xbb\xbf" + request.encode("utf-8")
+            )  # what PowerShell 5.1 writes with -Encoding utf8
+            out = io.StringIO()
+            with (
+                mock.patch.object(Engine, "zero_shot", side_effect=lambda: fake_zero_shot()),
+                redirect_stdout(out),
+            ):
+                self.assertEqual(engine_cli.main(["--zero-shot", "--request", str(path)]), 0)
+        self.assertEqual(json.loads(out.getvalue())["selected_condition"], "pizza")
+
     def test_zero_shot_flag_works_without_a_bundle_and_excludes_a_bundle(self):
         request = json.dumps({"current_message": MESSAGES["pizza"], "conditions": CONDS})
         out = io.StringIO()
