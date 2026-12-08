@@ -44,6 +44,16 @@ Conventional Commits, subject line only, without a scope: `type: summary`, lower
 about 72 characters (for example `feat: export model-ready listwise records`).
 Types: `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `style`, `chore`. One concern per commit.
 
+## Releasing
+
+A release is made by the maintainer:
+
+1. Move the entries under *Unreleased* in `CHANGELOG.md` to a new `## [x.y.z] - date` section and update the compare links at the bottom.
+2. Set the same version in `pyproject.toml`, `pathwiser/__init__.py` and `CITATION.cff` (`tests/test_metadata.py` checks that they agree).
+3. Make sure CI is green on `main`, then tag the commit `vX.Y.Z` and publish a GitHub release with the changelog section as its notes.
+4. A pretrained bundle is a separate release named after the bundle (for example `engine-v1`): build it, `pathwiser engine pack`, pin the printed
+   SHA-256 in `KNOWN_BUNDLES` (`pathwiser/engine/release.py`), push, then upload the zip. Never replace an archive under an existing tag.
+
 ## Adding a scorer
 
 1. Implement the scorer interface in `pathwiser/scorers/` (see `base.py`) and register it in `registry.py`.

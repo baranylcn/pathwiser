@@ -176,9 +176,11 @@ tests/          unit and end-to-end tests
 3. A REST service around the engine, with batch endpoints and health checks.
 4. `ambiguous` decisions and calibrated confidences.
 
-## Contributing
+## Contributing, security and citation
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks and the commit style, [CHANGELOG.md](CHANGELOG.md) for what changed, and [SECURITY.md](SECURITY.md)
+to report a vulnerability (model bundles are pickles; load only bundles you trust). If you use Pathwiser, please cite it with [CITATION.cff](CITATION.cff)
+(GitHub shows a "Cite this repository" button).
 
 ## License
 
