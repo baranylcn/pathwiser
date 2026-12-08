@@ -58,7 +58,10 @@ class FetchError(RuntimeError):
 def expected_files(sums: Path) -> dict[str, dict[str, str]]:
     """``data/raw/SHA256SUMS.txt`` as ``{dataset: {path relative to the dataset directory: sha256}}``."""
     if not sums.exists():
-        raise FetchError(f"{sums} not found; it lists the files to download and their checksums")
+        raise FetchError(
+            f"{sums} not found; it lists the files to download and their checksums. "
+            "Run this from a checkout of the repository (git clone https://github.com/baranylcn/pathwiser) or pass --dest."
+        )
     out: dict[str, dict[str, str]] = {}
     for line in sums.read_text(encoding="utf-8").splitlines():
         digest, _, rel = line.partition(" *./")
