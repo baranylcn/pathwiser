@@ -7,6 +7,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Added
 - `pathwiser sets validate DIR` checks hand-written scenario files, with a guide for contributing human-written evaluation data (`docs/contributing-data.md`) and a Code of Conduct.
+- Optional node and last-turn features for the embedding scorers (`--param extra_features=node_last_turn`), several pooled synthetic training sets
+  (`--train-extra DIR [DIR ...]`), `--save` to keep fitted scorer weights, and a weighted decision threshold. All are off by default, so existing bundles behave as before.
+- Phase A of the synthetic data work (`docs/synthetic-data.md`): a larger synthetic training set and two held-out sets. The pre-registered gate failed, so no model changed.
 
 ### Fixed
 - `pathwiser engine route` reads request files that start with a UTF-8 byte order mark (Windows PowerShell writes one with `-Encoding utf8`).
