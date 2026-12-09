@@ -68,6 +68,58 @@ SETS = {
         "references": ["v1", "realistic-v1", "realistic-v2"],
         "leak_policy": "drop",
     },
+    "synth_val_v2": {
+        "src": DATA_DIR / "curated" / "synth_val_v2",
+        "out": DATA_DIR / "model" / "synth-val-v2",
+        "version": "synth-val-v2",
+        "id_prefix": "sw",
+        "dataset": "synth_val",
+        "tier": "S",
+        "model_split": "test",
+        "specs": True,
+        "criteria": "synthetic",
+        "min_scenarios": 50,
+        "purpose": "second validation set on the held-out `synth_val` groups, pooled with synth-val-v1 for development; never used to fit",
+        "generator": "claude-sonnet-5-5 (subagents, one batch each)",
+        "references": ["v1", "realistic-v1", "realistic-v2", "synth-val-v1", "synth-train-pilot-v1"],
+        "reference_splits": {"v1": ["val", "test"]},
+        "leak_policy": "drop",
+    },
+    "synth_test_v1": {
+        "src": DATA_DIR / "curated" / "synth_test_v1",
+        "out": DATA_DIR / "model" / "synth-test-v1",
+        "version": "synth-test-v1",
+        "id_prefix": "sz",
+        "dataset": "synth_test",
+        "tier": "S",
+        "model_split": "test",
+        "specs": True,
+        "criteria": "synthetic",
+        "min_scenarios": 70,
+        "allow_held_out_styles": True,
+        "purpose": "test set on the held-out `synth_test` groups, never read before the final confirmation of Phase A",
+        "generator": "claude-sonnet-5-5 (subagents, one batch each)",
+        "references": ["v1", "realistic-v1", "realistic-v2", "synth-val-v1", "synth-val-v2", "synth-train-pilot-v1"],
+        "reference_splits": {"v1": ["val", "test"]},
+        "leak_policy": "drop",
+    },
+    "synth_train_v2": {
+        "src": DATA_DIR / "curated" / "synth_train_v2",
+        "out": DATA_DIR / "model" / "synth-train-v2",
+        "version": "synth-train-v2",
+        "id_prefix": "t2",
+        "dataset": "synth_train",
+        "tier": "S",
+        "model_split": "train",
+        "specs": True,
+        "criteria": "synthetic",
+        "min_scenarios": 250,
+        "purpose": "scale-up of the synthetic training data (diverse business contexts, seen styles only); training only",
+        "generator": "claude-sonnet-5-5 (subagents, one batch each)",
+        "references": ["v1", "realistic-v1", "realistic-v2", "synth-val-v1", "synth-val-v2", "synth-test-v1"],
+        "reference_splits": {"v1": ["val", "test"]},
+        "leak_policy": "drop",
+    },
     "synth_train_pilot": {
         "src": DATA_DIR / "curated" / "synth_train_pilot",
         "out": DATA_DIR / "model" / "synth-train-pilot-v1",
@@ -110,7 +162,7 @@ def acceptance(manifest: dict) -> dict:
     return checks
 
 
-def acceptance_synthetic(manifest: dict, min_scenarios: int) -> dict:
+def acceptance_synthetic(manifest: dict, min_scenarios: int, allow_held_out_styles: bool = False) -> dict:
     """Acceptance criteria of a synthetic training or validation set (same spirit as ``acceptance``, sized for its purpose)."""
     verified = manifest["quality"]["blind_verified"]
     leak = manifest["leakage"]
@@ -120,7 +172,7 @@ def acceptance_synthetic(manifest: dict, min_scenarios: int) -> dict:
     first_round = manifest["annotation"]["first_round_agreement"]
     checks = {
         "enough_scenarios": manifest["n_scenarios"] >= min_scenarios,
-        "no_held_out_styles": heldout_noise == 0 and heldout_personas == 0,
+        "no_held_out_styles": allow_held_out_styles or (heldout_noise == 0 and heldout_personas == 0),
         "no_leakage_left": not (leak["exact_messages"] or leak["exact_conditions"] or leak["duplicate_messages_within"])
         and leak["near_messages_flagged"] == 0
         and leak["near_conditions_flagged"] in (0, None),
@@ -292,7 +344,9 @@ def build_set(
     if criteria == "eval_v2":
         manifest["acceptance"] = acceptance(manifest)
     elif criteria == "synthetic":
-        manifest["acceptance"] = acceptance_synthetic(manifest, cfg["min_scenarios"])
+        manifest["acceptance"] = acceptance_synthetic(
+            manifest, cfg["min_scenarios"], cfg.get("allow_held_out_styles", False)
+        )
     out.mkdir(parents=True, exist_ok=True)
     _write_atomic(
         out,
