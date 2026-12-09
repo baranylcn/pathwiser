@@ -79,8 +79,12 @@ class Pipeline:
         """The scores the decision rule works on: fused when the system fuses, else those of its only model."""
         return self._scores(by_model)
 
-    def fit(self, records: list[dict], by_model: dict[str, list[np.ndarray]]) -> Pipeline:
-        """Fit on validation main examples (never on test, twins or an external set)."""
+    def fit(
+        self, records: list[dict], by_model: dict[str, list[np.ndarray]], weights: np.ndarray | None = None
+    ) -> Pipeline:
+        """Fit on validation main examples (never on test, twins or an external set).
+
+        ``weights`` (one per record) only affect the plain threshold ``tau``; the fusion and the learned abstention ignore them."""
         if any(r["meta"]["is_paired"] for r in records):
             raise ValueError("fit on main examples only (SGD-X twins are reported separately)")
         labels = [r["target"]["label"] for r in records]
@@ -91,7 +95,7 @@ class Pipeline:
         correct = np.array([p.label >= 0 and p.arg == p.label for p in preds])
         nm = np.array([p.label < 0 for p in preds])
         if self.system.abstention == "tau":
-            self.tau = tune(preds)["tau"]
+            self.tau = tune(preds, weights)["tau"]
         else:
             self.abstainer = AbstentionModel(self.system.abstention, self.abstention_C).fit(scores, correct, nm)
         return self

@@ -155,12 +155,13 @@ def _decision_block(preds: list[Prediction], abstain_flags, out: dict) -> dict:
     return out
 
 
-def tune(preds: list[Prediction]) -> dict:
-    """Decision threshold fitted on ``preds`` (use validation main examples only)."""
+def tune(preds: list[Prediction], weights: np.ndarray | None = None) -> dict:
+    """Decision threshold fitted on ``preds`` (use validation main examples only); ``weights`` weight the examples."""
     return tune_threshold(
         np.array([p.top for p in preds]),
         np.array([p.label >= 0 and p.arg == p.label for p in preds]),
         np.array([p.label < 0 for p in preds]),
+        weights,
     )
 
 
