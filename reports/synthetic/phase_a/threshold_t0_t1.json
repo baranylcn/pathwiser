@@ -1,0 +1,38 @@
+{
+ "tau_T0": -0.6481159382438002,
+ "tau_T1": -0.634774593575191,
+ "synth_test_v1": {
+  "T0": {
+   "decision_accuracy": 0.5686,
+   "false_routing": 0.2494,
+   "abstain_rate": 0.29925187032418954
+  },
+  "T1": {
+   "decision_accuracy": 0.5686,
+   "false_routing": 0.2494,
+   "abstain_rate": 0.29925187032418954
+  },
+  "diff_decision_accuracy": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  }
+ },
+ "test": {
+  "T0": {
+   "decision_accuracy": 0.8016,
+   "false_routing": 0.1491,
+   "abstain_rate": 0.19249926750659244
+  },
+  "T1": {
+   "decision_accuracy": 0.8015,
+   "false_routing": 0.1483,
+   "abstain_rate": 0.19389914379659473
+  },
+  "diff_decision_accuracy": {
+   "diff": -0.0001,
+   "lo": -0.0005,
+   "hi": 0.0003
+  }
+ }
+}

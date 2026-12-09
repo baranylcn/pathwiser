@@ -304,3 +304,54 @@ the benchmark test split; its tuning data excludes `synth-test-v1`.
 
 Reads of protected sets. `realistic-v1`, `realistic-v2` and the benchmark test split are read once for this phase, after the choice above is final, and never
 used for training, tuning or selection. The comparison count is stated with the result: six data and feature candidates, two thresholds, two encoders.
+
+## Phase A results (2026-12-10): the gate failed, nothing was adopted
+
+Data actually built (same acceptance criteria as the pilot; first-round agreement of the two blind passes with the intended label in brackets):
+`synth-train-v2` 1,484 examples from 282 scenarios (98.3%), `synth-val-v2` 284 from 54 (98.4%), `synth-test-v1` 401 from 77 (99.3%). The sets are smaller than planned
+because examples on which a pass disagreed with the intended label were dropped (28, 5 and 3 examples) and the leakage policy removed examples that repeated or nearly
+repeated reference texts (101, 32 and 19 examples). `synth-test-v1` is the one set that contains held-out personas and noise (they are evaluation-only styles), so its acceptance check allows them.
+
+Gate on the pooled development sets (484 examples, 95% scenario-bootstrap interval for the Top-1 difference to the reference; the threshold comes from benchmark
+validation). Reference: F0 with D0, refitted and identical to the stored `st_lgbm` scores.
+
+| Candidate | Benchmark val Top-1 | unseen-service Top-1 | Pooled dev Top-1 | Difference to reference | Meets the two benchmark conditions |
+|---|---:|---:|---:|---|---|
+| reference (F0, D0) | 0.893 | 0.902 | 0.702 | | |
+| F1, D0 | 0.894 | 0.906 | 0.696 | -0.005 [-0.026, +0.016] | yes |
+| F0, D1a (20%) | 0.884 | 0.890 | 0.717 | +0.016 [-0.008, +0.040] | no |
+| F0, D1b (40%) | 0.876 | 0.880 | 0.707 | +0.005 [-0.018, +0.029] | no |
+| F1, D1a (20%) | 0.885 | 0.890 | 0.709 | +0.008 [-0.018, +0.035] | no |
+| F1, D1b (40%) | 0.879 | 0.884 | 0.717 | +0.016 [-0.008, +0.039] | no |
+
+Verdict: **the gate fails**. No candidate reaches +0.03. The only candidate that stays within the benchmark limits is F1 with benchmark data alone, and it is not
+better than the reference (-0.005). Every candidate that trains on synthetic data gains at most 1.6 points on the pooled development sets (the intervals include
+zero) and loses 0.8 to 1.7 points on benchmark validation. So the node and last-turn features do nothing when the training data has no varied nodes, and the
+synthetic data does not pay for what it costs on the benchmark. As the plan states, nothing was scaled further: no bge-small refit of a candidate, no fusion, no
+confirmation read of `synth-test-v1` for a candidate, no engine bundle. The comparison count is six data and feature settings (including the reference), two
+thresholds and one encoder pair (the encoders were not varied).
+
+Threshold (T0 against T1, fusion of the selected system fixed): T1 tuned on benchmark validation plus both synthetic validation sets with the synthetic examples at
+30% of the weight moves the threshold from -0.648 to -0.635 and changes nothing measurable.
+
+| Set | T0 decision accuracy | T1 decision accuracy | Abstain rate T0 / T1 |
+|---|---:|---:|---|
+| `synth-test-v1` (read once) | 0.569 | 0.569 | 0.299 / 0.299 |
+| benchmark test | 0.8016 | 0.8015 | 0.192 / 0.194 |
+
+T1 is not better, so the current threshold stays. The threshold is not the bottleneck: the earlier oracle experiment on `realistic-v2` showed that even the best
+single global threshold only moves decision accuracy from 0.523 to 0.565.
+
+What `synth-test-v1` adds, for the system that is already shipped (not a candidate): on three business groups the system has never seen, MiniLM scorer Top-1 is
+0.702, bge-small scorer Top-1 0.660, and the fused system with the global threshold decides correctly on 0.569 of the examples with a false-routing rate of
+0.249. This agrees with `realistic-v2` (0.523), so the earlier numbers were not an artefact of that one set. `realistic-v1` and `realistic-v2` were not read again,
+because no new model was selected; the benchmark test split was read once more, only for the threshold comparison above.
+
+Limits. All labels are model-written and verified by two passes of the same model family, with no human audit, so these sets measure agreement with that
+authoring, not with people. The gate used about 98 development scenarios, so differences of two or three points cannot be told from noise; the failed gate is
+evidence that the gain is small, not that it is exactly zero. The synthetic data comes from one writer model.
+
+Where this leaves the 0.80 target on unseen business contexts. With frozen encoders and tree models on CPU the measured decision accuracy is 0.52 to 0.57 and
+Top-1 is about 0.70, and the gold condition is in the top two for about 90%. The two untested ways forward are fine-tuning a cross-encoder (a large CPU cost, and it
+would train on the same limited data) and an inference-time language-model fallback for low-confidence cases (which the project principles allow only when
+justified by experiments, and which adds a dependency to the library).
