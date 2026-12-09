@@ -45,7 +45,7 @@ def run(
     force: bool = False,
     st_model: str = DEFAULT_ST_MODEL,
     log=print,
-    train_extra: Path | None = None,
+    train_extra: Path | list[Path] | None = None,
     train_extra_share: float = 0.2,
     train_extra_fraction: float = 1.0,
 ) -> dict[str, Path]:
@@ -82,15 +82,16 @@ def run(
     else:
         train = main_examples(load_split("train", data_dir)) if getattr(scorer, "needs_train", False) else []
         if train_extra is not None:
-            extra = pick_scenarios(load_split("train", train_extra), train_extra_fraction)
+            dirs = [train_extra] if isinstance(train_extra, (str, Path)) else list(train_extra)
+            extra = [r for d in dirs for r in pick_scenarios(load_split("train", d), train_extra_fraction)]
             train = mix_extra(train, extra, train_extra_share, scorer.params.get("train_examples"))
             extra_info = {
-                "dir": str(train_extra),
+                "dir": ", ".join(str(d) for d in dirs),
                 "examples": len(extra),
                 "scenarios": len({r["meta"]["dialogue_id"] for r in extra}),
                 "share": train_extra_share,
                 "fraction": train_extra_fraction,
-                "version": load_manifest(train_extra)["version"],
+                "version": ", ".join(load_manifest(d)["version"] for d in dirs),
             }
             log(
                 f"  training data: benchmark + {extra_info['examples']} synthetic examples ({extra_info['scenarios']} scenarios)"
@@ -150,7 +151,13 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     )
     p.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="score store root (default: data/cache/scores)")
     p.add_argument("--st-model", default=DEFAULT_ST_MODEL)
-    p.add_argument("--train-extra", type=Path, metavar="DIR", help="synthetic training set (reads DIR/train.jsonl)")
+    p.add_argument(
+        "--train-extra",
+        type=Path,
+        nargs="+",
+        metavar="DIR",
+        help="synthetic training set(s) (reads DIR/train.jsonl; several directories are pooled)",
+    )
     p.add_argument("--train-extra-share", type=float, default=0.2, help="share of the training weight (default: 0.2)")
     p.add_argument(
         "--train-extra-fraction", type=float, default=1.0, help="nested fraction of its scenarios to use (default: 1)"

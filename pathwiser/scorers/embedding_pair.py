@@ -38,6 +38,24 @@ def embed_cached(model, model_name: str, texts: list[str], cache_dir: Path | Non
     return emb.astype(np.float32)
 
 
+EXTRA_FEATURE_SETS = ("", "node_last_turn")
+NODE_LAST_TURN_DOC = (
+    "cos(node,cond), cos(node,message), cos(node,context), cos(node,cond) minus the best other candidate's, "
+    "cos(last context turn,cond), cos(message,last context turn)"
+)
+
+
+def node_text(record: dict) -> str:
+    """The workflow node as text: its name (underscores as spaces) and description, as shown to annotators."""
+    node = record["input"]["node"]
+    return f"{node['name'].replace('_', ' ')}: {node['description']}"
+
+
+def last_turn_text(record: dict) -> str:
+    ctx = record["input"]["context"]
+    return ctx[-1]["content"] if ctx else ""
+
+
 class EmbeddingPairModel:
     """Frozen sentence embeddings -> pair features -> logistic regression or LightGBM."""
 
@@ -54,9 +72,13 @@ class EmbeddingPairModel:
         cache_dir: str | Path | None = "data/cache",
         query_prefix: str = "",
         doc_prefix: str = "",
+        extra_features: str = "",
     ) -> None:
         if learner not in ("lr", "lgbm"):
             raise ValueError("learner must be 'lr' or 'lgbm'")
+        if extra_features not in EXTRA_FEATURE_SETS:
+            raise ValueError(f"extra_features must be one of {EXTRA_FEATURE_SETS}")
+        self.extra_features = extra_features
         self.learner, self.model_name, self.train_examples, self.seed = learner, model_name, train_examples, seed
         self.query_prefix, self.doc_prefix = query_prefix, doc_prefix
         self.cache_dir = Path(cache_dir) if cache_dir is not None else None
@@ -71,6 +93,8 @@ class EmbeddingPairModel:
         }
         if query_prefix or doc_prefix:
             self.params.update(query_prefix=query_prefix, doc_prefix=doc_prefix)
+        if extra_features:
+            self.params.update(extra_features=extra_features, extra_features_doc=NODE_LAST_TURN_DOC)
         if learner == "lr":
             self.params["C"] = 0.05
         else:
@@ -111,15 +135,37 @@ class EmbeddingPairModel:
             per_ex = np.where(rows[:, None] >= 0, e_ctx[np.maximum(rows, 0)], 0.0)
             c = np.repeat(per_ex, sizes, axis=0)
         cos = np.column_stack([(m * e).sum(1), (c * e).sum(1)])
-        return np.hstack(
-            [
-                cos,
-                relative_features(cos, sizes),
-                np.column_stack([np.repeat(has_ctx.astype(np.float32), sizes), np.log(np.repeat(sizes, sizes))]),
-                m * e,
-                np.abs(m - e),
-            ]
-        ).astype(np.float32)
+        blocks = [
+            cos,
+            relative_features(cos, sizes),
+            np.column_stack([np.repeat(has_ctx.astype(np.float32), sizes), np.log(np.repeat(sizes, sizes))]),
+            m * e,
+            np.abs(m - e),
+        ]
+        if self.extra_features:
+            blocks.append(self._node_last_turn(st, records, sizes, m, c, e))
+        return np.hstack(blocks).astype(np.float32)
+
+    def _node_last_turn(self, st, records: list[dict], sizes: np.ndarray, m, c, e) -> np.ndarray:
+        """Six scalars that relate the workflow node and the last context turn to the message and the condition."""
+        qp = self.query_prefix
+        nodes = sorted({node_text(r) for r in records})
+        lasts = sorted({t for t in (last_turn_text(r) for r in records) if t})
+        e_node = embed_cached(st, self.model_name, [qp + t for t in nodes], self.cache_dir)
+        node_row = {t: i for i, t in enumerate(nodes)}
+        n = e_node[np.repeat([node_row[node_text(r)] for r in records], sizes)]
+        last = np.zeros_like(m)
+        if lasts:
+            e_last = embed_cached(st, self.model_name, [qp + t for t in lasts], self.cache_dir)
+            last_row = {t: i for i, t in enumerate(lasts)}
+            rows = np.array([last_row.get(last_turn_text(r), -1) for r in records])
+            per_ex = np.where(rows[:, None] >= 0, e_last[np.maximum(rows, 0)], 0.0)
+            last = np.repeat(per_ex, sizes, axis=0)
+        node_cond = (n * e).sum(1)
+        relative = relative_features(node_cond[:, None], sizes)[:, 0]
+        return np.column_stack(
+            [node_cond, (n * m).sum(1), (n * c).sum(1), relative, (last * e).sum(1), (last * m).sum(1)]
+        )
 
     def fit(self, train: list[dict], val: list[dict] | None = None) -> None:
         t0 = time.perf_counter()
@@ -197,4 +243,5 @@ class EmbeddingPairModel:
         self.scaler, self.model = blob["scaler"], blob["model"]
         self.model_name = saved["embedding_model"]
         self.query_prefix, self.doc_prefix = saved.get("query_prefix", ""), saved.get("doc_prefix", "")
+        self.extra_features = saved.get("extra_features", "")
         self.params, self.info = saved, meta.get("info", {})

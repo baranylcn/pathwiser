@@ -117,6 +117,24 @@ class TestFitWithTrainExtra(unittest.TestCase):
         self.assertTrue(score_path(self.store, "toy-model", "tfidf_lr__mix", "val").exists())
         self.assertEqual(len(load_split("train", self.syn)), 30)  # the source data is untouched
 
+    def test_several_extra_sets_are_pooled(self):
+        second = Path(self.tmp.name) / "syn2"
+        write_split(second, "train", with_scenarios(synth(20, 11)))
+        (second / "manifest.json").write_text(json.dumps({"version": "toy-synth-2"}))
+        paths = run(
+            "tfidf_lr",
+            ["val"],
+            self.data,
+            self.store,
+            {},
+            tag="pool",
+            log=lambda s: None,
+            train_extra=[self.syn, second],
+        )
+        info = load_info(paths["val"])["train_extra"]
+        self.assertEqual(info["version"], "toy-synth, toy-synth-2")
+        self.assertEqual(info["examples"], 50)
+
     def test_training_free_scorers_refuse_it(self):
         with self.assertRaises(ValueError):
             run("random", ["val"], self.data, self.store, {}, log=lambda s: None, train_extra=self.syn)

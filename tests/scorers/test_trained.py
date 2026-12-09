@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import importlib.util
 import random
 import tempfile
@@ -94,6 +95,34 @@ class TestPairModels(unittest.TestCase):
                 for x, y in zip(s1, s2):
                     np.testing.assert_allclose(x, y, atol=1e-6)
                 self.assertEqual(m.info["train_examples"], 200)
+
+    def test_node_and_last_turn_features(self):
+        def with_node(records):
+            out = copy.deepcopy(records)
+            for r in out:
+                r["input"]["node"] = {"name": "support_router", "description": "Decide what the user wants."}
+            return out
+
+        train, val = with_node(self.train), with_node(self.val)
+        base = EmbeddingPairModel("lr", train_examples=200, cache_dir=None)
+        extra = EmbeddingPairModel("lr", train_examples=200, cache_dir=None, extra_features="node_last_turn")
+        for m in (base, extra):
+            m._st = FakeEncoder()
+            m.fit(train)
+        self.assertEqual(extra.info["n_features"], base.info["n_features"] + 6)
+        self.assertNotIn("extra_features", base.params)  # bundles built before the option keep their settings
+        scores = extra.score(val)
+        self.assertGreater(summarize(predictions(val, scores))["top1"], 0.9)
+        with tempfile.TemporaryDirectory() as tmp:
+            extra.save(tmp)
+            loaded = EmbeddingPairModel("lr", cache_dir=None)
+            loaded._st = FakeEncoder()
+            loaded.load(tmp)
+        self.assertEqual(loaded.extra_features, "node_last_turn")
+        for x, y in zip(scores, loaded.score(val)):
+            np.testing.assert_allclose(x, y, atol=1e-6)
+        with self.assertRaises(ValueError):
+            EmbeddingPairModel("lr", extra_features="bogus")
 
     def test_registry_knows_every_trained_baseline(self):
         for name in TRAINED_BASELINES:
