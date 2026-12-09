@@ -1,0 +1,191 @@
+[
+ {
+  "id": "sx_030",
+  "node": {"name": "credit_answer_followup", "description": "Decide how the professional reacts after the assistant answered a question about their training credits."},
+  "conditions": {
+   "a": "Break down the credit total",
+   "b": "Challenge the posted balance",
+   "c": "Report a finished seminar",
+   "d": "Close the chat, nothing more needed"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "You have 18 of the 30 hours needed for this renewal cycle. Anything else I can do?"]], "msg": "So my mom's been in the hospital and I'm nowhere near done. Can the cycle deadline be pushed back a month?", "why": "asks for a deadline extension, which nothing covers"},
+   {"gold": "c", "ctx": [["u", "How many hours do I currently have on file?"], ["a", "You have 18 of the 30 required hours for this cycle."]], "msg": "Thank you. I attended a two-day ethics workshop last week and wish to submit the completion certificate.", "why": "wants to report a completed workshop"},
+   {"gold": "a", "ctx": [["u", "What's my CPD balance?"], ["a", "You have 22.5 units logged toward the 40-unit triennial requirement."]], "msg": "Single figure doesn't tell me whether I'm short on verifiable hours or just on the structured side.", "why": "needs the total split into categories"},
+   {"gold": "b", "ctx": [["u", "How many hours do I have this year?"], ["a", "You have 9 hours logged for this year."]], "msg": "Huh, weird. The safety conference in March was 14 hours by itself, so that total can't be right.", "why": "believes the stated total is wrong"},
+   {"gold": "d", "ctx": [["u", "Did my webinar hours post yet?"], ["a", "Yes, your 3 webinar hours posted on 4 June."]], "msg": "Okay, that's all I was after. Took long enough, damn. Bye.", "why": "got the answer and ends the chat"}
+  ]
+ },
+ {
+  "id": "sx_031",
+  "node": {"name": "licence_desk_intent", "description": "Work out what the angler wants from the licence office."},
+  "conditions": {
+   "a": "New/renewal AL sale (resident or non-res)",
+   "b": "Season cal Q - open/close dates by water",
+   "c": "Creel + min-size limit lookup by species",
+   "d": "Dup card reissue, lost or damaged lic"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "Good morning, I have a few questions about fishing."], ["a", "Of course. What would you like to know?"]], "msg": "When does the trout season on the Marrow River open this year, please?", "why": "asks for season opening date on a water"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d"], "ctx": [["a", "Fishing licence office, how can I help?"]], "msg": "How many walleye can I keep in a day, and do they have to be a certain length?", "why": "asks bag and size limits, not season dates"},
+   {"gold": "a", "ctx": [["u", "Hey, got a question for the office."], ["a", "Sure thing, go ahead."]], "msg": "um yeah so my brother in law is coming up from out of state next weekend and uh we're gonna take his boat out which is a whole thing and anyway my annual licence ran out back in march so I need to buy a new one", "why": "needs to buy an expired annual licence anew"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "I have a question."], ["a", "Go ahead, what's up?"]], "msg": "A warden wrote me a ticket last Saturday and I want to know how to contest it.", "why": "citation dispute, no candidate covers it"},
+   {"gold": "d", "ctx": [], "msg": "No need to sell me anything, I already paid for this year's licence, I just lost the card and need another one.", "why": "already licensed, wants a replacement card"}
+  ]
+ },
+ {
+  "id": "sx_032",
+  "node": {"name": "maintenance_desk_router", "description": "Decide which planning action the user is asking for."},
+  "conditions": {
+   "a": "Book a PM slot",
+   "b": "Postpone a planned service",
+   "c": "Order spare parts",
+   "d": "Pull downtime history",
+   "e": "Assign a technician"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [], "msg": "Was press line 4 down much last quarter? Need the hours.", "why": "wants past downtime figures"},
+   {"gold": "a", "ctx": [["a", "Maintenance planning desk, what do you need?"]], "msg": "Yeah I need the CNC lathe on the calendar for its 500-hour service sometime next week.", "why": "wants a preventive service scheduled"},
+   {"gold": "e", "ctx": [], "msg": "Please place Mr. Okafor on the gearbox overhaul scheduled for Thursday; he is the only technician certified for it.", "why": "names the technician for a scheduled job"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "Planning desk here, how can I help?"]], "msg": "Did you catch the match last night? Wild ending.", "why": "sports chat, unrelated"},
+   {"gold": "b", "ctx": [], "msg": "I'm sorry if this is silly, but the service booked for Monday morning on the packaging line lands right on top of our biggest customer run, and I think doing it afterwards would be safer.", "why": "wants a booked service moved later"}
+  ]
+ },
+ {
+  "id": "sx_033",
+  "node": {"name": "supplier_front_desk", "description": "Identify what a business customer needs from the packaging supplier."},
+  "conditions": {
+   "a": "Wants a unit price for custom-cut corrugated boxes, giving dimensions, board type such as single-wall or double-wall, and the quantity they expect to order.",
+   "b": "Asks where an order that was already placed is right now, for instance a pallet shipment due this week, usually quoting a PO number or delivery date.",
+   "c": "Customer needs to amend an open order before it ships: change the carton quantity, swap one box size for another, or push the requested delivery date.",
+   "d": "Goods arrived damaged, such as crushed cartons, torn labels or broken pallets, and the buyer wants a claim opened or a replacement shipped.",
+   "e": "The buyer wants to cancel a confirmed purchase order completely, including jobs for boxes or labels that have not gone into production yet.",
+   "f": "The customer is reacting to a printed proof of a label or carton job, approving it or rejecting it because a colour or text position is off.",
+   "g": "Asks about pallet specifications and freight handling, such as pallet dimensions, stretch-wrap, maximum stack weight, or whether heat-treated ISPM-15 pallets can be supplied.",
+   "h": "Wants to open a trade account or change an existing one: credit terms, billing address, tax-exemption certificate, or adding another buyer to the account.",
+   "i": "Has questions about sustainability or compliance of the materials, like recycled content, FSC certification, food-contact safety, or whether labels and boxes can be recycled.",
+   "j": "The customer would like a physical sample pack mailed to them, such as swatches of label stock or offcuts of box board, to evaluate before committing to an order."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "Good afternoon, packaging desk. What can I help with?"]], "msg": "Where is our order of 5,000 mailer boxes? It was due Tuesday and the line's waiting on it. Also your last invoice shows our old address, but that can wait.", "why": "chasing a late order; invoice address is a side note"},
+   {"gold": "h", "ctx": [["a", "Welcome back! Your trade account is on 30-day payment terms. Would you like to update the terms or the billing details today?"]], "msg": "Yes please! Let's do that now 😊", "why": "agrees to update account terms offered in context"},
+   {"gold": null, "nm": "sibling_removed", "intent": "f", "cands": ["a", "b", "c", "d", "e", "g", "h", "i", "j"], "ctx": [], "msg": "Proof 2 for the SKU 4471 jar label came back with the Pantone 348 green running way too dark. Rejecting it, re-run with a lighter ink before you burn plates.", "why": "rejects a printed proof (not offered); sample request differs"},
+   {"gold": "i", "ctx": [["u", "I'm looking at buying boxes for my soap business."], ["a", "Great, what would you like to know?"]], "msg": "Are your boxes made from recycled paper? And can the customer just put them in the normal recycling bin after?", "why": "asks about recycled content and recyclability"},
+   {"gold": "d", "ctx": [["u", "Morning, I've got a problem with yesterday's delivery."], ["a", "Sorry to hear that. Can you tell me what's wrong?"]], "msg": "PO 70418, pallet 3: 14 of 40 cartons crushed on the lower tier, forklift tine punctures. Need a claim opened and a replacement shipped.", "why": "reports crushed cartons and wants a claim"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Hi, packaging supplier, what can I do for you?"]], "msg": "Do you let customers tour the plant? We might switch suppliers and want to see how you run things.", "why": "asks for a plant tour, nothing covers it"}
+  ]
+ },
+ {
+  "id": "sx_034",
+  "node": {"name": "shop_inquiry_router", "description": "Decide what the engineer wants from the machine shop."},
+  "conditions": {
+   "a": "The engineer wants pricing to machine custom parts from a drawing or CAD file, and mentions material, quantity, or tolerances such as 6061 aluminum or plus-minus 0.005 inch.",
+   "b": "Asking when the shop could start and finish a new job: current turnaround, rush options, or open capacity on the CNC schedule.",
+   "c": "Wants an already issued quote changed, for example a different quantity, a new material, or an updated drawing revision, with the price recalculated.",
+   "d": "Checking progress of a job already in production, such as whether parts are machined, at finishing or inspection, or have shipped.",
+   "e": "Questions about which materials and surface finishes the shop offers, like anodizing, passivation or powder coat, and what certifications such as mill certs can be supplied.",
+   "f": "Reporting that delivered parts are out of tolerance, wrongly finished or burred, and wanting inspection data, rework or a remake."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "Need pricing on 200 brackets cut from 6061-T6, clear anodize after. Drawing's attached. Unrelated, the portal keeps rejecting my password.", "why": "asks pricing for brackets; portal login is a side issue"},
+   {"gold": "e", "ctx": [], "msg": "We're building a housing that will live outdoors near the coast, and the last mild steel parts we had made were rusty within a few months. What would you suggest?", "why": "needs material or finish advice for corrosion"},
+   {"gold": "d", "ctx": [["a", "Thanks for contacting the shop. What can I do for you?"]], "msg": "I'm a bit nervous because my customer keeps asking: have the manifold blocks for job 4417 been through the mill yet, or are they still in the queue?", "why": "asks progress of a job in production"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Our billing address and tax-exemption certificate on file are out of date, and I need them updated.", "why": "account paperwork update, no candidate covers it"},
+   {"gold": "f", "ctx": [], "msg": "This is not a request to reorder: the flanges we received on 9 March have bores that measure 0.012 inches oversized, and I would like to know how you intend to resolve it.", "why": "reports out-of-tolerance delivered parts"},
+   {"gold": "c", "ctx": [["a", "Your quote Q-2290 for 60 gear housings comes to 3,480 dollars with a three-week lead time. Is there anything you would like to do with it?"]], "msg": "Yes, sorry, would it be possible to make it 100 instead? I hope that's not a problem.", "why": "wants the issued quote changed to 100 pieces"}
+  ]
+ },
+ {
+  "id": "sx_035",
+  "node": {"name": "apprentice_issue_triage", "description": "Classify the apprentice's contact by the kind of action it needs from the office."},
+  "conditions": {
+   "a": "The apprentice wants to move to a different host employer for the rest of the programme.",
+   "b": "Apprentice asks to fix missing logbook entries, unsigned hours or progress sign-offs on their record.",
+   "c": "Apprentice wants to pause the programme for a while due to illness or family reasons."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "Hi, I've got a problem with my record."], ["a", "Sorry to hear that. What's going on?"]], "msg": "My supervisor says he signed off my March hours, but my progress page still shows them blank, so I'm four weeks behind on the count.", "why": "signed hours missing from the progress record"},
+   {"gold": "c", "ctx": [], "msg": "Hello, I am not looking to leave my placement at Dunmore Joinery, I only need to step away from the programme for about two months while I recover from knee surgery. Regards, Tomas", "why": "temporary break for surgery, not changing employer"},
+   {"gold": "c", "ctx": [], "msg": "Not to quit or switch bosses or anything like that, I just need, what do you call it, a break? Is that even possible? My mum is ill and I have to look after her.", "why": "wants a temporary break for family illness"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["a", "Apprenticeship office. Tell us what is happening."]], "msg": "Sweeping the yard all day, that's all I do at this firm. I've learned nothing in months, I'm done there, put me somewhere else already.", "why": "wants a different employer, not offered"},
+   {"gold": "a", "ctx": [], "msg": "Is it possible to be placed with a different company? The electrical firm I started with lost its big contract and has nothing for me.", "why": "asks for a new host employer"}
+  ]
+ },
+ {
+  "id": "sx_036",
+  "node": {"name": "sanctuary_vol_router", "description": "Route the contact to the right sanctuary team task."},
+  "conditions": {
+   "a": "Rota shift signup / swap (weekend feeding rota)",
+   "b": "Submit species count sheet (BC)",
+   "c": "School visit booking enquiry",
+   "d": "New-vol induction + vetting status"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "Hello, I'm one of the Saturday volunteers."], ["a", "Thanks for volunteering with us. What do you need?"]], "msg": "Sorry if this is a hassle, but my car's in the garage and I think I'm on the 9am feeding shift this Saturday. Could I swap with someone?", "why": "wants to swap a feeding rota shift"},
+   {"gold": "d", "ctx": [], "msg": "Signed up as a volunteer last month. When is the induction session, and has my background check cleared yet?", "why": "asks about induction and vetting status"},
+   {"gold": "b", "ctx": [], "msg": "Please find the results of this morning's wader count at the north lagoon: 42 curlew and 17 redshank, recorded between seven and nine o'clock.", "why": "submits bird count results"},
+   {"gold": "c", "ctx": [["a", "Hi, thanks for getting in touch with the sanctuary. Are you asking about bringing a class on a visit?"]], "msg": "That's the one. My daughter's teacher said I should ask how it works.", "why": "confirms interest in a class visit"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Excuse me."], ["a", "Hello, how can I help?"]], "msg": "Is it normal for tomato plants to get yellow leaves? I'm not sure who I'm supposed to ask about this.", "why": "gardening question, unrelated to sanctuary"}
+  ]
+ },
+ {
+  "id": "sx_037",
+  "node": {"name": "trail_report_intake", "description": "Decide what kind of trail report or request the user is making."},
+  "conditions": {
+   "a": "The user reports a fallen tree or other debris blocking the trail.",
+   "b": "The user reports washed-out, eroded or collapsed trail surface or a damaged bridge.",
+   "c": "The user asks whether a specific trail is currently open or closed.",
+   "d": "A volunteer wants to sign up for a work party or log hours already worked.",
+   "e": "The user reports missing, vandalised or unreadable trail markers and signs."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "Heading to the Heron Pass trailhead tomorrow, and a friend said the gate was chained up. Did they shut it?", "why": "asks whether the access is closed"},
+   {"gold": "a", "ctx": [["u", "Hi! I need to report something on the Sandstone Ridge trail."], ["a", "Thanks for helping out! Is something blocking the path, is the ground damaged, or is it about the signs?"]], "msg": "The first one! It's huge and I couldn't get past 😅", "why": "picks the blocked-path option from context"},
+   {"gold": "b", "ctx": [["u", "Hello, I walked the lower river trail this morning."], ["a", "Thanks. Did you notice anything we should know about?"]], "msg": "A chunk of the path by the stream has slid down the bank, leaving a gap you could lose a foot in. The wooden crossing next to it looks wobbly too.", "why": "describes eroded tread and shaky bridge"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "hey"], ["a", "Hi! What can I do for you?"]], "msg": "Can you recommend a good pizza place near the trailhead? Starving after this hike.", "why": "restaurant request, unrelated to trail reports"},
+   {"gold": "e", "ctx": [], "msg": "The blaze markers on the upper section of Fox Run are all gone, and at the fork by the beaver pond I took the wrong branch. Also the parking lot could use more bins.", "why": "missing trail markers; bins are a side note"}
+  ]
+ },
+ {
+  "id": "sx_038",
+  "node": {"name": "mill_order_slot_type", "description": "Classify what kind of information the buyer's reply gives for the order form."},
+  "conditions": {
+   "a": "Shade ref (Pantone TCX / swatch no.)",
+   "b": "Order qty in m or rolls",
+   "c": "Ex-mill date / delivery window",
+   "d": "Lab-dip or strike-off approval ref"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "I want to place a repeat order for the navy twill."], ["a", "Sure. Do you have the approval reference for the lab dip or strike-off?"]], "msg": "7718-C, signed off last Tuesday.", "why": "gives the approval reference asked for"},
+   {"gold": "a", "ctx": [["u", "Need a quote on 400 metres of cotton poplin."], ["a", "Which colour should we run it in? Please give the shade reference."]], "msg": "Pantone 19-4052 TCX, the classic blue.", "why": "supplies a Pantone shade code"},
+   {"gold": "d", "ctx": [["a", "Before we can schedule the dye run, can you give me the lab-dip approval reference?"]], "msg": "Our QC passed the little dyed swatch on Monday, the paperwork is stapled to it.", "why": "points to the approved swatch paperwork"},
+   {"gold": "c", "ctx": [["u", "Please book 800 metres of the grey herringbone."], ["a", "Thanks. And by when do you need it?"]], "msg": "Anytime before the 28th works.", "why": "gives a delivery deadline"},
+   {"gold": "b", "ctx": [["a", "How much fabric do you need on this order?"]], "msg": "3 rolls of 500 m, 150 cm cuttable width, MOQ waived under the framework agreement.", "why": "states quantity in rolls and metres"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["a", "Which shade reference should I put on this order?"]], "msg": "Um, I'm not sure what you call it, it's the number on the sheet where we okayed the little dyed sample? It says LD-5531 I think.", "why": "gives a lab-dip approval number, not a shade code"}
+  ]
+ },
+ {
+  "id": "sx_039",
+  "node": {"name": "apprentice_office_front", "description": "Decide what the apprentice or employer wants the programme office to do."},
+  "conditions": {
+   "a": "Find an open placement",
+   "b": "Submit a monthly logbook",
+   "c": "Reschedule a college day",
+   "d": "Request an employer visit",
+   "e": "Report a workplace injury",
+   "f": "Check apprentice wage rates",
+   "g": "Withdraw from the programme",
+   "h": "Order a progress letter",
+   "i": "Order a completion certificate",
+   "j": "Update contact details"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "Hey, I've got a clash with my college day next Tuesday."], ["a", "No problem, would you like me to look at moving it to another day?"]], "msg": "Yeah that'd be great, Thursday if possible.", "why": "accepts moving the college day to Thursday"},
+   {"gold": null, "nm": "sibling_removed", "intent": "i", "cands": ["a", "b", "c", "d", "e", "f", "g", "h", "j"], "ctx": [], "msg": "So I finished my apprenticeship in June and now a job application wants the certificate that says I completed it.", "why": "wants completion certificate (not offered), not a progress letter"},
+   {"gold": "f", "ctx": [["a", "I can look up pay information for you. Do you want the current minimum rate, or the rate that applies after your next birthday?"]], "msg": "After my birthday, I'm turning nineteen in October.", "why": "picks the future pay rate to look up"},
+   {"gold": "i", "ctx": [["a", "Apprenticeship office, how can I help you today?"]], "msg": "Could I get a replacement copy of my certificate? The original got soaked in a flood.", "why": "wants a copy of the completion certificate"},
+   {"gold": "a", "ctx": [["u", "Hi!! Quick one for you 😊"], ["a", "Hi! Go ahead, what's up?"]], "msg": "My company went bust last Friday so I'm basically a trainee with no workplace 😬 hoping something turns up!", "why": "lost employer, hopes for a new placement"},
+   {"gold": "h", "ctx": [["a", "Would you like us to issue a letter confirming you are currently enrolled and on track?"]], "msg": "Honestly my landlord keeps nagging me about it, so that would help.", "why": "accepts the offered enrolment and progress letter"}
+  ]
+ }
+]

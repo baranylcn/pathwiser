@@ -1,0 +1,5462 @@
+{
+ "examples": {
+  "sw_sx_000_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the caller asking to get an expired licence reinstated?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the caller asking to get an expired licence reinstated?"
+    }
+   },
+   "verified_sha": "83c449b3a56c11b9"
+  },
+  "sw_sx_000_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "early renewal not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "renewal before expiry not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "2ac3196166b1f3d1"
+  },
+  "sw_sx_000_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the licence holder want to extend a licence that has not yet run out?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the licence holder want to extend a licence that has not yet run out?"
+    }
+   },
+   "verified_sha": "8d3ed69a7b24e136"
+  },
+  "sw_sx_000_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Has the applicant been waiting on a decision and wants to know where the application stands?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Has the applicant been waiting on a decision and wants to know where the application stands?"
+    }
+   },
+   "verified_sha": "21d12bddd7847440"
+  },
+  "sw_sx_000_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is someone reporting misconduct by a licensed practitioner?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is someone reporting misconduct by a licensed practitioner?"
+    }
+   },
+   "verified_sha": "7000d33267d078b1"
+  },
+  "sw_sx_001_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Are finished pieces coming out faulty while production carries on?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Are finished pieces coming out faulty while production carries on?"
+    }
+   },
+   "verified_sha": "c359a146a5bc4e30"
+  },
+  "sw_sx_001_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is someone at risk because of a leak, a missing guard or exposed wiring?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is someone at risk because of a leak, a missing guard or exposed wiring?"
+    }
+   },
+   "verified_sha": "9850e434852bc21f"
+  },
+  "sw_sx_001_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Has a machine or a whole line already come to a standstill?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Has a machine or a whole line already come to a standstill?"
+    }
+   },
+   "verified_sha": "d5fd88fad4a4cd81"
+  },
+  "sw_sx_001_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "247aa4edf689dfce"
+  },
+  "sw_sx_001_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Are components or raw stock running low or missing at a station?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Are components or raw stock running low or missing at a station?"
+    }
+   },
+   "verified_sha": "85f198b766344682"
+  },
+  "sw_sx_002_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator wants to record completed parts, scrap and run time for a finished job"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator wants to record completed parts, scrap and run time for a finished job"
+    }
+   },
+   "verified_sha": "c42f05af0e1d38ba"
+  },
+  "sw_sx_002_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "61851e0d25bda9b1"
+  },
+  "sw_sx_002_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator reports a tool or program fault that halted a running job"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator reports a tool or program fault that halted a running job"
+    }
+   },
+   "verified_sha": "852415be0b3653ed"
+  },
+  "sw_sx_002_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator asks where a job stands in the queue or when it will run"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator asks where a job stands in the queue or when it will run"
+    }
+   },
+   "verified_sha": "26d96bed267babe5"
+  },
+  "sw_sx_002_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator wants to record completed parts, scrap and run time for a finished job"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator wants to record completed parts, scrap and run time for a finished job"
+    }
+   },
+   "verified_sha": "1c076a7c6bb75f0c"
+  },
+  "sw_sx_003_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "leaving permanently not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "2dc36eff5a54493e"
+  },
+  "sw_sx_003_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The apprentice says their placement has problems, like unpaid wages, unsafe tasks or no real training"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The apprentice says their placement has problems, like unpaid wages, unsafe tasks or no real training"
+    }
+   },
+   "verified_sha": "a16623bff24e3480"
+  },
+  "sw_sx_003_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Apprentice is asking for a temporary leave of absence and plans to resume training later"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Apprentice is asking for a temporary leave of absence and plans to resume training later"
+    }
+   },
+   "verified_sha": "2923e7e82804a99e"
+  },
+  "sw_sx_003_03": {
+   "passes": {
+    "A": {
+     "alt": "The apprentice says their placement has problems, like unpaid wages, unsafe tasks or no real training",
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Apprentice wants to be reassigned to another employer while staying in the same trade program"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Apprentice is asking for a temporary leave of absence and plans to resume training later"
+    }
+   },
+   "verified_sha": "cbb054edbac52361"
+  },
+  "sw_sx_003_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The apprentice wants to leave the program for good and close their file"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The apprentice wants to leave the program for good and close their file"
+    }
+   },
+   "verified_sha": "6bb07cab2f5255c0"
+  },
+  "sw_sx_003_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "wants to switch employer; no reassignment option",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "2f99d799b0d4c837"
+  },
+  "sw_sx_004_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "disputes closure; option not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "89043d81345cba10"
+  },
+  "sw_sx_004_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Ask for a detour"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Ask for a detour"
+    }
+   },
+   "verified_sha": "fbd9f7c9b0788104"
+  },
+  "sw_sx_004_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Report fresh trail damage"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Report fresh trail damage"
+    }
+   },
+   "verified_sha": "217f38efefd7a622"
+  },
+  "sw_sx_004_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Correct the closure info"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Correct the closure info"
+    }
+   },
+   "verified_sha": "e4f2d0268b50b0c9"
+  },
+  "sw_sx_004_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Report fresh trail damage"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Report fresh trail damage"
+    }
+   },
+   "verified_sha": "b9629891c108cd57"
+  },
+  "sw_sx_004_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "reports damage; option not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "2230b4ab15bd292e"
+  },
+  "sw_sx_005_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The volunteer is content with the shift or count information and wants to wrap up"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The volunteer is content with the shift or count information and wants to wrap up"
+    }
+   },
+   "verified_sha": "74875ee0c4bd5476"
+  },
+  "sw_sx_005_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Volunteer asks for extra specifics about the shift, count or school visit just described"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Volunteer asks for extra specifics about the shift, count or school visit just described"
+    }
+   },
+   "verified_sha": "c8849a24878bd5ae"
+  },
+  "sw_sx_005_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The volunteer thinks the schedule or species details given are outdated or mistaken"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The volunteer thinks the schedule or species details given are outdated or mistaken"
+    }
+   },
+   "verified_sha": "7157722b85401999"
+  },
+  "sw_sx_005_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "b3d3ed43f61288c5"
+  },
+  "sw_sx_005_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The volunteer is content with the shift or count information and wants to wrap up"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The volunteer is content with the shift or count information and wants to wrap up"
+    }
+   },
+   "verified_sha": "54f537c8bbc221e0"
+  },
+  "sw_sx_006_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Someone asking about a union benefit, for example the hardship fund, legal helpline, training grant or discounted insurance, including how to apply or claim it."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Someone asking about a union benefit, for example the hardship fund, legal helpline, training grant or discounted insurance, including how to apply or claim it."
+    }
+   },
+   "verified_sha": "f8175ecec41e6a04"
+  },
+  "sw_sx_006_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member wants to know what their contract or collective agreement says about overtime rates, notice periods, shift patterns or holiday entitlement, with no dispute under way."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member wants to know what their contract or collective agreement says about overtime rates, notice periods, shift patterns or holiday entitlement, with no dispute under way."
+    }
+   },
+   "verified_sha": "a581e1085565b819"
+  },
+  "sw_sx_006_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Member has a grievance, such as unfair dismissal, a disciplinary hearing, harassment or unpaid wages, and wants representation or advice on what to do next."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Member has a grievance, such as unfair dismissal, a disciplinary hearing, harassment or unpaid wages, and wants representation or advice on what to do next."
+    }
+   },
+   "verified_sha": "a4025ad4a4a1c471"
+  },
+  "sw_sx_006_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Request to manage the membership itself: updating bank details or dues, moving to another branch, changing personal records or cancelling the membership."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Request to manage the membership itself: updating bank details or dues, moving to another branch, changing personal records or cancelling the membership."
+    }
+   },
+   "verified_sha": "af90047ab0c304a6"
+  },
+  "sw_sx_006_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Member has a grievance, such as unfair dismissal, a disciplinary hearing, harassment or unpaid wages, and wants representation or advice on what to do next."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Member has a grievance, such as unfair dismissal, a disciplinary hearing, harassment or unpaid wages, and wants representation or advice on what to do next."
+    }
+   },
+   "verified_sha": "47d1d0911b753396"
+  },
+  "sw_sx_006_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "3c4785b4c2926fbf"
+  },
+  "sw_sx_007_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "freeze shipment; hold not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "ae083b05ced16f0e"
+  },
+  "sw_sx_007_01": {
+   "passes": {
+    "A": {
+     "alt": "Cancel an order",
+     "annotator": "claude-sonnet-5-5",
+     "note": "reduce quantity not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Upload a drawing revision"
+    }
+   },
+   "verified_sha": "2abeb14d94f77fff"
+  },
+  "sw_sx_007_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Ask about material options"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Ask about material options"
+    }
+   },
+   "verified_sha": "42f8b760d254b3e8"
+  },
+  "sw_sx_007_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Put an order on hold"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Put an order on hold"
+    }
+   },
+   "verified_sha": "882b4092d92d790a"
+  },
+  "sw_sx_007_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "also praise, ignorable",
+     "pick": "Dispute an invoice"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Dispute an invoice"
+    }
+   },
+   "verified_sha": "a2db73db3158f6f6"
+  },
+  "sw_sx_007_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Request expedited delivery"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Request expedited delivery"
+    }
+   },
+   "verified_sha": "e60767e03750e147"
+  },
+  "sw_sx_008_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Handle routine hours and credits"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Handle routine hours and credits"
+    }
+   },
+   "verified_sha": "10950af759728e6e"
+  },
+  "sw_sx_008_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "fee payment question, routine-ish",
+     "pick": "Handle routine hours and credits"
+    },
+    "B": {
+     "alt": "Handle routine hours and credits",
+     "annotator": "claude-sonnet-5-5",
+     "note": "registration fee question not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "5036fbf8b51b8a9c"
+  },
+  "sw_sx_008_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Refer appeals and exceptions to staff"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Refer appeals and exceptions to staff"
+    }
+   },
+   "verified_sha": "546b329416f68faa"
+  },
+  "sw_sx_008_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Handle routine hours and credits"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Handle routine hours and credits"
+    }
+   },
+   "verified_sha": "5ad31cbf2f52451e"
+  },
+  "sw_sx_008_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Handle routine hours and credits"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Handle routine hours and credits"
+    }
+   },
+   "verified_sha": "5d5a143c681afe1b"
+  },
+  "sw_sx_009_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "wants samples, neither condition",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "536fc2b071fb9427"
+  },
+  "sw_sx_009_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Hand claims and negotiations to staff"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Hand claims and negotiations to staff"
+    }
+   },
+   "verified_sha": "28f62906b9ddbc4e"
+  },
+  "sw_sx_009_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Track orders and production runs"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Track orders and production runs"
+    }
+   },
+   "verified_sha": "afddbb81a818ef86"
+  },
+  "sw_sx_009_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Track orders and production runs"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Track orders and production runs"
+    }
+   },
+   "verified_sha": "f0890cf040a55745"
+  },
+  "sw_sx_009_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Hand claims and negotiations to staff"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Hand claims and negotiations to staff"
+    }
+   },
+   "verified_sha": "a652c8db9eafe4af"
+  },
+  "sw_sx_010_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "cancel not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "ecfa4a6785c5c346"
+  },
+  "sw_sx_010_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Cancel this application"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Cancel this application"
+    }
+   },
+   "verified_sha": "5cdaa3c62d5213cd"
+  },
+  "sw_sx_010_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Move trip to other dates"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Move trip to other dates"
+    }
+   },
+   "verified_sha": "0a668283298712be"
+  },
+  "sw_sx_010_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Submit the permit now"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Submit the permit now"
+    }
+   },
+   "verified_sha": "768b85e2fcf31cbd"
+  },
+  "sw_sx_010_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Correct the party details"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Correct the party details"
+    }
+   },
+   "verified_sha": "287c6b2f8fc237a4"
+  },
+  "sw_sx_011_00": {
+   "passes": {
+    "A": {
+     "alt": "Give the item code",
+     "annotator": "claude-sonnet-5-5",
+     "note": "PO number is not item code",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "gives PO number; not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "cb3ea3df78a38f4b"
+  },
+  "sw_sx_011_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "40a74beb86fb194e"
+  },
+  "sw_sx_011_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Name a delivery date"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Name a delivery date"
+    }
+   },
+   "verified_sha": "a4b110b837745b4e"
+  },
+  "sw_sx_011_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Give the order number"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Give the order number"
+    }
+   },
+   "verified_sha": "a1f3868780f0c49f"
+  },
+  "sw_sx_011_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Give the item code"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Give the item code"
+    }
+   },
+   "verified_sha": "8af60e01cfe62bdd"
+  },
+  "sw_sx_012_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller wants a permit to cut and collect firewood from a state forest."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller wants a permit to cut and collect firewood from a state forest."
+    }
+   },
+   "verified_sha": "9a3e3ca044eda6b7"
+  },
+  "sw_sx_012_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "4fe5ff23f337c898"
+  },
+  "sw_sx_012_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The contractor needs approval to carry out commercial timber harvesting in a forest block."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The contractor needs approval to carry out commercial timber harvesting in a forest block."
+    }
+   },
+   "verified_sha": "d9971ed17767a59c"
+  },
+  "sw_sx_012_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The landowner asks for permission to burn brush or garden debris on their own land."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The landowner asks for permission to burn brush or garden debris on their own land."
+    }
+   },
+   "verified_sha": "8229606674761c76"
+  },
+  "sw_sx_012_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant wants to know whether a permit they submitted has been approved yet."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant wants to know whether a permit they submitted has been approved yet."
+    }
+   },
+   "verified_sha": "c5628407d8558e25"
+  },
+  "sw_sx_013_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "d0e411c5273b0e2b"
+  },
+  "sw_sx_013_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants a planned service postponed until after the current production rush."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants a planned service postponed until after the current production rush."
+    }
+   },
+   "verified_sha": "b9920e975a6524eb"
+  },
+  "sw_sx_013_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user flags a hazard such as an oil leak or missing guard on equipment."
+    },
+    "B": {
+     "alt": "The user reports a machine that has already stopped and needs repair right away.",
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user flags a hazard such as an oil leak or missing guard on equipment."
+    }
+   },
+   "verified_sha": "136387ab0529c228"
+  },
+  "sw_sx_013_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "pull-forward request not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "wants service brought forward; not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "a98177079285f33f"
+  },
+  "sw_sx_013_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user reports a machine that has already stopped and needs repair right away."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user reports a machine that has already stopped and needs repair right away."
+    }
+   },
+   "verified_sha": "dd656f834ab5c67e"
+  },
+  "sw_sx_014_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Replace a lost licence"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Replace a lost licence"
+    }
+   },
+   "verified_sha": "bcd15a15c226bb4b"
+  },
+  "sw_sx_014_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Look up catch limits"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Look up catch limits"
+    }
+   },
+   "verified_sha": "0ebaf9f264ddbc9a"
+  },
+  "sw_sx_014_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "contesting a ticket not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "ticket dispute not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "93eeb8985f1f6bdd"
+  },
+  "sw_sx_014_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Buy a new licence"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Buy a new licence"
+    }
+   },
+   "verified_sha": "2f76a33d2d47e92e"
+  },
+  "sw_sx_014_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Check season dates"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Check season dates"
+    }
+   },
+   "verified_sha": "690911d90922bca5"
+  },
+  "sw_sx_015_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member says something in the summary is wrong and wants it corrected first."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member says something in the summary is wrong and wants it corrected first."
+    }
+   },
+   "verified_sha": "329b80a87777ae20"
+  },
+  "sw_sx_015_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member agrees the summarised details are correct and wants the filing to go ahead."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member agrees the summarised details are correct and wants the filing to go ahead."
+    }
+   },
+   "verified_sha": "31241e66ad73c7b5"
+  },
+  "sw_sx_015_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member agrees the summarised details are correct and wants the filing to go ahead."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member agrees the summarised details are correct and wants the filing to go ahead."
+    }
+   },
+   "verified_sha": "6a69e563d8e507be"
+  },
+  "sw_sx_015_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "asks unrelated question before filing",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "1a3f1c74554c1e4e"
+  },
+  "sw_sx_015_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member agrees the summarised details are correct and wants the filing to go ahead."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member agrees the summarised details are correct and wants the filing to go ahead."
+    }
+   },
+   "verified_sha": "9d7e14ed068c6898"
+  },
+  "sw_sx_016_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller reports an injured or sick wild animal lying where found and wants a rescuer sent to collect it, such as a hit fox by the road."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller reports an injured or sick wild animal lying where found and wants a rescuer sent to collect it, such as a hit fox by the road."
+    }
+   },
+   "verified_sha": "09b115049aa20656"
+  },
+  "sw_sx_016_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller would like to volunteer with the centre, for example cleaning enclosures, fostering recovering animals or driving casualties to the vet."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller would like to volunteer with the centre, for example cleaning enclosures, fostering recovering animals or driving casualties to the vet."
+    }
+   },
+   "verified_sha": "1f43ca38d33c0017"
+  },
+  "sw_sx_016_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller already has an injured animal with them and wants to bring it to the centre, asking about opening hours, address or what to bring."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller already has an injured animal with them and wants to bring it to the centre, asking about opening hours, address or what to bring."
+    }
+   },
+   "verified_sha": "b45c875cd31466dc"
+  },
+  "sw_sx_016_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller found a seemingly abandoned baby animal, such as a fledgling or a fawn, and wants advice on whether it really needs rescuing."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller found a seemingly abandoned baby animal, such as a fledgling or a fawn, and wants advice on whether it really needs rescuing."
+    }
+   },
+   "verified_sha": "4eea41efca3072bf"
+  },
+  "sw_sx_016_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller wants to donate money or supplies, or sponsor an animal's treatment, for instance by dropping off old towels, blankets or carriers."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller wants to donate money or supplies, or sponsor an animal's treatment, for instance by dropping off old towels, blankets or carriers."
+    }
+   },
+   "verified_sha": "2a8136a1a52d571e"
+  },
+  "sw_sx_016_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "bringing animal in not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "1cbea044ead0d531"
+  },
+  "sw_sx_017_00": {
+   "passes": {
+    "A": {
+     "alt": "Question the quoted amount",
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Ask for the fine print"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Ask for the fine print"
+    }
+   },
+   "verified_sha": "962df79afad246bf"
+  },
+  "sw_sx_017_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Sign off, enquiry settled"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Sign off, enquiry settled"
+    }
+   },
+   "verified_sha": "e8b96c733d243228"
+  },
+  "sw_sx_017_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Question the quoted amount"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Question the quoted amount"
+    }
+   },
+   "verified_sha": "18807145a4bdbd11"
+  },
+  "sw_sx_017_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "a5070168648a7d77"
+  },
+  "sw_sx_017_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Question the quoted amount"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Question the quoted amount"
+    }
+   },
+   "verified_sha": "8db02f047b1527df"
+  },
+  "sw_sx_017_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Ask for the fine print"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Ask for the fine print"
+    }
+   },
+   "verified_sha": "26a78d98fde51be9"
+  },
+  "sw_sx_018_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reporter wants to sign up for a volunteer work party, like brush clearing or tread repair, and asks when and where the next one is."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reporter wants to sign up for a volunteer work party, like brush clearing or tread repair, and asks when and where the next one is."
+    }
+   },
+   "verified_sha": "0cfdc4c7f579749b"
+  },
+  "sw_sx_018_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reporter wants to report people causing harm on the trail, such as illegal off-road bikes, dumped rubbish or campfires left burning, for a ranger to follow up."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reporter wants to report people causing harm on the trail, such as illegal off-road bikes, dumped rubbish or campfires left burning, for a ranger to follow up."
+    }
+   },
+   "verified_sha": "157164d965ee083d"
+  },
+  "sw_sx_018_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "11f928320400c429"
+  },
+  "sw_sx_018_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reporter wants to know whether a specific trail or access road is currently open or closed, for instance after storms or during wildfire season."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reporter wants to know whether a specific trail or access road is currently open or closed, for instance after storms or during wildfire season."
+    }
+   },
+   "verified_sha": "8ca3e9d6ea7f63fb"
+  },
+  "sw_sx_018_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "map purchase not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "ff2d3015090de761"
+  },
+  "sw_sx_019_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A caller asks about taking up regular weekend shifts caring for animals at the centre."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A caller asks about taking up regular weekend shifts caring for animals at the centre."
+    }
+   },
+   "verified_sha": "fb311102407c7acb"
+  },
+  "sw_sx_019_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller wants to donate surplus supplies or equipment such as heat mats, feed or carriers."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller wants to donate surplus supplies or equipment such as heat mats, feed or carriers."
+    }
+   },
+   "verified_sha": "c78784cd2f2f0b88"
+  },
+  "sw_sx_019_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "care advice for stunned bird not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "care advice for stunned bird not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "424540143cb82529"
+  },
+  "sw_sx_019_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller asks whether a lone baby animal they spotted actually needs to be taken in."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller asks whether a lone baby animal they spotted actually needs to be taken in."
+    }
+   },
+   "verified_sha": "f639874a66aff5da"
+  },
+  "sw_sx_019_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller wants to bring an animal to the centre in person and needs opening hours."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller wants to bring an animal to the centre in person and needs opening hours."
+    }
+   },
+   "verified_sha": "3b68fbe5bcb7b849"
+  },
+  "sw_sx_020_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Update membership record"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Update membership record"
+    }
+   },
+   "verified_sha": "37eba0bda958c4ee"
+  },
+  "sw_sx_020_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Claim hardship benefit"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Claim hardship benefit"
+    }
+   },
+   "verified_sha": "23c4da1624528bfd"
+  },
+  "sw_sx_020_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Look up pay scale position"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Look up pay scale position"
+    }
+   },
+   "verified_sha": "36c035066069bf3b"
+  },
+  "sw_sx_020_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "44004e77cf7f0ac2"
+  },
+  "sw_sx_020_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "File a grievance"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "File a grievance"
+    }
+   },
+   "verified_sha": "988a754a7d78ddfc"
+  },
+  "sw_sx_020_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "e1dffde7529c9921"
+  },
+  "sw_sx_021_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A teacher wants to book or change a class visit to the wetland reserve."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A teacher wants to book or change a class visit to the wetland reserve."
+    }
+   },
+   "verified_sha": "0cdbc7d24e92ff3e"
+  },
+  "sw_sx_021_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A volunteer wants to sign up for or swap a bird count shift."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A volunteer wants to sign up for or swap a bird count shift."
+    }
+   },
+   "verified_sha": "09f376c74f0cc2e3"
+  },
+  "sw_sx_021_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A birdwatcher wants to submit a sighting of an unusual species they spotted."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A birdwatcher wants to submit a sighting of an unusual species they spotted."
+    }
+   },
+   "verified_sha": "c8d342bd326733c1"
+  },
+  "sw_sx_021_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "9c61c6e5a60d747a"
+  },
+  "sw_sx_021_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A member of the public wants to report an injured, sick or stranded bird needing rescue."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A member of the public wants to report an injured, sick or stranded bird needing rescue."
+    }
+   },
+   "verified_sha": "fa218a0350496fac"
+  },
+  "sw_sx_022_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Book a workplace safety audit"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Book a workplace safety audit"
+    }
+   },
+   "verified_sha": "5c4ff09b3e062a29"
+  },
+  "sw_sx_022_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Check dismissal notice rules"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Check dismissal notice rules"
+    }
+   },
+   "verified_sha": "28d9ff1f25a9ab3d"
+  },
+  "sw_sx_022_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Check fixed-term contract rules"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Check fixed-term contract rules"
+    }
+   },
+   "verified_sha": "2cd6c5bbc1e24410"
+  },
+  "sw_sx_022_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Check fixed-term contract rules"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Check fixed-term contract rules"
+    }
+   },
+   "verified_sha": "30c9fb8001995057"
+  },
+  "sw_sx_022_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "dismissal rules not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "8983fd3badccb12e"
+  },
+  "sw_sx_023_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member wants to alter details such as ticket count, tier or invoice contact first."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member wants to alter details such as ticket count, tier or invoice contact first."
+    }
+   },
+   "verified_sha": "0e69821e248d6237"
+  },
+  "sw_sx_023_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "confirms; no confirm option listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "e6ec5b29451b6f53"
+  },
+  "sw_sx_023_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member wants the registration kept as a draft to finish and pay later."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member wants the registration kept as a draft to finish and pay later."
+    }
+   },
+   "verified_sha": "956708d2ef600474"
+  },
+  "sw_sx_023_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member wants the registration kept as a draft to finish and pay later."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member wants the registration kept as a draft to finish and pay later."
+    }
+   },
+   "verified_sha": "a9f4652da57146ed"
+  },
+  "sw_sx_023_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member agrees the summary is correct and wants it submitted with the invoice."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member agrees the summary is correct and wants it submitted with the invoice."
+    }
+   },
+   "verified_sha": "61fcfafb2313f401"
+  },
+  "sw_sx_024_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "change request not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": "The buyer asks about price, lead time or fabric specification of this order.",
+     "annotator": "claude-sonnet-5-5",
+     "note": "wants changes; neither option fits",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "9d1287cb3a9bd18f"
+  },
+  "sw_sx_024_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer approves the order summary and wants the production run booked."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer approves the order summary and wants the production run booked."
+    }
+   },
+   "verified_sha": "41f9f6d929cd52cc"
+  },
+  "sw_sx_024_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer wants to alter metres, colourway or delivery week before approving."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer wants to alter metres, colourway or delivery week before approving."
+    }
+   },
+   "verified_sha": "02f530be476b7c61"
+  },
+  "sw_sx_024_03": {
+   "passes": {
+    "A": {
+     "alt": "The buyer wants to alter metres, colourway or delivery week before approving.",
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer asks about price, lead time or fabric specification of this order."
+    },
+    "B": {
+     "alt": "The buyer wants to alter metres, colourway or delivery week before approving.",
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer asks about price, lead time or fabric specification of this order."
+    }
+   },
+   "verified_sha": "7fe5b24d945a7d90"
+  },
+  "sw_sx_024_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "credit note complaint not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "4aed987cc8e6c361"
+  },
+  "sw_sx_025_00": {
+   "passes": {
+    "A": {
+     "alt": "Landowner needs to file a notice before harvesting timber on private woodland.",
+     "annotator": "claude-sonnet-5-5",
+     "note": "extension of filed notice not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": "Landowner needs to file a notice before harvesting timber on private woodland.",
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "de52a223af9fd59f"
+  },
+  "sw_sx_025_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Landowner needs to file a notice before harvesting timber on private woodland."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Landowner needs to file a notice before harvesting timber on private woodland."
+    }
+   },
+   "verified_sha": "1f06c790c7e37acb"
+  },
+  "sw_sx_025_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Caller is after today's fire danger rating and any open-flame restrictions."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Caller is after today's fire danger rating and any open-flame restrictions."
+    }
+   },
+   "verified_sha": "2c251f6a252b631d"
+  },
+  "sw_sx_025_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Contractor requires a permit to haul logs over forest service roads."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Contractor requires a permit to haul logs over forest service roads."
+    }
+   },
+   "verified_sha": "f716a0a1d4d38015"
+  },
+  "sw_sx_025_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Visitor would like a tag or pass to cut a Christmas tree or gather greenery."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Visitor would like a tag or pass to cut a Christmas tree or gather greenery."
+    }
+   },
+   "verified_sha": "9b73a4b5337d3aa7"
+  },
+  "sw_sx_026_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Gauge or torque tool past calibration due date"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Gauge or torque tool past calibration due date"
+    }
+   },
+   "verified_sha": "e327b3c5853b93cc"
+  },
+  "sw_sx_026_01": {
+   "passes": {
+    "A": {
+     "alt": "MRB: rework or scrap decision on held lot",
+     "annotator": "claude-sonnet-5-5",
+     "note": "QA release not listed; MRB close",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": "MRB: rework or scrap decision on held lot",
+     "annotator": "claude-sonnet-5-5",
+     "note": "wants lot released; not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "a83d4be11af037bd"
+  },
+  "sw_sx_026_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Incoming material defect, supplier lot (SCAR)"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Incoming material defect, supplier lot (SCAR)"
+    }
+   },
+   "verified_sha": "b888665ae0d0e5c9"
+  },
+  "sw_sx_026_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "MRB: rework or scrap decision on held lot"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "MRB: rework or scrap decision on held lot"
+    }
+   },
+   "verified_sha": "2d914c958d437f8f"
+  },
+  "sw_sx_026_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NCR: part out of spec found at inspection"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NCR: part out of spec found at inspection"
+    }
+   },
+   "verified_sha": "4232b7560b1ae0a6"
+  },
+  "sw_sx_026_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Label or packaging mismatch before shipping"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Label or packaging mismatch before shipping"
+    }
+   },
+   "verified_sha": "dff6d1110cd48203"
+  },
+  "sw_sx_027_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Licence holder wants to change details on record, such as a new address, a name change, a different employer or an updated insurance certificate."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Licence holder wants to change details on record, such as a new address, a name change, a different employer or an updated insurance certificate."
+    }
+   },
+   "verified_sha": "0184eb734ac470c9"
+  },
+  "sw_sx_027_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Member of the public wants to file or follow up a complaint against a licensed professional over poor work, unsafe practice or misconduct."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Member of the public wants to file or follow up a complaint against a licensed professional over poor work, unsafe practice or misconduct."
+    }
+   },
+   "verified_sha": "4608827ffb2a1b03"
+  },
+  "sw_sx_027_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "5e8f046a2cf2026b"
+  },
+  "sw_sx_027_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Person wants an update on a submission already sent in, such as missing documents, processing times or when exam results will be released."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Person wants an update on a submission already sent in, such as missing documents, processing times or when exam results will be released."
+    }
+   },
+   "verified_sha": "6d21e60b48a2cb00"
+  },
+  "sw_sx_027_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Person asks how to apply for a first licence, including which forms, exams, experience records and fees are needed before submitting an application."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Person asks how to apply for a first licence, including which forms, exams, experience records and fees are needed before submitting an application."
+    }
+   },
+   "verified_sha": "ff03193a818d8c93"
+  },
+  "sw_sx_027_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Licence holder wants to renew a licence that is about to expire or has lapsed, including continuing-education credits, late fees and reinstatement."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Licence holder wants to renew a licence that is about to expire or has lapsed, including continuing-education credits, late fees and reinstatement."
+    }
+   },
+   "verified_sha": "75f8891d31eb289c"
+  },
+  "sw_sx_028_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the person want to change, transfer or cancel a permit already issued?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the person want to change, transfer or cancel a permit already issued?"
+    }
+   },
+   "verified_sha": "dff5da0139028945"
+  },
+  "sw_sx_028_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the person asking about overnight backcountry camping permits?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the person asking about overnight backcountry camping permits?"
+    }
+   },
+   "verified_sha": "62b1407db4ef011f"
+  },
+  "sw_sx_028_02": {
+   "passes": {
+    "A": {
+     "alt": "Is the person asking when fishing seasons run or what catch limits apply?",
+     "annotator": "claude-sonnet-5-5",
+     "note": "wants to buy fishing permit, not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": "Is the person asking when fishing seasons run or what catch limits apply?",
+     "annotator": "claude-sonnet-5-5",
+     "note": "fishing permit purchase not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "677f987b9c05f540"
+  },
+  "sw_sx_028_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the person want to buy a permit to fish in a protected zone?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the person want to buy a permit to fish in a protected zone?"
+    }
+   },
+   "verified_sha": "6244a8d4b7fe61a4"
+  },
+  "sw_sx_028_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is this about getting permission to film or run a photo shoot in the park?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is this about getting permission to film or run a photo shoot in the park?"
+    }
+   },
+   "verified_sha": "93ba144f28191b24"
+  },
+  "sw_sx_029_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Operator wants the detail behind the figure just given, such as which program revision, tool list or cycle-time breakdown produced it."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Operator wants the detail behind the figure just given, such as which program revision, tool list or cycle-time breakdown produced it."
+    }
+   },
+   "verified_sha": "3adbbcaef9f40fa8"
+  },
+  "sw_sx_029_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Operator says the answer does not match what the machine display or the part bin shows, for example a different part count or status."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Operator says the answer does not match what the machine display or the part bin shows, for example a different part count or status."
+    }
+   },
+   "verified_sha": "15d7729f2fe18cba"
+  },
+  "sw_sx_029_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "e6e874c70d71cf9b"
+  },
+  "sw_sx_029_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Operator wants to record something on this job rather than read about it, such as marking it complete, pausing it or logging scrap parts."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Operator wants to record something on this job rather than read about it, such as marking it complete, pausing it or logging scrap parts."
+    }
+   },
+   "verified_sha": "0a85d9f709895554"
+  },
+  "sw_sx_029_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Operator has what they need about the job and signals they are done with the lookup, for instance by heading to the machine or thanking the assistant."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Operator has what they need about the job and signals they are done with the lookup, for instance by heading to the machine or thanking the assistant."
+    }
+   },
+   "verified_sha": "ca410f7ab57da9bf"
+  },
+  "sw_sx_030_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "deadline extension not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "deadline extension request not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "dd56f6efabec8980"
+  },
+  "sw_sx_030_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Report a finished seminar"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Report a finished seminar"
+    }
+   },
+   "verified_sha": "b7350da5f3baaa78"
+  },
+  "sw_sx_030_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Break down the credit total"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Break down the credit total"
+    }
+   },
+   "verified_sha": "d5db8080e6520ae0"
+  },
+  "sw_sx_030_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Challenge the posted balance"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Challenge the posted balance"
+    }
+   },
+   "verified_sha": "e0250487aa765920"
+  },
+  "sw_sx_030_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Close the chat, nothing more needed"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Close the chat, nothing more needed"
+    }
+   },
+   "verified_sha": "08675d239175e95d"
+  },
+  "sw_sx_031_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Season cal Q - open/close dates by water"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Season cal Q - open/close dates by water"
+    }
+   },
+   "verified_sha": "fa52783b4627026f"
+  },
+  "sw_sx_031_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "catch limits not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "719167753abc01bd"
+  },
+  "sw_sx_031_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "New/renewal AL sale (resident or non-res)"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "New/renewal AL sale (resident or non-res)"
+    }
+   },
+   "verified_sha": "e500e551807a6a2e"
+  },
+  "sw_sx_031_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "087bb2d8cad75bc8"
+  },
+  "sw_sx_031_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Dup card reissue, lost or damaged lic"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Dup card reissue, lost or damaged lic"
+    }
+   },
+   "verified_sha": "cfcc8351675b6fd0"
+  },
+  "sw_sx_032_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Pull downtime history"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Pull downtime history"
+    }
+   },
+   "verified_sha": "199bd719a1d2ae55"
+  },
+  "sw_sx_032_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Book a PM slot"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Book a PM slot"
+    }
+   },
+   "verified_sha": "a61e2226c8b99275"
+  },
+  "sw_sx_032_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Assign a technician"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Assign a technician"
+    }
+   },
+   "verified_sha": "8e7c1f9ce2987051"
+  },
+  "sw_sx_032_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "086f2ba2ee271a81"
+  },
+  "sw_sx_032_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Postpone a planned service"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Postpone a planned service"
+    }
+   },
+   "verified_sha": "20d7771154c89e40"
+  },
+  "sw_sx_033_00": {
+   "passes": {
+    "A": {
+     "alt": "Wants to open a trade account or change an existing one: credit terms, billing address, tax-exemption certificate, or adding another buyer to the account.",
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Asks where an order that was already placed is right now, for instance a pallet shipment due this week, usually quoting a PO number or delivery date."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Asks where an order that was already placed is right now, for instance a pallet shipment due this week, usually quoting a PO number or delivery date."
+    }
+   },
+   "verified_sha": "a7c92d6c292a9556"
+  },
+  "sw_sx_033_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Wants to open a trade account or change an existing one: credit terms, billing address, tax-exemption certificate, or adding another buyer to the account."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Wants to open a trade account or change an existing one: credit terms, billing address, tax-exemption certificate, or adding another buyer to the account."
+    }
+   },
+   "verified_sha": "5039dc5b34acad0c"
+  },
+  "sw_sx_033_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "proof rejection not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "proof rejection not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "c22b4e51c2296ec7"
+  },
+  "sw_sx_033_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Has questions about sustainability or compliance of the materials, like recycled content, FSC certification, food-contact safety, or whether labels and boxes can be recycled."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Has questions about sustainability or compliance of the materials, like recycled content, FSC certification, food-contact safety, or whether labels and boxes can be recycled."
+    }
+   },
+   "verified_sha": "81c36c974666a3b3"
+  },
+  "sw_sx_033_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Goods arrived damaged, such as crushed cartons, torn labels or broken pallets, and the buyer wants a claim opened or a replacement shipped."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Goods arrived damaged, such as crushed cartons, torn labels or broken pallets, and the buyer wants a claim opened or a replacement shipped."
+    }
+   },
+   "verified_sha": "34f8baf22f811a4e"
+  },
+  "sw_sx_033_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "plant tour not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "plant tour not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "02945a504d377cb3"
+  },
+  "sw_sx_034_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The engineer wants pricing to machine custom parts from a drawing or CAD file, and mentions material, quantity, or tolerances such as 6061 aluminum or plus-minus 0.005 inch."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The engineer wants pricing to machine custom parts from a drawing or CAD file, and mentions material, quantity, or tolerances such as 6061 aluminum or plus-minus 0.005 inch."
+    }
+   },
+   "verified_sha": "749bdb89d9c834c2"
+  },
+  "sw_sx_034_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Questions about which materials and surface finishes the shop offers, like anodizing, passivation or powder coat, and what certifications such as mill certs can be supplied."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Questions about which materials and surface finishes the shop offers, like anodizing, passivation or powder coat, and what certifications such as mill certs can be supplied."
+    }
+   },
+   "verified_sha": "4e5dd7187ff44c5d"
+  },
+  "sw_sx_034_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Checking progress of a job already in production, such as whether parts are machined, at finishing or inspection, or have shipped."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Checking progress of a job already in production, such as whether parts are machined, at finishing or inspection, or have shipped."
+    }
+   },
+   "verified_sha": "fe80a7fe9cb278a9"
+  },
+  "sw_sx_034_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "billing/tax update not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "2f0ad9927696df9b"
+  },
+  "sw_sx_034_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Reporting that delivered parts are out of tolerance, wrongly finished or burred, and wanting inspection data, rework or a remake."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Reporting that delivered parts are out of tolerance, wrongly finished or burred, and wanting inspection data, rework or a remake."
+    }
+   },
+   "verified_sha": "a571c8e565c9fea9"
+  },
+  "sw_sx_034_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Wants an already issued quote changed, for example a different quantity, a new material, or an updated drawing revision, with the price recalculated."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Wants an already issued quote changed, for example a different quantity, a new material, or an updated drawing revision, with the price recalculated."
+    }
+   },
+   "verified_sha": "ff923da3cb57b8e3"
+  },
+  "sw_sx_035_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Apprentice asks to fix missing logbook entries, unsigned hours or progress sign-offs on their record."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Apprentice asks to fix missing logbook entries, unsigned hours or progress sign-offs on their record."
+    }
+   },
+   "verified_sha": "f32c3a64c976c288"
+  },
+  "sw_sx_035_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Apprentice wants to pause the programme for a while due to illness or family reasons."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Apprentice wants to pause the programme for a while due to illness or family reasons."
+    }
+   },
+   "verified_sha": "7818138095ce8ef8"
+  },
+  "sw_sx_035_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Apprentice wants to pause the programme for a while due to illness or family reasons."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Apprentice wants to pause the programme for a while due to illness or family reasons."
+    }
+   },
+   "verified_sha": "530f9d37944c9f25"
+  },
+  "sw_sx_035_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "wants reassignment, not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "62e2b8a9694cf952"
+  },
+  "sw_sx_035_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The apprentice wants to move to a different host employer for the rest of the programme."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The apprentice wants to move to a different host employer for the rest of the programme."
+    }
+   },
+   "verified_sha": "ea1a781057925f90"
+  },
+  "sw_sx_036_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Rota shift signup / swap (weekend feeding rota)"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Rota shift signup / swap (weekend feeding rota)"
+    }
+   },
+   "verified_sha": "3088e6f647c8a3f2"
+  },
+  "sw_sx_036_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "New-vol induction + vetting status"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "New-vol induction + vetting status"
+    }
+   },
+   "verified_sha": "647dd16a533deef7"
+  },
+  "sw_sx_036_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Submit species count sheet (BC)"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Submit species count sheet (BC)"
+    }
+   },
+   "verified_sha": "f46b613cf89fc620"
+  },
+  "sw_sx_036_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "School visit booking enquiry"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "School visit booking enquiry"
+    }
+   },
+   "verified_sha": "b8ac16b3b209c3ac"
+  },
+  "sw_sx_036_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "6fd71b2538355498"
+  },
+  "sw_sx_037_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user asks whether a specific trail is currently open or closed."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user asks whether a specific trail is currently open or closed."
+    }
+   },
+   "verified_sha": "c8fb5e68a80f793f"
+  },
+  "sw_sx_037_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user reports a fallen tree or other debris blocking the trail."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user reports a fallen tree or other debris blocking the trail."
+    }
+   },
+   "verified_sha": "1b6deeac49c3ae83"
+  },
+  "sw_sx_037_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user reports washed-out, eroded or collapsed trail surface or a damaged bridge."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user reports washed-out, eroded or collapsed trail surface or a damaged bridge."
+    }
+   },
+   "verified_sha": "55444c17bb901a85"
+  },
+  "sw_sx_037_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "94c6d7cd4315ac6f"
+  },
+  "sw_sx_037_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user reports missing, vandalised or unreadable trail markers and signs."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user reports missing, vandalised or unreadable trail markers and signs."
+    }
+   },
+   "verified_sha": "34ac3f3dd2a8a875"
+  },
+  "sw_sx_038_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Lab-dip or strike-off approval ref"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Lab-dip or strike-off approval ref"
+    }
+   },
+   "verified_sha": "1e09664628c9f89a"
+  },
+  "sw_sx_038_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Shade ref (Pantone TCX / swatch no.)"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Shade ref (Pantone TCX / swatch no.)"
+    }
+   },
+   "verified_sha": "5b9e2c2b7414976c"
+  },
+  "sw_sx_038_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Lab-dip or strike-off approval ref"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Lab-dip or strike-off approval ref"
+    }
+   },
+   "verified_sha": "fd5c950345876f07"
+  },
+  "sw_sx_038_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Ex-mill date / delivery window"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Ex-mill date / delivery window"
+    }
+   },
+   "verified_sha": "59e19eaaf49f77fe"
+  },
+  "sw_sx_038_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Order qty in m or rolls"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Order qty in m or rolls"
+    }
+   },
+   "verified_sha": "283da6c82f39e8ab"
+  },
+  "sw_sx_038_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "lab-dip ref not listed; shade ref closest",
+     "pick": "Shade ref (Pantone TCX / swatch no.)"
+    },
+    "B": {
+     "alt": "Shade ref (Pantone TCX / swatch no.)",
+     "annotator": "claude-sonnet-5-5",
+     "note": "lab-dip ref not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "7197b444af55ff3a"
+  },
+  "sw_sx_039_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Reschedule a college day"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Reschedule a college day"
+    }
+   },
+   "verified_sha": "e5013ab8348b7f14"
+  },
+  "sw_sx_039_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "4f2887dfaa4f5b3e"
+  },
+  "sw_sx_039_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Check apprentice wage rates"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Check apprentice wage rates"
+    }
+   },
+   "verified_sha": "e8e490b8dc5181b9"
+  },
+  "sw_sx_039_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Order a completion certificate"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Order a completion certificate"
+    }
+   },
+   "verified_sha": "17f78a159da872bb"
+  },
+  "sw_sx_039_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Find an open placement"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Find an open placement"
+    }
+   },
+   "verified_sha": "90f2f6c8a7068739"
+  },
+  "sw_sx_039_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Order a progress letter"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Order a progress letter"
+    }
+   },
+   "verified_sha": "5a55541aa33cb730"
+  },
+  "sw_sx_040_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reply describes the fault itself, meaning how the part looks or behaves wrong, such as hairline cracks, burrs, wrong colour, loose welds or jamming."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reply describes the fault itself, meaning how the part looks or behaves wrong, such as hairline cracks, burrs, wrong colour, loose welds or jamming."
+    }
+   },
+   "verified_sha": "eea64232d6a86cb3"
+  },
+  "sw_sx_040_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reply names where the problem happened: a machine, press, line or workstation, such as 'Press 7' or 'line B station 3', not what is wrong."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reply names where the problem happened: a machine, press, line or workstation, such as 'Press 7' or 'line B station 3', not what is wrong."
+    }
+   },
+   "verified_sha": "2b6a26237ee1ca25"
+  },
+  "sw_sx_040_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reply says how many parts are affected or scrapped, either an exact figure or a rough estimate like 'about two crates' or 'a dozen so far'."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reply says how many parts are affected or scrapped, either an exact figure or a rough estimate like 'about two crates' or 'a dozen so far'."
+    }
+   },
+   "verified_sha": "b1429ddf605edff6"
+  },
+  "sw_sx_040_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reply gives a lot code, batch stamp or work order number that identifies the affected production run, usually read off a pallet tag or traveler sheet."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reply gives a lot code, batch stamp or work order number that identifies the affected production run, usually read off a pallet tag or traveler sheet."
+    }
+   },
+   "verified_sha": "e0fe3b6380c47f88"
+  },
+  "sw_sx_040_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "gives lot code; not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "239f23dab0d77e42"
+  },
+  "sw_sx_040_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reply says how many parts are affected or scrapped, either an exact figure or a rough estimate like 'about two crates' or 'a dozen so far'."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The reply says how many parts are affected or scrapped, either an exact figure or a rough estimate like 'about two crates' or 'a dozen so far'."
+    }
+   },
+   "verified_sha": "9ceed8038c3fe563"
+  },
+  "sw_sx_041_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant wants to drop the application and not send it in at all."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant wants to drop the application and not send it in at all."
+    }
+   },
+   "verified_sha": "5ca4c1c6fef658af"
+  },
+  "sw_sx_041_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant wants to correct a wrong detail, like a name or date, before submitting."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant wants to correct a wrong detail, like a name or date, before submitting."
+    }
+   },
+   "verified_sha": "39d346b925ce9bcd"
+  },
+  "sw_sx_041_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant asks about fees, processing time or requirements before deciding whether to confirm."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant asks about fees, processing time or requirements before deciding whether to confirm."
+    }
+   },
+   "verified_sha": "ce2257197d78c229"
+  },
+  "sw_sx_041_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "3082045defed66d6"
+  },
+  "sw_sx_041_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant wants to drop the application and not send it in at all."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant wants to drop the application and not send it in at all."
+    }
+   },
+   "verified_sha": "cb15811e2e40d6e1"
+  },
+  "sw_sx_041_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant agrees the summary is correct and wants it submitted as it stands."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The applicant agrees the summary is correct and wants it submitted as it stands."
+    }
+   },
+   "verified_sha": "1b490d968871a846"
+  },
+  "sw_sx_042_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "credit account not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "credit account request not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "3b818e61f141376d"
+  },
+  "sw_sx_042_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer wants a cost estimate for custom-cut boxes in a size not made before."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer wants a cost estimate for custom-cut boxes in a size not made before."
+    }
+   },
+   "verified_sha": "3a007c7c59e483f6"
+  },
+  "sw_sx_042_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer asks where a shipment of pallets or cartons is right now."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer asks where a shipment of pallets or cartons is right now."
+    }
+   },
+   "verified_sha": "1807f4b6543c96e3"
+  },
+  "sw_sx_042_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer wants to move the delivery date or address of an existing order."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer wants to move the delivery date or address of an existing order."
+    }
+   },
+   "verified_sha": "b69562435bd979b1"
+  },
+  "sw_sx_042_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer wants to place a repeat order for boxes or labels bought before."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer wants to place a repeat order for boxes or labels bought before."
+    }
+   },
+   "verified_sha": "4d120970a3a819c5"
+  },
+  "sw_sx_043_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "season dates not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": "The user asks how many fish of a species they may keep, minimum sizes, or which bait and gear are allowed.",
+     "annotator": "claude-sonnet-5-5",
+     "note": "season dates not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "4652d9d58940889c"
+  },
+  "sw_sx_043_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to renew a licence that is about to run out or has just lapsed, keeping the same permit type."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to renew a licence that is about to run out or has just lapsed, keeping the same permit type."
+    }
+   },
+   "verified_sha": "c22cd5c7990eade8"
+  },
+  "sw_sx_043_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user asks how many fish of a species they may keep, minimum sizes, or which bait and gear are allowed."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user asks how many fish of a species they may keep, minimum sizes, or which bait and gear are allowed."
+    }
+   },
+   "verified_sha": "2b0846649fe2972d"
+  },
+  "sw_sx_043_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to buy a new fishing licence, such as a day, three-day or annual permit, for freshwater or saltwater angling."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to buy a new fishing licence, such as a day, three-day or annual permit, for freshwater or saltwater angling."
+    }
+   },
+   "verified_sha": "1ccf18fa17b446ae"
+  },
+  "sw_sx_043_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to report a violation they witnessed, such as fishing without a licence, over-limit catches or illegal nets."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to report a violation they witnessed, such as fishing without a licence, over-limit catches or illegal nets."
+    }
+   },
+   "verified_sha": "3b66cbed21aab96e"
+  },
+  "sw_sx_043_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user asks when a fish species may be taken in a given water, such as opening and closing dates for trout, walleye or salmon."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user asks when a fish species may be taken in a given water, such as opening and closing dates for trout, walleye or salmon."
+    }
+   },
+   "verified_sha": "8135102c88bb913d"
+  },
+  "sw_sx_044_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks how to lawfully dismiss an employee, including required notice periods, severance pay and the procedural steps to follow."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "minimum wage not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "c6bbfa7ef8070f28"
+  },
+  "sw_sx_044_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks about payroll withholding, meaning which taxes and social contributions to deduct from wages and when to file and remit them."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks about payroll withholding, meaning which taxes and social contributions to deduct from wages and when to file and remit them."
+    }
+   },
+   "verified_sha": "ad23b40d8be5938d"
+  },
+  "sw_sx_044_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks about rules for hiring new staff, such as job advertisements, permitted interview questions or which contract types are allowed."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks about rules for hiring new staff, such as job advertisements, permitted interview questions or which contract types are allowed."
+    }
+   },
+   "verified_sha": "7e7849cee792f215"
+  },
+  "sw_sx_044_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks about working-time rules, such as maximum weekly hours, rest breaks, night work limits or paid holiday entitlement."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks about working-time rules, such as maximum weekly hours, rest breaks, night work limits or paid holiday entitlement."
+    }
+   },
+   "verified_sha": "0ff65a801a3fb6da"
+  },
+  "sw_sx_044_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks how to lawfully dismiss an employee, including required notice periods, severance pay and the procedural steps to follow."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks how to lawfully dismiss an employee, including required notice periods, severance pay and the procedural steps to follow."
+    }
+   },
+   "verified_sha": "77b18232f05bfa45"
+  },
+  "sw_sx_044_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks what employees must legally be paid, such as minimum wage levels, mandated yearly increases or apprentice pay rates."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member asks what employees must legally be paid, such as minimum wage levels, mandated yearly increases or apprentice pay rates."
+    }
+   },
+   "verified_sha": "9102d30ae73db94a"
+  },
+  "sw_sx_045_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Join the chamber"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Join the chamber"
+    }
+   },
+   "verified_sha": "0e48201fac0c1f4e"
+  },
+  "sw_sx_045_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Book event tickets"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Book event tickets"
+    }
+   },
+   "verified_sha": "22cfed2ba14beb35"
+  },
+  "sw_sx_045_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "06adf2e0bd649922"
+  },
+  "sw_sx_045_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Find a member business"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Find a member business"
+    }
+   },
+   "verified_sha": "f8112f6a905f6894"
+  },
+  "sw_sx_045_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Report a trade barrier"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Report a trade barrier"
+    }
+   },
+   "verified_sha": "54f74e791b11ef9d"
+  },
+  "sw_sx_046_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the reply say how long the machine can be shut down?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the reply say how long the machine can be shut down?"
+    }
+   },
+   "verified_sha": "61be40069dfd685d"
+  },
+  "sw_sx_046_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the reply give a preferred date or time window for the work?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the reply give a preferred date or time window for the work?"
+    }
+   },
+   "verified_sha": "cb80d712b2802d7a"
+  },
+  "sw_sx_046_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the reply an asset tag or equipment number identifying the machine?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the reply an asset tag or equipment number identifying the machine?"
+    }
+   },
+   "verified_sha": "52c26d199297d0bd"
+  },
+  "sw_sx_046_03": {
+   "passes": {
+    "A": {
+     "alt": "Does the reply name a spare part, lubricant or consumable the job needs?",
+     "annotator": "claude-sonnet-5-5",
+     "note": "tools not listed; spare part is closest",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": "Does the reply name a spare part, lubricant or consumable the job needs?",
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "262729167e295512"
+  },
+  "sw_sx_046_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the reply state a safety condition such as lockout, hot-work permit or confined-space entry?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the reply state a safety condition such as lockout, hot-work permit or confined-space entry?"
+    }
+   },
+   "verified_sha": "3e715e3096d6e350"
+  },
+  "sw_sx_046_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the reply say which tools, lifting gear or special equipment the technician must bring?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Does the reply say which tools, lifting gear or special equipment the technician must bring?"
+    }
+   },
+   "verified_sha": "cebae9be3f1456e3"
+  },
+  "sw_sx_047_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller wants a staff member to ring back later at a convenient time."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller wants a staff member to ring back later at a convenient time."
+    }
+   },
+   "verified_sha": "cb7e1aa376bb67bf"
+  },
+  "sw_sx_047_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller has an injured animal now and wants a rescue worker on the line."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller has an injured animal now and wants a rescue worker on the line."
+    }
+   },
+   "verified_sha": "c128a6a6f5e59781"
+  },
+  "sw_sx_047_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller has an injured animal now and wants a rescue worker on the line."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller has an injured animal now and wants a rescue worker on the line."
+    }
+   },
+   "verified_sha": "cb581816234b7457"
+  },
+  "sw_sx_047_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "wants live worker, not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "7898895fc8e31655"
+  },
+  "sw_sx_047_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller is happy to carry on with the automated report or volunteer sign-up."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The caller is happy to carry on with the automated report or volunteer sign-up."
+    }
+   },
+   "verified_sha": "5d815ef43b69268b"
+  },
+  "sw_sx_048_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "9d42e83e5f8a8655"
+  },
+  "sw_sx_048_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to apply for a commercial filming or photography permit, covering crews, drones and equipment."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to apply for a commercial filming or photography permit, covering crews, drones and equipment."
+    }
+   },
+   "verified_sha": "015de6a048a2ecba"
+  },
+  "sw_sx_048_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants a fishing permit for a designated park zone, including which waters need the zone permit."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants a fishing permit for a designated park zone, including which waters need the zone permit."
+    }
+   },
+   "verified_sha": "c214bfabdde6becc"
+  },
+  "sw_sx_048_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user asks whether any permit is needed at all for a planned activity, such as a group day hike or a wedding."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user asks whether any permit is needed at all for a planned activity, such as a group day hike or a wedding."
+    }
+   },
+   "verified_sha": "d750e4358f360b17"
+  },
+  "sw_sx_048_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to apply for an overnight backcountry camping permit for a named trail or zone on specific dates."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to apply for an overnight backcountry camping permit for a named trail or zone on specific dates."
+    }
+   },
+   "verified_sha": "37167d60d2082cbf"
+  },
+  "sw_sx_048_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to change, extend or cancel a permit they already hold, for example shifting dates or adding a person."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The user wants to change, extend or cancel a permit they already hold, for example shifting dates or adding a person."
+    }
+   },
+   "verified_sha": "5a3aad5ac83e7d7e"
+  },
+  "sw_sx_049_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "2de2e562a41d3c5d"
+  },
+  "sw_sx_049_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Audit reject: member contests disallowed hrs"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Audit reject: member contests disallowed hrs"
+    }
+   },
+   "verified_sha": "ba0e3342ca8271c1"
+  },
+  "sw_sx_049_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Carryover query: surplus hrs not rolled into next cycle"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Carryover query: surplus hrs not rolled into next cycle"
+    }
+   },
+   "verified_sha": "d3436d147d35f7ac"
+  },
+  "sw_sx_049_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Provider/course approval check before enrolling"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Provider/course approval check before enrolling"
+    }
+   },
+   "verified_sha": "b65389c41208abbe"
+  },
+  "sw_sx_049_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Missing hrs: provider says submitted, not on transcript"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Missing hrs: provider says submitted, not on transcript"
+    }
+   },
+   "verified_sha": "c4fb0e498786e59b"
+  },
+  "sw_sx_050_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "wants it emailed; no export option listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "b8124c524d39347b"
+  },
+  "sw_sx_050_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator is satisfied with the job information just shown and has nothing more to ask, for example thanking the system or saying that covers it."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator is satisfied with the job information just shown and has nothing more to ask, for example thanking the system or saying that covers it."
+    }
+   },
+   "verified_sha": "acedd869a666259e"
+  },
+  "sw_sx_050_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator wants deeper detail on the job just reported, such as the tool list, cycle time per part or program revision, beyond what was displayed."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator wants deeper detail on the job just reported, such as the tool list, cycle time per part or program revision, beyond what was displayed."
+    }
+   },
+   "verified_sha": "07b9e19d24c59222"
+  },
+  "sw_sx_050_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator wants the information just given exported or passed on, such as printed onto the job traveler or emailed to a supervisor."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator wants the information just given exported or passed on, such as printed onto the job traveler or emailed to a supervisor."
+    }
+   },
+   "verified_sha": "120f4c923635bf3b"
+  },
+  "sw_sx_050_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator says the figure or status just given looks wrong, for instance a part count or stop time that does not match what they see at the machine."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator says the figure or status just given looks wrong, for instance a part count or stop time that does not match what they see at the machine."
+    }
+   },
+   "verified_sha": "4dc8b8cb97cb7e3b"
+  },
+  "sw_sx_051_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The engineer wants an estimate for cutting a new part from a drawing."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The engineer wants an estimate for cutting a new part from a drawing."
+    }
+   },
+   "verified_sha": "a677dab6b65e9d2c"
+  },
+  "sw_sx_051_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer wants to revise quantity or material on a quote already issued to them."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer wants to revise quantity or material on a quote already issued to them."
+    }
+   },
+   "verified_sha": "e9990cb64bf95f9b"
+  },
+  "sw_sx_051_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The engineer asks whether the shop can hold a tight tolerance or cut a given alloy."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The engineer asks whether the shop can hold a tight tolerance or cut a given alloy."
+    }
+   },
+   "verified_sha": "cc0bd40b596f2165"
+  },
+  "sw_sx_051_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer wants to cancel an accepted order or pull a job off the schedule."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer wants to cancel an accepted order or pull a job off the schedule."
+    }
+   },
+   "verified_sha": "66cc4aa0480f70d7"
+  },
+  "sw_sx_051_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "00b87ece96d62e1f"
+  },
+  "sw_sx_051_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer asks about progress or the ship date of parts already in production."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The customer asks about progress or the ship date of parts already in production."
+    }
+   },
+   "verified_sha": "ed339e9f18875b21"
+  },
+  "sw_sx_052_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member needs benefits staff to look at a stalled pension or health claim."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member needs benefits staff to look at a stalled pension or health claim."
+    }
+   },
+   "verified_sha": "8cb300deeb6af40d"
+  },
+  "sw_sx_052_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member wants to talk to a union rep about a grievance or disciplinary meeting."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member wants to talk to a union rep about a grievance or disciplinary meeting."
+    }
+   },
+   "verified_sha": "1f12d86dc98b871b"
+  },
+  "sw_sx_052_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member is content to keep using the automated service for dues or contract lookups."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member is content to keep using the automated service for dues or contract lookups."
+    }
+   },
+   "verified_sha": "543a4382bb81bc04"
+  },
+  "sw_sx_052_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member is content to keep using the automated service for dues or contract lookups."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The member is content to keep using the automated service for dues or contract lookups."
+    }
+   },
+   "verified_sha": "8f46e57ab715ee22"
+  },
+  "sw_sx_052_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "7114ceb9a678f7ef"
+  },
+  "sw_sx_053_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "THP / timber harvest notice: filing or amendment status"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "THP / timber harvest notice: filing or amendment status"
+    }
+   },
+   "verified_sha": "24c16624d4f6d98b"
+  },
+  "sw_sx_053_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Citation or tag dispute: replacement tag, ticket appeal"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Citation or tag dispute: replacement tag, ticket appeal"
+    }
+   },
+   "verified_sha": "ef4217eddc06204a"
+  },
+  "sw_sx_053_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Burn permit: pile and slash burns, seasonal ban status"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Burn permit: pile and slash burns, seasonal ban status"
+    }
+   },
+   "verified_sha": "7e79d210d28b5cbd"
+  },
+  "sw_sx_053_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "d1a6c4e43ba8b4e8"
+  },
+  "sw_sx_053_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "SFP permit: boughs, mushrooms, cones, burls"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "SFP permit: boughs, mushrooms, cones, burls"
+    }
+   },
+   "verified_sha": "92b957591872a578"
+  },
+  "sw_sx_054_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator names the machine, lathe or cell the job is running on."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator names the machine, lathe or cell the job is running on."
+    }
+   },
+   "verified_sha": "2c413853c37cee86"
+  },
+  "sw_sx_054_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator gives a work order or job number for the job in question."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator gives a work order or job number for the job in question."
+    }
+   },
+   "verified_sha": "614a12ac170ad436"
+  },
+  "sw_sx_054_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "1c9340f1da07a01f"
+  },
+  "sw_sx_054_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "933b7915a05a93d1"
+  },
+  "sw_sx_054_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator says they do not have the requested detail and cannot find it."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The operator says they do not have the requested detail and cannot find it."
+    }
+   },
+   "verified_sha": "8eec7fde5ae9d9f7"
+  },
+  "sw_sx_055_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the user naming the metal or alloy the part is to be cut from?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the user naming the metal or alloy the part is to be cut from?"
+    }
+   },
+   "verified_sha": "4a90c09cba32a35c"
+  },
+  "sw_sx_055_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the user giving how many parts or what batch size they need?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the user giving how many parts or what batch size they need?"
+    }
+   },
+   "verified_sha": "da26fe6631849e16"
+  },
+  "sw_sx_055_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the user unable to answer until they check with a colleague or a drawing?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the user unable to answer until they check with a colleague or a drawing?"
+    }
+   },
+   "verified_sha": "d78f395154026d04"
+  },
+  "sw_sx_055_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the user describing a surface treatment, such as anodizing or plating?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the user describing a surface treatment, such as anodizing or plating?"
+    }
+   },
+   "verified_sha": "04243174ec3c9a49"
+  },
+  "sw_sx_055_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "2010f62456662dc0"
+  },
+  "sw_sx_055_05": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the user describing a surface treatment, such as anodizing or plating?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the user describing a surface treatment, such as anodizing or plating?"
+    }
+   },
+   "verified_sha": "0c8f6d73e06a900d"
+  },
+  "sw_sx_056_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer wants to cancel the order before the run is started."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer wants to cancel the order before the run is started."
+    }
+   },
+   "verified_sha": "ce9df7551d52281e"
+  },
+  "sw_sx_056_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer confirms the order summary is correct and wants production to go ahead."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer confirms the order summary is correct and wants production to go ahead."
+    }
+   },
+   "verified_sha": "f1218a03a5bde581"
+  },
+  "sw_sx_056_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "asks for sample first",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "ed4ef4a4a37d55e6"
+  },
+  "sw_sx_056_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer wants to cancel the order before the run is started."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer wants to cancel the order before the run is started."
+    }
+   },
+   "verified_sha": "d5348b457edf45b4"
+  },
+  "sw_sx_056_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer wants to change something in the order, such as yardage, colourway or weave."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The buyer wants to change something in the order, such as yardage, colourway or weave."
+    }
+   },
+   "verified_sha": "fa6f05e62d84c7de"
+  },
+  "sw_sx_057_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The licensee wants to permanently surrender their licence because they are leaving the profession."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The licensee wants to permanently surrender their licence because they are leaving the profession."
+    }
+   },
+   "verified_sha": "94748dbaaaea251a"
+  },
+  "sw_sx_057_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "submit response to complaint not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "3e0325538c25ad30"
+  },
+  "sw_sx_057_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "8c5270ab4be33632"
+  },
+  "sw_sx_057_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A member of the public wants to file a complaint against a licensed professional."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "A member of the public wants to file a complaint against a licensed professional."
+    }
+   },
+   "verified_sha": "4750ea97794af812"
+  },
+  "sw_sx_057_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The licensee wants a certified verification of their licence sent to another state board."
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "The licensee wants a certified verification of their licence sent to another state board."
+    }
+   },
+   "verified_sha": "a7a9fb8df0acad10"
+  },
+  "sw_sx_058_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Give the animal's location"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Give the animal's location"
+    }
+   },
+   "verified_sha": "a105236875797849"
+  },
+  "sw_sx_058_01": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Say the animal has gone"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Say the animal has gone"
+    }
+   },
+   "verified_sha": "bca6a08e82e714fa"
+  },
+  "sw_sx_058_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Describe the injury"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Describe the injury"
+    }
+   },
+   "verified_sha": "b582684ebbc792e6"
+  },
+  "sw_sx_058_03": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Name the species"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Name the species"
+    }
+   },
+   "verified_sha": "bd45aa9014ea4ea4"
+  },
+  "sw_sx_058_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "volunteer driver signup not listed",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "c39c19b7de29dd9b"
+  },
+  "sw_sx_059_00": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the member asking a routine question about hour totals, reporting deadlines or the course catalogue?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the member asking a routine question about hour totals, reporting deadlines or the course catalogue?"
+    }
+   },
+   "verified_sha": "ceb0a29fe0e23811"
+  },
+  "sw_sx_059_01": {
+   "passes": {
+    "A": {
+     "alt": "Is the member asking a routine question about hour totals, reporting deadlines or the course catalogue?",
+     "annotator": "claude-sonnet-5-5",
+     "note": "becoming provider is not routine member query",
+     "pick": "NONE"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "becoming course provider not listed",
+     "pick": "NONE"
+    }
+   },
+   "verified_sha": "9f62356a8513a7e1"
+  },
+  "sw_sx_059_02": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the member disputing a credit decision or reporting hours missing from their record?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the member disputing a credit decision or reporting hours missing from their record?"
+    }
+   },
+   "verified_sha": "0b5875c2f48e05fa"
+  },
+  "sw_sx_059_03": {
+   "passes": {
+    "A": {
+     "alt": "Is the member asking a routine question about hour totals, reporting deadlines or the course catalogue?",
+     "annotator": "claude-sonnet-5-5",
+     "note": "also office hours question",
+     "pick": "Is the member disputing a credit decision or reporting hours missing from their record?"
+    },
+    "B": {
+     "alt": "Is the member asking a routine question about hour totals, reporting deadlines or the course catalogue?",
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the member disputing a credit decision or reporting hours missing from their record?"
+    }
+   },
+   "verified_sha": "8878c225899d077f"
+  },
+  "sw_sx_059_04": {
+   "passes": {
+    "A": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the member asking a routine question about hour totals, reporting deadlines or the course catalogue?"
+    },
+    "B": {
+     "alt": null,
+     "annotator": "claude-sonnet-5-5",
+     "note": "",
+     "pick": "Is the member asking a routine question about hour totals, reporting deadlines or the course catalogue?"
+    }
+   },
+   "verified_sha": "f33e1699e1eadadf"
+  }
+ },
+ "note": "Blind annotation by independent model passes (anonymous ids, shuffled items, no labels); NOT a human audit."
+}

@@ -1,0 +1,4049 @@
+[
+ {
+  "id": "sx_000",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "professional_licensing_board",
+  "domain_description": "Board handling licence applications, renewals and complaints",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "d",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_001",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "factory_quality_hotline",
+  "domain_description": "Internal line where line workers report defects and stoppages",
+  "archetype": "triage",
+  "k": 4,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "none",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_002",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "cnc_job_tracking",
+  "domain_description": "Shop-floor system where operators log and query CNC jobs",
+  "archetype": "triage",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_003",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "apprenticeship_program_office",
+  "domain_description": "Office placing apprentices with employers and tracking progress",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "c",
+    "i": 0,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "none",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 3,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "b",
+    "i": 5,
+    "context": "none",
+    "persona": "confused",
+    "noise": "no_punct_lower",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_004",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "trail_maintenance_reports",
+  "domain_description": "Volunteers and hikers reporting trail damage and closures",
+  "archetype": "post_answer_followup",
+  "k": 3,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "a",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "c",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "no_punct_lower",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_005",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "bird_sanctuary_volunteers",
+  "domain_description": "Sanctuary coordinating volunteers, counts and school visits",
+  "archetype": "post_answer_followup",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_006",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "trade_union_member_services",
+  "domain_description": "Union office advising members on contracts, disputes and benefits",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "confused",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 5,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_007",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "machine_shop_quotes",
+  "domain_description": "Machine shop quoting and scheduling custom metal parts for engineers",
+  "archetype": "intent_router",
+  "k": 10,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "j",
+    "sibling": "f",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "h",
+    "sibling": "f",
+    "i": 1,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "j",
+    "i": 3,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 5,
+    "context": "none",
+    "persona": "emoji_chatty",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_008",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "continuing_education_credits",
+  "domain_description": "Body recording professionals' training hours and credits",
+  "archetype": "handoff",
+  "k": 2,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "none",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_009",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "textile_mill_orders",
+  "domain_description": "Mill taking fabric orders and tracking production runs for buyers",
+  "archetype": "handoff",
+  "k": 2,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_010",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "national_park_permits",
+  "domain_description": "Park office issuing backcountry, fishing-zone and filming permits",
+  "archetype": "confirmation",
+  "k": 4,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_011",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "packaging_supplier",
+  "domain_description": "Supplier of boxes, labels and pallets to manufacturers",
+  "archetype": "slot_answer_type",
+  "k": 4,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_012",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "forestry_service_permits",
+  "domain_description": "Forestry office handling firewood, logging and burn permits",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_013",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "industrial_maintenance_planning",
+  "domain_description": "Planners scheduling preventive maintenance of factory machines",
+  "archetype": "triage",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 0,
+    "context": "none",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "none",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_014",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "fishing_license_office",
+  "domain_description": "Agency selling fishing licences and explaining seasons and limits",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "emoji_chatty",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_015",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "employer_association_helpdesk",
+  "domain_description": "Association answering member companies' regulation and hiring questions",
+  "archetype": "confirmation",
+  "k": 2,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_016",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "wildlife_rescue_center",
+  "domain_description": "Rescue centre taking reports of injured animals and offers of help",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "e",
+    "sibling": "a",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_017",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "chamber_of_commerce_membership",
+  "domain_description": "Chamber of commerce handling memberships, events and trade enquiries",
+  "archetype": "post_answer_followup",
+  "k": 3,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "confused",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_018",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "trail_maintenance_reports",
+  "domain_description": "Volunteers and hikers reporting trail damage and closures",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 2,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_019",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "wildlife_rescue_center",
+  "domain_description": "Rescue centre taking reports of injured animals and offers of help",
+  "archetype": "intent_router",
+  "k": 6,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 1,
+    "context": "none",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "e",
+    "sibling": "d",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_020",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "trade_union_member_services",
+  "domain_description": "Union office advising members on contracts, disputes and benefits",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_021",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "bird_sanctuary_volunteers",
+  "domain_description": "Sanctuary coordinating volunteers, counts and school visits",
+  "archetype": "triage",
+  "k": 5,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_022",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "employer_association_helpdesk",
+  "domain_description": "Association answering member companies' regulation and hiring questions",
+  "archetype": "intent_router",
+  "k": 3,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "a",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_023",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "chamber_of_commerce_membership",
+  "domain_description": "Chamber of commerce handling memberships, events and trade enquiries",
+  "archetype": "confirmation",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "c",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": [
+     "negation"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_024",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "textile_mill_orders",
+  "domain_description": "Mill taking fabric orders and tracking production runs for buyers",
+  "archetype": "confirmation",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "a",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_025",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "forestry_service_permits",
+  "domain_description": "Forestry office handling firewood, logging and burn permits",
+  "archetype": "intent_router",
+  "k": 9,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "f",
+    "sibling": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "none",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 3,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 4,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_026",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "factory_quality_hotline",
+  "domain_description": "Internal line where line workers report defects and stoppages",
+  "archetype": "intent_router",
+  "k": 10,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 0,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "i",
+    "sibling": "h",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "h",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "none",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_027",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "professional_licensing_board",
+  "domain_description": "Board handling licence applications, renewals and complaints",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 0,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 5,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_028",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "national_park_permits",
+  "domain_description": "Park office issuing backcountry, fishing-zone and filming permits",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 0,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "c",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "none",
+    "persona": "confused",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_029",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "cnc_job_tracking",
+  "domain_description": "Shop-floor system where operators log and query CNC jobs",
+  "archetype": "post_answer_followup",
+  "k": 5,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_030",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "continuing_education_credits",
+  "domain_description": "Body recording professionals' training hours and credits",
+  "archetype": "post_answer_followup",
+  "k": 4,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_031",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "fishing_license_office",
+  "domain_description": "Agency selling fishing licences and explaining seasons and limits",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "b",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_032",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "industrial_maintenance_planning",
+  "domain_description": "Planners scheduling preventive maintenance of factory machines",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 2,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_033",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "packaging_supplier",
+  "domain_description": "Supplier of boxes, labels and pallets to manufacturers",
+  "archetype": "intent_router",
+  "k": 10,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "h",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "f",
+    "sibling": "j",
+    "i": 2,
+    "context": "none",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "i",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_034",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "machine_shop_quotes",
+  "domain_description": "Machine shop quoting and scheduling custom metal parts for engineers",
+  "archetype": "intent_router",
+  "k": 6,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "anxious",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 4,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "anxious",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_035",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "apprenticeship_program_office",
+  "domain_description": "Office placing apprentices with employers and tracking progress",
+  "archetype": "triage",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "none",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "c",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_036",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "bird_sanctuary_volunteers",
+  "domain_description": "Sanctuary coordinating volunteers, counts and school visits",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_037",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "trail_maintenance_reports",
+  "domain_description": "Volunteers and hikers reporting trail damage and closures",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_038",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "textile_mill_orders",
+  "domain_description": "Mill taking fabric orders and tracking production runs for buyers",
+  "archetype": "slot_answer_type",
+  "k": 4,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "jargon",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "a",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_039",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "apprenticeship_program_office",
+  "domain_description": "Office placing apprentices with employers and tracking progress",
+  "archetype": "intent_router",
+  "k": 10,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "i",
+    "sibling": "h",
+    "i": 1,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "i",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "h",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_040",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "factory_quality_hotline",
+  "domain_description": "Internal line where line workers report defects and stoppages",
+  "archetype": "slot_answer_type",
+  "k": 4,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "confused",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_041",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "professional_licensing_board",
+  "domain_description": "Board handling licence applications, renewals and complaints",
+  "archetype": "confirmation",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_042",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "packaging_supplier",
+  "domain_description": "Supplier of boxes, labels and pallets to manufacturers",
+  "archetype": "intent_router",
+  "k": 7,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 0,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 3,
+    "context": "none",
+    "persona": "lay",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_043",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "fishing_license_office",
+  "domain_description": "Agency selling fishing licences and explaining seasons and limits",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "d",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "none",
+    "persona": "lay",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_044",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "employer_association_helpdesk",
+  "domain_description": "Association answering member companies' regulation and hiring questions",
+  "archetype": "intent_router",
+  "k": 6,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "e",
+    "i": 0,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "none",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 5,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_045",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "chamber_of_commerce_membership",
+  "domain_description": "Chamber of commerce handling memberships, events and trade enquiries",
+  "archetype": "intent_router",
+  "k": 7,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 2,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 3,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 4,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_046",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "industrial_maintenance_planning",
+  "domain_description": "Planners scheduling preventive maintenance of factory machines",
+  "archetype": "slot_answer_type",
+  "k": 6,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "e",
+    "sibling": "d",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_047",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "wildlife_rescue_center",
+  "domain_description": "Rescue centre taking reports of injured animals and offers of help",
+  "archetype": "handoff",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "c",
+    "i": 3,
+    "context": "none",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_048",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "national_park_permits",
+  "domain_description": "Park office issuing backcountry, fishing-zone and filming permits",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "lay",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 5,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_049",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "continuing_education_credits",
+  "domain_description": "Body recording professionals' training hours and credits",
+  "archetype": "triage",
+  "k": 5,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_050",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "cnc_job_tracking",
+  "domain_description": "Shop-floor system where operators log and query CNC jobs",
+  "archetype": "post_answer_followup",
+  "k": 5,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "a",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_051",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "machine_shop_quotes",
+  "domain_description": "Machine shop quoting and scheduling custom metal parts for engineers",
+  "archetype": "intent_router",
+  "k": 7,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 3,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 5,
+    "context": "none",
+    "persona": "confused",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_052",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "trade_union_member_services",
+  "domain_description": "Union office advising members on contracts, disputes and benefits",
+  "archetype": "handoff",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_053",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "forestry_service_permits",
+  "domain_description": "Forestry office handling firewood, logging and burn permits",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_054",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "cnc_job_tracking",
+  "domain_description": "Shop-floor system where operators log and query CNC jobs",
+  "archetype": "slot_answer_type",
+  "k": 5,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "anxious",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_055",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "machine_shop_quotes",
+  "domain_description": "Machine shop quoting and scheduling custom metal parts for engineers",
+  "archetype": "slot_answer_type",
+  "k": 4,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "c",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_056",
+  "split": "synth_val",
+  "group": "manufacturing",
+  "domain": "textile_mill_orders",
+  "domain_description": "Mill taking fabric orders and tracking production runs for buyers",
+  "archetype": "confirmation",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_057",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "professional_licensing_board",
+  "domain_description": "Board handling licence applications, renewals and complaints",
+  "archetype": "intent_router",
+  "k": 9,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "g",
+    "sibling": "e",
+    "i": 1,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "f",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "i",
+    "i": 4,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sx_058",
+  "split": "synth_val",
+  "group": "outdoors_parks",
+  "domain": "wildlife_rescue_center",
+  "domain_description": "Rescue centre taking reports of injured animals and offers of help",
+  "archetype": "slot_answer_type",
+  "k": 6,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "anxious",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sx_059",
+  "split": "synth_val",
+  "group": "labor_professional",
+  "domain": "continuing_education_credits",
+  "domain_description": "Body recording professionals' training hours and credits",
+  "archetype": "handoff",
+  "k": 2,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "none",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ }
+]

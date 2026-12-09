@@ -1,0 +1,579 @@
+[
+ {
+  "id": "sx_010",
+  "node": {
+   "name": "permit_summary_confirmation",
+   "description": "Decide how the applicant reacts after the office summarises a permit application and asks for confirmation."
+  },
+  "conditions": {
+   "a": "Submit the permit now",
+   "b": "Correct the party details",
+   "c": "Cancel this application",
+   "d": "Move trip to other dates"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d"],
+    "ctx": [
+     ["u", "Hi, I need a backcountry permit for the Ridgeline loop, 3 nights."],
+     ["a", "Got it: Ridgeline Loop, 3 nights from Aug 14, 4 hikers, fee 72 dollars. Shall I submit it?"]
+    ],
+    "msg": "nah, scrap it. we're not going anymore, my buddy bailed and the rest of us aren't up for it",
+    "why": "drops the trip entirely, not rescheduling"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Your fishing-zone permit for Lake Corvin, Sept 9-11, two anglers, 38 dollars. Do you want me to submit it?"]
+    ],
+    "msg": "No, don't submit it. I'm not rebooking or changing names, I just want the whole application dropped.",
+    "why": "rejects submission, wants application cancelled"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I want a filming permit for the Heron Falls overlook."],
+     ["a", "Summary: film shoot at Heron Falls overlook, Oct 3, crew of 5, fee 140 dollars. Confirm?"]
+    ],
+    "msg": "Oct 3 won't work, the crew's flights got pushed. Can we do the 10th instead? Also, can vans park at the overlook?",
+    "why": "asks to change the date; parking is a side question"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Here is what I have: Cedar Basin backcountry permit, 2 nights from June 21, 3 hikers, 45 dollars. Should I go ahead and submit it with payment?"]
+    ],
+    "msg": "Yep, that works for us.",
+    "why": "agrees to the summarised permit"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Summary: Pine Hollow backcountry permit, 4 hikers (Dana, Mark, Ines, Tomas), Aug 2-4, 60 dollars. Confirm?"]
+    ],
+    "msg": "Tomas can't come, his sister Priya is going instead. Oh and does the ranger station sell bear canisters?",
+    "why": "swaps a hiker name; canisters are a side question"
+   }
+  ]
+ },
+ {
+  "id": "sx_011",
+  "node": {
+   "name": "pack_info_reply_type",
+   "description": "Classify what kind of information the customer supplied in reply to the assistant's last question."
+  },
+  "conditions": {
+   "a": "Name a delivery date",
+   "b": "Give the item code",
+   "c": "Give the order number",
+   "d": "Attach label artwork"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d"],
+    "ctx": [
+     ["u", "The corrugated cartons we got last week are crushed at the corners."],
+     ["a", "That is not acceptable, I'm sorry. So I can look it up, what is the reference of the order they came on?"]
+    ],
+    "msg": "It was PO-55218-B, placed in early March. The slip is still stapled to the pallet wrap.",
+    "why": "supplies a purchase order reference, not an item code"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "I'm trying to reorder our shrink film."],
+     ["a", "Sure. What delivery date works for you?"]
+    ],
+    "msg": "Sorry, this is probably a silly thing to ask, but is it normal for a cat to sleep eighteen hours a day? Mine hardly moves and I'm a bit worried.",
+    "why": "pet sleep question, unrelated to packaging"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "need 40 pallets of the double-wall boxes"],
+     ["a", "No problem. When do you need them on site?"]
+    ],
+    "msg": "end of next week would be great, thursday if you can swing it",
+    "why": "gives a delivery date"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "My label rolls arrived but they are the wrong size."],
+     ["a", "I'm sorry to hear that. Could you give me the order number so I can pull it up?"]
+    ],
+    "msg": "Oh, sorry, I hope this is the right one, the confirmation email says order 40-LM-9921. I can look for another if not.",
+    "why": "provides the order number from the email"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "the mailer boxes you sent don't fit our product"],
+     ["a", "I'm sorry about that. Which item code is printed on the side panel of the box?"]
+    ],
+    "msg": "BX-4410-HD. That's the third time I'm saying it, damn.",
+    "why": "code answers the item-code question"
+   }
+  ]
+ },
+ {
+  "id": "sx_012",
+  "node": {
+   "name": "forest_office_front_door",
+   "description": "Work out which kind of permit matter the caller is contacting the forestry office about."
+  },
+  "conditions": {
+   "a": "The caller wants a permit to cut and collect firewood from a state forest.",
+   "b": "The landowner asks for permission to burn brush or garden debris on their own land.",
+   "c": "The contractor needs approval to carry out commercial timber harvesting in a forest block.",
+   "d": "The applicant wants to know whether a permit they submitted has been approved yet."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "I'd like to get a permit to cut about four cords of firewood for the stove this winter. Also my neighbour says the road past the gate is washed out, is that true?",
+    "why": "wants firewood cutting permit; road is a side remark"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Can you recommend a decent garage to get my brakes checked?",
+    "why": "car repair, unrelated to forestry"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "so my crew's got sixty acres of mature oak to thin out for a client, skidder arrives next month. what do I need to get cleared for that",
+    "why": "commercial thinning needs harvesting approval"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "There's a huge heap of fallen limbs and stumps behind our barn after the storm, and the easiest thing would be to set fire to it this autumn. Am I even allowed to?",
+    "why": "wants to burn debris on own land"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Forestry Office, how can I assist you today?"]
+    ],
+    "msg": "Good afternoon. I submitted an application three weeks ago and have received no correspondence since. I should like to know where matters stand.",
+    "why": "asks about progress of a submitted application"
+   }
+  ]
+ },
+ {
+  "id": "sx_013",
+  "node": {
+   "name": "maintenance_request_triage",
+   "description": "Classify an incoming maintenance report or request by the kind of action it needs."
+  },
+  "conditions": {
+   "a": "The user wants a planned service on a machine brought forward because of faster wear.",
+   "b": "The user reports a machine that has already stopped and needs repair right away.",
+   "c": "The user wants a planned service postponed until after the current production rush.",
+   "d": "The user flags a hazard such as an oil leak or missing guard on equipment."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Quick question, what's the capital of Australia? My kid is doing homework and we got into an argument.",
+    "why": "geography trivia, unrelated to maintenance"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Press line 4 bearing service"],
+     ["a", "That service is booked for Thursday's night shift. What would you like to do with it?"]
+    ],
+    "msg": "Can it wait until the order backlog is cleared in two weeks? We can't stop the press before then.",
+    "why": "wants the service delayed after the rush"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "hey the gearbox on conveyor 7 is spraying oil all over the floor and the guard is off, someone's gonna slip or get hurt",
+    "why": "oil leak and missing guard are hazards"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d"],
+    "ctx": [
+     ["u", "Compressor 3 service"],
+     ["a", "Compressor 3 is planned for March 18. Is there anything you'd like to change?"]
+    ],
+    "msg": "Yes, March is ridiculous. The thing is chewing through bearings faster than your plan assumed, so pull that service forward to next week.",
+    "why": "wants service earlier, opposite of postponing"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hello, I'm on the night shift at the bottling plant."],
+     ["a", "Hello. What would you like to report?"]
+    ],
+    "msg": "The filler on line 2 has just stopped completely and won't restart, and I'm worried we'll miss the morning truck. Also the break room fridge is making a weird noise, but that's probably nothing.",
+    "why": "machine already down; fridge is a side remark"
+   }
+  ]
+ },
+ {
+  "id": "sx_014",
+  "node": {
+   "name": "licence_office_intent",
+   "description": "Find out what the person contacting the fishing licence office wants to do."
+  },
+  "conditions": {
+   "a": "Buy a new licence",
+   "b": "Check season dates",
+   "c": "Look up catch limits",
+   "d": "Replace a lost licence"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Damn it, my wallet went through the wash and the licence is pulp. How do I get another one?",
+    "why": "licence destroyed, wants a replacement"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Dear office, what is the daily bag limit for brook trout on Alder Creek, and is there a minimum size? Regards, Marcus",
+    "why": "asks about bag limit and size"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Welcome to the Fishing Licence Office! How can I help?"]
+    ],
+    "msg": "Hi! 😊 I got a ticket from a warden for fishing without my licence on me, how do I contest it?! 🎣",
+    "why": "fine dispute, none of the options covers it"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "my cousin's visiting for a fortnight and keeps begging me to take him out on the river. he's got zero paperwork for it",
+    "why": "visitor without papers needs a licence"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Planning to head up to Lake Verrin in early May for walleye. is that when it's shut or can I go?",
+    "why": "asks whether the season is open"
+   }
+  ]
+ },
+ {
+  "id": "sx_015",
+  "node": {
+   "name": "filing_summary_check",
+   "description": "Decide how the member reacts after the helpdesk summarises a notice or application and asks whether to file it."
+  },
+  "conditions": {
+   "a": "The member agrees the summarised details are correct and wants the filing to go ahead.",
+   "b": "The member says something in the summary is wrong and wants it corrected first."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Just to confirm, I'll file a notice for Jonas Weber, warehouse operator, starting 3 February at 38 hours a week with a six-month probation. Right?"]
+    ],
+    "msg": "almost, he's actually starting on the 10th, not the 3rd.",
+    "why": "start date is wrong"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "We need to register a new hire notice for our new bookkeeper."],
+     ["a", "I have: Ilse Marrow, bookkeeper, from 1 March, 30 hours per week, 3-month probation. Shall I file it as is?"]
+    ],
+    "msg": "Please go ahead with that. Regards, Tobias",
+    "why": "approves filing as summarised"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Need to tell you about a new apprentice we took on."],
+     ["a", "Understood. I'll record: Kofi Adair, apprentice electrician, started 15 September, 3-year contract, mentor Hana Pell. Is this correct?"]
+    ],
+    "msg": "Looks like you got everything down just like it is, nothing I'd touch.",
+    "why": "says nothing needs changing"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Filing the new hire for the packaging line, Ines Doyle."],
+     ["a", "I have: Ines Doyle, line operative, start 2 June, 40 hours, 6 months probation. Confirm?"]
+    ],
+    "msg": "Hold on, before you file: what's the current CBA minimum for scale G3 incl. the shift differential? Need it for the offer letter.",
+    "why": "asks for wage scale, neither confirms nor corrects"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "To confirm: a training-grant application for 4 employees, course starting 5 May, total cost 6,200 euros. Is this right?"]
+    ],
+    "msg": "Correct, yes. Please submit it.",
+    "why": "confirms and asks to submit"
+   }
+  ]
+ },
+ {
+  "id": "sx_016",
+  "node": {
+   "name": "rescue_hotline_router",
+   "description": "Decide why the caller is contacting the wildlife rescue centre."
+  },
+  "conditions": {
+   "a": "The caller reports an injured or sick wild animal lying where found and wants a rescuer sent to collect it, such as a hit fox by the road.",
+   "b": "The caller found a seemingly abandoned baby animal, such as a fledgling or a fawn, and wants advice on whether it really needs rescuing.",
+   "c": "The caller would like to volunteer with the centre, for example cleaning enclosures, fostering recovering animals or driving casualties to the vet.",
+   "d": "The caller wants to donate money or supplies, or sponsor an animal's treatment, for instance by dropping off old towels, blankets or carriers.",
+   "e": "The caller already has an injured animal with them and wants to bring it to the centre, asking about opening hours, address or what to bring."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "A fox has been struck by a vehicle on Marsh Lane and is lying injured on the verge. Could someone please attend to retrieve it?",
+    "why": "injured fox needs collecting"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "hey, is anyone there?"],
+     ["a", "Yes, how can I help?"]
+    ],
+    "msg": "I've got Saturdays free and I'm good with animals, grew up on a farm. wondering if you ever need an extra pair of hands",
+    "why": "offers spare time to help out"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "found a pigeon with a bad wing in my yard, I've got it in a box"],
+     ["a", "Poor thing. Would you like someone to come out to you, or are you able to bring it in yourself?"]
+    ],
+    "msg": "yeah i can do the drive myself, this afternoons fine",
+    "why": "will bring the pigeon in themselves"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I need some help with a bird."],
+     ["a", "Of course. Can you tell me what happened?"]
+    ],
+    "msg": "Our patio has a little fluffy chick sitting on it, no feathers on its head yet, and I can't see a nest or parents anywhere. Should I take it somewhere?",
+    "why": "lone chick, asks if it needs rescue"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Welcome to the Wildlife Rescue Centre. How can I help you?"]
+    ],
+    "msg": "we cleared out the garage and have a stack of old towels plus two pet carriers, can you use them? also unrelated but a cat keeps sleeping on my car",
+    "why": "offers towels and carriers; cat is aside"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["a", "b", "c", "d"],
+    "ctx": [
+     ["a", "Wildlife Rescue Centre, what can I do for you?"]
+    ],
+    "msg": "I'm in the car with an injured hedgehog in a shoebox, about ten minutes away. What's your address and are you open right now?",
+    "why": "bringing it in, not asking for collection"
+   }
+  ]
+ },
+ {
+  "id": "sx_017",
+  "node": {
+   "name": "chamber_answer_reaction",
+   "description": "Decide how the member reacts to the answer the assistant has just given."
+  },
+  "conditions": {
+   "a": "Ask for the fine print",
+   "b": "Sign off, enquiry settled",
+   "c": "Question the quoted amount"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "The annual membership fee for a business with 10-49 employees is 480 euros, payable in January."]
+    ],
+    "msg": "Well that's a bit vague. 480 for what exactly? Give me the full list of what's included, damn it.",
+    "why": "wants details of what the fee covers"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "when does the spring trade fair registration close?"],
+     ["a", "Registration for the spring trade fair closes on 14 March."]
+    ],
+    "msg": "perfect that's all I needed, cheers",
+    "why": "satisfied, ends the exchange"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Your membership renewal for this year comes to 350 euros."]
+    ],
+    "msg": "That's not what I thought, I had a different, smaller number in my head. Is that even right?",
+    "why": "doubts the quoted renewal amount"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "How do I list my bakery in the member directory?"],
+     ["a", "Log in to the member portal, open Directory, and click Add listing."]
+    ],
+    "msg": "Totally different thing, how many days does a tomato plant take to flower? I've got one on the balcony.",
+    "why": "gardening question, unrelated"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "what do I pay for the associate membership?"],
+     ["a", "Associate membership is 120 euros per year."]
+    ],
+    "msg": "Funny, the renewal notice that landed on my desk yesterday lists 95.",
+    "why": "implies the quoted amount differs from notice"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Members get a 15 percent discount on trade fair stands."]
+    ],
+    "msg": "Not sure how that works with a corner stand or whether it combines with the early-bird price.",
+    "why": "asks how the discount applies in detail"
+   }
+  ]
+ },
+ {
+  "id": "sx_018",
+  "node": {
+   "name": "trail_line_dispatcher",
+   "description": "Decide what the person contacting the trail reports line wants."
+  },
+  "conditions": {
+   "a": "The reporter describes a blocked or damaged trail section, such as a fallen tree, washed-out bridge or landslide, and wants it logged for repair crews.",
+   "b": "The reporter wants to know whether a specific trail or access road is currently open or closed, for instance after storms or during wildfire season.",
+   "c": "The reporter wants to sign up for a volunteer work party, like brush clearing or tread repair, and asks when and where the next one is.",
+   "d": "The reporter wants to report people causing harm on the trail, such as illegal off-road bikes, dumped rubbish or campfires left burning, for a ranger to follow up."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "No damage to report today, I'd like to join a work party fixing drainage on the Falcon Ridge trail. When is the next one?",
+    "why": "wants to join a work party, not report damage"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Someone dumped a mattress and a pile of kitchen waste at the Alder Gap trailhead, and there was a fire still smouldering in the pit when I arrived.",
+    "why": "dumping and unattended fire, ranger matter"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Could you please advise me on the correct way to file a tax return for a sole proprietorship?",
+    "why": "tax question, unrelated to trails"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Trail reports line, how can I help?"]
+    ],
+    "msg": "heading up to the Bear Creek loop sunday, it poured all week though. wondering if the road up is still passable or if they've shut it",
+    "why": "asks whether access road is open"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hi, I'm writing about the Heron Ridge trail."],
+     ["a", "Sure, what about it?"]
+    ],
+    "msg": "Where can I buy a printed map of the Heron Ridge trails? Also, my sister says the sunsets from the summit are unbeatable.",
+    "why": "wants to buy maps, none covers it"
+   }
+  ]
+ },
+ {
+  "id": "sx_019",
+  "node": {
+   "name": "wildlife_contact_triage",
+   "description": "Work out what the person contacting the rescue centre needs."
+  },
+  "conditions": {
+   "a": "The finder wants a rescuer sent to collect an injured wild animal from where it lies.",
+   "b": "A caller asks about taking up regular weekend shifts caring for animals at the centre.",
+   "c": "The caller asks whether a lone baby animal they spotted actually needs to be taken in.",
+   "d": "The caller wants to bring an animal to the centre in person and needs opening hours.",
+   "e": "The finder is keeping a stunned animal at home and asks how to look after it meanwhile.",
+   "f": "The caller wants to donate surplus supplies or equipment such as heat mats, feed or carriers."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Every other Saturday and Sunday is free from March and I'd like to help look after the animals. How do I go about it?",
+    "why": "offers weekend shifts for animal care"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "Retired rehabber here, closing my small practice. I've got a freezer full of mealworms, two heat mats and a stack of kennel cards, and I'd like to rehome the kit with an active centre.",
+    "why": "giving away feed and equipment"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["a", "b", "c", "d", "f"],
+    "ctx": [
+     ["a", "Thanks for contacting the Wildlife Rescue Centre. What's going on?"]
+    ],
+    "msg": "I've been holding this damn stunned sparrow for an hour and nobody told me what to do. Do I feed it? Keep it warm? What's the right way to handle it?",
+    "why": "wants home care advice, not drop-off hours"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Wildlife Rescue Centre here. Earlier you mentioned a lone fledgling on your lawn. Do you want to know if it needs taking in?"]
+    ],
+    "msg": "Yes please, that's exactly it.",
+    "why": "context says lone fledgling, needs-rescue question"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Hello, how can I help you today?"]
+    ],
+    "msg": "I'm planning to drive a collared dove with a damaged wing over to you this evening, until what time are you open?",
+    "why": "bringing dove in, asks opening hours"
+   }
+  ]
+ }
+]

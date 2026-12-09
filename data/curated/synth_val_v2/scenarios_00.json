@@ -1,0 +1,590 @@
+[
+ {
+  "id": "sx_000",
+  "node": {
+   "name": "licensing_board_front_desk",
+   "description": "Decide what the person contacting the licensing board needs help with."
+  },
+  "conditions": {
+   "a": "Has the applicant been waiting on a decision and wants to know where the application stands?",
+   "b": "Does the licence holder want to extend a licence that has not yet run out?",
+   "c": "Is someone reporting misconduct by a licensed practitioner?",
+   "d": "Is the caller asking to get an expired licence reinstated?"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Good afternoon, you have reached the licensing board. How may we help?"]
+    ],
+    "msg": "Good afternoon. My electrician's licence lapsed in September while I was working abroad, and I should like to have it brought back into force.",
+    "why": "licence already expired, wants it reinstated"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [
+     ["a", "Licensing board, what can I do for you today?"]
+    ],
+    "msg": "um yeah hi, so my plumbing licence is still good until the end of March, but I want to, uh, get it renewed before then. How do I go about that.",
+    "why": "renewal of a still-valid licence, not offered"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Hello, this is the licensing board. How can I help you?"]
+    ],
+    "msg": "okay so my land surveyor licence is due for renewal in about six weeks, I got a letter about it, and I'd like to just do that now please.",
+    "why": "renew a licence that is still valid"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Hello, licensing board. Are you getting in touch about an application you already submitted?"]
+    ],
+    "msg": "Yes, I sent it in on 4 May and haven't heard anything since.",
+    "why": "confirms pending application, waiting for decision"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hello, I need to raise something about a dentist I saw last month. She left me with a cracked crown and refused to fix it."],
+     ["a", "I'm sorry to hear that. It sounds like you want to lodge a formal complaint about her conduct. Shall I start that for you?"]
+    ],
+    "msg": "Hello, yes please, go ahead.\n\nThanks,\nTomasz",
+    "why": "agrees to start a complaint about the dentist"
+   }
+  ]
+ },
+ {
+  "id": "sx_001",
+  "node": {
+   "name": "line_incident_triage",
+   "description": "Classify what kind of problem a line worker is reporting so it reaches the right team."
+  },
+  "conditions": {
+   "a": "Has a machine or a whole line already come to a standstill?",
+   "b": "Are finished pieces coming out faulty while production carries on?",
+   "c": "Is someone at risk because of a leak, a missing guard or exposed wiring?",
+   "d": "Are components or raw stock running low or missing at a station?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Quality hotline. Are the pieces coming off the machine looking okay?"]
+    ],
+    "msg": "no, a lot of them have these little cracks along one side, the machine itself is running fine though",
+    "why": "cracked output while machine keeps running"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "hey, got something to report"],
+     ["a", "Go ahead, what's happening on your line?"]
+    ],
+    "msg": "So the guard on the press is hanging off one hinge and the light curtain keeps blinking. I'm not touching it till someone looks.",
+    "why": "broken guard and safety sensor, hazard"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Line three just died on me. Motor tripped, nothing's moving, and the whole crew is standing around.",
+    "why": "line is completely stopped"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Dear quality team, could you send me the current revision of the weld inspection checklist for station nine? The one in our binder is from last year. Regards, Piotr",
+    "why": "document request, not a defect or stoppage report"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Hi, I want to report a problem."],
+     ["a", "Sure. Tell me where you are and what's going on."]
+    ],
+    "msg": "um okay so I'm at station six and we've got maybe twenty minutes of sheet steel left and the next pallet hasn't shown up, oh and the break room fridge is broken again but anyway the steel is the thing.",
+    "why": "running out of sheet steel; fridge is a distractor"
+   }
+  ]
+ },
+ {
+  "id": "sx_002",
+  "node": {
+   "name": "cnc_job_desk",
+   "description": "Sort each operator message into a fault report, a queue lookup or a job completion log."
+  },
+  "conditions": {
+   "a": "The operator reports a tool or program fault that halted a running job",
+   "b": "The operator asks where a job stands in the queue or when it will run",
+   "c": "The operator wants to record completed parts, scrap and run time for a finished job"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hello, job 7741 came off the mill this morning. Ines"],
+     ["a", "Great news. Do you want to close it out now?"]
+    ],
+    "msg": "Yes please: 118 good, 3 scrapped, run time 4h 20m. Regards, Ines",
+    "why": "gives part counts and run time to close the job"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "We're down to two 10 mm end mills in the tool cabinet. Can someone order more?",
+    "why": "tooling supply request, no candidate covers it"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I need help with a job."],
+     ["a", "Which job is it, and what is going on with it?"]
+    ],
+    "msg": "Job 5230. The program was at about line 240 when the screen went red with a servo alarm and everything froze.",
+    "why": "alarm froze a running program"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Hey, is the Delgado bracket job still waiting in the queue or has somebody started it? Also my badge reader's acting up again.",
+    "why": "asks about queue position; badge reader is a distractor"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "morning"],
+     ["a", "Good morning. What do you need from the shop floor system?"]
+    ],
+    "msg": "Just took the last batch of flanges off the vise. Fourteen on the cart and two went in the scrap bin.",
+    "why": "reports good and scrap counts of a finished batch"
+   }
+  ]
+ },
+ {
+  "id": "sx_003",
+  "node": {
+   "name": "apprenticeship_help_desk",
+   "description": "Work out what the apprentice needs from the apprenticeship program office."
+  },
+  "conditions": {
+   "a": "The apprentice wants to leave the program for good and close their file",
+   "b": "The apprentice says their placement has problems, like unpaid wages, unsafe tasks or no real training",
+   "c": "Apprentice is asking for a temporary leave of absence and plans to resume training later",
+   "d": "Apprentice wants to be reassigned to another employer while staying in the same trade program"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d"],
+    "ctx": [],
+    "msg": "Somebody else can have my training spot from next month. My uncle's farm needs me full time and I'm not planning on ever going back to the workshop.",
+    "why": "permanent exit, not a temporary break"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "My foreman has had me sweeping the yard and fetching lunch for three weeks, and I haven't touched a wiring job since the start of the month. Also my last two pay packets were short.",
+    "why": "no real training and short pay at placement"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Need to put my indenture on hold for one block release. I've got knee surgery on the 3rd and I'll be out of OJT for about four months. Also still waiting on my tool allowance, by the way.",
+    "why": "temporary pause for surgery; tool allowance is a side note"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Mr Okafor's joinery is shutting on the 30th, and I've still got two years of my training to get through.",
+    "why": "placement ending, needs another employer"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Honestly I'm done with all of this. I hate the trade, I've told my mum, and I won't be turning up on Monday or ever again.",
+    "why": "quitting the program permanently"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [],
+    "msg": "Not sure what it's called, but I've found another workshop that would take me from March, and I'd like to go over there and keep my hours so far. Is that even possible?",
+    "why": "wants to switch employer, option not offered"
+   }
+  ]
+ },
+ {
+  "id": "sx_004",
+  "node": {
+   "name": "trail_info_followup",
+   "description": "After the assistant gives trail information, decide how the hiker or volunteer reacts."
+  },
+  "conditions": {
+   "a": "Report fresh trail damage",
+   "b": "Ask for a detour",
+   "c": "Correct the closure info"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b"],
+    "ctx": [
+     ["a", "Pine Hollow Loop is currently listed as closed because of a washed-out culvert near the two mile marker."]
+    ],
+    "msg": "Funny, I was up there at dawn and walked the whole thing. No water anywhere and the gate was open.",
+    "why": "says the posted closure is wrong; no damage found"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Is the Cedar Ridge trail open this weekend?"],
+     ["a", "Cedar Ridge is closed until the 20th for bridge repairs."]
+    ],
+    "msg": "Thank you. Could you suggest another route of a similar length that I might take instead?",
+    "why": "asks for an alternative route"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "How long is the Alder Creek path?"],
+     ["a", "The Alder Creek path is 4.6 miles round trip."]
+    ],
+    "msg": "Thank you, that is helpful. I would add that a large portion of the bank beyond the second footbridge has slid into the stream.",
+    "why": "describes a new landslide on the path"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "is the lookout point road open"],
+     ["a", "The Lookout Point access road is closed for the season until May 1."]
+    ],
+    "msg": "thats not right, i drove up there this morning and there were loads of cars parked at the top",
+    "why": "contradicts the stated closure"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Where can I see the blossom trail"],
+     ["a", "The Orchard Blossom trail starts at the east gate and is open and well marked."]
+    ],
+    "msg": "Ok. There's a big pile of branches lying over the path right by that gate though, is that something you'd want to hear about? I don't know what you call it.",
+    "why": "fallen branches near the gate, new damage"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c"],
+    "ctx": [
+     ["u", "is the Fern Gully trail muddy"],
+     ["a", "Fern Gully is open. Expect some muddy patches after rain."]
+    ],
+    "msg": "ok thanks. also the boardwalk near the start has a rotten plank that's broken right through, somebody is going to fall.",
+    "why": "reports broken boardwalk plank, not offered"
+   }
+  ]
+ },
+ {
+  "id": "sx_005",
+  "node": {
+   "name": "volunteer_info_followup",
+   "description": "After the assistant answers a volunteer's question about shifts, counts or visits, decide how they react."
+  },
+  "conditions": {
+   "a": "The volunteer is content with the shift or count information and wants to wrap up",
+   "b": "Volunteer asks for extra specifics about the shift, count or school visit just described",
+   "c": "The volunteer thinks the schedule or species details given are outdated or mistaken"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Your next heron count shift is Saturday the 14th at 6:30 am, meeting at the east hide."]
+    ],
+    "msg": "Ah okay, so that's the, what do you call it, the roster thing. Fine, that's all I needed, thank you.",
+    "why": "accepts the shift details and finishes"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Saturday's school visit starts at 9:00 with a group of thirty pupils."]
+    ],
+    "msg": "Thirty kids. Fine. So where do I park and what am I supposed to do with them? Nobody's told me a damn thing.",
+    "why": "asks for parking and duties for the visit"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "When is the next waders count?"],
+     ["a", "The next waders count is Tuesday the 3rd at dawn on the mudflats."]
+    ],
+    "msg": "Hmm, I think that might be old info! 😊 The email I got yesterday said it moved to Thursday the 5th!",
+    "why": "says the date is outdated"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "What species did we log in the last count?"],
+     ["a", "The last count logged 42 species, including three pairs of avocets."]
+    ],
+    "msg": "Cheers. Separate matter: can I sign out the spare 20x60 scope and a tally clicker for a tetrad survey next week? Who handles kit loans?",
+    "why": "equipment loan request, none of the options"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "What time should I arrive for the Sunday feeding round?"],
+     ["a", "Please arrive at 7:15 am at the supply barn. Feeding starts at 7:30."]
+    ],
+    "msg": "Perfect, thank you. See you then.",
+    "why": "satisfied with the arrival time"
+   }
+  ]
+ },
+ {
+  "id": "sx_006",
+  "node": {
+   "name": "member_services_router",
+   "description": "Decide which kind of help a union member is asking for."
+  },
+  "conditions": {
+   "a": "The member wants to know what their contract or collective agreement says about overtime rates, notice periods, shift patterns or holiday entitlement, with no dispute under way.",
+   "b": "Member has a grievance, such as unfair dismissal, a disciplinary hearing, harassment or unpaid wages, and wants representation or advice on what to do next.",
+   "c": "Someone asking about a union benefit, for example the hardship fund, legal helpline, training grant or discounted insurance, including how to apply or claim it.",
+   "d": "Request to manage the membership itself: updating bank details or dues, moving to another branch, changing personal records or cancelling the membership."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Sorry if this is a silly question, but I think the union has some kind of fund for people who ran short of money during the strike? My rent is due on Friday and I'm a bit panicked. Is there something I can apply for?",
+    "why": "asks about hardship fund and how to apply"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "The school play is on a Tuesday afternoon in two weeks, and I'm trying to work out what I'm entitled to at work, whether I could go and whether it would be paid.",
+    "why": "wonders about leave entitlement under agreement"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "A letter from HR says there's a meeting next week about 'formal capability'. Is that even a disciplinary thing? Can somebody come in with me? I don't know what to call it.",
+    "why": "disciplinary-style meeting, wants someone to accompany"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "hey got a quick one"],
+     ["a", "Sure, what can we do for you?"]
+    ],
+    "msg": "So I moved to the new depot across town last week and my payslip still shows the old branch. Plus I switched banks so my dues are probably bouncing.",
+    "why": "branch and bank details need updating"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I need some help with a problem at work."],
+     ["a", "Of course. Can you tell me what has happened?"]
+    ],
+    "msg": "My supervisor hasn't paid me for eleven overtime shifts since March, and when I asked about it he said I'd be 'reviewed' if I kept pushing.",
+    "why": "unpaid wages and implied retaliation"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Can a member put forward a motion about parking charges at the next branch meeting, and where do I send it?",
+    "why": "union governance matter, no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "sx_007",
+  "node": {
+   "name": "quote_desk_router",
+   "description": "Work out what an engineer wants from the machine shop's quoting and scheduling desk."
+  },
+  "conditions": {
+   "a": "Request a part quote",
+   "b": "Upload a drawing revision",
+   "c": "Check order status",
+   "d": "Ask about material options",
+   "e": "Dispute an invoice",
+   "f": "Cancel an order",
+   "g": "Request expedited delivery",
+   "h": "Change order quantity",
+   "i": "Report a nonconforming part",
+   "j": "Put an order on hold"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "j",
+    "cands": ["a", "b", "c", "d", "e", "f", "g", "h", "i"],
+    "ctx": [
+     ["u", "Hello, regarding our order of valve bodies."],
+     ["a", "Sure, how can I help with that order?"]
+    ],
+    "msg": "Hi Dana, our plant is shut for inventory count until January 9th, so please freeze the valve body shipment until then and release it afterwards. Thanks, Marta",
+    "why": "wants a temporary freeze, not a cancellation"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "h",
+    "cands": ["a", "b", "c", "d", "e", "f", "g", "i", "j"],
+    "ctx": [],
+    "msg": "Please cut our run of 200 flanges down to 120, we found another supplier for the rest. Also, your portal logs me out every five minutes, which is really annoying.",
+    "why": "reduce quantity of an order that continues"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Hi, I'm designing a housing and need to check a few things."],
+     ["a", "Happy to help. What would you like to know?"]
+    ],
+    "msg": "I'm a bit worried that 6061 aluminium won't be strong enough for the clamp. The load could hit about 900 newtons, sorry if that's vague, and I honestly don't know what else people use.",
+    "why": "unsure about material strength, wants alternatives"
+   },
+   {
+    "gold": "j",
+    "ctx": [],
+    "msg": "Hey, can we hold off on the gear blanks order until the client signs off on the finish? Don't start cutting yet.",
+    "why": "pause the order until approval"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Invoice 2290 charges us for a second setup but we only ran one. Can you fix that? Also, the last batch of manifolds was spot on, nice work.",
+    "why": "contests a setup charge; praise is a side remark"
+   },
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "Big demo next Thursday 🎉 and the shaft order isn't due until the week after, so I'm hoping things could be moved along somehow? 🙏",
+    "why": "wants earlier delivery for a deadline"
+   }
+  ]
+ },
+ {
+  "id": "sx_008",
+  "node": {
+   "name": "credits_chat_handoff",
+   "description": "Decide whether the member can keep chatting with the assistant or needs a credentialing officer."
+  },
+  "conditions": {
+   "a": "Handle routine hours and credits",
+   "b": "Refer appeals and exceptions to staff"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "How many CPD credits have I got logged for the 2025-26 cycle, and how many are outstanding against the 40-hour minimum?",
+    "why": "routine credit balance lookup"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Thanks, that covers my credits."],
+     ["a", "Glad to help. Is there anything else you need?"]
+    ],
+    "msg": "Actually, where do I send my annual registration fee, and when is it due?",
+    "why": "fee payment, neither credits nor an appeal"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Hello, I can look up and record your training hours and credits. What do you need?"]
+    ],
+    "msg": "I was seriously ill for most of the year and I want to ask for an extension on my deadline. It's a medical situation.",
+    "why": "requests a deadline exception for illness"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Can you tell me how many hours of classes I've got on my record this year?",
+    "why": "simple hours lookup"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "I did a first aid course last month and the certificate is a PDF, where do I add it so it counts?",
+    "why": "routine submission of a certificate"
+   }
+  ]
+ },
+ {
+  "id": "sx_009",
+  "node": {
+   "name": "mill_desk_handoff",
+   "description": "Decide whether the assistant can answer the buyer or a mill staff member must take over."
+  },
+  "conditions": {
+   "a": "Track orders and production runs",
+   "b": "Hand claims and negotiations to staff"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Welcome to the mill order desk. How can I help?"]
+    ],
+    "msg": "We're thinking about a new line of organic cotton knits for spring and I'd love to feel what your fabrics are like in person.",
+    "why": "wants swatches, not tracking or a claim"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "I see your order of 600 metres of twill was delivered on Monday. Is everything in order?"]
+    ],
+    "msg": "Not really, I'm sorry to say. About half of them are the wrong shade and I don't know what to do, we'd already started cutting.",
+    "why": "reports wrong shade, a claim"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hi there!"],
+     ["a", "Hello, welcome to the mill desk. What do you need today?"]
+    ],
+    "msg": "Happy Monday! 🌞 Can you check which production run my denim order is on and when it will ship?",
+    "why": "asks for run progress and ship date"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I have a question about order 5-118."],
+     ["a", "Of course. What would you like to know?"]
+    ],
+    "msg": "Could you please confirm whether the dyeing stage has been completed for that order?",
+    "why": "asks about production stage"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hello, I need help with our latest order."],
+     ["a", "Sure. What's going on with it?"]
+    ],
+    "msg": "The price on the confirmation is 8% above what your sales rep told us in March, and he said it was fixed.",
+    "why": "price disagreement needs staff negotiation"
+   }
+  ]
+ }
+]

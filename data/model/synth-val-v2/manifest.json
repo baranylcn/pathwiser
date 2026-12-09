@@ -1,0 +1,222 @@
+{
+  "version": "synth-val-v2",
+  "purpose": "second validation set on the held-out `synth_val` groups, pooled with synth-val-v1 for development; never used to fit",
+  "quality": {
+    "origin": "llm_generated",
+    "generator": "claude-sonnet-5-5 (subagents, one batch each)",
+    "human_audited": false,
+    "blind_verified": {
+      "status_counts": {
+        "blind_verified": 284
+      },
+      "blind_verified_examples": 284,
+      "all_passes_agree_with_intended": 284,
+      "alt_flagged": 13,
+      "agreement_by_label_type": {
+        "route": "224/224",
+        "no_match": "60/60"
+      },
+      "note": "Blind annotation by independent model passes (anonymous ids, shuffled items, no labels); NOT a human audit."
+    },
+    "note": "not 'gold' until audited by a human"
+  },
+  "source_files_sha256": {
+    "scenarios_00.json": "512efc84067af6b797b35fbfab95f65794115d9a619e92d3aef1c0ea80ef4b02",
+    "scenarios_01.json": "915c4f8750dc00a2aaf2c78c60b50ba78f186beffd5d6f011aa5bfef3f6560f4",
+    "scenarios_02.json": "660058101777016279ff11d852b70ebf5d184aeca897a908acd11e0f22943c64",
+    "scenarios_03.json": "205357fb50fc975dd4db6332140bd75cf80fd55399974669f5ae818d035fe4d4",
+    "scenarios_04.json": "e956fc4ec1efcf91008242fd502b041a50d06fafbe5380fd79186ca0343f5bc8",
+    "scenarios_05.json": "8961d4b03144950d4355bcebe75873bf6d189f21e0c52cbc7fb3e33120308eff",
+    "specs.json": "c04ad19fae3e1518d1c9d31e95f1ff0b576e1a3c679e3bbcd72ac91369321dba",
+    "generation.json": "c641aa29aae31a60fa979b40960818c9c7541cac7e30e8d47ff2f2c21a20f515",
+    "blind_verification.json": "bd297e1847148db969f93405db9ec9b8ec37c8bbc93723d9f73bda2b74f52628",
+    "dropped.json": "e4a80d6f4a7621bb5770579a65e6d10462755ab9e428596879633b9d583e8fe4"
+  },
+  "n_scenarios": 54,
+  "n_examples": 284,
+  "dropped_examples": [
+    {
+      "scenario": "sx_003",
+      "i": 3,
+      "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+    },
+    {
+      "scenario": "sx_007",
+      "i": 1,
+      "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+    },
+    {
+      "scenario": "sx_008",
+      "i": 1,
+      "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+    },
+    {
+      "scenario": "sx_038",
+      "i": 5,
+      "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+    },
+    {
+      "scenario": "sx_044",
+      "i": 0,
+      "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+    }
+  ],
+  "label_counts": {
+    "route": 224,
+    "no_match": 60
+  },
+  "nm_kind_counts": {
+    "sibling_removed": 25,
+    "in_domain_uncovered": 24,
+    "oos": 11
+  },
+  "candidate_size_counts": {
+    "2": 26,
+    "3": 59,
+    "4": 84,
+    "5": 62,
+    "6": 25,
+    "7": 11,
+    "8": 1,
+    "9": 6,
+    "10": 10
+  },
+  "context_counts": {
+    "ctx:first_turn": 80,
+    "ctx:later_turn": 115,
+    "ctx:none": 89
+  },
+  "domains": [
+    "apprenticeship_program_office",
+    "bird_sanctuary_volunteers",
+    "chamber_of_commerce_membership",
+    "cnc_job_tracking",
+    "continuing_education_credits",
+    "employer_association_helpdesk",
+    "factory_quality_hotline",
+    "fishing_license_office",
+    "forestry_service_permits",
+    "industrial_maintenance_planning",
+    "machine_shop_quotes",
+    "national_park_permits",
+    "packaging_supplier",
+    "professional_licensing_board",
+    "textile_mill_orders",
+    "trade_union_member_services",
+    "trail_maintenance_reports",
+    "wildlife_rescue_center"
+  ],
+  "options": {
+    "preprocessing": {
+      "max_context_turns": 6,
+      "max_context_words": 160,
+      "max_message_words": 200,
+      "max_condition_words": 64,
+      "include_node": true,
+      "dataset_weight_power": 0.5,
+      "risky_label_weight": 0.5,
+      "max_k": 10
+    }
+  },
+  "annotation": {
+    "annotated_examples": 321,
+    "dropped_for_disagreement": 5,
+    "first_round_agreement": 0.9844
+  },
+  "leakage_dropped": {
+    "examples": 32,
+    "scenarios_with_flagged_conditions": [
+      "sx_007",
+      "sx_020",
+      "sx_021",
+      "sx_039",
+      "sx_045",
+      "sx_057"
+    ],
+    "examples_flagged_messages": 0,
+    "first_pass": {
+      "exact_messages": 0,
+      "exact_conditions": 5,
+      "near_messages": 0,
+      "near_conditions": 9,
+      "duplicate_messages_within": 0
+    }
+  },
+  "leakage": {
+    "references": [
+      "v1",
+      "realistic-v1",
+      "realistic-v2",
+      "synth-val-v1",
+      "synth-train-pilot-v1"
+    ],
+    "reference_messages": 48915,
+    "reference_conditions": 2254,
+    "exact_messages": [],
+    "exact_conditions": [],
+    "duplicate_messages_within": [],
+    "duplicate_conditions_within": [],
+    "near_messages_flagged": 0,
+    "near_messages": [],
+    "near_conditions_flagged": 0,
+    "near_conditions": [],
+    "embeddings_checked": true
+  },
+  "persona_counts": {
+    "formal": 23,
+    "voice_transcript": 13,
+    "neutral": 69,
+    "email_style": 11,
+    "lay": 19,
+    "casual": 44,
+    "hinting": 20,
+    "jargon": 12,
+    "confused": 15,
+    "frustrated": 25,
+    "emoji_chatty": 7,
+    "anxious": 12,
+    "multi_topic": 14
+  },
+  "style_split_counts": {
+    "seen": 284
+  },
+  "noise_planned_counts": {
+    "none": 181,
+    "no_punct_lower": 52,
+    "keyboard_typos": 51
+  },
+  "noise_applied_counts": {
+    "none": 181,
+    "no_punct_lower": 52,
+    "keyboard_typos": 51
+  },
+  "tag_counts": {
+    "context_dependent": 42,
+    "distractor": 25,
+    "indirect": 58,
+    "negation": 14
+  },
+  "sampler_version": "1",
+  "archetype_counts": {
+    "intent_router": 25,
+    "triage": 5,
+    "post_answer_followup": 6,
+    "handoff": 5,
+    "confirmation": 6,
+    "slot_answer_type": 7
+  },
+  "groups": [
+    "labor_professional",
+    "manufacturing",
+    "outdoors_parks"
+  ],
+  "acceptance": {
+    "enough_scenarios": true,
+    "no_held_out_styles": true,
+    "no_leakage_left": true,
+    "all_examples_blind_verified": true,
+    "all_passes_agree_with_intended": true,
+    "first_round_agreement_at_least_95pct": true,
+    "all": true
+  }
+}

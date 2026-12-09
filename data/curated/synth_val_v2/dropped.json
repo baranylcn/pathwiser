@@ -1,0 +1,27 @@
+[
+ {
+  "scenario": "sx_003",
+  "i": 3,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "sx_007",
+  "i": 1,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "sx_008",
+  "i": 1,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "sx_038",
+  "i": 5,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "sx_044",
+  "i": 0,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ }
+]

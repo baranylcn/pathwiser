@@ -1,0 +1,92 @@
+{
+ "purpose": "validation set on held-out business groups, second set (60 scenarios, seen styles only)",
+ "split": "synth_val",
+ "sampler_version": "1",
+ "seed": 20261210,
+ "persona_weights": {
+  "neutral": 0.25,
+  "casual": 0.15,
+  "formal": 0.08,
+  "frustrated": 0.08,
+  "anxious": 0.05,
+  "confused": 0.05,
+  "hinting": 0.07,
+  "lay": 0.06,
+  "jargon": 0.04,
+  "multi_topic": 0.05,
+  "voice_transcript": 0.05,
+  "email_style": 0.04,
+  "emoji_chatty": 0.03
+ },
+ "n_scenarios": 60,
+ "summary": {
+  "scenarios": 60,
+  "examples": 321,
+  "domains": 18,
+  "groups": 3,
+  "archetypes": {
+   "intent_router": 30,
+   "triage": 6,
+   "post_answer_followup": 6,
+   "handoff": 5,
+   "confirmation": 6,
+   "slot_answer_type": 7
+  },
+  "k": {
+   "2": 4,
+   "3": 11,
+   "4": 18,
+   "5": 13,
+   "6": 5,
+   "7": 3,
+   "9": 2,
+   "10": 4
+  },
+  "condition_styles": {
+   "question": 6,
+   "user_wants": 21,
+   "imperative_terse": 15,
+   "detailed": 12,
+   "internal_jargon": 6
+  },
+  "no_match_share": 0.224,
+  "no_match_kinds": {
+   "sibling_removed": 32,
+   "in_domain_uncovered": 27,
+   "oos": 13
+  },
+  "context": {
+   "first_turn": 87,
+   "later_turn": 126,
+   "none": 108
+  },
+  "personas": {
+   "formal": 26,
+   "voice_transcript": 16,
+   "neutral": 80,
+   "email_style": 13,
+   "lay": 19,
+   "casual": 48,
+   "hinting": 22,
+   "jargon": 13,
+   "confused": 16,
+   "frustrated": 26,
+   "emoji_chatty": 10,
+   "anxious": 16,
+   "multi_topic": 16
+  },
+  "noise": {
+   "none": 204,
+   "no_punct_lower": 62,
+   "keyboard_typos": 55
+  },
+  "tags": {
+   "context_dependent": 47,
+   "distractor": 28,
+   "indirect": 65,
+   "negation": 17
+  },
+  "heldout_persona_examples": 0
+ },
+ "generator": "claude-sonnet-5-5 (subagents, one batch each)"
+}

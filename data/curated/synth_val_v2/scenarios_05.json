@@ -1,0 +1,493 @@
+[
+ {
+  "id": "sx_050",
+  "node": {
+   "name": "post_answer_reaction",
+   "description": "Decide how the operator reacts to the job information the assistant just gave."
+  },
+  "conditions": {
+   "a": "The operator is satisfied with the job information just shown and has nothing more to ask, for example thanking the system or saying that covers it.",
+   "b": "The operator wants deeper detail on the job just reported, such as the tool list, cycle time per part or program revision, beyond what was displayed.",
+   "c": "The operator says the figure or status just given looks wrong, for instance a part count or stop time that does not match what they see at the machine.",
+   "d": "The operator wants the information just given exported or passed on, such as printed onto the job traveler or emailed to a supervisor.",
+   "e": "The operator drops the current topic and asks about a different job or machine than the one just discussed, such as the next order in the queue."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e"],
+    "ctx": [["a", "Job 7731 on cell 2 finished 212 of 240 parts; the last cycle ended at 14:05."]],
+    "msg": "Can you email that run summary to my shift lead before I clock out?",
+    "why": "wants the summary forwarded by email, not just closing"
+   },
+   {
+    "gold": "a",
+    "ctx": [["a", "Job 4410 is running on lathe 3: 96 of 150 parts complete, no alarms."]],
+    "msg": "Cool, that's all I needed. Oh, and the coffee machine in bay 3 is dead again.",
+    "why": "content with the answer; coffee remark is a side note"
+   },
+   {
+    "gold": "b",
+    "ctx": [["a", "Work order 88-1920 used program revision C and logged 3 hours 12 minutes of spindle time."]],
+    "msg": "Please also list the tools that were loaded for that run and the cycle time per part. Incidentally, my gloves order has not yet arrived.",
+    "why": "asks for tool list and cycle time detail"
+   },
+   {
+    "gold": "d",
+    "ctx": [["a", "Job 5120 on mill 6 is at 58 percent, with 31 parts left."]],
+    "msg": "um okay could you uh print that on the traveler so second shift sees it",
+    "why": "wants the status printed on the traveler"
+   },
+   {
+    "gold": "c",
+    "ctx": [["a", "Job 6205 shows 142 good parts and 3 scrapped."]],
+    "msg": "That's not right. I just counted the bin and there are way more than that.",
+    "why": "disputes the part count with a physical count"
+   }
+  ]
+ },
+ {
+  "id": "sx_051",
+  "node": {
+   "name": "quote_desk_router",
+   "description": "Decide what the engineer or customer wants from the machine shop."
+  },
+  "conditions": {
+   "a": "The engineer wants an estimate for cutting a new part from a drawing.",
+   "b": "The customer wants to revise quantity or material on a quote already issued to them.",
+   "c": "The customer asks about progress or the ship date of parts already in production.",
+   "d": "The customer approves a quote and wants to issue the purchase order.",
+   "e": "The engineer asks whether the shop can hold a tight tolerance or cut a given alloy.",
+   "f": "The customer reports delivered parts that arrived damaged or out of tolerance and wants a remedy.",
+   "g": "The customer wants to cancel an accepted order or pull a job off the schedule."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [["u", "Hi, I'm new to this."], ["a", "Welcome! Tell me what you need and I'll point you the right way."]],
+    "msg": "So I've got a drawing of a little bracket thing made of aluminum, and I want to know what it'd cost to have a bunch made.",
+    "why": "wants a price for making a new part"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "No, I don't need a whole new quote. Just bump the one you sent Monday from 50 pieces up to 120.",
+    "why": "wants to change quantity on an existing quote"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Could your shop hold plus or minus 0.0005 inches on a bore in 17-4 stainless?",
+    "why": "asks about tolerance capability and alloy"
+   },
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "Our client just killed the whole project, so the 200 housings you scheduled for next week aren't needed any more.",
+    "why": "implies cancelling the scheduled job"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["u", "Your portal is useless."], ["a", "I'm sorry to hear that. What do you need?"]],
+    "msg": "A copy of invoice 4471 for accounting. They've asked me three times already, damn it.",
+    "why": "wants an invoice copy; no candidate covers billing"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "The shiny metal gear things I asked for, are they done yet or still being worked on? Not sure what you call that stage.",
+    "why": "asks about progress of parts in production"
+   }
+  ]
+ },
+ {
+  "id": "sx_052",
+  "node": {
+   "name": "rep_or_bot_gate",
+   "description": "Decide whether the member needs a staff person or can continue with the automated assistant."
+  },
+  "conditions": {
+   "a": "The member wants to talk to a union rep about a grievance or disciplinary meeting.",
+   "b": "The member is content to keep using the automated service for dues or contract lookups.",
+   "c": "The member needs benefits staff to look at a stalled pension or health claim."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [["u", "My knee surgery claim has been pending since June."], ["a", "I'm sorry to hear that. Would you like me to look into your options?"]],
+    "msg": "Yes, please get someone from the benefits desk on it. It's been sitting in review since June. Oh, and is the summer picnic still on in August?",
+    "why": "wants benefits staff on a stuck claim; picnic is aside"
+   },
+   {
+    "gold": "a",
+    "ctx": [["u", "Hey, my boss gave me a written warning today."], ["a", "That sounds stressful. Tell me a bit more about what happened."]],
+    "msg": "He says I was late three times but I wasn't. I need to talk to a rep before the meeting on Thursday.",
+    "why": "disciplinary matter needing a union rep"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I am simply trying to see whether my April dues were deducted from my paycheque; the matter is quite straightforward.",
+    "why": "simple dues check the automated service can do"
+   },
+   {
+    "gold": "b",
+    "ctx": [["u", "Can I check something about my dues?"], ["a", "Sure, I can look that up right here, or connect you with a staff member if you'd prefer. Which would you like?"]],
+    "msg": "Nah, here is fine, no need to bother anyone.",
+    "why": "chooses to continue with the automated service"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["u", "Hi, I have something to ask."], ["a", "Go ahead, what would you like help with?"]],
+    "msg": "I'd like to register for the steward training weekend in March.",
+    "why": "workshop registration; neither handoff nor dues lookup"
+   }
+  ]
+ },
+ {
+  "id": "sx_053",
+  "node": {
+   "name": "forestry_permit_triage",
+   "description": "Work out which kind of forestry permit or ruling the caller needs."
+  },
+  "conditions": {
+   "a": "PU fuelwood permit: issue/renew, cord limits",
+   "b": "Burn permit: pile and slash burns, seasonal ban status",
+   "c": "THP / timber harvest notice: filing or amendment status",
+   "d": "SFP permit: boughs, mushrooms, cones, burls",
+   "e": "Citation or tag dispute: replacement tag, ticket appeal"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Hey, we're planning to take out about forty acres of pine next fall. Do we need to file something with you guys first?",
+    "why": "planned commercial timber harvest needs a notice"
+   },
+   {
+    "gold": "e",
+    "ctx": [["u", "Hi, got a question."], ["a", "Sure, what's going on?"]],
+    "msg": "Some ranger left a ticket under my wiper at the Pine Ridge trailhead yesterday, and honestly I think they got the wrong truck.",
+    "why": "implies contesting a citation"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Uh, so I've got a couple of brush piles to burn on my property after the rain, is that even allowed right now?",
+    "why": "pile burn and whether a ban is in effect"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [["u", "Hello"], ["a", "Forestry office, what do you need?"]],
+    "msg": "Who won the football game last night?",
+    "why": "sports question, unrelated to forestry"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Good afternoon, We plan to gather chanterelles and some cedar boughs for wreaths up near Cutler Ridge in late September. Regards, Priya",
+    "why": "gathering mushrooms and boughs implies special forest products"
+   }
+  ]
+ },
+ {
+  "id": "sx_054",
+  "node": {
+   "name": "job_lookup_slot_type",
+   "description": "Classify what kind of detail the operator's reply gives for the job lookup."
+  },
+  "conditions": {
+   "a": "The operator gives a work order or job number for the job in question.",
+   "b": "The operator names the machine, lathe or cell the job is running on.",
+   "c": "The operator says they do not have the requested detail and cannot find it.",
+   "d": "The operator refuses to enter the requested information or says it is not their job.",
+   "e": "The operator gives a shift, date or time window for the jobs they want."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [["a", "Which machine was the job running on?"]],
+    "msg": "It's the big horizontal one by the tool crib, the one everybody calls Bertha.",
+    "why": "describes the machine instead of giving an id"
+   },
+   {
+    "gold": "a",
+    "ctx": [["u", "I need the cycle time for yesterday's bracket run."], ["a", "Happy to help. Which job do you mean?"]],
+    "msg": "Look for the red tag on the traveler, I think it says 6240-B.",
+    "why": "points to the job number on the traveler"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["a", "What is the job number you're looking up?"]],
+    "msg": "Sorry, before that, can the system also log a broken end mill? I snapped one an hour ago and I'm a bit worried about it.",
+    "why": "asks to log a tool break; no candidate covers it"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["u", "Pull up the scrap report."], ["a", "Sure. Which date range should I use?"]],
+    "msg": "Can you also tell me when the next preventive maintenance on the mill is due? Also, someone left a fish sandwich in the break room fridge and it's a disaster.",
+    "why": "asks about maintenance schedule, not covered"
+   },
+   {
+    "gold": "c",
+    "ctx": [["u", "Show me the tool offsets from the last setup."], ["a", "Which program revision was loaded?"]],
+    "msg": "No idea, honestly. I didn't set it up, the night guy did.",
+    "why": "does not know the revision"
+   }
+  ]
+ },
+ {
+  "id": "sx_055",
+  "node": {
+   "name": "quote_detail_reply_kind",
+   "description": "Classify what kind of part detail the user's reply supplies while building a quote."
+  },
+  "conditions": {
+   "a": "Is the user giving how many parts or what batch size they need?",
+   "b": "Is the user naming the metal or alloy the part is to be cut from?",
+   "c": "Is the user describing a surface treatment, such as anodizing or plating?",
+   "d": "Is the user unable to answer until they check with a colleague or a drawing?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [["a", "What material should the part be made from?"]],
+    "msg": "6061-T6, like it says on the drawing. Damn, I've said this twice already.",
+    "why": "gives the alloy designation"
+   },
+   {
+    "gold": "a",
+    "ctx": [["u", "I need some aluminum brackets made."], ["a", "Sure thing. How many do you need?"]],
+    "msg": "I'm thinking a run of about 40 brackets, maybe 50 if the price is right.",
+    "why": "states the batch size"
+   },
+   {
+    "gold": "d",
+    "ctx": [["u", "Can you quote a flange for a pump housing?"], ["a", "Of course. How many pieces are you after?"]],
+    "msg": "I'll have to ask our designer and get back to you.",
+    "why": "needs to check with a colleague first"
+   },
+   {
+    "gold": "c",
+    "ctx": [["a", "Does the part need any coating or surface treatment?"]],
+    "msg": "It's supposed to have that colourful metal skin thing, the one where they dip it in a bath and it goes blue. Is that what you mean?",
+    "why": "describes anodizing in plain words"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [["a", "Next I need a few details about the part. What's it made of?"]],
+    "msg": "It gets cut from a solid chunk of brass, like the stuff in old door handles.",
+    "why": "names the material, which is not offered"
+   },
+   {
+    "gold": "c",
+    "ctx": [["a", "Does it need plating, anodizing or any other finish after machining?"]],
+    "msg": "Yes, zinc plating please. And by the way, your last invoice went to the wrong office.",
+    "why": "wants zinc plating; invoice is a side remark"
+   }
+  ]
+ },
+ {
+  "id": "sx_056",
+  "node": {
+   "name": "order_confirm_gate",
+   "description": "Decide whether the buyer confirms, changes or cancels the fabric order just summarised."
+  },
+  "conditions": {
+   "a": "The buyer confirms the order summary is correct and wants production to go ahead.",
+   "b": "The buyer wants to change something in the order, such as yardage, colourway or weave.",
+   "c": "The buyer wants to cancel the order before the run is started."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [["u", "I want 800 metres of navy twill."], ["a", "Summary: 800 m navy cotton twill, 280 gsm, delivery 3 February. Shall I place this order?"]],
+    "msg": "Our client just pulled the whole collection, so there's no point making any of it now.",
+    "why": "implies the order is no longer wanted"
+   },
+   {
+    "gold": "a",
+    "ctx": [["a", "To confirm: 1,200 m of undyed linen, plain weave, 150 cm wide, ready 9 March. Is that correct?"]],
+    "msg": "I don't see any problems with that, please start the run.",
+    "why": "no objections, approves the run"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["a", "Order summary: 500 m cotton poplin, forest green, delivery 12 April. Shall I confirm?"]],
+    "msg": "Where's the swatch I asked for two weeks ago? Send me that damn sample first, I'm not signing off on anything blind.",
+    "why": "demands a swatch first; not confirm, change or cancel"
+   },
+   {
+    "gold": "c",
+    "ctx": [["a", "Please confirm: 350 m of wool flannel, charcoal, ship by 20 November. Proceed?"]],
+    "msg": "Scrap it. You're a month late on the last one and I'm taking this elsewhere.",
+    "why": "tells them to scrap the order"
+   },
+   {
+    "gold": "b",
+    "ctx": [["u", "Order me some of the soft stripey cotton."], ["a", "Got it: 600 m of yarn-dyed striped cotton, blue and white, 3 cm stripes. Is that right?"]],
+    "msg": "Not quite, I think I wanted the stripes thinner, whatever that's called, and maybe less of it.",
+    "why": "wants thinner stripes and smaller amount"
+   }
+  ]
+ },
+ {
+  "id": "sx_057",
+  "node": {
+   "name": "board_services_router",
+   "description": "Decide what the caller wants from the licensing board."
+  },
+  "conditions": {
+   "a": "The applicant wants to apply for a first licence or learn the requirements.",
+   "b": "The licensee wants to renew a licence that is about to expire.",
+   "c": "The licensee wants to permanently surrender their licence because they are leaving the profession.",
+   "d": "The licensee asks about the status of an application or renewal already submitted.",
+   "e": "A member of the public wants to file a complaint against a licensed professional.",
+   "f": "The licensee wants to place their licence on temporary inactive status during a leave.",
+   "g": "The licensee wants to submit a written response to a complaint filed against them.",
+   "h": "The licensee wants to update the name, address or employer recorded on their licence.",
+   "i": "The licensee wants a certified verification of their licence sent to another state board."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [["u", "Hello, I have a question about my licence."], ["a", "Of course. What would you like to do with it?"]],
+    "msg": "um yeah so I'm uh done with nursing like permanently, I'm going into real estate, so I want to hand my licence back to you guys",
+    "why": "permanent hand-back of the licence"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "g",
+    "cands": ["a", "b", "c", "d", "e", "f", "h", "i"],
+    "ctx": [],
+    "msg": "I have received a letter from the Board informing me that a client has lodged a complaint about my practice, and I must submit my written reply by the fourteenth.",
+    "why": "licensee answering a complaint, not filing one"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e", "f", "g", "h", "i"],
+    "ctx": [["u", "I'm thinking about my licence options."], ["a", "Okay. What are you planning?"]],
+    "msg": "I've sold my clinic and I'm retiring at the end of the year, so I'd like to give up my licence entirely. There's no coming back.",
+    "why": "permanent surrender, not temporary inactive status"
+   },
+   {
+    "gold": "e",
+    "ctx": [["a", "Welcome to the licensing board. How can I help today?"]],
+    "msg": "Sorry if this is the wrong place, but I think my physiotherapist did something really improper and I'd like to report them. Is that something you handle?",
+    "why": "member of public reporting a professional"
+   },
+   {
+    "gold": "i",
+    "ctx": [],
+    "msg": "I'm not trying to renew or anything. I just need a letter confirming my licence so the board in the next state over will accept me, sorry if this is the wrong place.",
+    "why": "wants verification sent to another board"
+   }
+  ]
+ },
+ {
+  "id": "sx_058",
+  "node": {
+   "name": "report_intake_reply_type",
+   "description": "Classify what kind of detail the caller's reply supplies in an injured-animal report."
+  },
+  "conditions": {
+   "a": "Give the animal's location",
+   "b": "Describe the injury",
+   "c": "Name the species",
+   "d": "Leave a callback number",
+   "e": "Refuse to give details",
+   "f": "Say the animal has gone"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [["u", "There's a hurt bird."], ["a", "Thanks for calling. Where is the bird right now?"]],
+    "msg": "Under the hedge just past the second roundabout, near the water tower. Look for the yellow bench.",
+    "why": "describes where the bird is"
+   },
+   {
+    "gold": "f",
+    "ctx": [["a", "Is the animal still where you found it?"]],
+    "msg": "Oh no, I went back and the spot where it was lying is empty now, I'm so worried.",
+    "why": "the animal is no longer at the spot"
+   },
+   {
+    "gold": "b",
+    "ctx": [["a", "What injuries can you see on the animal?"]],
+    "msg": "One of its wings is hanging down funny and there's some blood near the leg.",
+    "why": "describes wing and leg injuries"
+   },
+   {
+    "gold": "c",
+    "ctx": [["u", "I found an injured creature in my garden."], ["a", "I'm sorry to hear that. What kind of animal is it?"]],
+    "msg": "I believe it to be a hedgehog, although I cannot be entirely certain.",
+    "why": "names the species"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["u", "Hi, I have a question."], ["a", "Sure. Is it about an injured animal you found?"]],
+    "msg": "Not at all, I want to know how to sign up as a volunteer driver. Nobody ever answers my emails, damn it.",
+    "why": "offer to volunteer; no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "sx_059",
+  "node": {
+   "name": "credit_support_escalation",
+   "description": "Decide whether the member needs a staff advisor or can continue with the automated assistant."
+  },
+  "conditions": {
+   "a": "Is the member disputing a credit decision or reporting hours missing from their record?",
+   "b": "Is the member asking a routine question about hour totals, reporting deadlines or the course catalogue?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [["u", "Good afternoon."], ["a", "Good afternoon. How can I help with your credits?"]],
+    "msg": "Could you please tell me how many hours I have logged this cycle and when my reporting deadline falls?",
+    "why": "routine totals and deadline question"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["u", "Hi, I have a question."], ["a", "Sure, what would you like to know?"]],
+    "msg": "Hello, how does my organisation go about becoming an approved course provider? Thanks, Dana",
+    "why": "provider approval; neither a dispute nor a routine lookup"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "My two hours from the ethics webinar in March never showed up on my transcript, and the vendor swears they submitted them. Also, your parking lot is a mess.",
+    "why": "missing hours on the record; parking is aside"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "So the board says I'm six hours short, but I took that sedation course in June and it isn't counted. Anyway, when does the office close on Fridays?",
+    "why": "disputes uncounted course credit; office hours aside"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Dear team, which approved courses are still open for enrolment this quarter? Thanks, Tomasz",
+    "why": "routine course catalogue question"
+   }
+  ]
+ }
+]
