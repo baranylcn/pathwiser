@@ -1,0 +1,613 @@
+[
+ {
+  "id": "sz_060",
+  "node": {
+   "name": "audit_answer_followup",
+   "description": "Decide how the producer reacts after the office has answered a hygiene or certification question."
+  },
+  "conditions": {
+   "a": "The producer is content with the answer and has nothing more to ask about it.",
+   "b": "Kitchen manager wants the rule walked through in more depth, ideally with a worked example.",
+   "c": "Plant owner believes the stated rule is wrong, since an earlier audit or lab told them otherwise."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Hygiene inspections for small bakeries are normally scheduled within ten working days of your request."]
+    ],
+    "msg": "Ok cool, that clears it up. Thanks!",
+    "why": "satisfied with the answer, nothing more to ask"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Allergen cleaning records have to be kept for 24 months after each production run."]
+    ],
+    "msg": "That doesn't match the guidance I got from the lab last spring, which says 36 months. Someone has it wrong.",
+    "why": "contradicts the stated retention period"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Your bakery needs a written cleaning schedule for the proofing room, signed off weekly by the shift supervisor."]
+    ],
+    "msg": "Fair enough, we can work with that.",
+    "why": "accepts the requirement, no further question"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b"],
+    "ctx": [
+     ["u", "Sorry if this is silly, but how cold does our walk-in chiller need to be for the audit?"],
+     ["a", "Chillers holding dairy and ready-to-eat items must stay at or below 5 degrees Celsius at all times."]
+    ],
+    "msg": "Hmm, I don't think that's right, sorry. My last audit report said eight degrees was fine for the chiller, so now I'm worried one of you is mistaken.",
+    "why": "disputes the stated temperature, not asking for more depth"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "so what do I do about swabs from the smokehouse"],
+     ["a", "Surface swabs from the smokehouse have to be taken after cleaning and sent to an accredited lab before each audit."]
+    ],
+    "msg": "how would I do that exactly?",
+    "why": "asks for the procedure spelled out in more depth"
+   }
+  ]
+ },
+ {
+  "id": "sz_061",
+  "node": {
+   "name": "core_facility_front_desk",
+   "description": "Decide what the person contacting the genomics core wants to do."
+  },
+  "conditions": {
+   "a": "Researcher wants a price estimate for sequencing a given number of samples.",
+   "b": "User wants to schedule a time to drop off tubes or plates at the core.",
+   "c": "Customer wants an update on where their submitted samples are in the queue.",
+   "d": "Researcher needs a link or access to download the finished read files.",
+   "e": "Customer reports a failed quality check on their library and asks what happens next.",
+   "f": "User asks how to package and ship frozen samples from another institute.",
+   "g": "Scientist wants advice on read length or library type for their experiment design.",
+   "h": "Customer wants to cancel or modify a sequencing order that was already submitted."
+  },
+  "examples": [
+   {
+    "gold": "g",
+    "ctx": [
+     ["a", "Welcome to the Genomics Core. What can I help you with today?"]
+    ],
+    "msg": "We're planning a study on rare low-abundance transcripts across a few mouse tissues, and honestly I can't tell whether the standard setup would even pick those up.",
+    "why": "unsure if setup suits the design, needs design advice"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Hi! You've reached the Genomics Core assistant."]
+    ],
+    "msg": "Dear core team, I coordinate the outreach programme at a secondary school nearby and we would like to bring about twenty students to see your sequencing lab in March. Is that possible? Kind regards, Marta",
+    "why": "facility tour request, no candidate covers it"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["a", "Hello, how can I help you with the Core today?"]
+    ],
+    "msg": "My lab is in another city and I have some frozen tissue pieces. How do I get them to you without them going bad on the way?",
+    "why": "asks how to ship frozen tissue safely"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Where is my stuff in the line? I sent the plate on the 3rd and haven't heard a word since.",
+    "why": "asks where submitted plate is in the queue"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Got an email saying my prep looked weird on the trace and they can't load it on the machine. So what happens to my sample now?",
+    "why": "failed library QC, asks what comes next"
+   }
+  ]
+ },
+ {
+  "id": "sz_062",
+  "node": {
+   "name": "excursion_intake_slot_type",
+   "description": "Classify what kind of information the caller's reply gives for the temperature excursion report."
+  },
+  "conditions": {
+   "a": "Supplies AWB / PO ref for the consignment",
+   "b": "Supplies data logger S/N",
+   "c": "Reports min/max temp from logger readout",
+   "d": "No readout or paperwork to hand (ND)"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "What peak and minimum temperatures did the logger show?"]
+    ],
+    "msg": "highest was 11.4 and lowest around 3, it sat above 8 for maybe two hours",
+    "why": "gives max and min temperatures"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d"],
+    "ctx": [
+     ["u", "Temperature alarm on a box that came through the Rotterdam hub."],
+     ["a", "Understood. Which data logger was packed with it? I need its serial number."]
+    ],
+    "msg": "The box travelled under waybill 176-30295581, if that helps.",
+    "why": "gives a waybill number, not logger serial"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "A red alarm just popped up on a vaccine pallet, not sure what to do."],
+     ["a", "Let's log it. Please give me the serial number of the data logger that raised the alarm."]
+    ],
+    "msg": "It says QX-8812 on the back of it.",
+    "why": "reads an identifier off the logger"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Need to log a temperature alarm for a consignment that arrived today."],
+     ["a", "Sure. What is the air waybill number on the shipping documents?"]
+    ],
+    "msg": "057-61844920, it's on the top right of the paperwork.",
+    "why": "gives the waybill number asked for"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Can you read me the min and max temperatures off the logger display?"]
+    ],
+    "msg": "no clue, the screen's totally blank. oh and by the way the driver was super rude to our guys this morning",
+    "why": "cannot read the display, has no data to give"
+   }
+  ]
+ },
+ {
+  "id": "sz_063",
+  "node": {
+   "name": "review_support_router",
+   "description": "Work out what the developer needs help with regarding a build submitted for store review."
+  },
+  "conditions": {
+   "a": "Developer wants to know where a submitted build stands, for example still waiting, in review, or not moving for several days.",
+   "b": "Developer received a rejection notice and wants to contest it or understand it, for example a cited guideline they disagree with or cannot interpret.",
+   "c": "Developer wants to schedule or move the launch of an already approved version, including phased rollouts or going live on a specific day.",
+   "d": "Developer asks for an expedited review of an urgent update, such as a crash fix affecting many users or a security patch."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hi, I sent my app in for review last week."],
+     ["a", "Thanks for reaching out. What would you like to do with the submission?"]
+    ],
+    "msg": "It's just sitting there and it's been nine days now... sorry if that's normal, I'm just a bit nervous about it.",
+    "why": "worried about a long wait, wants its status"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Our security patch for the leaked token problem needs a reviewer today, not next week. How many times do we have to ask? Also, your portal logs me out every ten minutes.",
+    "why": "urgent security patch needs faster review"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Our update got bounced back yesterday."],
+     ["a", "I'm sorry to hear that. The notice usually cites a guideline number. Do you want to challenge it, or understand what it means?"]
+    ],
+    "msg": "Both, honestly. It feels unfair.",
+    "why": "wants to contest and understand the rejection"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [
+     ["u", "I put a fixed version of my app in last night."],
+     ["a", "Got it. What can I help you with regarding it?"]
+    ],
+    "msg": "People can't log in at all with the old one, so can it be looked at sooner than normal, like today?",
+    "why": "asks to speed up review, not to learn status"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Welcome to developer support. What do you need today?"]
+    ],
+    "msg": "Version 5.0 was approved on Tuesday, but we want it to go live on the first of December and not straight away. How do we set that up?",
+    "why": "wants a scheduled launch for an approved version"
+   }
+  ]
+ },
+ {
+  "id": "sz_064",
+  "node": {
+   "name": "publisher_handoff_check",
+   "description": "Decide whether the studio needs a person from the publishing team or can carry on with the automated assistant."
+  },
+  "conditions": {
+   "a": "Studio contact wants a producer or royalties accountant from the publisher to take over.",
+   "b": "Developer is content to continue with the automated assistant on the current portal or build question."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I uploaded the build but, um, the royalty numbers look odd to me, I think?"],
+     ["a", "I can check the build upload for you. Would you like me to continue, or would you prefer someone from the publishing team?"]
+    ],
+    "msg": "Maybe the person who does the, what do you call it, quarterly money statements? The sheet doesn't match the store dashboard. Also is the build supposed to say 'pending'?",
+    "why": "wants the royalties person; build question is a side note"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Our build keeps failing the size check."],
+     ["a", "The portal limit is 4 GB per upload. I can show you how to trim the package, or bring in a producer if you prefer."]
+    ],
+    "msg": "A size limit isn't worth a producer's time, damn it. Show me how to trim the package.",
+    "why": "dismisses a producer, wants the assistant to continue"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "Hey! Quick question about our demo build 🎮"],
+     ["a", "Sure, what would you like to know about the demo build?"]
+    ],
+    "msg": "Totally random, but who won the football match last night? ⚽ I fell asleep! 😄",
+    "why": "sports chit-chat, unrelated to the portal"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "my game page won't show the new screenshots"],
+     ["a", "New screenshots can take up to an hour to appear. Shall I stay with you on this, or would you like a team member to take over?"]
+    ],
+    "msg": "I guess the first one, I don't really know about all this.",
+    "why": "picks staying with the assistant, the first option"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Hi! 😊 Could someone from the publishing team call me about our contract extension? I would really love to talk it through with a real person!",
+    "why": "asks for a person on the publishing team"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Need a producer to ring me about milestone payment three, it's two weeks late.",
+    "why": "wants a producer to call about a late payment"
+   }
+  ]
+ },
+ {
+  "id": "sz_065",
+  "node": {
+   "name": "time_request_slot_reply",
+   "description": "Classify what the reply gives for the observing time request question that was just asked."
+  },
+  "conditions": {
+   "a": "Give proposal ID",
+   "b": "Name target object",
+   "c": "State hours needed",
+   "d": "Leave setup to staff"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I need to add something to the January run."],
+     ["a", "Sure. Which object do you want to observe?"]
+    ],
+    "msg": "Dr. Alvarez's group found a faint smudge in Perseus last autumn, the one with the odd ring around it, and that is what I am after.",
+    "why": "describes the object to be observed"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "What is the reference number of your proposal?"]
+    ],
+    "msg": "um let me see it's uh P dash twenty twenty six dash oh four one two I think",
+    "why": "spoken proposal reference number"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I should like to request time for a spectroscopy follow-up."],
+     ["a", "Certainly. Which instrument configuration would you like to use?"]
+    ],
+    "msg": "I confess I lack the expertise to say, and would be most grateful if the support astronomers would select whichever setup best suits the science case.",
+    "why": "asks staff to choose the configuration"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "Hello, I would like to log my request for the March window."],
+     ["a", "Of course. How many hours of telescope time are you requesting?"]
+    ],
+    "msg": "Hi, can you recommend a good travel laptop under 800 euros? Thanks, Jonas",
+    "why": "laptop recommendation, unrelated to observatory"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Need to send in the time request for my asteroid survey."],
+     ["a", "How much observing time do you need?"]
+    ],
+    "msg": "Six nights, split over two lunar cycles, in dark time.",
+    "why": "states the amount of time needed"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "I am trying to finish my submission."],
+     ["a", "Which object will you observe?"]
+    ],
+    "msg": "Forget the object for a second. Why did nobody send me the reviewer comments from last cycle? Third time I'm asking, damn it.",
+    "why": "asks for past reviewer comments, none of the options"
+   }
+  ]
+ },
+ {
+  "id": "sz_066",
+  "node": {
+   "name": "seismic_desk_router",
+   "description": "Decide what the person contacting the seismology network desk needs."
+  },
+  "conditions": {
+   "a": "Citizen felt report (shaking, time, intensity)",
+   "b": "Station down / telemetry gap ticket",
+   "c": "Data pull: waveforms or catalog (miniSEED/CSV)",
+   "d": "Event lookup: mag, loc, origin time of recent quake",
+   "e": "Host-site complaint or relocation request (landowner)"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Seismology Network desk here. Do you want details about a recent earthquake, or do you want to tell us you felt one?"]
+    ],
+    "msg": "First one, please. Oh, and the map on your homepage takes forever to load, just so you know.",
+    "why": "picks details about a recent quake; map is a side remark"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "I'm not reporting any quake, so stop sending me that form. I just want your box out of my pasture before the cows wreck it.",
+    "why": "landowner wants the instrument removed, not a quake report"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "hey, is anyone there?"],
+     ["a", "Yes, Seismology Network desk. What can I do for you?"]
+    ],
+    "msg": "Any chance someone from your team could come to my school and talk to the kids about earthquakes? We're doing a unit on it.",
+    "why": "school outreach talk, no candidate covers it"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Nothing has come in from the Vale Ridge site since Monday morning, the latency graph just stops.",
+    "why": "describes a station sending no data"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Around six this morning the whole house shook for about ten seconds, glasses clinking in the cupboard.",
+    "why": "describes shaking felt at home"
+   }
+  ]
+ },
+ {
+  "id": "sz_067",
+  "node": {
+   "name": "test_lab_intake_router",
+   "description": "Decide what the customer needs from the materials testing lab."
+  },
+  "conditions": {
+   "a": "Manufacturer wants a price and lead-time quote for a new test programme, such as tensile or fatigue testing on a given number of specimens of a named alloy.",
+   "b": "Customer wants to check progress or an expected completion date for specimens already delivered and being tested, including whether the machine slot has started.",
+   "c": "Customer asks for a copy of a finished test report or raw data files, for example stress-strain curves or cycle counts, for a job already completed.",
+   "d": "Customer wants to change the scope of an accepted job, such as adding extra specimens, changing the test temperature, or switching to a different loading standard.",
+   "e": "Customer is worried about specimens that were damaged, mislabelled or lost in transit to the lab, or that the lab says are missing.",
+   "f": "Customer wants to know how to machine, label or ship specimens so they meet the lab's dimensional tolerances and the test standard.",
+   "g": "Customer asks for accreditation details, such as whether the lab holds ISO 17025 scope for a particular test method, or wants a copy of the certificate.",
+   "h": "Customer wants to dispute a test result or request a retest because the numbers look inconsistent with expectations or earlier data.",
+   "i": "Customer wants to book a visit to witness a test in person, or to arrange a remote video link to watch the machine run live."
+  },
+  "examples": [
+   {
+    "gold": "i",
+    "ctx": [
+     ["a", "Welcome to the testing lab! How can I help?"]
+    ],
+    "msg": "Hey! 😊 Could our engineers watch the fatigue rig running in person when our batch is tested next Thursday? 🙌",
+    "why": "wants to attend a test in person"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Thanks for contacting the lab. What can I do for you?"]
+    ],
+    "msg": "Do you run training sessions for junior engineers on reading S-N curves? Separately, your front gate intercom was broken when our driver came last week.",
+    "why": "asks about training courses, none covered"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Could you resend the final report for job TL-5578? The PDF link in the email expired and I need the raw load-displacement files as well.",
+    "why": "wants the finished report and raw data again"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "We make titanium fasteners and want some testing done."],
+     ["a", "Are you looking for a price on a new test programme, or asking about an existing job?"]
+    ],
+    "msg": "A new one, around forty bolts for a fatigue run.",
+    "why": "new programme with specimen count, needs a quote"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Hi, thanks for contacting the lab. What do you need?"]
+    ],
+    "msg": "So the courier says the box was dropped at your dock on Monday, but your guys are telling me they never got the dog-bone coupons??",
+    "why": "specimens delivered but the lab says missing"
+   }
+  ]
+ },
+ {
+  "id": "sz_068",
+  "node": {
+   "name": "confirm_request_summary",
+   "description": "Check with the user that the summarised takedown or removal request is right before it is filed."
+  },
+  "conditions": {
+   "a": "Reporter confirms the summary is accurate and wants the request submitted.",
+   "b": "Requester wants to correct a detail, such as the mod name, version or reason.",
+   "c": "Member changes their mind and does not want any request filed at all."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Just to confirm: I'll file a takedown request for 'Frostline Armor Pack' v2.3 because it is a duplicate upload. Should I submit it?"]
+    ],
+    "msg": "Whoops, the version is 2.4, not 2.3. The old one is already gone.",
+    "why": "corrects the version number in the summary"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I think the 'Ashen Roads' mod copied my map files, can I report it?"],
+     ["a", "Of course. To confirm: I will file a takedown request against 'Ashen Roads' by user BlueHeron for copied map files. Shall I submit it?"]
+    ],
+    "msg": "Oh no, actually, I'm not sure anymore. Please don't send it, sorry! I would hate to get someone in trouble over my own mistake.",
+    "why": "withdraws, does not want the request filed"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "To confirm: I will file a takedown request against 'Dustwind Textures' v0.9 for using your artwork without credit. Shall I submit it?"]
+    ],
+    "msg": "Everything you have written corresponds exactly with the evidence I gathered, and I see nothing that requires amendment.",
+    "why": "says the summary is accurate, implying go ahead"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "I want to report a mod for stealing my skin pack."],
+     ["a", "Understood. To confirm: I will file a takedown request against 'NeonSkins Ultra' v3.1 for reusing your skins. Shall I submit it?"]
+    ],
+    "msg": "Can you tell me if it's going to rain tomorrow? I'm going fishing.",
+    "why": "weather question, unrelated to the request"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Someone is using my mod files and I don't know what it's called when you ask the site to take it down."],
+     ["a", "That is a takedown request. To confirm: I will file one against 'Granite Hills' v2.0 for reuse of your map files. Is that right?"]
+    ],
+    "msg": "If that makes the page go away, then yes, that is the thing I was trying to say.",
+    "why": "agrees the described action is what they meant"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hey, can you take down my old mod, Pixel Pines?"],
+     ["a", "Sure. Just to confirm: I'll remove 'Pixel Pines' v1.1 from the site permanently. Go ahead?"]
+    ],
+    "msg": "yep, go for it",
+    "why": "agrees to the removal summary"
+   }
+  ]
+ },
+ {
+  "id": "sz_069",
+  "node": {
+   "name": "overlay_support_router",
+   "description": "Decide what kind of help the streamer is asking for with the overlay and alert software."
+  },
+  "conditions": {
+   "a": "Streamer wants to change how alerts look on screen, such as fonts, colours or animations.",
+   "b": "User says an overlay or browser source shows blank, black or missing in their streaming software.",
+   "c": "Creator needs to link or relink their channel account to the tool after login errors.",
+   "d": "Broadcaster wants to change when an alert fires or which sound plays, such as minimum donation amounts.",
+   "e": "Channel owner asks about a charge, a plan change or cancelling the paid subscription.",
+   "f": "Streamer asks how to move or resize overlay elements to fit a camera layout or a second monitor.",
+   "g": "Streamer reports lag, stutter or dropped frames that began after enabling the overlays."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I can't get into the dashboard anymore."],
+     ["a", "Sorry about that. What happens when you try?"]
+    ],
+    "msg": "Authorization expired for my channel, it says, and the connect button just loops me back to the same page.",
+    "why": "channel authorization expired, cannot reconnect"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "my overlay is totally gone"],
+     ["a", "That's no good. Is it missing in the preview page, or only inside your streaming software?"]
+    ],
+    "msg": "Only in the software. Preview page is fine, so what's the deal?",
+    "why": "overlay missing in streaming software only"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "Chat is hiding behind my face cam, and on the second monitor everything looks tiny.",
+    "why": "elements overlap and are the wrong size"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e", "f", "g"],
+    "ctx": [],
+    "msg": "Is there a way to make the alert sound play only when someone donates over ten dollars? right now it dings for everything",
+    "why": "wants alert trigger threshold, not alert looks"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Hey! What can I help you with today?"]
+    ],
+    "msg": "So I got charged $14.99 again this month but I'm pretty sure I cancelled back in March. Can you look into it?",
+    "why": "disputes a charge after cancelling"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "um so I want the follower pop up to like slide in from the left and use a, uh, rounded font instead of the boring one it has",
+    "why": "wants new animation and font for an alert"
+   }
+  ]
+ }
+]

@@ -1,0 +1,5371 @@
+[
+ {
+  "id": "sz_000",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "brewery_supply_orders",
+  "domain_description": "Homebrew and microbrewery supplier taking orders for malt, hops and kit",
+  "archetype": "handoff",
+  "k": 3,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "b",
+    "i": 3,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_001",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "materials_testing_lab",
+  "domain_description": "Lab quoting and running strength and fatigue tests for manufacturers",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "e",
+    "i": 2,
+    "context": "none",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_002",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "genomics_core_facility",
+  "domain_description": "Core lab receiving samples for sequencing and returning data",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "e",
+    "i": 1,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_003",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "tea_importer",
+  "domain_description": "Importer selling loose-leaf tea to shops and individuals",
+  "archetype": "intent_router",
+  "k": 9,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "h",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "autocorrect",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_004",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "telescope_time_allocation",
+  "domain_description": "Observatory office handling proposals and observing schedules",
+  "archetype": "handoff",
+  "k": 2,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "none",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "none",
+    "persona": "emoji_chatty",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_005",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "app_store_review_support",
+  "domain_description": "Developer support about app review status, rejections and release timing",
+  "archetype": "intent_router",
+  "k": 8,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "autocorrect",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "h",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "f",
+    "sibling": "g",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_006",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "winery_cellar_door",
+  "domain_description": "Winery handling tastings, club shipments and bulk orders",
+  "archetype": "triage",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "autocorrect",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_007",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "modding_community_moderation",
+  "domain_description": "Moderators and members handling mod uploads, takedowns and bans",
+  "archetype": "post_answer_followup",
+  "k": 5,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "e",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_008",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "soil_testing_lab",
+  "domain_description": "Lab testing soil samples for farmers and developers",
+  "archetype": "intent_router",
+  "k": 7,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "none",
+    "persona": "emoji_chatty",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 2,
+    "context": "none",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_009",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "indie_game_publisher_portal",
+  "domain_description": "Publisher portal where small studios submit builds and ask about royalties",
+  "archetype": "handoff",
+  "k": 2,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_010",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "bakery_ingredient_supplier",
+  "domain_description": "Supplier of flour, yeast and fillings to professional bakeries",
+  "archetype": "intent_router",
+  "k": 3,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "a",
+    "i": 3,
+    "context": "none",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 5,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_011",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "coffee_roastery_wholesale",
+  "domain_description": "Roastery supplying cafes with beans, grinders and training",
+  "archetype": "triage",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "none",
+    "persona": "confused",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_012",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "food_safety_audit_office",
+  "domain_description": "Auditors scheduling hygiene inspections and certifying food producers",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_013",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "creator_network_support",
+  "domain_description": "Network helping video creators with monetisation and rights claims",
+  "archetype": "intent_router",
+  "k": 6,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_014",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "stream_overlay_tool_support",
+  "domain_description": "Support for streamers using overlay and alert software",
+  "archetype": "slot_answer_type",
+  "k": 6,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "multi_topic",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_015",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "vaccine_cold_chain_monitoring",
+  "domain_description": "Logistics monitors reporting temperature alarms in vaccine shipments",
+  "archetype": "intent_router",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "a",
+    "i": 2,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_016",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "seismology_network_reports",
+  "domain_description": "Network staff and citizens reporting quakes and sensor problems",
+  "archetype": "intent_router",
+  "k": 3,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "none",
+    "persona": "casual",
+    "noise": "autocorrect",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_017",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "newsletter_creator_payouts",
+  "domain_description": "Platform support for writers about subscriber payouts and tax forms",
+  "archetype": "triage",
+  "k": 3,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_018",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "stream_overlay_tool_support",
+  "domain_description": "Support for streamers using overlay and alert software",
+  "archetype": "intent_router",
+  "k": 6,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "none",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 3,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_019",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "coffee_roastery_wholesale",
+  "domain_description": "Roastery supplying cafes with beans, grinders and training",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "a",
+    "i": 2,
+    "context": "none",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "multi_topic",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_020",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "vaccine_cold_chain_monitoring",
+  "domain_description": "Logistics monitors reporting temperature alarms in vaccine shipments",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "none",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_021",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "winery_cellar_door",
+  "domain_description": "Winery handling tastings, club shipments and bulk orders",
+  "archetype": "intent_router",
+  "k": 10,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 0,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "h",
+    "i": 2,
+    "context": "none",
+    "persona": "confused",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "j",
+    "i": 3,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "i",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 5,
+    "context": "none",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_022",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "brewery_supply_orders",
+  "domain_description": "Homebrew and microbrewery supplier taking orders for malt, hops and kit",
+  "archetype": "handoff",
+  "k": 3,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "text_speak",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "none",
+    "persona": "casual",
+    "noise": "text_speak",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_023",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "creator_network_support",
+  "domain_description": "Network helping video creators with monetisation and rights claims",
+  "archetype": "slot_answer_type",
+  "k": 6,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "d",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_024",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "genomics_core_facility",
+  "domain_description": "Core lab receiving samples for sequencing and returning data",
+  "archetype": "post_answer_followup",
+  "k": 5,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "e",
+    "sibling": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "text_speak",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_025",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "tea_importer",
+  "domain_description": "Importer selling loose-leaf tea to shops and individuals",
+  "archetype": "slot_answer_type",
+  "k": 4,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "d",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_026",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "materials_testing_lab",
+  "domain_description": "Lab quoting and running strength and fatigue tests for manufacturers",
+  "archetype": "confirmation",
+  "k": 4,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "c",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "autocorrect",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_027",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "indie_game_publisher_portal",
+  "domain_description": "Publisher portal where small studios submit builds and ask about royalties",
+  "archetype": "slot_answer_type",
+  "k": 6,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "f",
+    "sibling": "d",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_028",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "modding_community_moderation",
+  "domain_description": "Moderators and members handling mod uploads, takedowns and bans",
+  "archetype": "triage",
+  "k": 3,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "none",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_029",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "telescope_time_allocation",
+  "domain_description": "Observatory office handling proposals and observing schedules",
+  "archetype": "intent_router",
+  "k": 8,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "h",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "text_speak",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "none",
+    "persona": "casual",
+    "noise": "text_speak",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_030",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "app_store_review_support",
+  "domain_description": "Developer support about app review status, rejections and release timing",
+  "archetype": "post_answer_followup",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "anxious",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "autocorrect",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_031",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "bakery_ingredient_supplier",
+  "domain_description": "Supplier of flour, yeast and fillings to professional bakeries",
+  "archetype": "post_answer_followup",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "keyboard_typos",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_032",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "soil_testing_lab",
+  "domain_description": "Lab testing soil samples for farmers and developers",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "emoji_chatty",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "confused",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "autocorrect",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_033",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "food_safety_audit_office",
+  "domain_description": "Auditors scheduling hygiene inspections and certifying food producers",
+  "archetype": "handoff",
+  "k": 2,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_034",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "newsletter_creator_payouts",
+  "domain_description": "Platform support for writers about subscriber payouts and tax forms",
+  "archetype": "confirmation",
+  "k": 3,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_035",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "seismology_network_reports",
+  "domain_description": "Network staff and citizens reporting quakes and sensor problems",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "e",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 3,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_036",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "bakery_ingredient_supplier",
+  "domain_description": "Supplier of flour, yeast and fillings to professional bakeries",
+  "archetype": "intent_router",
+  "k": 7,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_037",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "brewery_supply_orders",
+  "domain_description": "Homebrew and microbrewery supplier taking orders for malt, hops and kit",
+  "archetype": "triage",
+  "k": 5,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "none",
+    "persona": "casual",
+    "noise": "autocorrect",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "confused",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "none",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 5,
+    "context": "none",
+    "persona": "lay",
+    "noise": "no_punct_lower",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_038",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "creator_network_support",
+  "domain_description": "Network helping video creators with monetisation and rights claims",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "no_punct_lower",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "lay",
+    "noise": "autocorrect",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_039",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "genomics_core_facility",
+  "domain_description": "Core lab receiving samples for sequencing and returning data",
+  "archetype": "slot_answer_type",
+  "k": 6,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "f",
+    "sibling": "d",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "autocorrect",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_040",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "soil_testing_lab",
+  "domain_description": "Lab testing soil samples for farmers and developers",
+  "archetype": "confirmation",
+  "k": 4,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "d",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_041",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "vaccine_cold_chain_monitoring",
+  "domain_description": "Logistics monitors reporting temperature alarms in vaccine shipments",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 0,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 3,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_042",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "telescope_time_allocation",
+  "domain_description": "Observatory office handling proposals and observing schedules",
+  "archetype": "triage",
+  "k": 4,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 3,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_043",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "indie_game_publisher_portal",
+  "domain_description": "Publisher portal where small studios submit builds and ask about royalties",
+  "archetype": "intent_router",
+  "k": 10,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 0,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 1,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 3,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_044",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "tea_importer",
+  "domain_description": "Importer selling loose-leaf tea to shops and individuals",
+  "archetype": "slot_answer_type",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_045",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "stream_overlay_tool_support",
+  "domain_description": "Support for streamers using overlay and alert software",
+  "archetype": "triage",
+  "k": 5,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "d",
+    "i": 3,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_046",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "newsletter_creator_payouts",
+  "domain_description": "Platform support for writers about subscriber payouts and tax forms",
+  "archetype": "intent_router",
+  "k": 3,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_047",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "food_safety_audit_office",
+  "domain_description": "Auditors scheduling hygiene inspections and certifying food producers",
+  "archetype": "confirmation",
+  "k": 3,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_048",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "app_store_review_support",
+  "domain_description": "Developer support about app review status, rejections and release timing",
+  "archetype": "intent_router",
+  "k": 10,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "j",
+    "sibling": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "autocorrect",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "h",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 4,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 5,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_049",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "winery_cellar_door",
+  "domain_description": "Winery handling tastings, club shipments and bulk orders",
+  "archetype": "confirmation",
+  "k": 4,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_050",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "modding_community_moderation",
+  "domain_description": "Moderators and members handling mod uploads, takedowns and bans",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 0,
+    "context": "none",
+    "persona": "confused",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_051",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "materials_testing_lab",
+  "domain_description": "Lab quoting and running strength and fatigue tests for manufacturers",
+  "archetype": "intent_router",
+  "k": 6,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 2,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "e",
+    "i": 3,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "text_speak",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_052",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "coffee_roastery_wholesale",
+  "domain_description": "Roastery supplying cafes with beans, grinders and training",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "b",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_053",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "seismology_network_reports",
+  "domain_description": "Network staff and citizens reporting quakes and sensor problems",
+  "archetype": "post_answer_followup",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_054",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "creator_network_support",
+  "domain_description": "Network helping video creators with monetisation and rights claims",
+  "archetype": "post_answer_followup",
+  "k": 3,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_055",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "soil_testing_lab",
+  "domain_description": "Lab testing soil samples for farmers and developers",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 1,
+    "context": "none",
+    "persona": "confused",
+    "noise": "autocorrect",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "none",
+    "persona": "anxious",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_056",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "coffee_roastery_wholesale",
+  "domain_description": "Roastery supplying cafes with beans, grinders and training",
+  "archetype": "intent_router",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_057",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "brewery_supply_orders",
+  "domain_description": "Homebrew and microbrewery supplier taking orders for malt, hops and kit",
+  "archetype": "intent_router",
+  "k": 10,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "autocorrect",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_058",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "tea_importer",
+  "domain_description": "Importer selling loose-leaf tea to shops and individuals",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "b",
+    "i": 1,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "c",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 5,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_059",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "bakery_ingredient_supplier",
+  "domain_description": "Supplier of flour, yeast and fillings to professional bakeries",
+  "archetype": "post_answer_followup",
+  "k": 5,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "confused",
+    "noise": "autocorrect",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_060",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "food_safety_audit_office",
+  "domain_description": "Auditors scheduling hygiene inspections and certifying food producers",
+  "archetype": "post_answer_followup",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_061",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "genomics_core_facility",
+  "domain_description": "Core lab receiving samples for sequencing and returning data",
+  "archetype": "intent_router",
+  "k": 8,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 3,
+    "context": "none",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_062",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "vaccine_cold_chain_monitoring",
+  "domain_description": "Logistics monitors reporting temperature alarms in vaccine shipments",
+  "archetype": "slot_answer_type",
+  "k": 4,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "text_speak",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_063",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "app_store_review_support",
+  "domain_description": "Developer support about app review status, rejections and release timing",
+  "archetype": "intent_router",
+  "k": 4,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_064",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "indie_game_publisher_portal",
+  "domain_description": "Publisher portal where small studios submit builds and ask about royalties",
+  "archetype": "handoff",
+  "k": 2,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "keyboard_typos",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "emoji_chatty",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 5,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_065",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "telescope_time_allocation",
+  "domain_description": "Observatory office handling proposals and observing schedules",
+  "archetype": "slot_answer_type",
+  "k": 4,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_066",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "seismology_network_reports",
+  "domain_description": "Network staff and citizens reporting quakes and sensor problems",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "multi_topic",
+    "noise": "no_punct_lower",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 1,
+    "context": "none",
+    "persona": "frustrated",
+    "noise": "autocorrect",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_067",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "materials_testing_lab",
+  "domain_description": "Lab quoting and running strength and fatigue tests for manufacturers",
+  "archetype": "intent_router",
+  "k": 9,
+  "condition_style": "detailed",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "i",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_068",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "modding_community_moderation",
+  "domain_description": "Moderators and members handling mod uploads, takedowns and bans",
+  "archetype": "confirmation",
+  "k": 3,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "autocorrect",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_069",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "stream_overlay_tool_support",
+  "domain_description": "Support for streamers using overlay and alert software",
+  "archetype": "intent_router",
+  "k": 7,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 2,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "a",
+    "i": 3,
+    "context": "none",
+    "persona": "lay",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 5,
+    "context": "none",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_070",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "winery_cellar_door",
+  "domain_description": "Winery handling tastings, club shipments and bulk orders",
+  "archetype": "intent_router",
+  "k": 8,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 1,
+    "context": "none",
+    "persona": "multi_topic",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "keyboard_typos",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_071",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "newsletter_creator_payouts",
+  "domain_description": "Platform support for writers about subscriber payouts and tax forms",
+  "archetype": "intent_router",
+  "k": 10,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "text_speak",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "i",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "autocorrect",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 2,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": [
+     "negation"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "b",
+    "sibling": "d",
+    "i": 3,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "autocorrect",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "casual",
+    "noise": "autocorrect",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "h",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_072",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "seismology_network_reports",
+  "domain_description": "Network staff and citizens reporting quakes and sensor problems",
+  "archetype": "slot_answer_type",
+  "k": 6,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "first_turn",
+    "persona": "anxious",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_073",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "vaccine_cold_chain_monitoring",
+  "domain_description": "Logistics monitors reporting temperature alarms in vaccine shipments",
+  "archetype": "intent_router",
+  "k": 10,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "casual",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "g",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "d",
+    "sibling": "j",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "text_speak",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "i",
+    "i": 3,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "g",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_074",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "brewery_supply_orders",
+  "domain_description": "Homebrew and microbrewery supplier taking orders for malt, hops and kit",
+  "archetype": "intent_router",
+  "k": 7,
+  "condition_style": "internal_jargon",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "emoji_chatty",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "confused",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 3,
+    "context": "none",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 4,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_075",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "creator_network_support",
+  "domain_description": "Network helping video creators with monetisation and rights claims",
+  "archetype": "triage",
+  "k": 5,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 1,
+    "context": "none",
+    "persona": "hinting",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 2,
+    "context": "none",
+    "persona": "formal",
+    "noise": "keyboard_typos",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "none",
+    "persona": "lay",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 4,
+    "context": "none",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_076",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "genomics_core_facility",
+  "domain_description": "Core lab receiving samples for sequencing and returning data",
+  "archetype": "intent_router",
+  "k": 5,
+  "condition_style": "question",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 1,
+    "context": "none",
+    "persona": "emoji_chatty",
+    "noise": "no_punct_lower",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 2,
+    "context": "none",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "a",
+    "sibling": "d",
+    "i": 3,
+    "context": "first_turn",
+    "persona": "multi_topic",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "e",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 5,
+    "context": "first_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_077",
+  "split": "synth_test",
+  "group": "digital_creators",
+  "domain": "modding_community_moderation",
+  "domain_description": "Moderators and members handling mod uploads, takedowns and bans",
+  "archetype": "confirmation",
+  "k": 4,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "email_style",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": [
+     "distractor"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "casual",
+    "noise": "keyboard_typos",
+    "tags": []
+   }
+  ]
+ },
+ {
+  "id": "sz_078",
+  "split": "synth_test",
+  "group": "science_labs",
+  "domain": "materials_testing_lab",
+  "domain_description": "Lab quoting and running strength and fatigue tests for manufacturers",
+  "archetype": "slot_answer_type",
+  "k": 6,
+  "condition_style": "imperative_terse",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "no_match",
+    "nm": "in_domain_uncovered",
+    "i": 0,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "no_match",
+    "nm": "oos",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "anxious",
+    "noise": "no_punct_lower",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "hinting",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "f",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "jargon",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 5,
+    "context": "later_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sz_079",
+  "split": "synth_test",
+  "group": "food_beverage_production",
+  "domain": "food_safety_audit_office",
+  "domain_description": "Auditors scheduling hygiene inspections and certifying food producers",
+  "archetype": "confirmation",
+  "k": 4,
+  "condition_style": "user_wants",
+  "language": "en",
+  "examples": [
+   {
+    "kind": "route",
+    "target": "a",
+    "i": 0,
+    "context": "first_turn",
+    "persona": "voice_transcript",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "b",
+    "i": 1,
+    "context": "first_turn",
+    "persona": "frustrated",
+    "noise": "keyboard_typos",
+    "tags": [
+     "context_dependent"
+    ]
+   },
+   {
+    "kind": "route",
+    "target": "c",
+    "i": 2,
+    "context": "later_turn",
+    "persona": "formal",
+    "noise": "none",
+    "tags": [
+     "indirect"
+    ]
+   },
+   {
+    "kind": "no_match",
+    "nm": "sibling_removed",
+    "intent": "c",
+    "sibling": "b",
+    "i": 3,
+    "context": "later_turn",
+    "persona": "neutral",
+    "noise": "none",
+    "tags": []
+   },
+   {
+    "kind": "route",
+    "target": "d",
+    "i": 4,
+    "context": "later_turn",
+    "persona": "lay",
+    "noise": "none",
+    "tags": [
+     "context_dependent"
+    ]
+   }
+  ]
+ }
+]

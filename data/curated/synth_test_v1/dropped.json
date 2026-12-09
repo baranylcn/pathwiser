@@ -1,0 +1,17 @@
+[
+ {
+  "scenario": "sz_024",
+  "i": 0,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "sz_035",
+  "i": 1,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "sz_069",
+  "i": 3,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ }
+]

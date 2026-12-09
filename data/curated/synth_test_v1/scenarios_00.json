@@ -1,0 +1,596 @@
+[
+ {
+  "id": "sz_000",
+  "node": {
+   "name": "brewery_order_escalation_check",
+   "description": "Decide whether the customer's order matter needs a human at the brewery supplier or can stay with the automated assistant."
+  },
+  "conditions": {
+   "a": "Something went wrong with a delivered order, such as a cracked carboy, a short-weight malt sack or the wrong hop variety, and the customer wants it put right.",
+   "b": "Routine status check on an open order, like tracking a parcel or confirming hops have shipped, which the assistant can look up itself.",
+   "c": "Customers who want to negotiate pricing or standing deliveries for a microbrewery, such as a monthly pallet of pale malt, and need a sales account manager."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "I'm so sorry to bother you, but I opened the box this morning and one of the glass fermenters is cracked right through. I'm not sure what I'm supposed to do now, is that normal?",
+    "why": "reports a damaged delivered item"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "The sack of Maris Otter I got on Tuesday weighs 22 kilos on my bathroom scale and the invoice says 25.",
+    "why": "implies a short-weight delivery problem"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Question about an order from last week, Citra hops and a mash tun."],
+     ["a", "Of course, go ahead."]
+    ],
+    "msg": "Has it left the warehouse yet? Order number is BR-40718.",
+    "why": "asks whether an open order has shipped"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c"],
+    "ctx": [],
+    "msg": "um so my hop order came in and uh it's the wrong variety it's saaz instead of the east kent goldings i paid for so i need that sorted",
+    "why": "wrong item delivered, wants a fix, not a status check"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "We're opening a taproom in the spring and need a steady malt supplier."],
+     ["a", "Congratulations! Tell me a bit about what you have in mind."]
+    ],
+    "msg": "We'd want about four pallets of pilsner malt a month on a standing order, and I'd like to agree a price per tonne first. Also, your newsletter keeps going to my old email address.",
+    "why": "standing bulk order and price negotiation; newsletter is aside"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hello, I ordered a kettle and a pack of Irish moss on Monday."],
+     ["a", "Thanks for that. How can I help with it?"]
+    ],
+    "msg": "Could you tell me when the 20 litre kettle will be dispatched? Separately, your website font is tiny on my phone.",
+    "why": "asks about dispatch date; font remark is aside"
+   }
+  ]
+ },
+ {
+  "id": "sz_001",
+  "node": {
+   "name": "lab_front_desk_router",
+   "description": "Work out what the manufacturer wants from the testing lab next."
+  },
+  "conditions": {
+   "a": "Request a test quote",
+   "b": "Track a sample in progress",
+   "c": "Book a fatigue test slot",
+   "d": "Download a test report",
+   "e": "Reschedule a booked test"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Our quality department will face an audit next Tuesday, and the certified tensile results for batch 77 are not in our records.",
+    "why": "needs the finished certified results"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome to the testing lab. What can we do for you?"]
+    ],
+    "msg": "We're launching a new titanium bracket and don't know yet what it would cost to have it proven for ten million cycles.",
+    "why": "wants to know the price of a test programme"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e"],
+    "ctx": [],
+    "msg": "Need a slot on the servo-hydraulic frame for a 2 million cycle R=0.1 run on our leaf spring batch, quote already signed off and PO raised. First available week is fine.",
+    "why": "wants a new fatigue slot, nothing booked yet"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "uh our welded aluminium brackets are all machined and ready to go and the deadline for the fatigue data is the end of june so um we need your rig time lined up",
+    "why": "needs machine time booked, quote not mentioned"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "hey so we dropped off those steel dog-bone samples last wednesday and haven't heard anything, are they even on the machine yet?",
+    "why": "asks about progress of submitted samples"
+   }
+  ]
+ },
+ {
+  "id": "sz_002",
+  "node": {
+   "name": "core_facility_request_router",
+   "description": "Decide which kind of help a researcher wants from the sequencing core facility."
+  },
+  "conditions": {
+   "a": "Pricing or turnaround estimate for a planned sequencing batch, including number of libraries, read depth and platform, before anything is submitted.",
+   "b": "Questions on how to prepare and ship samples: required DNA or RNA concentration, buffer, volume, tube type and dry ice shipping.",
+   "c": "The researcher wants an already submitted order cancelled, or samples pulled back before the run starts, for instance because the project was dropped.",
+   "d": "Getting finished results: downloading FASTQ files, asking for QC metrics, or making sense of a failed run report.",
+   "e": "Someone needs a submitted order altered rather than dropped, such as extra samples, a different read depth or another library prep kit."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "The sequencer finished three days ago according to the email, but my lab's folder on the shared drive is still empty.",
+    "why": "finished data not retrievable yet"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e"],
+    "ctx": [],
+    "msg": "Sorry, I think I need to withdraw our order, our funding ended last week and I'm worried about being charged if the run already started. Can everything just be stopped?",
+    "why": "wants the whole order cancelled, not modified"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Order GC-2291, 16 RNA libraries at 30 million reads each, is confirmed for the next NovaSeq run. Is there anything else you need?"]
+    ],
+    "msg": "Eight more samples turned up in our freezer. Put them on that, I am not refilling the whole form again, damn it.",
+    "why": "adding samples to the confirmed order"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Welcome to the Genomics Core. How can we help?"]
+    ],
+    "msg": "What's the min input for Illumina DNA PCR-free prep on gDNA? Also do you need it in TE or water, and is dry ice mandatory for shipping?",
+    "why": "sample input and shipping requirements"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Order GC-3307 is booked for Thursday's run. Is there anything you would like to do with it?"]
+    ],
+    "msg": "Yes, please call it off entirely. Our freezer failed overnight and the extracts are no good anymore.",
+    "why": "calls off the order because samples are ruined"
+   }
+  ]
+ },
+ {
+  "id": "sz_003",
+  "node": {
+   "name": "tea_desk_intent_router",
+   "description": "Decide what the customer wants from the loose-leaf tea importer."
+  },
+  "conditions": {
+   "a": "Place a wholesale order",
+   "b": "Track a parcel",
+   "c": "Report a damaged shipment",
+   "d": "Ask about tea origins",
+   "e": "Request a sample set",
+   "f": "Change a delivery address",
+   "g": "Return unopened tea",
+   "h": "Open a trade account",
+   "i": "Get brewing advice"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I'm following up on the tin shipment that came yesterday."],
+     ["a", "Thanks for getting in touch. What's the matter with it?"]
+    ],
+    "msg": "Two of the six tins of Darjeeling were crushed and the leaves have spilled across the box.",
+    "why": "crushed tins in a delivery"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome to the tea desk! What can I do for you today?"]
+    ],
+    "msg": "Our little tea shop is almost out of Assam and Earl Grey 🍵 so we need to restock with a few big sacks this month, thanks!!",
+    "why": "restocking a shop in bulk"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I ordered tea nearly two weeks ago."],
+     ["a", "I'm sorry to hear that. How can I help?"]
+    ],
+    "msg": "Where the hell is it? The tracking page has said 'in transit' since the 4th and nothing moves.",
+    "why": "wants to know where the parcel is"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     ["a", "Thanks for contacting us. How can we help?"]
+    ],
+    "msg": "I run a small cafe and would like to buy at trade prices. What do I need to do to become a registered customer?",
+    "why": "wants to register as a trade customer"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["a", "Welcome to the tea desk. How can I help you today?"]
+    ],
+    "msg": "What is the capital of Australia?",
+    "why": "general knowledge, unrelated to tea"
+   }
+  ]
+ },
+ {
+  "id": "sz_004",
+  "node": {
+   "name": "proposal_office_handoff",
+   "description": "Decide whether the astronomer's request goes to a human scheduler at the observatory office or can stay with the automated assistant."
+  },
+  "conditions": {
+   "a": "The astronomer needs urgent changes to awarded time, like a transient trigger or lost night.",
+   "b": "The proposal writer asks a routine question about deadlines, forms or the observing calendar."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Is it possible to put my idea about those far away galaxy clusters in somewhere? I don't even know what the paper form is called or when it's due.",
+    "why": "vague question about submission form and deadline"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "hey our target just went into outburst and we need to jump the queue tonight, can someone call me",
+    "why": "urgent trigger needing time changed"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I have a question regarding my allocation on the 2.4 metre telescope."],
+     ["a", "Is this a routine enquiry, or does it concern a time-critical change to your nights?"]
+    ],
+    "msg": "It is the latter. Clouds took out both of my nights and the supernova will be gone by Sunday.",
+    "why": "time-critical change after lost nights"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Hi! 🔭 Our proposal was turned down and I think the referee misread our target list, so can we appeal the decision? Thanks so much!",
+    "why": "appeal of a rejection, not urgent change or routine question"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hi, I'm on the Tuesday night slot."],
+     ["a", "Welcome. Do you have a question about it?"],
+     ["u", "There was a technical issue during my run."],
+     ["a", "I'm sorry about that. Should I connect you with an operations staff member?"]
+    ],
+    "msg": "yes please, and uh quickly, we only have two nights left on the allocation and the first one is already wasted",
+    "why": "wants staff for a lost night, urgent"
+   }
+  ]
+ },
+ {
+  "id": "sz_005",
+  "node": {
+   "name": "store_review_support_router",
+   "description": "Work out what the developer needs next regarding an app submission or release."
+  },
+  "conditions": {
+   "a": "Check build review status",
+   "b": "Appeal a rejection",
+   "c": "Fix a metadata issue",
+   "d": "Schedule a release date",
+   "e": "Request an expedited review",
+   "f": "Cancel a pending submission",
+   "g": "Pull a live app from sale",
+   "h": "Transfer app ownership"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "my app got rejected again"],
+     ["a", "Sorry to hear that. Would you like to fix the listing and resubmit, or contest the decision?"]
+    ],
+    "msg": "second one, they got it wrong, we never even touch the location api",
+    "why": "chooses to contest the rejection"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Developer support here. What do you need?"]
+    ],
+    "msg": "Dashboard has said 'Waiting for Review' for six days and I can't tell whether anybody has even opened the thing.",
+    "why": "wants to know where the review stands"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Welcome to developer support. What can I do for you?"]
+    ],
+    "msg": "My game has to be in the store before the big sports tournament starts on friday and the people checking it are slow. Can they look at it first?",
+    "why": "asks for a faster review before a deadline"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     ["u", "We are a two-person studio."],
+     ["a", "Thanks for reaching out. What do you need?"]
+    ],
+    "msg": "My co-founder is leaving and we're moving the Pocket Orchard app to a new company account. How do we hand it over?",
+    "why": "moving the app to another account"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Our update was approved this morning!"],
+     ["a", "Good news. What would you like to do next?"]
+    ],
+    "msg": "Sorry if this is silly, but could it go live on the 14th rather than straight away? I think I left it on automatic.",
+    "why": "wants a chosen release date after approval"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "f",
+    "cands": ["a", "b", "c", "d", "e", "g", "h"],
+    "ctx": [
+     ["u", "We submitted version 3.2 on Monday."],
+     ["a", "Thanks, I see it. What would you like to do?"]
+    ],
+    "msg": "There's a crash on login in that build and nobody has opened it yet. Can we pull it out of the queue before anyone reviews it?",
+    "why": "wants the pending submission withdrawn, app not live"
+   }
+  ]
+ },
+ {
+  "id": "sz_006",
+  "node": {
+   "name": "cellar_door_enquiry_triage",
+   "description": "Classify the winery enquiry by the kind of purchase or arrangement the guest is after."
+  },
+  "conditions": {
+   "a": "The guest wants to buy a few bottles once, for pickup or shipping.",
+   "b": "The club member wants to change, skip or pause a recurring shipment.",
+   "c": "A buyer is arranging a large case-lot order for a wedding, restaurant or event."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I don't want to cancel my club membership, I just need to skip the October shipment because I'll be away.",
+    "why": "skip one club shipment, not quit"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c"],
+    "ctx": [
+     ["u", "I want to order some wine."],
+     ["a", "Happy to help. Tell me what you're after."]
+    ],
+    "msg": "Look, I just want two bottles of the 2021 Shiraz sent to my sister, one time. I don't want a club or whatever.",
+    "why": "one-off purchase, explicitly not the club"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "hey, quick one about my wine club"],
+     ["a", "Sure, what do you need?"]
+    ],
+    "msg": "can i swap the reds in my next box for whites? we're having a summer thing",
+    "why": "changes content of next club shipment"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "We're hosting my parents' fortieth anniversary dinner in June."],
+     ["a", "How lovely! Is there something you need from the cellar door?"]
+    ],
+    "msg": "Not sure how this works, sorry, but can you supply it? About twenty cases I think, and I'm scared that's too many.",
+    "why": "supplying wine in cases for the dinner"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Can I pick up three bottles of your Riesling on Saturday? I'm driving past the valley anyway.",
+    "why": "small one-off pickup purchase"
+   }
+  ]
+ },
+ {
+  "id": "sz_007",
+  "node": {
+   "name": "moderation_answer_followup",
+   "description": "After the bot has explained a moderation decision or rule, decide how the member reacts."
+  },
+  "conditions": {
+   "a": "Is the user happy with the answer and has nothing more to ask?",
+   "b": "Does the user want the rule explained in plain words or with examples of how it applies?",
+   "c": "Is the user saying the moderation decision was wrong and asking for it to be reviewed?",
+   "d": "Is the user content with the answer but moving on to a different question about the site?",
+   "e": "Does the user just want a link to the full policy text?"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d", "e"],
+    "ctx": [
+     ["u", "Why was my plugin pulled from the workshop?"],
+     ["a", "It was removed under rule 4 because it bundled copyrighted audio."]
+    ],
+    "msg": "Right. Got it, so it was the audio. Annoying but fair enough, that's everything.",
+    "why": "accepts the answer and ends, no new question"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d", "e"],
+    "ctx": [
+     ["u", "my texture pack got taken down"],
+     ["a", "It was removed under the reupload rule, which covers content copied from other authors without permission."]
+    ],
+    "msg": "okay um I'm not sure I follow how the reupload rule works when a texture pack has some of my photo edits in it can you go through that part again",
+    "why": "asks for the rule explained, not a link"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Your account was suspended for seven days for spamming the comment section. The suspension ends on Friday."]
+    ],
+    "msg": "That is clear, thank you. Might I also ask how I upload a new version of my mod once the suspension ends?",
+    "why": "accepts, then asks a new upload question"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "when does the ban end"],
+     ["a", "Your ban expires on 3 December at 18:00 server time."]
+    ],
+    "msg": "ok so i'll be back before the weekend patch drops, that sorts out my plans",
+    "why": "implies satisfied, nothing further asked"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "why did my mod get an age restriction"],
+     ["a", "Mods with graphic gore must carry an age restriction under the content rating policy."]
+    ],
+    "msg": "I'm still not sure where the line is. Is a bloody sword hit graphic enough, or does it need to be more extreme than that?",
+    "why": "wants examples of how the rule applies"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "why was my comment deleted"],
+     ["a", "It was removed for personal attacks against another member."]
+    ],
+    "msg": "funny, the other guy called my build garbage three times and his comments are all still up",
+    "why": "implies the decision was unfair"
+   }
+  ]
+ },
+ {
+  "id": "sz_008",
+  "node": {
+   "name": "soil_lab_enquiry_router",
+   "description": "Decide what the farmer or developer wants from the soil testing lab."
+  },
+  "conditions": {
+   "a": "Is the person asking how to collect and package a soil sample?",
+   "b": "Does the person want a price for a test package?",
+   "c": "Is the person waiting on results from a sample they already submitted?",
+   "d": "Does the person need help reading the numbers on a results report?",
+   "e": "Does the person want to know how much lime or fertilizer to apply?",
+   "f": "Is the person asking for a technician to visit and sample the field?",
+   "g": "Is the person asking about contamination testing, such as heavy metals on building land?"
+  },
+  "examples": [
+   {
+    "gold": "g",
+    "ctx": [
+     ["a", "Soil lab front desk. What can I help with?"]
+    ],
+    "msg": "We're buying an old orchard plot to build houses on and the bank wants proof it isn't contaminated with lead or arsenic.",
+    "why": "contamination proof for building land"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Morning! 🌱 I dropped off my pasture samples at the depot on Monday, any news on when the results will land in my inbox? Thanks!!",
+    "why": "waiting for results of submitted samples"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Beans keep dying off in my beds and the sheet from your lab says acidity 5.1. What do I put on and how much?",
+    "why": "wants an application rate to fix acidity"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hi, I need help with an account thing."],
+     ["a", "Hello. What is the problem?"]
+    ],
+    "msg": "I've asked twice already for a copy of last quarter's invoice with our farm's VAT number on it. Why is it so hard to get?",
+    "why": "invoice copy, no candidate covers billing"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I got my results emailed a few minutes ago."],
+     ["a", "Great. Anything I can help with?"]
+    ],
+    "msg": "One column says CEC and another says base saturation and I've no idea if my numbers are good or bad.",
+    "why": "cannot interpret report columns"
+   }
+  ]
+ },
+ {
+  "id": "sz_009",
+  "node": {
+   "name": "studio_handoff_check",
+   "description": "Decide whether the studio's message needs a publisher contact or can stay with the automated portal assistant."
+  },
+  "conditions": {
+   "a": "The studio needs a person to resolve a contract, payment or royalty statement dispute.",
+   "b": "The developer has a routine question about build uploads, file formats or statement dates."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I'm looking at the Q3 royalty statement for Moss Garden."],
+     ["a", "Okay. What would you like to know?"]
+    ],
+    "msg": "It's much lower than what we calculated, and no one ever told us about any deduction.",
+    "why": "disputes an unexplained deduction"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Thanks for uploading. We accept .zip or .tar archives for Windows and Linux builds."]
+    ],
+    "msg": "And what about the Mac build, does it go in the same way? Also the portal's dark mode is unreadable, just saying.",
+    "why": "asks about Mac build format; dark mode is aside"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "According to our contract, the advance is recouped after 8,000 sales, but your statement started deducting at 5,000. I want someone to look at this.",
+    "why": "contract vs statement dispute"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Good afternoon. My studio wishes to pitch a second title, a cozy puzzle game, for publishing consideration. Is there a process for that?",
+    "why": "pitching a new game, no candidate covers it"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Three months of sales and my payout is exactly zero. Funny, since the game is in the top ten of the portal's own indie chart.",
+    "why": "implies a payment problem needing a person"
+   }
+  ]
+ }
+]

@@ -1,0 +1,573 @@
+[
+ {
+  "id": "sz_010",
+  "node": {
+   "name": "bakery_order_desk_router",
+   "description": "Decide what the baker wants from the supplier's order desk."
+  },
+  "conditions": {
+   "a": "Is the baker asking where a flour or yeast delivery is right now?",
+   "b": "Does the baker say an ingredient they received was off, spoiled or not performing?",
+   "c": "Does the baker want an upcoming drop moved to a different day?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Morning, our pallet came in yesterday."],
+     ["a", "Glad it arrived. What can I do for you today?"]
+    ],
+    "msg": "the sourdough batches we made at five this morning never rose and the yeast block looked grey and crumbly",
+    "why": "describes dead yeast, an ingredient quality problem"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "hey, my thursday drop is going to be a problem, we're shut for a family wedding"],
+     ["a", "Sorry to hear that. Would you like me to look at moving it to another day?"]
+    ],
+    "msg": "yeah monday would work",
+    "why": "confirms moving the drop to Monday"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hi, this is Marta from Kowal Bakery."],
+     ["a", "Hello Marta, how can I help?"]
+    ],
+    "msg": "Can you email me a copy of last month's invoice for the rye flour, our accountant needs it for the VAT return.",
+    "why": "invoice copy, no candidate covers it"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b"],
+    "ctx": [],
+    "msg": "can we push tomorrow's flour drop to friday? the deck oven is getting serviced",
+    "why": "wants the drop rescheduled, not tracked or complained about"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Where the hell is my yeast? Truck was supposed to be here by six and it's nearly nine.",
+    "why": "asks where the delivery is"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Please arrange for the consignment due on 14 March to be moved to Tuesday the 21st, as our shop will be closed for renovations.",
+    "why": "asks to move the delivery date"
+   }
+  ]
+ },
+ {
+  "id": "sz_011",
+  "node": {
+   "name": "roastery_report_triage",
+   "description": "Classify a cafe's report to decide which support queue it goes to."
+  },
+  "conditions": {
+   "a": "Cafe owner reports a grinder or machine that has broken down and stops them serving today.",
+   "b": "The customer wants a technician to service or recalibrate equipment that still works.",
+   "c": "The manager says a bean delivery arrived with missing bags or the wrong roast."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c"],
+    "ctx": [],
+    "msg": "Our grinder still works but the shots have been running fast lately. Could a technician come and recalibrate it sometime next week?",
+    "why": "wants scheduled recalibration of working grinder"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hi, something is off with my coffee delivery."],
+     ["a", "Sorry about that. Is it that some bags are missing, or that you got the wrong roast?"]
+    ],
+    "msg": "yeah the second one",
+    "why": "picks the wrong-roast option"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "The machine that crushes the beans just goes click and nothing happens, and I have people waiting for their lattes. Is that even something you can help with?",
+    "why": "dead grinder during service"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hello, regarding our equipment."],
+     ["a", "Sure. What is going on with it?"]
+    ],
+    "msg": "Nothing is broken, but the espresso has tasted slightly bitter this month and the grind setting we used to use no longer seems right.",
+    "why": "working machine drifting, needs recalibration"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "The Ethiopian lot you sent last month was a big hit with our regulars, thanks. Separately, the burrs on our grinder seem tired and the dose keeps drifting, could someone come out and sort the settings?",
+    "why": "service visit for drifting grinder, praise is a distractor"
+   }
+  ]
+ },
+ {
+  "id": "sz_012",
+  "node": {
+   "name": "audit_office_intake",
+   "description": "Work out what the food producer needs from the hygiene audit office."
+  },
+  "conditions": {
+   "a": "The producer wants to book a date for a hygiene inspection of their kitchen or plant.",
+   "b": "Business owner asks what they must fix to clear the failed items on an inspection report.",
+   "c": "Operator needs a renewed or replacement copy of their food safety certificate.",
+   "d": "The producer disputes an inspection result and wants the finding formally reviewed."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I've been trying to reach somebody at your office for two days."],
+     ["a", "Sorry for the wait. What do you need?"]
+    ],
+    "msg": "An inspector out at my smokehouse before the end of the month, otherwise I lose my supply contract. And honestly your phone line is a joke.",
+    "why": "wants an inspection booked, phone complaint is secondary"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "We got our inspection report back yesterday and there are three red marks."],
+     ["a", "Thanks for letting us know. Would you like to dispute the findings, or get guidance on what to fix?"]
+    ],
+    "msg": "the second option, I think? Sorry, I'm a bit lost on what they actually expect from us.",
+    "why": "chooses guidance on what to fix"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "The auditor who came on Tuesday marked our walk-in cooler as a critical failure."],
+     ["a", "I'm sorry to hear that. What would you like to do about it?"]
+    ],
+    "msg": "Well, that thermometer was calibrated the very same morning, so I doubt the reading she wrote down was right.",
+    "why": "doubts the finding, implies contesting it"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "My certificate from you runs out next month and the wholesaler is already nagging me."],
+     ["a", "I see. Is this about getting the certificate renewed, or about booking a visit?"]
+    ],
+    "msg": "the first one, obviously. I've said it twice already.",
+    "why": "picks certificate renewal"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Dear office, could you send me an invoice for last month's inspection fee so I can pass it to our accountant? Regards, Tomas",
+    "why": "invoice request, no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "sz_013",
+  "node": {
+   "name": "creator_help_dispatch",
+   "description": "Decide which kind of help the video creator is asking for."
+  },
+  "conditions": {
+   "a": "Appeal a copyright strike",
+   "b": "Contest an automatic rights claim",
+   "c": "Chase a missing payment",
+   "d": "Apply for monetisation",
+   "e": "Update payout details",
+   "f": "Report a stolen reupload"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d", "e", "f"],
+    "ctx": [
+     ["u", "hi i have a problem with one of my videos"],
+     ["a", "Sorry to hear it. What happened with it?"]
+    ],
+    "msg": "they gave me a strike, like a warning thing for copyright, and said three of them and my channel is gone. can i get it overturned? is that even possible",
+    "why": "wants a copyright strike appealed (not offered)"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "hey quick q about my latest upload"],
+     ["a", "Sure, what's going on with it?"]
+    ],
+    "msg": "some music label's bot flagged my vlog for a few seconds of background song, video's still up but they're taking the ad money. i wanna fight that",
+    "why": "disputes an automated claim on the video"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "My channel hit 1,000 subscribers last week. How do I start earning money from it?",
+    "why": "wants to start earning, i.e. apply for monetisation"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Last month's ad revenue was supposed to arrive on the 15th. It's now the 24th and my balance shows the same figure as before.",
+    "why": "expected payment has not arrived"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "My payment bounced back, the bank on file doesn't exist anymore."],
+     ["a", "Understood. Shall I take you to where you can replace the account details on file?"]
+    ],
+    "msg": "yes, do that already, I've lost a whole week of earnings over this crap",
+    "why": "agrees to replace bank details"
+   }
+  ]
+ },
+ {
+  "id": "sz_014",
+  "node": {
+   "name": "bug_report_detail_intake",
+   "description": "Work out what kind of detail the streamer's reply gives to the support assistant's question."
+  },
+  "conditions": {
+   "a": "Does the reply name which overlay or alert is acting up?",
+   "b": "Is the streamer quoting the wording or number of an error pop-up?",
+   "c": "Does the reply say which streaming program or platform they broadcast on?",
+   "d": "Is the streamer saying when the trouble began or how often it recurs?",
+   "e": "Is the streamer admitting they have no idea what changed before it broke?",
+   "f": "Does the streamer offer a recording or screenshot rather than describing it?"
+  },
+  "examples": [
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "my follower alert isn't showing up"],
+     ["a", "Sorry about that. Can you tell me exactly what you see on screen when it fails?"]
+    ],
+    "msg": "Ugh, it flickers too fast to describe. Just watch the clip I captured last night, it's all in there.",
+    "why": "offers a recording instead of describing"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d", "e", "f"],
+    "ctx": [
+     ["a", "Thanks for contacting overlay support. Tell me what goes wrong."]
+    ],
+    "msg": "It pops up a red box that says 'Error 4012 - source failed to load' over and over, I'm sick of seeing it.",
+    "why": "quotes error text, none of the others fit"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "stuff on my stream is broken since the update"],
+     ["a", "Sorry about that. Which part of your stream layout is giving you trouble?"]
+    ],
+    "msg": "the thing that pops up with the confetti whenever somebody subs",
+    "why": "points out the sub alert without naming software"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "my chat box overlay keeps disappearing"],
+     ["a", "Sorry about that. Which streaming software are you using?"]
+    ],
+    "msg": "Honestly just tell me who's winning the cricket series, this is taking forever.",
+    "why": "sports question, unrelated to the support question"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Welcome to overlay support! Which streaming program or platform do you broadcast on?"]
+    ],
+    "msg": "Using Hexcast on a gaming channel. Also your pricing page lists the pro plan twice, thought you'd want to know.",
+    "why": "names the streaming program, pricing remark is a distractor"
+   }
+  ]
+ },
+ {
+  "id": "sz_015",
+  "node": {
+   "name": "cold_chain_desk_router",
+   "description": "Decide what the person contacting the cold chain desk needs."
+  },
+  "conditions": {
+   "a": "The monitor reports a temperature alarm on a vaccine shipment that is still in transit.",
+   "b": "The user wants a faulty or unreadable data logger replaced or re-checked.",
+   "c": "Clinic staff ask whether doses from a shipment that went out of range can still be used."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "hey got a gear issue"],
+     ["a", "Okay, tell me more about what's going on."]
+    ],
+    "msg": "the little probe in box 7 stopped reading, screen just says nothing, need a fresh one sent over",
+    "why": "logger dead, wants a replacement"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "A pallet of flu vaccine sat at 11 degrees for about forty minutes at the depot."],
+     ["a", "Understood, thanks. What do you need from us?"]
+    ],
+    "msg": "whether we can still use those doses on monday or have to bin them",
+    "why": "asks if affected doses are still usable"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b"],
+    "ctx": [],
+    "msg": "Following an excursion to 12 degrees Celsius lasting roughly an hour, may the affected doses still be given to patients?",
+    "why": "asks about usability after excursion, not reporting an alarm"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Cold chain desk, what is happening with your shipment?"]
+    ],
+    "msg": "I'm sorry, I'm probably overreacting, but the display on the truck's box keeps beeping and has gone orange, and we're still two hours from the clinic.",
+    "why": "live alarm on a shipment in transit"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "It's not the probe stick, that one is reading fine. It's the cold box thing in the back of the van that is warming up and setting off the alarm, and we're still driving to the clinic. Is that even something you handle?",
+    "why": "alarm in transit, explicitly not a logger fault"
+   }
+  ]
+ },
+ {
+  "id": "sz_016",
+  "node": {
+   "name": "seis_net_inbox_route",
+   "description": "Route an incoming message to the right seismology network handler."
+  },
+  "conditions": {
+   "a": "Felt rpt intake: public observer describing shaking at their location",
+   "b": "Cat lookup: user wants M, loc or origin time of a recent event",
+   "c": "Stn fault: sensor offline, noisy or clipped channel, tech or staff report"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "anything big near Ridgemont lake overnight? someone on my feed said a 4.1 but idk if its real",
+    "why": "asks about magnitude and place of an event"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "yo, I'm the tech who looks after the hilltop site"],
+     ["a", "Hi, what can I do for you?"]
+    ],
+    "msg": "the vertical channel is spiking every few seconds, looks like junk, needs someone to check it",
+    "why": "noisy sensor channel report"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c"],
+    "ctx": [
+     ["u", "hey, quick thing"],
+     ["a", "Sure, what's up?"]
+    ],
+    "msg": "my whole house shook for like ten seconds just now, dishes rattling and everything, wanna log it",
+    "why": "wants to report shaking they felt (not offered)"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Felt a short sharp one at my address in Kell Valley around 21:40 local."],
+     ["a", "Thanks. Do you want to file it as a felt report?"]
+    ],
+    "msg": "Affirm. MMI IV by my read, ~15 s duration, pendant lamp swinging in the kitchen.",
+    "why": "confirms and gives felt intensity details"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "hello I have a question about the earthquake"],
+     ["a", "Sure, what would you like to know?"]
+    ],
+    "msg": "No I didn't feel it, I just want to know how strong it was and exactly where, the news said different things.",
+    "why": "wants event details, explicitly did not feel it"
+   }
+  ]
+ },
+ {
+  "id": "sz_017",
+  "node": {
+   "name": "payout_ticket_triage",
+   "description": "Classify a writer's payout ticket into the right category."
+  },
+  "conditions": {
+   "a": "Explain payout discrepancy",
+   "b": "Submit tax documents",
+   "c": "Release held payout"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "The money for September has been sitting at 'pending review' for two weeks now, and my rent is due on Friday.",
+    "why": "payout stuck on hold"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "How do I export my full subscriber list as a CSV file?",
+    "why": "subscriber export, no candidate covers it"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Your latest payout of $214.60 is currently on hold. Would you like to ask for it to be released?"]
+    ],
+    "msg": "yes please, I need it by the weekend",
+    "why": "agrees to have the held payout released"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "To keep your payouts running we need your tax form on file. Shall we start now?"]
+    ],
+    "msg": "okay, but which form is it for someone in Canada? I'm really not sure what's what",
+    "why": "ready to send tax form, unsure which"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "hi, got two things"],
+     ["a", "Of course, let's start with the first."]
+    ],
+    "msg": "my payout for October was $412 but I count 61 paid subscribers at $9 so it should be a lot more, also love the new editor by the way",
+    "why": "questions the payout amount, editor praise is a distractor"
+   }
+  ]
+ },
+ {
+  "id": "sz_018",
+  "node": {
+   "name": "overlay_support_front_door",
+   "description": "Decide what the streamer wants from overlay support."
+  },
+  "conditions": {
+   "a": "New user needs step-by-step help installing the overlay app on their streaming PC.",
+   "b": "Streamer wants to upload their own sound clip or animation for new-follower alerts.",
+   "c": "The user reports stutter, lag or dropped frames that appear once the overlay is running.",
+   "d": "Customer asks to cancel, pause or downgrade their paid plan.",
+   "e": "Streamer wants to connect another channel or platform account to the dashboard.",
+   "f": "User wants to give a moderator or editor limited access to the alert settings."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Hi! Do you want to set up your own sound or animation for follower alerts?"]
+    ],
+    "msg": "yes, I have the file ready. where do I put it?",
+    "why": "has a custom file to use for alerts"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "my stream keeps stuttering whenever the alerts pop up, viewers say it looks like a slideshow",
+    "why": "lag when overlay is running"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Is there any ETA on the multi-camera scene switcher you promised in spring? Seriously damn, it's been months.",
+    "why": "asks about a roadmap feature, nothing covers it"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "I'm not making a second dashboard, damn it. I just need my other channel attached to the one I've already got.",
+    "why": "connect another channel, explicitly not a new account"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "My friend helps me run the chat while I play."],
+     ["a", "Nice. What would you like to do?"]
+    ],
+    "msg": "He keeps getting an access denied message when he opens my alert settings page, and I'd like him to be able to change the follower popup text.",
+    "why": "wants helper to get access to alert settings"
+   }
+  ]
+ },
+ {
+  "id": "sz_019",
+  "node": {
+   "name": "roastery_account_desk",
+   "description": "Work out what the roastery customer is contacting the account desk about."
+  },
+  "conditions": {
+   "a": "Customer wants a seat at a public cupping or tasting evening at the roastery.",
+   "b": "Cafe wants a trainer to come on site and teach its baristas.",
+   "c": "Manager wants to change the grind setting or bag size on a standing order.",
+   "d": "Owner wants to place another order for the same beans bought last time."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "The Huila lot from April has been flying off the shelf, we're down to a couple of kilos."],
+     ["a", "That's great to hear. How can I help?"]
+    ],
+    "msg": "customers keep asking for it and I hate telling them it's sold out",
+    "why": "implies wanting more of the same beans"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Welcome to the roastery helpline, what can I do for you?"]
+    ],
+    "msg": "My two new girls at the counter have never made a flat white and I'd love somebody to come and show them how.",
+    "why": "wants someone to teach staff on site"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [],
+    "msg": "Can you send a trainer to us on the 9th for a dial-in and milk-texturing session? Four baristas, and we're running a Brazilian natural on the new grinder.",
+    "why": "on-site staff training request (not offered)"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "We don't need a trainer, I'd just like to come along to your next public cupping myself.",
+    "why": "wants to attend a public cupping, not training"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Hello, this is the roastery order desk. How can I help?"]
+    ],
+    "msg": "morning! your delivery guy was lovely on tuesday by the way. can we switch our weekly 5kg from espresso grind to whole bean, starting next week?",
+    "why": "changes grind on standing order, compliment is a distractor"
+   }
+  ]
+ }
+]

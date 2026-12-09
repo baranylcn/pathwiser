@@ -1,0 +1,189 @@
+[
+ {
+  "id": "sz_020",
+  "node": {"name": "excursion_alert_desk", "description": "Decide what the logistics monitor needs after a temperature alarm on a vaccine shipment."},
+  "conditions": {
+   "a": "The monitor is reporting a fresh temperature alarm on a shipment still in transit.",
+   "b": "Caller asks whether doses that spent time outside the allowed range can still be used.",
+   "c": "Logistics monitor wants the logged temperature history of a particular consignment.",
+   "d": "The clinic contact asks for replacement doses to be sent after a shipment spoiled.",
+   "e": "Supervisor wants to change alarm limits or who gets notified on a shipping lane."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "The truck for the Karsten clinic sat at 11 degrees for three hours last night. Nobody here can say whether those boxes are still fine to hand to the nurses.", "why": "describes excursion, implies viability question"},
+   {"gold": "c", "ctx": [["u", "Following up on a consignment headed to the Marlow depot."], ["a", "Sure. What would you like to do with it?"]], "msg": "Could you pull up the logger readings for MD-4471 covering the last two days? A file is fine.", "why": "asks for logger temperature history"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "um so our data loggers are due for recalibration at the end of next month uh can I book a slot for like twenty of them", "why": "logger calibration booking, not covered"},
+   {"gold": "a", "ctx": [], "msg": "My cooler box has a little red thermometer flashing and beeping and I am somewhere past Dunmore with the vaccines in the back.", "why": "live alarm on a shipment on the road"},
+   {"gold": "e", "ctx": [["u", "hey, quick thing about our Lisbon to Porto lane"], ["a", "Sure, what do you need?"]], "msg": "so the alarm keeps pinging Dave at 2am over tiny blips. can we bump the limit to 9 degrees and add Priya to the call list? also the coffee machine here just died lol", "why": "change limit and contacts; coffee is a side remark"}
+  ]
+ },
+ {
+  "id": "sz_021",
+  "node": {"name": "cellar_door_front_desk", "description": "Work out what the visitor or customer wants from the winery."},
+  "conditions": {
+   "a": "Book a tasting",
+   "b": "Move a tasting booking",
+   "c": "Join the wine club",
+   "d": "Pause club shipments",
+   "e": "Track a shipment",
+   "f": "Request bulk pricing",
+   "g": "Hire the barrel room",
+   "h": "Report damaged bottles",
+   "i": "Check opening hours",
+   "j": "Buy a gift voucher"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [], "msg": "hey where's my club box? it said it shipped on the 3rd and still nothing", "why": "asks where a shipped box is"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Good morning, I am looking for seasonal picking work for this year's harvest. Who should I send my CV to? Regards, Tomasz", "why": "harvest job enquiry, no candidate covers it"},
+   {"gold": "h", "ctx": [], "msg": "I'm not sure what this is called, but the box from yesterday was soaked and one bottle has a crack in the glass. Can that be sorted?", "why": "wet carton and cracked bottle"},
+   {"gold": "j", "ctx": [], "msg": "Dear team, please could I buy a digital gift certificate worth 150 for my aunt's 60th birthday? It should go straight to her inbox. Thanks, Mara", "why": "wants to purchase a gift certificate"},
+   {"gold": "i", "ctx": [["u", "Hi"], ["a", "Welcome to the Ridgeback Estate cellar door. How can I help?"]], "msg": "Are you open on public holidays? We are driving up from the city on Easter Monday.", "why": "asks if open on a holiday"},
+   {"gold": "b", "ctx": [], "msg": "We're down for the 4pm flight on Saturday, party of six plus the cheese pairing add-on. Can we shift the whole booking to Sunday, same slot?", "why": "wants to shift an existing tasting booking"}
+  ]
+ },
+ {
+  "id": "sz_022",
+  "node": {"name": "human_handoff_check", "description": "Decide whether the customer needs a staff member or can continue with the automated order assistant."},
+  "conditions": {
+   "a": "Customer needs a staff member to resolve a problem with an order already placed, such as a missing sack, a wrong hop variety, or a double charge.",
+   "b": "Customer only wants a routine status on an order already placed, like dispatch date or tracking link, and the automated assistant can answer it.",
+   "c": "Customer wants brewing advice from a specialist, for example fixing a stuck fermentation, scaling a recipe, or picking yeast for a style."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Good afternoon. I manage a small taproom."], ["a", "Welcome. How can I help you today?"]], "msg": "Our taproom wishes to apply for a trade account with thirty-day payment terms. To whom should we send our business registration documents?", "why": "trade account application, none of the branches"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["u", "Good evening. I placed an order for forty kilograms of pale malt last week."], ["a", "Thank you. How can I help with that order?"]], "msg": "The delivery arrived this morning, but two sacks were torn open and a good deal of malt has spilled. A member of staff must correct this.", "why": "damaged delivery needs staff; not a status request"},
+   {"gold": "b", "ctx": [["u", "hey, ordered some hops on monday"], ["a", "Hi! Which order are you asking about?"]], "msg": "its 3871-B. brew day is saturday so I'm just wondering if the hops are on a truck yet", "why": "wants dispatch status of an order"},
+   {"gold": "c", "ctx": [], "msg": "my wheat beer has been stuck at 1.030 for a week and won't budge. should i pitch more yeast or did i mess up the mash?", "why": "stuck fermentation needs brewing advice"},
+   {"gold": "a", "ctx": [["u", "hi, about the crate that came yesterday"], ["a", "Sure, what's going on with it?"]], "msg": "got it open and every bag says Mosaic but i definitely ordered Citra. card shows two charges for it as well", "why": "wrong hops and double charge on placed order"}
+  ]
+ },
+ {
+  "id": "sz_023",
+  "node": {"name": "claim_info_collector", "description": "Classify what kind of information the creator's reply provides to the question the assistant just asked."},
+  "conditions": {
+   "a": "Give the claim number",
+   "b": "Paste video link or ID",
+   "c": "State the date it happened",
+   "d": "Quote the payout invoice number",
+   "e": "Refuse to share details",
+   "f": "Need time to find it"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "somebody put a claim on my cooking video"], ["a", "Sorry to hear that. Which claim is it? Please tell me the number from the notice."]], "msg": "It's the code in the copyright email, starts with CL and then 55820614.", "why": "gives the code from the claim notice"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e", "f"], "ctx": [["a", "Which claim is this about? Please send the number shown on your notice."]], "msg": "sure its CL80412937 from the email", "why": "supplies the claim number, which is not offered"},
+   {"gold": "b", "ctx": [["u", "my montage got hit with a claim"], ["a", "Sorry about that. Which video is it? Paste its link or ID."]], "msg": "ok here xK29fQ7mT4 hope thats right", "why": "bare code is the video ID per context"},
+   {"gold": "d", "ctx": [["a", "To check your payout, please tell me the invoice number from your statement."]], "msg": "Hello, the invoice number is INV-77316. Thanks, Lena", "why": "gives the invoice number asked for"},
+   {"gold": "e", "ctx": [["a", "To verify ownership of the channel, please give me the email address linked to your account."]], "msg": "I'd rather not put my account email in a chat window, sorry.", "why": "declines to give the email"},
+   {"gold": "f", "ctx": [["a", "What is the claim number on the notice you received?"]], "msg": "That notice is in my other inbox and I can't get to it right now. I'll have to dig it out later.", "why": "cannot supply now, will find it later"}
+  ]
+ },
+ {
+  "id": "sz_024",
+  "node": {"name": "after_answer_reaction", "description": "Decide how the researcher reacts after the assistant has answered a question about their sequencing project."},
+  "conditions": {
+   "a": "The researcher is satisfied with the estimate and plans to just wait for the results.",
+   "b": "Researcher wants more detail on the same topic, like read depth or library prep steps.",
+   "c": "The researcher believes the answer conflicts with what the facility quoted or promised earlier.",
+   "d": "The user drops the current question and asks about something else, such as sample shipping rules.",
+   "e": "Researcher is satisfied and wants to add more samples to the existing order."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "e", "cands": ["a", "b", "c", "d"], "ctx": [["u", "hey how long till my 16S libraries are back"], ["a", "Based on the current queue your data should be ready in about 9 working days."]], "msg": "cool, while I'm at it can I add 12 more samples to the same submission?", "why": "accepts and wants to add samples to the order"},
+   {"gold": "d", "ctx": [["a", "Your RNA-seq run is scheduled to start on Thursday morning."]], "msg": "Great, thanks. Different question though: how do I ship frozen tissue to you, dry ice or what? Also our new freezer in the hallway is insanely loud.", "why": "switches to shipping rules; freezer is a side remark"},
+   {"gold": "a", "ctx": [["u", "When will the exome data for batch 14 be delivered?"], ["a", "Sequencing finishes on the 22nd, and the files are usually available two days later."]], "msg": "That lands well before my committee meeting on the 28th, so I have no worries on that front.", "why": "timing suits them, nothing more needed"},
+   {"gold": "b", "ctx": [["u", "What coverage do I get with the standard whole genome package?"], ["a", "The standard package delivers 30x mean coverage per sample."]], "msg": "Our pipeline expects 150 bp paired-end reads, so I'm trying to work out what exactly that 30x is made of.", "why": "implies wanting read-level detail on the same answer"},
+   {"gold": "e", "ctx": [["a", "Your 24 samples passed quality control and are queued for the next sequencing run."]], "msg": "Good news. A colleague just handed me six more extracts from the same cohort, and it would be a shame to process them separately.", "why": "hints at adding six samples to the same order"}
+  ]
+ },
+ {
+  "id": "sz_025",
+  "node": {"name": "reply_type_check", "description": "Classify what kind of information the customer's reply gives to the question the assistant just asked."},
+  "conditions": {
+   "a": "The reply gives a quantity or weight the customer wants to order, such as a number of kilograms, pouches or cases of a particular tea.",
+   "b": "The reply gives the place where the parcel should be delivered, such as a shop, a home address or a market stall pitch.",
+   "c": "The reply says which tea or blend the customer means, by name, origin, grade or description, such as a first-flush Darjeeling or a smoky black.",
+   "d": "The reply gives the name or address to put on the invoice, which may differ from where the tea is being delivered."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "I want to order some tea for my cafe."], ["a", "Of course. Which tea would you like to order?"]], "msg": "Um, the one with little orange petals mixed in? The old supplier called it something with Earl in it, but I don't think it was exactly that.", "why": "identifies the tea by description"},
+   {"gold": "b", "ctx": [["a", "Where would you like this parcel delivered?"]], "msg": "Same as last time, round the back by the loading door.", "why": "gives a delivery spot, per the question"},
+   {"gold": "a", "ctx": [["u", "need more of the assam again"], ["a", "Certainly. How much should I put on the order?"]], "msg": "Twenty, like every other month. How many times do I have to say it?", "why": "bare number answers the quantity question"},
+   {"gold": "d", "ctx": [["u", "hi, I'd like to set up an order for my tea shop"], ["a", "Happy to help. Which name and address should I put on the invoice?"]], "msg": "Sorry if this is a silly question, but could it be our head office in Leeds rather than the shop? I think the accountant needs it that way.", "why": "head office address for the invoice"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d"], "ctx": [["u", "I'd like to place an order for a market stall."], ["a", "Great. Where should the parcel be delivered?"]], "msg": "Please send it to Unit 6, Fennel Yard Trading Estate. The gate code is on the sign by the barrier.", "why": "gives delivery location; not invoice details"}
+  ]
+ },
+ {
+  "id": "sz_026",
+  "node": {"name": "quote_confirmation_step", "description": "After the assistant summarises a test quote, decide whether the customer approves it, changes it, asks for a new one or withdraws."},
+  "conditions": {
+   "a": "Approve quote as written",
+   "b": "Withdraw the request",
+   "c": "Approve with specimen changes",
+   "d": "Request a revised quote"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "Can you quote room-temperature tensile tests on our aluminium brackets?"], ["a", "Summary: 10 tensile specimens, room temperature, 5 working days, 1,240 dollars total. Shall I book it?"]], "msg": "Works for us, price included. The drawing changed last week, so it's 14 brackets now rather than 10.", "why": "accepts quote but the specimen count changes"},
+   {"gold": "a", "ctx": [["u", "Need fatigue testing on 8 steel coupons."], ["a", "Quote: 8 coupons, 10 million cycles at 25 Hz, 3 weeks, 4,800 dollars. Do you confirm?"]], "msg": "Yes, go ahead and book it. Separately, the last report you sent had our company name misspelled, can that be fixed?", "why": "confirms as quoted; report typo is a side issue"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["a", "To confirm: 6 impact tests at minus 20 C, results in 10 working days, total 1,150 dollars. Do you want to proceed?"]], "msg": "Since the supplier changed the plate thickness to 8 mm, I'd want to see what that does to the numbers before deciding anything.", "why": "wants a new quote first, not approving"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d"], "ctx": [["u", "can you quote compression tests on our foam blocks"], ["a", "Sure. The summary is fifteen foam blocks, compression to fifty percent, five working days, nine hundred eighty dollars. Shall I book it in?"]], "msg": "yeah um go ahead and book it but uh make it twenty blocks instead of fifteen and I don't need another quote just use the same rate per block", "why": "approves with more specimens, declines new quote"},
+   {"gold": "d", "ctx": [["a", "Quote summary: 20 weld bend tests, 7 working days, 3,300 dollars. Option 2 adds macro-etch inspection for 480 dollars more. Do you want to go ahead?"]], "msg": "Let me see it with the second option included first, then I'll say yes or no.", "why": "wants updated quote with option 2 before deciding"}
+  ]
+ },
+ {
+  "id": "sz_027",
+  "node": {"name": "submission_form_reply_type", "description": "Classify what kind of information the studio's reply supplies to the question the assistant just asked."},
+  "conditions": {
+   "a": "Build version or target platform for the submitted game build, for example 1.4.2 or a console release candidate.",
+   "b": "Statement period the studio wants royalty figures for, whether a single month, a quarter or a custom date range.",
+   "c": "The title of the game, or the internal codename of the project, that the question is about.",
+   "d": "Bank details for royalty payouts, such as the account holder name, an IBAN-style number or a sort code.",
+   "e": "Studio says it lacks the requested information at the moment and will provide it later, once it has found it.",
+   "f": "Legal entity name, registered address or tax identification number of the studio company, as needed for the publishing contract."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "f", "cands": ["a", "b", "c", "d", "e"], "ctx": [["a", "Which company name and registered address should we put on the publishing contract?"]], "msg": "its Moth Lantern Games Ltd and the registered address is 14 Quay Row, Bristol", "why": "gives company name and address for the contract"},
+   {"gold": "b", "ctx": [["u", "I want to see how much my game earned"], ["a", "Which period should the royalty statement cover?"]], "msg": "Summer I guess, June through to the end of August", "why": "names a statement period"},
+   {"gold": "d", "ctx": [["u", "Need to change where our payouts go"], ["a", "Please enter the new bank details for royalty payments."]], "msg": "IBAN IE62 PLXB 9301 2255 4018 77, BIC PLXBIE2D, account name Lumen Pixel Studio Ltd. Also our 1.3 patch still shows as pending on the dashboard, can someone look at that?", "why": "gives bank details; patch status is a side issue"},
+   {"gold": "a", "ctx": [["a", "Which build and platform is this submission for?"]], "msg": "Hello, the Friday candidate, the handheld version. Regards, Jonas", "why": "identifies build and platform via context"},
+   {"gold": "f", "ctx": [["u", "We need to sign the publishing agreement"], ["a", "Great. Which legal entity should be named as the studio on the agreement?"]], "msg": "It's Hollow Fern Interactive Oy, Merikatu 9, Helsinki.", "why": "company legal name and address for the agreement"}
+  ]
+ },
+ {
+  "id": "sz_028",
+  "node": {"name": "report_severity_triage", "description": "Classify a report by severity so it reaches the right moderator queue."},
+  "conditions": {
+   "a": "Urgent: the mod upload contains malware, stolen paid content, personal data or other material that must be taken down immediately, before a moderator reviews anything else.",
+   "b": "Standard: a rule-breaking issue that needs a moderator's decision within days, such as a mod missing credits, a misleading description or a dispute over a user ban.",
+   "c": "Low priority: a question, suggestion or minor complaint with no rule violation, such as how to format a mod page or a request for a feature on the site."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "Someone uploaded a texture pack that installs a keylogger. Three people in the comments say their accounts were hijacked after running the installer.", "why": "malware upload with victims"},
+   {"gold": "c", "ctx": [["a", "Thanks for contacting moderation. What would you like to report or ask?"]], "msg": "Quick one: does the mod page markup support BBCode spoilers for changelogs? Mine renders the raw tags and it's driving me nuts.", "why": "formatting question, no violation"},
+   {"gold": "c", "ctx": [], "msg": "would be cool if mod pages had a dark mode, my eyes hurt at night. btw my cat just walked across the keyboard lol", "why": "feature suggestion; cat is a side remark"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "Good evening."], ["a", "Hello, how can I help with moderation today?"]], "msg": "Could you tell me the capital of Australia? My son and I have a small wager.", "why": "general knowledge, unrelated to moderation"},
+   {"gold": "b", "ctx": [["u", "I got banned from posting mods and I think it's unfair."], ["a", "I can look into that. Which ban notice did you receive?"]], "msg": "7-day one, for repeated reuploads. I only reuploaded twice, both times to fix a crash.", "why": "disputes a ban, per context"},
+   {"gold": "a", "ctx": [["a", "Thanks for reaching out to mod support. What's going on?"]], "msg": "so i grabbed that new survival overhaul mod and my antivirus went nuts, plus a popup asked for my game launcher password", "why": "symptoms of malware and credential phishing"}
+  ]
+ },
+ {
+  "id": "sz_029",
+  "node": {"name": "observatory_office_router", "description": "Find out what the astronomer wants from the time allocation office."},
+  "conditions": {
+   "a": "Submit a new observing proposal for the upcoming call, including asking about deadlines, page limits, required sections or how to upload the science case.",
+   "b": "Check when an already awarded observing run is scheduled, including nights, start times and which instrument or telescope has been assigned to the programme.",
+   "c": "Swap or move an awarded night because of a conflict, such as a conference, illness or a co-investigator's travel, and ask for another slot.",
+   "d": "Ask for extra time or a time extension on an awarded programme because the data collected so far was lost, incomplete or affected by weather.",
+   "e": "Learn the outcome or reviewer comments on a submitted proposal, for instance whether it was accepted, ranked or rejected by the allocation committee.",
+   "f": "Request a copy of observing data or calibration files already taken for a programme, including download links or archive access problems.",
+   "g": "Arrange a visit to the site or remote-observing access, such as travel to the mountain, accommodation, safety training or observing-room booking.",
+   "h": "Report a fault or problem that happened during an observing night, such as a pointing error, a camera fault or a dome that would not open."
+  },
+  "examples": [
+   {"gold": "h", "ctx": [["u", "Morning, I was observing with the two-metre last night."], ["a", "Good morning. How can the time allocation office help?"]], "msg": "Just a heads up that the dome shutter jammed around half past one, and the night operator spent an hour with the engineers.", "why": "describes an equipment fault during the night"},
+   {"gold": "b", "ctx": [["a", "Welcome to the Time Allocation Office. What can I do for you?"]], "msg": "hey when am i on the big scope this semester? got awarded 3 nights but no dates yet", "why": "asks for dates of awarded nights"},
+   {"gold": "a", "ctx": [["a", "Hi, this is the allocation office assistant. What do you need?"]], "msg": "whats the deadline for the next call and is there a page limit on the science case", "why": "asks about call deadline and page limit"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "anyone know a decent pizza place near campus? i'm starving", "why": "food chit-chat, unrelated to the office"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "what exact acknowledgement line do u want in my paper for the telescope time? submitting tonight", "why": "paper acknowledgement wording, no branch covers it"}
+  ]
+ }
+]

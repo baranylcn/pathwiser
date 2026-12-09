@@ -1,0 +1,587 @@
+[
+ {
+  "id": "sz_070",
+  "node": {"name": "cellar_door_router", "description": "Decide what the caller wants from the winery's cellar door and shipping team."},
+  "conditions": {
+   "a": "The customer wants to book a tasting or cellar door visit for a group.",
+   "b": "The club member wants to skip or cancel an upcoming wine club shipment.",
+   "c": "A member needs to correct the payment card or shipping address stored for club boxes.",
+   "d": "The caller is looking to buy a large quantity of cases for an event or restaurant.",
+   "e": "Someone asks where a shipment that has already been dispatched currently is.",
+   "f": "The buyer says bottles arrived broken, leaking or missing from a delivery.",
+   "g": "The guest wants to move the date or party size of an existing tasting booking.",
+   "h": "Visitor asks about vintages, tasting notes or food pairings for a particular wine."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Hi, I run a little bistro and I was looking at your wines online."],
+     ["a", "Lovely, how can I help you today?"]
+    ],
+    "msg": "So I need, like, a whole lot of the red one, maybe forty bottles at once? Is there a way to do that, I'm not sure what it's even called.",
+    "why": "wants a large quantity for a restaurant"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "My club box was meant to turn up on Tuesday and the courier page hasn't updated since Friday, so where is it now? Also the lavender at your cellar door was gorgeous last month.",
+    "why": "asks where a dispatched box is; lavender is aside"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I do not need to change my card or address on file. I simply wish to skip the spring club shipment this year, as my cellar is full.",
+    "why": "skip a shipment, explicitly not card or address change"
+   },
+   {
+    "gold": "g",
+    "ctx": [
+     ["u", "I booked a tasting for six of us this Saturday at 2pm."],
+     ["a", "I can see that booking under the name Marlow. What would you like to do with it?"]
+    ],
+    "msg": "Could we push it to Sunday, same time, if there's room?",
+    "why": "moves the date of the existing booking"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Good afternoon. I purchased several cases from you in March."],
+     ["a", "Thank you for getting in touch. What can I help you with?"]
+    ],
+    "msg": "I require a copy of the invoice for that purchase, dated the 14th of March, for my accountant.",
+    "why": "invoice copy, no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "sz_071",
+  "node": {"name": "payout_support_intent", "description": "Work out which payout or tax topic a newsletter writer is contacting support about."},
+  "conditions": {
+   "a": "The writer asks when their next payout will be sent and how much it will be.",
+   "b": "Author wants to switch the bank account or method their earnings are paid to.",
+   "c": "A creator needs to submit or fill in a tax form such as a W-8BEN.",
+   "d": "The writer reports that a payout failed, bounced, or landed in the wrong account.",
+   "e": "Someone wants a copy of last year's annual earnings statement for their accountant.",
+   "f": "Newsletter owner asks what percentage the platform keeps from each paid subscription.",
+   "g": "The writer believes the subscriber count or earnings figure on their dashboard is wrong.",
+   "h": "A writer asks why tax was withheld from their payout and whether it can be reduced.",
+   "i": "Creator asks how refunds and chargebacks to subscribers affect what they earn.",
+   "j": "The writer wants to delete their publication or leave the platform altogether."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "hey so my payout was supposed to land last friday"],
+     ["a", "Sorry about that. Can you tell me more about what you're seeing?"]
+    ],
+    "msg": "yeah my bank sent me a notice that the transfer from you guys got returned, and the money's not back in my balance either",
+    "why": "describes a returned transfer, failed payout"
+   },
+   {
+    "gold": "i",
+    "ctx": [
+     ["u", "Quick question about money stuff from the last billing cycle."],
+     ["a", "Of course. What would you like to know?"]
+    ],
+    "msg": "Three of my readers got their money back after a billing glitch last month. Does that come out of my cut, or does the platform eat it?",
+    "why": "asks who bears subscriber refunds"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "No, I'm not asking where my money is. I just wanna know how much of each paid sub you guys keep.",
+    "why": "asks platform cut; explicitly not payout timing"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d", "e", "f", "g", "h", "i", "j"],
+    "ctx": [],
+    "msg": "I opened an account at a different bank and want my future payouts to go there from now on.",
+    "why": "wants to switch payout account (not offered)"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Thanks for contacting creator support. What can I help with today?"]
+    ],
+    "msg": "my credit union is shutting down at the end of the month so earnings gotta land somewhere else after that, how do i set that up",
+    "why": "old bank closing, needs a new payout destination"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     ["a", "Your payout of $1,482.50 was sent on the 3rd after a $444.75 treaty withholding deduction. What would you like to know?"]
+    ],
+    "msg": "Why was that much taken out? I expected nearly all of it to arrive.",
+    "why": "asks about deduction; context says it is withholding"
+   }
+  ]
+ },
+ {
+  "id": "sz_072",
+  "node": {"name": "quake_report_followup_type", "description": "Classify what kind of detail the reporter just supplied after a follow-up question."},
+  "conditions": {
+   "a": "The reporter states the time or time window when they felt the shaking.",
+   "b": "The reporter gives the town, street address or coordinates where they were during the quake.",
+   "c": "The reporter describes how hard the ground moved or what damage they noticed afterwards.",
+   "d": "The reporter slept through it, was away, or did not notice enough to answer.",
+   "e": "The reporter supplies the station code or serial number of a malfunctioning seismometer.",
+   "f": "The reporter declines to share where they live or how to contact them."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Felt a little quake at my house around lunchtime, and my neighbour's dog went crazy."],
+     ["a", "Thank you. How strong was the shaking, and did anything get damaged?"]
+    ],
+    "msg": "The pictures rattled on the wall and one glass fell off the shelf, nothing worse. By the way, is the station on Ridge Road still down? It looked dark last week.",
+    "why": "describes shaking and minor damage; station remark is aside"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Thanks for reporting. At what time did you feel the shaking?"]
+    ],
+    "msg": "A few minutes before my alarm went off.",
+    "why": "answers the time question via context"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Thanks for reporting. At what time did you feel the shaking?"]
+    ],
+    "msg": "Do you have an official magnitude for it yet? I need the number for a school project.",
+    "why": "asks for magnitude; supplies none of the slots"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I think there was an earthquake just now."],
+     ["a", "Thanks. Where were you when it happened? A town name or street is fine."]
+    ],
+    "msg": "I'm at 48 Calder Lane in Hartwick, second floor of a wooden house near the grain elevator.",
+    "why": "gives address and town"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Can you tell me roughly when the ground started shaking?"]
+    ],
+    "msg": "Oh gosh, I'm sorry, I honestly have no idea, I was fast asleep and only woke up because my husband said something, is that okay?",
+    "why": "slept through it, cannot give details"
+   }
+  ]
+ },
+ {
+  "id": "sz_073",
+  "node": {"name": "excursion_desk_dispatch", "description": "Decide which cold chain task the monitor is contacting the desk about."},
+  "conditions": {
+   "a": "Report a temperature alarm",
+   "b": "Track a shipment",
+   "c": "Replace a faulty logger",
+   "d": "Reschedule a delivery",
+   "e": "Assess dose viability",
+   "f": "Release quarantined stock",
+   "g": "Request logger calibration",
+   "h": "Update alert contacts",
+   "i": "Download an excursion report",
+   "j": "Reroute a shipment"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Hey, the alarm on truck 14 has been going off for twenty minutes, probe says 11 degrees.",
+    "why": "live temperature alarm on a truck"
+   },
+   {
+    "gold": "g",
+    "ctx": [
+     ["a", "Cold chain monitoring desk. What do you need?"]
+    ],
+    "msg": "The certificate sticker on probe 22 ran out in March and the auditors arrive next week.",
+    "why": "expired calibration certificate, needs recalibration"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e", "f", "g", "h", "i", "j"],
+    "ctx": [
+     ["u", "got a pallet of flu shots heading to the Dunmore clinic"],
+     ["a", "Okay, what do you need on that pallet?"]
+    ],
+    "msg": "clinic's shut monday so can it come tuesday morning instead, same address",
+    "why": "wants a new delivery day, same address (not offered)"
+   },
+   {
+    "gold": "i",
+    "ctx": [],
+    "msg": "Our QA lead needs the full time and temperature log for lot 88-K from last week's excursion for the deviation file. Also, who handles invoice questions?",
+    "why": "needs the excursion log; invoice is aside"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e", "f", "g", "h", "i", "j"],
+    "ctx": [
+     ["u", "I have a logger problem on a shipment going to Harbour Pharmacy."],
+     ["a", "Understood. What is happening with it?"]
+    ],
+    "msg": "Logger LG-3057 went blank this morning and will not switch on, so we need a unit sent out.",
+    "why": "dead logger needs replacing (not offered)"
+   }
+  ]
+ },
+ {
+  "id": "sz_074",
+  "node": {"name": "supply_order_intake", "description": "Route an inbound brewing supply customer to the right back-office queue."},
+  "conditions": {
+   "a": "New PO: grain, hops, yeast or kit SKUs",
+   "b": "Reorder, same SKUs as last PO",
+   "c": "OOS/backorder ETA query",
+   "d": "Post-sale kit tech support (ferm, kegging)",
+   "e": "RMA: wrong, damaged or short-shipped line",
+   "f": "Wholesale acct setup, pallet pricing, net-30",
+   "g": "Freight tracking, parcel or LTL"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Welcome to the brew shop! What can we do for you today?"]
+    ],
+    "msg": "Hi! 🍺 My kegging setup keeps foaming like crazy when I pour, how long should my beer lines be?? Thanks so much!",
+    "why": "needs help using a kegging setup"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Good morning, how may I direct your enquiry?"]
+    ],
+    "msg": "Good morning. I wish to buy twenty-five kilograms of pale malt and two hundred grams of Citra pellets, delivered next week.",
+    "why": "places a fresh order for grain and hops"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hello, I'm looking for something for my brother-in-law."],
+     ["a", "Happy to help. What are you looking for?"]
+    ],
+    "msg": "Is there a thing where I can buy him, like, credit for your shop? He brews beer in his garage and it's his birthday soon.",
+    "why": "gift voucher, no candidate covers it"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "Just moved into a unit with a 3bbl brewhouse and we go through about a pallet of base malt a month, so retail pricing doesn't work for us.",
+    "why": "commercial volume, needs trade pricing"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Mosaic hops I tried to order Monday show as unavailable. When will they be back? Separately, your checkout page loads very slowly.",
+    "why": "asks when out-of-stock hops return; checkout is aside"
+   }
+  ]
+ },
+ {
+  "id": "sz_075",
+  "node": {"name": "creator_case_triage", "description": "Classify an incoming creator case into the right handling category."},
+  "conditions": {
+   "a": "Dispute a content claim",
+   "b": "Restore lost monetisation",
+   "c": "Report a channel impersonator",
+   "d": "Recover a hijacked account",
+   "e": "Chase a late payout"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "a bot from some record label flagged my guitar track and now its blocked in germany but i composed every note myself",
+    "why": "wrongly flagged own work, wants it contested"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "I woke up to an email saying my password and recovery phone were changed, and now my channel is posting videos I never made.",
+    "why": "account taken over by someone else"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "I was expecting the March earnings transfer on the fifth, but my bank statement shows nothing as of the nineteenth. Could someone look into it?",
+    "why": "earnings payment is overdue"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "how long do i boil an egg so the yolk stays a bit soft",
+    "why": "cooking question, unrelated"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Can I add my brother's channel to my network contract as a second channel?",
+    "why": "contract addition, no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "sz_076",
+  "node": {"name": "core_request_routing", "description": "Decide what the researcher wants from the sequencing core."},
+  "conditions": {
+   "a": "Is the user asking about the progress of samples they already submitted?",
+   "b": "Does the user want to know the cost of sequencing a given number of samples?",
+   "c": "Does the user need instructions on how to package and ship samples?",
+   "d": "Is the user asking how to download or interpret finished sequencing results?",
+   "e": "Does the user want to correct or withdraw a sample sheet they sent in?"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Genomics Core Facility, how may we help?"]
+    ],
+    "msg": "Good evening. My submission from the 9th, project code GC-2291, has been in the queue for ten days. Could you tell me where it stands? Also, does the core take a rotation student next semester?",
+    "why": "asks where a submitted batch stands; rotation is aside"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "just collected a rack of frozen leaf tissue from the field station 🌿 do i need dry ice for the courier or is a regular cooler box ok?!",
+    "why": "asks how to ship frozen tissue"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I am preparing a grant application due in April and need to budget for sequencing forty-eight bacterial isolates.",
+    "why": "needs a cost figure for budgeting"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d", "e"],
+    "ctx": [
+     ["a", "Hello, you've reached the sequencing core. What would you like to know?"]
+    ],
+    "msg": "Has my library gone onto the flow cell yet? Submitted it on the third. Also the freezer on the second floor has been beeping all week.",
+    "why": "asks progress of submission (not offered)"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "I submitted a sample sheet yesterday for run 5."],
+     ["a", "I can see it. What do you need?"]
+    ],
+    "msg": "Two of the barcodes got swapped on the sheet, so I need to correct them before you load anything.",
+    "why": "fixing an error on a sent sample sheet"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Your run finished overnight and the FASTQ files are now on the transfer server."]
+    ],
+    "msg": "Great, how do I pull them off there? sftp, or Globus?",
+    "why": "asks how to retrieve the finished files"
+   }
+  ]
+ },
+ {
+  "id": "sz_077",
+  "node": {"name": "moderation_action_confirm", "description": "Interpret the moderator's reply after the assistant summarised a pending ban or takedown."},
+  "conditions": {
+   "a": "Carry out the ban or removal",
+   "b": "Edit the length or reason",
+   "c": "Drop the whole request",
+   "d": "Ask what happens next"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "To confirm: I will submit a takedown request for the 'Skyline Overhaul' mod on behalf of its original author, citing reuploaded assets. Shall I send it?"]
+    ],
+    "msg": "Hi team, no need to go ahead with that after all, we sorted it out privately. Thanks, Marta",
+    "why": "withdraws the pending takedown"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I want to ban the user kiln_walker for posting a stolen texture pack."],
+     ["a", "I'll issue a permanent ban for kiln_walker for reuploading content. Confirm?"]
+    ],
+    "msg": "Make it two weeks rather than permanent.",
+    "why": "changes the ban length"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "pull my old mod 'Frostbite Weapons' down please"],
+     ["a", "I'll remove 'Frostbite Weapons' v2.3 and its 1,400 downloads from the site. Confirm?"]
+    ],
+    "msg": "wait does removing it also wipe the endorsements on my profile? also my page banner still hasn't loaded lol",
+    "why": "asks about consequences of removal; banner is aside"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "report this mod for malware please"],
+     ["a", "I'll file a malware report against 'FastLoad Tweaks' with the evidence you gave. Send it?"]
+    ],
+    "msg": "lol did you catch the match last night, absolutely unreal ending",
+    "why": "sports chit-chat, unrelated"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "ban spammer_77 for the casino links"],
+     ["a", "I'll ban spammer_77 for 30 days for posting casino links in three threads. Confirm?"]
+    ],
+    "msg": "Yeah that's right, go for it, the guy has been spamming for ages.",
+    "why": "agrees to the ban as summarised"
+   }
+  ]
+ },
+ {
+  "id": "sz_078",
+  "node": {"name": "test_quote_detail_type", "description": "Classify what kind of detail the customer gave in answer to a quoting question."},
+  "conditions": {
+   "a": "Give number of specimens",
+   "b": "Name the alloy or material",
+   "c": "Specify the test standard",
+   "d": "State required turnaround",
+   "e": "Postpone until they check",
+   "f": "Withhold proprietary details"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "I would like a quote for fatigue testing of titanium brackets."],
+     ["a", "Certainly. Which test standard should we follow?"]
+    ],
+    "msg": "Before I answer, could you tell me whether your laboratory holds ISO 17025 accreditation?",
+    "why": "asks about accreditation, answers no slot"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["a", "How many specimens will you be sending?"]
+    ],
+    "msg": "Sorry, this is off topic, but do you know any good vets nearby? My dog keeps limping and I'm worried.",
+    "why": "pet vet question, unrelated"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "We need tensile tests on our new polymer clips."],
+     ["a", "Sure. Which standard do you want us to follow?"]
+    ],
+    "msg": "The purchase order from our buyer in Stuttgart says tensile results must follow ISO 527-2 for plastics.",
+    "why": "cites the standard required by the buyer"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "Need creep testing for a turbine blade alloy."],
+     ["a", "Which alloy is it? We need the grade for the test plan."]
+    ],
+    "msg": "You'll get a sample and a purchase order, not our recipe. The composition is our edge and damn well isn't going in a chat box.",
+    "why": "refuses to disclose the composition"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Quote for fatigue on some forged parts please."],
+     ["a", "Of course. What is the material or alloy?"]
+    ],
+    "msg": "718, direct aged, same heat as the last job.",
+    "why": "names the alloy and condition"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "uh yeah we want to run some bend tests on weld coupons"],
+     ["a", "No problem. How many specimens will you send?"]
+    ],
+    "msg": "um let's see uh it's two sets of five so ten total I think",
+    "why": "gives the specimen count"
+   }
+  ]
+ },
+ {
+  "id": "sz_079",
+  "node": {"name": "audit_booking_confirm", "description": "Interpret the producer's reply after the assistant summarised an inspection booking."},
+  "conditions": {
+   "a": "The producer agrees the summarised inspection booking is correct and wants it confirmed.",
+   "b": "Owner wants to change the date, site or scope of the visit.",
+   "c": "The applicant no longer wants the inspection or certification and asks to drop it.",
+   "d": "Someone asks a question about fees, preparation or process before deciding."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "To confirm: a hygiene inspection at Hollis Dairy, Unit 6, on Thursday 14 March at 9:30, with auditor Pereira. Is that correct?"]
+    ],
+    "msg": "um yeah that's uh that's the one, we'll have the cleaning logs out on the table by then",
+    "why": "agrees, mentions preparing logs"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "I have you down for an inspection on Monday 3 June at your smokehouse. Shall I confirm it?"]
+    ],
+    "msg": "Monday? That's right in the middle of our busiest week, damn it. Anything later in the month?",
+    "why": "asks for a different date"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I would like to book our annual recertification audit."],
+     ["a", "I can schedule your annual recertification audit at Alder Bakery for 22 April, two auditors, two days. Shall I confirm?"]
+    ],
+    "msg": "Circumstances have changed: we are selling the bakery at the end of the month, so I believe it is no longer necessary.",
+    "why": "business sold, no longer needs the audit"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d"],
+    "ctx": [
+     ["u", "Book me an inspection for the cold store."],
+     ["a", "Tentatively booked: cold store hygiene inspection on 9 May at 10:00. Do you confirm?"]
+    ],
+    "msg": "Forget it, the cold store is being demolished next month so there is nothing left to inspect.",
+    "why": "wants to drop the booking (not offered)"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I make jam and sell it at a market stall and need a paper saying it's safe."],
+     ["a", "I'll book a basic hygiene assessment for 5 July, fee 140 euros. Do you confirm?"]
+    ],
+    "msg": "Is that price everything, or do I pay again for the paper afterwards? I don't really understand how this works.",
+    "why": "asks about fees before deciding"
+   }
+  ]
+ }
+]

@@ -1,0 +1,182 @@
+[
+ {
+  "id": "sz_050",
+  "node": {"name": "mod_hub_triage", "description": "Work out what the member wants to do with the moderation team of the mod site."},
+  "conditions": {
+   "a": "Submit a new mod",
+   "b": "Appeal an account ban",
+   "c": "Remove my own mod",
+   "d": "Report a copied upload",
+   "e": "Flag a malicious file"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Can the name shown on my uploads be changed? I'm not sure what it's called, the display handle maybe.", "why": "asks for a display name change, not offered"},
+   {"gold": "c", "ctx": [["u", "About my Frostline armour mod."], ["a", "Would you like to have Frostline removed from the site, or report that someone has copied it?"]], "msg": "The first one, please.", "why": "picks removal of own mod from the offered options"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "How can I apply to join the moderation team? I've been active in the forum for three years.", "why": "wants to become a moderator, no such branch"},
+   {"gold": "b", "ctx": [], "msg": "I wish to contest the permanent suspension placed on my account last week, as I believe it was issued in error.", "why": "contests a suspension"},
+   {"gold": "d", "ctx": [], "msg": "Please forgive me if this is nothing, but I just found my weather overhaul mod on another site under someone else's name, with my own screenshots and everything. I think they copied my files?", "why": "describes a copy of own mod under another name"}
+  ]
+ },
+ {
+  "id": "sz_051",
+  "node": {"name": "test_lab_intake_router", "description": "Decide which service the manufacturer's contact needs from the testing lab desk."},
+  "conditions": {
+   "a": "Request a test proposal",
+   "b": "Reschedule a test run",
+   "c": "Check test run status",
+   "d": "Arrange sample shipping",
+   "e": "Cancel a test run",
+   "f": "Obtain a certified report"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["a", "Your most recent job, the tensile batch under PO 7741 on 6061 aluminium coupons, is open in our system. What would you like to do?"]], "msg": "Dear team, how far along is it? Regards, Mara", "why": "asks progress of the job just named"},
+   {"gold": "b", "ctx": [], "msg": "We need to push the fatigue run for lot 88-C from the 14th to the week after, our specimens are running late.", "why": "wants to move a test date"},
+   {"gold": "f", "ctx": [], "msg": "Could you please issue a signed and stamped copy of the compression test results for the batch delivered in October, as our auditor requires it?", "why": "needs a certified results report"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e", "f"], "ctx": [], "msg": "Our coupons got stuck at customs, so the creep test on the 22nd can't happen. Move it to next month, don't cancel it, this is the second damn delay.", "why": "wants a new date, explicitly not cancelling"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Why does your invoice for the hardness testing job show the wrong company name? Sort it out, this is crap.", "why": "invoice correction, no billing branch"}
+  ]
+ },
+ {
+  "id": "sz_052",
+  "node": {"name": "wholesale_desk_router", "description": "Decide which wholesale service a cafe contact is asking the roastery for."},
+  "conditions": {
+   "a": "The cafe wants to reorder roasted beans it already buys from us regularly",
+   "b": "The cafe needs a technician because its grinder has jammed or stopped working",
+   "c": "A barista or manager wants to book a hands-on training session at the roastery",
+   "d": "The customer wants advice on grind settings for a grinder that works fine"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "We switched to the new Santos blend on Monday."], ["a", "Nice choice. Are you having trouble getting it to taste right?"]], "msg": "yeah, they're running through in 18 seconds and tasting sour", "why": "shots too fast, needs dialling advice"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [], "msg": "Our grinder is working perfectly, but I'm not sure what grind size suits the new Ethiopian lot. Can someone talk me through the settings?", "why": "wants grind setting advice, grinder fine"},
+   {"gold": "a", "ctx": [["a", "Welcome to the roastery wholesale desk. Your last order was 20 kg of Harbour Blend on 3 March. How can I help?"]], "msg": "Same again, please, but make it 30 kg this time.", "why": "repeat of the last bean order"},
+   {"gold": "c", "ctx": [], "msg": "Two of our new baristas start next week and neither has ever pulled a shot. Do you run sessions for that?", "why": "asks about barista training"},
+   {"gold": "b", "ctx": [], "msg": "The grinder you sold us jammed for the third time this week, there's something rock-hard stuck in the burr chamber. Damn thing needs someone out here to fix it.", "why": "broken grinder needs repair"}
+  ]
+ },
+ {
+  "id": "sz_053",
+  "node": {"name": "quake_answer_followup", "description": "Interpret how the user reacts after the network has given the details of a quake."},
+  "conditions": {
+   "a": "The user takes the quake details as sufficient and is ready to end the chat",
+   "b": "The user wants the waveforms, phase picks or station readings behind the reported magnitude",
+   "c": "The user says the stated magnitude or location differs from what another agency published",
+   "d": "The user switches to reporting a station that has stopped sending data or is noisy"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "Was there a quake near Kallen Ridge around 3am?"], ["a", "Yes, a magnitude 3.4 event at 3:07 local time, depth about 9 km, no damage reported."]], "msg": "ah right, that explains the rattle then, cheers", "why": "satisfied by the answer, wraps up"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Did we just have an earthquake?"], ["a", "Yes, a magnitude 4.1 at 14:22, about 20 km north of Dunmoor."]], "msg": "Is it safe to go back inside my house, or should I get the building checked by someone?", "why": "asks about building safety, not covered"},
+   {"gold": "d", "ctx": [["u", "What was the magnitude of the 09:40 event near Ostrava Basin?"], ["a", "ML 2.8, depth 5 km, located using 6 stations."]], "msg": "Thanks. Our station OB04 has been flatlining on the HHZ channel since yesterday evening, no packets at all.", "why": "describes a station that stopped sending data"},
+   {"gold": "c", "ctx": [["u", "How strong was last night's quake in the Harlow valley?"], ["a", "Magnitude 2.9, epicentre 6 km east of Harlow."]], "msg": "That doesn't match what the other agency posted, they said 3.5 and further south. By the way, is your website down for anyone else?", "why": "disputes figure versus other agency, side remark ignored"},
+   {"gold": "b", "ctx": [["u", "Magnitude of the Tessel Fault event this morning?"], ["a", "Mw 4.4, depth 12 km. Preliminary solution from 14 stations."]], "msg": "Need the picks and traces for the nearest three, want to rerun the moment tensor.", "why": "asks for picks and waveforms behind the solution"}
+  ]
+ },
+ {
+  "id": "sz_054",
+  "node": {"name": "claim_answer_reaction", "description": "Decide how the creator reacts after the network explained a claim or payout matter."},
+  "conditions": {
+   "a": "The user says the claim or demonetisation notice is wrong, for instance because the music is licensed or the footage is their own, and wants it contested.",
+   "b": "The user accepts that the claim is fair and wants to resolve it by muting, trimming or replacing the claimed part of the video.",
+   "c": "The user has understood the answer about payouts or claims and signals they need nothing else, for example by thanking the assistant or saying goodbye."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "The background song in your clip 'Night Market Walk' at 2:10 has triggered a claim, so ads are limited on it."]], "msg": "Honestly, that tune only plays for about ten seconds near the end, nobody would miss it if it vanished from the video.", "why": "implies willingness to cut the claimed song"},
+   {"gold": "a", "ctx": [["a", "The claim on your video 'Sunset Loop Tutorial' comes from Brightwave Records, for the piano track at 0:45."]], "msg": "I wrote and recorded that piano part myself last winter, and I still have the project file with the dates saved.", "why": "implies footage is own, claim is wrong"},
+   {"gold": "a", "ctx": [["u", "Why do I have limited ads on my cooking video?"], ["a", "It matched a claim on the intro jingle."], ["u", "Which jingle?"], ["a", "A track called 'Kettle Bop', owned by Hollow Pine Music."]], "msg": "That is the very track I paid a licence fee for back in March.", "why": "licensed track, so claim is mistaken"},
+   {"gold": "c", "ctx": [["a", "Payouts are issued on the 21st of each month once your balance passes the 100 unit threshold."]], "msg": "Thank you, that is perfectly clear. I have no further questions.", "why": "understood, ends the conversation"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["u", "I got a claim on my drone footage video."], ["a", "It is for the background track by Aero Beats, and ads are limited until it is resolved."]], "msg": "This claim is a mistake, the track is royalty-free and I hold the licence, so please contest it.", "why": "wants to dispute, not mute or finish"}
+  ]
+ },
+ {
+  "id": "sz_055",
+  "node": {"name": "soil_lab_front_desk", "description": "Work out what the farmer or developer needs from the soil laboratory."},
+  "conditions": {
+   "a": "The customer wants to order a new soil analysis, such as nutrient panels for crop fields or contamination screening before construction work starts.",
+   "b": "The customer wants to know the progress or expected completion date of samples they have already submitted to the lab.",
+   "c": "The customer wants help understanding results already received, such as what the pH, nitrogen or heavy metal figures mean and what to do next.",
+   "d": "The customer wants sampling kits sent out, a courier pickup arranged, or details on where to drop off soil samples at the lab."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "We're a small farm planning to test the lower paddock."], ["a", "Great. What would you like to do first?"]], "msg": "We need some sample bags and the little probe sent out before Friday. Also my invoice from March had the wrong address on it, but that can wait.", "why": "asks for sampling kit, invoice is side remark"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Sorry, quick question, is it okay to roast lamb straight from the fridge? I forget the word for letting it come up to room temperature.", "why": "cooking question, unrelated to soil lab"},
+   {"gold": "c", "ctx": [], "msg": "My soil report says lead 410 ppm in the back garden where my kids play, and I really don't know if that's bad. Should I be worried?", "why": "needs help interpreting a result"},
+   {"gold": "a", "ctx": [], "msg": "Hello, please set up a full contamination screening on four borehole samples from our Ridgeway site before the foundations go in. Thanks, Tomas", "why": "orders a contamination screening"},
+   {"gold": "b", "ctx": [["u", "I dropped off 8 samples at your depot last Tuesday."], ["a", "Thanks, I can see a drop-off logged under the name Okafor. What can I help with?"]], "msg": "any idea when they'll be done?", "why": "asks when submitted samples finish"}
+  ]
+ },
+ {
+  "id": "sz_056",
+  "node": {"name": "standing_order_triage", "description": "Decide what the cafe wants to do about its weekly bean supply or a delivery."},
+  "conditions": {
+   "a": "The cafe wants to report a delivery that arrived late, damaged or with bags missing",
+   "b": "A cafe owner wants to cancel or pause a standing weekly bean order",
+   "c": "The customer wants to change the quantity, blend or grind on a standing weekly order"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "Cafe's closing for renovations all of January, so nobody will be drinking coffee here till February.", "why": "implies pausing the weekly order"},
+   {"gold": "a", "ctx": [], "msg": "Thursday's delivery came with only 3 of the 5 bags and one was split open. Also, do you guys do a decaf?", "why": "short and damaged delivery, decaf is a side remark"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [], "msg": "Hi, could we switch our weekly standing order from 8 kg of the house blend to 12 kg of the single-origin Guatemalan? Thanks, Priya", "why": "changes quantity and blend, not cancel"},
+   {"gold": "c", "ctx": [], "msg": "um yeah so we want to, uh, go from whole bean to ground for our weekly order starting next month", "why": "changes grind of the standing order"},
+   {"gold": "c", "ctx": [], "msg": "Good morning. We would like to increase our recurring order of Colombian beans from six to nine kilograms. Separately, I should mention that the April invoice contained a clerical error, which we will raise with accounts.", "why": "raises quantity, invoice error is a side remark"}
+  ]
+ },
+ {
+  "id": "sz_057",
+  "node": {"name": "supply_counter_dispatch", "description": "Route the brewer's enquiry to the right part of the supply shop."},
+  "conditions": {
+   "a": "Order malt, whether base or specialty grain, by the sack or the pallet, including questions about milling and available quantities.",
+   "b": "Restock or order hops in pellet or whole-cone form, including checking whether a certain variety or harvest year is currently available.",
+   "c": "A brewer needs a new or replacement piece of equipment such as a fermenter, kettle, chiller or valve, or asks which fittings suit their setup.",
+   "d": "Buying yeast or yeast nutrients, either liquid cultures or dry packs, and asking how to keep them cold while they are shipped.",
+   "e": "Someone wants a complete ready-made starter kit for a particular beer style, extract or all-grain, usually for a first brew.",
+   "f": "Find out where an existing order is, when it should arrive, or change the delivery address before the parcel has been dispatched.",
+   "g": "Return or swap goods already received, or complain that items in a delivery were damaged, short-shipped or not what was ordered.",
+   "h": "A commercial brewery wants to open or update a trade account, get wholesale pricing, or sort out invoices and payment terms.",
+   "i": "Customer is after cleaning or water-treatment products such as sanitiser, brewing salts or descaler and needs to know which suits their process.",
+   "j": "Ask about booking a hands-on brewing workshop, a tasting evening or an equipment demonstration at the supplier's shop."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "Brewery supplies, how can I help?"]], "msg": "so I need 10 sacks of pale malt, milled, ready for the end of April. Oh and are you guys open Easter Monday?", "why": "orders milled malt, opening hours are a side remark"},
+   {"gold": "d", "ctx": [], "msg": "Please put me down for six packs of dry saison yeast, and chill them for shipping. Unrelated, but your website font is tiny on my phone.", "why": "orders yeast with cold shipping, font remark ignored"},
+   {"gold": "c", "ctx": [["u", "Commissioning the new 50L HERMS rig this week."], ["a", "Good luck with it. What do you need from us?"]], "msg": "Need a 1.5in tri-clamp elbow and two 2-pc ball valves for the HLT, plus a replacement thermowell.", "why": "wants fittings and valves for the rig"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Welcome to the brewery supply shop. How can I help?"]], "msg": "Do you sell gift vouchers? It's my dad's 60th next month and he's into brewing.", "why": "gift vouchers, no candidate covers them"},
+   {"gold": "b", "ctx": [["u", "uh I'm planning a big fruity IPA for the weekend"], ["a", "Sounds good. What can I get you started with?"]], "msg": "uh so I want something really fruity, like, um, mango and passion fruit sort of smell, do you have any of the american ones from this year's harvest, the pellet kind", "why": "describes aroma and asks for pellet hops of this harvest"}
+  ]
+ },
+ {
+  "id": "sz_058",
+  "node": {"name": "tea_trade_router", "description": "Decide what the person writing to the tea importer wants."},
+  "conditions": {
+   "a": "A shop owner wants to place a one-off wholesale order for loose-leaf tea by the kilo",
+   "b": "A private customer wants to buy a small pack of tea for home use",
+   "c": "A shop wants to set up or change a standing monthly wholesale delivery",
+   "d": "A shop wants small tasting samples of a tea before deciding on a bulk purchase",
+   "e": "The customer asks where a parcel is, or when an order that already shipped will arrive"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "Welcome to our trade line. What brings you in today?"]], "msg": "Assam's been bare on my shelf since Tuesday, so I need about 8 kilos in before the weekend.", "why": "one-time restock of a shop shelf"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e"], "ctx": [], "msg": "Running a tea room here and would love a few 50 g tasting packs of your oolongs before we commit to a big order.", "why": "shop wants tasting samples first"},
+   {"gold": "c", "ctx": [], "msg": "Okay, so, um, we want the same five kilos of jasmine pearls every month from now on, delivered in the first week.", "why": "sets up a recurring monthly delivery"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e"], "ctx": [["u", "Hi! I run a little tea shop 🍵"], ["a", "Lovely to hear that. What can we help with?"]], "msg": "Stall's coming up for our spring festival! 🌸 Looking to order 12 kg of your sencha, just this one time 🍵", "why": "one-off wholesale order, not standing"},
+   {"gold": "b", "ctx": [], "msg": "Looking for a 100 g tin of Earl Grey for myself, do you post to a home address?", "why": "private small purchase"},
+   {"gold": "e", "ctx": [], "msg": "My parcel with the two kilos of oolong was due Monday and the tracking hasn't moved since Thursday. Also, congratulations on your shop's tenth anniversary, I saw the post.", "why": "asks about a shipped parcel, congratulation is a side remark"}
+  ]
+ },
+ {
+  "id": "sz_059",
+  "node": {"name": "flour_answer_followup", "description": "Classify the baker's reaction right after the supplier answered a product question."},
+  "conditions": {
+   "a": "Cust satisfied, no further Q, close thread",
+   "b": "Wants COA / TDS / allergen statement for SKU discussed",
+   "c": "Pushback on quoted lead time or MOQ, asks for exception",
+   "d": "Wants alt SKU or sub (OOS or different spec)",
+   "e": "Topic switch: open PO, ETA, short-ship or POD query"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [["u", "What is the protein content of your 25 kg high-grade bread flour?"], ["a", "It is 12.8 percent, milled from hard red wheat."]], "msg": "Thank you. Could you also tell me whether the delivery due on Thursday to our Pelham site has left the depot?", "why": "moves on to the status of a delivery"},
+   {"gold": "d", "ctx": [["u", "Do you have the fondant filling in the 12.5 kg pail?"], ["a", "That pail size is out of stock until the 18th."]], "msg": "Hi, is there a similar apricot filling in stock that we could use instead? Our oven maintenance is next week, by the way. Best, Joel", "why": "asks for a substitute filling, oven remark is a side note"},
+   {"gold": "c", "ctx": [["a", "The minimum order for the rye sourdough starter is 20 kg and lead time is 10 working days."]], "msg": "Oh, that's a lot more than I need and I can't wait that long. Is there any way around it?", "why": "objects to minimum and wait, asks for exception"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Is the dark chocolate chip in stock in 10 kg bags?"], ["a", "Yes, 10 kg bags are in stock and ship within two days."]], "msg": "Understood, thank you. May I also ask whether you can advise on why our brioche dough has been collapsing during the humid weather?", "why": "baking advice, no candidate covers it"},
+   {"gold": "b", "ctx": [["a", "We have the 5 kg sunflower seed mix in stock; it is produced in a facility that also handles sesame."]], "msg": "So the health inspector said something about a certificate that lists what's in these seeds and where they came from, and I can't remember the name. Is that even something you can send?", "why": "describes a certificate request without naming it"}
+  ]
+ }
+]

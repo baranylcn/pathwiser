@@ -1,0 +1,223 @@
+{
+  "version": "synth-test-v1",
+  "purpose": "test set on the held-out `synth_test` groups, never read before the final confirmation of Phase A",
+  "quality": {
+    "origin": "llm_generated",
+    "generator": "claude-sonnet-5-5 (subagents, one batch each)",
+    "human_audited": false,
+    "blind_verified": {
+      "status_counts": {
+        "blind_verified": 401
+      },
+      "blind_verified_examples": 401,
+      "all_passes_agree_with_intended": 401,
+      "alt_flagged": 20,
+      "agreement_by_label_type": {
+        "route": "309/309",
+        "no_match": "92/92"
+      },
+      "note": "Blind annotation by independent model passes (anonymous ids, shuffled items, no labels); NOT a human audit."
+    },
+    "note": "not 'gold' until audited by a human"
+  },
+  "source_files_sha256": {
+    "scenarios_00.json": "8af76dc5b6dcba8857220e55e8a8d9a0edf1ffbe586a67c7217c2bd961cce9d9",
+    "scenarios_01.json": "360171c0c2252f5343424911ca68ac4c91826ad3c0f1ac9edaf07334a80af37a",
+    "scenarios_02.json": "df04b680fbd24dccc4b9330f44ca64bb7b02355b078efe1fb428462c66c92075",
+    "scenarios_03.json": "b4eae06a3faf085fd50294deb6ed7fb551143a6481bdf2f1f4a1a08e345673fc",
+    "scenarios_04.json": "b7ad0d458f6e6020d4485598fe9290e20362325af01b77cce39a5da75585043f",
+    "scenarios_05.json": "b99f69afce10664b0f47b01e9cf42c9232636c34b02a3d0bd2350beeab4910c8",
+    "scenarios_06.json": "2fbdb8b4ca376013e2c009b95cd072cc33daed20ac7d228719488f76ab422338",
+    "scenarios_07.json": "c2cf1c5c0c970cea439893185a9c35a594581e98a7d1f7795a1d4d21f9a55ffa",
+    "specs.json": "695e31a2bacde49c660c34918982617a82f18b625f25559872fb3d131bda0060",
+    "generation.json": "2baa4fc22f9336d1d7693b39187a0f15f9fd1694f1721118824c7e662751418a",
+    "blind_verification.json": "a7c84a35c97d96d9af2ddbcb240b5728b1dce1dacf5ea9e9475fd75a9c8db811",
+    "dropped.json": "e9b8b261f860a4acac6cd28eb4afbf02bebfe07d7bc3896e13ba8d59a6c6f598"
+  },
+  "n_scenarios": 77,
+  "n_examples": 401,
+  "dropped_examples": [
+    {
+      "scenario": "sz_024",
+      "i": 0,
+      "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+    },
+    {
+      "scenario": "sz_035",
+      "i": 1,
+      "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+    },
+    {
+      "scenario": "sz_069",
+      "i": 3,
+      "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+    }
+  ],
+  "label_counts": {
+    "route": 309,
+    "no_match": 92
+  },
+  "nm_kind_counts": {
+    "sibling_removed": 41,
+    "in_domain_uncovered": 37,
+    "oos": 14
+  },
+  "candidate_size_counts": {
+    "2": 30,
+    "3": 93,
+    "4": 94,
+    "5": 75,
+    "6": 36,
+    "7": 21,
+    "8": 20,
+    "9": 9,
+    "10": 23
+  },
+  "context_counts": {
+    "ctx:none": 132,
+    "ctx:later_turn": 174,
+    "ctx:first_turn": 95
+  },
+  "domains": [
+    "app_store_review_support",
+    "bakery_ingredient_supplier",
+    "brewery_supply_orders",
+    "coffee_roastery_wholesale",
+    "creator_network_support",
+    "food_safety_audit_office",
+    "genomics_core_facility",
+    "indie_game_publisher_portal",
+    "materials_testing_lab",
+    "modding_community_moderation",
+    "newsletter_creator_payouts",
+    "seismology_network_reports",
+    "soil_testing_lab",
+    "stream_overlay_tool_support",
+    "tea_importer",
+    "telescope_time_allocation",
+    "vaccine_cold_chain_monitoring",
+    "winery_cellar_door"
+  ],
+  "options": {
+    "preprocessing": {
+      "max_context_turns": 6,
+      "max_context_words": 160,
+      "max_message_words": 200,
+      "max_condition_words": 64,
+      "include_node": true,
+      "dataset_weight_power": 0.5,
+      "risky_label_weight": 0.5,
+      "max_k": 10
+    }
+  },
+  "annotation": {
+    "annotated_examples": 423,
+    "dropped_for_disagreement": 3,
+    "first_round_agreement": 0.9929
+  },
+  "leakage_dropped": {
+    "examples": 19,
+    "scenarios_with_flagged_conditions": [
+      "sz_003",
+      "sz_021",
+      "sz_023"
+    ],
+    "examples_flagged_messages": 3,
+    "first_pass": {
+      "exact_messages": 1,
+      "exact_conditions": 2,
+      "near_messages": 3,
+      "near_conditions": 5,
+      "duplicate_messages_within": 0
+    }
+  },
+  "leakage": {
+    "references": [
+      "v1",
+      "realistic-v1",
+      "realistic-v2",
+      "synth-val-v1",
+      "synth-val-v2",
+      "synth-train-pilot-v1"
+    ],
+    "reference_messages": 49199,
+    "reference_conditions": 2496,
+    "exact_messages": [],
+    "exact_conditions": [],
+    "duplicate_messages_within": [],
+    "duplicate_conditions_within": [
+      {
+        "id": "sz_038.d",
+        "text": "Apply for monetisation",
+        "same_as": "sz_013.d"
+      }
+    ],
+    "near_messages_flagged": 0,
+    "near_messages": [],
+    "near_conditions_flagged": 0,
+    "near_conditions": [],
+    "embeddings_checked": true
+  },
+  "persona_counts": {
+    "anxious": 21,
+    "hinting": 30,
+    "neutral": 98,
+    "voice_transcript": 21,
+    "multi_topic": 21,
+    "formal": 34,
+    "jargon": 16,
+    "casual": 58,
+    "frustrated": 33,
+    "confused": 20,
+    "emoji_chatty": 12,
+    "lay": 23,
+    "email_style": 14
+  },
+  "style_split_counts": {
+    "seen": 382,
+    "heldout": 19
+  },
+  "noise_planned_counts": {
+    "keyboard_typos": 73,
+    "none": 236,
+    "no_punct_lower": 65,
+    "autocorrect": 18,
+    "text_speak": 9
+  },
+  "noise_applied_counts": {
+    "keyboard_typos": 73,
+    "none": 247,
+    "no_punct_lower": 62,
+    "autocorrect": 11,
+    "text_speak": 8
+  },
+  "tag_counts": {
+    "indirect": 82,
+    "distractor": 38,
+    "context_dependent": 79,
+    "negation": 12
+  },
+  "sampler_version": "1",
+  "archetype_counts": {
+    "handoff": 6,
+    "intent_router": 38,
+    "triage": 8,
+    "post_answer_followup": 8,
+    "slot_answer_type": 9,
+    "confirmation": 8
+  },
+  "groups": [
+    "digital_creators",
+    "food_beverage_production",
+    "science_labs"
+  ],
+  "acceptance": {
+    "enough_scenarios": true,
+    "no_held_out_styles": true,
+    "no_leakage_left": true,
+    "all_examples_blind_verified": true,
+    "all_passes_agree_with_intended": true,
+    "first_round_agreement_at_least_95pct": true,
+    "all": true
+  }
+}
