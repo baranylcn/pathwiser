@@ -184,9 +184,12 @@ tests/          unit and end-to-end tests
 
 ## Contributing, security and citation
 
-See [CONTRIBUTING.md](https://github.com/baranylcn/pathwiser/blob/main/CONTRIBUTING.md) for the checks and the commit style, [CHANGELOG.md](https://github.com/baranylcn/pathwiser/blob/main/CHANGELOG.md) for what changed, and [SECURITY.md](https://github.com/baranylcn/pathwiser/blob/main/SECURITY.md)
-to report a vulnerability (model bundles are pickles; load only bundles you trust). If you use Pathwiser, please cite it with [CITATION.cff](https://github.com/baranylcn/pathwiser/blob/main/CITATION.cff)
-(GitHub shows a "Cite this repository" button).
+- [CONTRIBUTING.md](https://github.com/baranylcn/pathwiser/blob/main/CONTRIBUTING.md): the checks, the commit style and how a release is made.
+- [CODE_OF_CONDUCT.md](https://github.com/baranylcn/pathwiser/blob/main/CODE_OF_CONDUCT.md): how we work together.
+- [docs/contributing-data.md](https://github.com/baranylcn/pathwiser/blob/main/docs/contributing-data.md): add human-written evaluation scenarios, the most useful contribution right now.
+- [CHANGELOG.md](https://github.com/baranylcn/pathwiser/blob/main/CHANGELOG.md): what changed.
+- [SECURITY.md](https://github.com/baranylcn/pathwiser/blob/main/SECURITY.md): report a vulnerability (model bundles are pickles; load only bundles you trust).
+- [CITATION.cff](https://github.com/baranylcn/pathwiser/blob/main/CITATION.cff): how to cite Pathwiser (GitHub shows a "Cite this repository" button).
 
 ## License
 

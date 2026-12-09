@@ -70,6 +70,8 @@ class TestMetadata(unittest.TestCase):
             "README.md",
             "CONTRIBUTING.md",
             "SECURITY.md",
+            "CODE_OF_CONDUCT.md",
+            "docs/contributing-data.md",
             "CITATION.cff",
             ".github/pull_request_template.md",
             ".github/ISSUE_TEMPLATE/bug_report.yml",

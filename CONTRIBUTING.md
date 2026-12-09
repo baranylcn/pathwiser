@@ -3,6 +3,10 @@
 Pathwiser is a research-stage project: results must be reproducible and claims must be backed by an experiment. Contributions that
 follow that bar are welcome.
 
+## Conduct
+
+Be kind and constructive; the [Code of Conduct](CODE_OF_CONDUCT.md) applies to every space of the project.
+
 ## Setup
 
 ```bash
@@ -56,6 +60,11 @@ A release is made by the maintainer:
    fix it and release the next version.
 4. A pretrained bundle is a separate release named after the bundle (for example `engine-v1`): build it, `pathwiser engine pack`, pin the printed
    SHA-256 in `KNOWN_BUNDLES` (`pathwiser/engine/release.py`), push, then upload the zip. Never replace an archive under an existing tag.
+
+## Contributing data
+
+Scenarios written by people are the most valuable data we can get; see [docs/contributing-data.md](docs/contributing-data.md) for the rules, the file
+format and `pathwiser sets validate`.
 
 ## Adding a scorer
 

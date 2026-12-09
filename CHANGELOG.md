@@ -5,6 +5,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- `pathwiser sets validate DIR` checks hand-written scenario files, with a guide for contributing human-written evaluation data (`docs/contributing-data.md`) and a Code of Conduct.
+
 ### Fixed
 - `pathwiser engine route` reads request files that start with a UTF-8 byte order mark (Windows PowerShell writes one with `-Encoding utf8`).
 
