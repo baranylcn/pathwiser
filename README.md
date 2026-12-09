@@ -175,9 +175,9 @@ tests/          unit and end-to-end tests
 
 ## Roadmap
 
-1. A learner that can use diverse training data. Synthetic scenarios (164 scenarios, 787 distinct conditions) did not help the frozen-embedding
-   LightGBM scorer and moved a trainable head on frozen embeddings only within noise ([docs/synthetic-data.md](https://github.com/baranylcn/pathwiser/blob/main/docs/synthetic-data.md)); end-to-end
-   fine-tuning is the open question.
+1. A learner that can use diverse training data. Synthetic scenarios (a 164-scenario pilot and a larger 282-scenario set, with node and last-turn features) did not
+   help the frozen-embedding LightGBM scorer past a pre-registered gate and moved a trainable head on frozen embeddings only within noise ([docs/synthetic-data.md](https://github.com/baranylcn/pathwiser/blob/main/docs/synthetic-data.md));
+   on business groups the model has never seen the decision accuracy stays at 0.52 to 0.57, so end-to-end fine-tuning is the open question.
 2. Human audit of a sample of the LLM-authored sets.
 3. A REST service around the engine, with batch endpoints and health checks.
 4. `ambiguous` decisions and calibrated confidences.
