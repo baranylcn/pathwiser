@@ -10,6 +10,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Fixed
 - `pathwiser engine route` reads request files that start with a UTF-8 byte order mark (Windows PowerShell writes one with `-Encoding utf8`).
+- `pathwiser engine route --request -` decodes standard input as UTF-8 and gives a short error for invalid UTF-8.
 
 ## [0.1.0] - 2026-12-09
 
