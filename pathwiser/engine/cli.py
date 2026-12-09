@@ -30,9 +30,18 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     p.add_argument("--request", required=True, help="JSON file with the request, or - for standard input")
     a = p.parse_args(argv)
     try:
-        text = sys.stdin.read() if a.request == "-" else Path(a.request).read_text(encoding="utf-8-sig")
-        text = text.lstrip("\ufeff")  # Windows PowerShell writes a byte order mark (files are read with utf-8-sig)
-        request = json.loads(text)
+        if a.request == "-":
+            text = sys.stdin.buffer.read().decode("utf-8-sig")
+        else:
+            text = Path(a.request).read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError as e:
+        print(f"error: request must be UTF-8 ({e.reason})", file=sys.stderr)
+        return 2
+    except OSError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    try:
+        request = json.loads(text.lstrip("\ufeff"))
         engine = Engine.zero_shot() if a.zero_shot else Engine.load(a.bundle)
         result = engine.route(request)
     except (PathwiserError, OSError, json.JSONDecodeError) as e:
