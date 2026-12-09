@@ -269,3 +269,38 @@ What to take from the two learners together:
   not by itself beat the system that is already in use. The decision engine therefore keeps the selected fusion of two LightGBM scorers.
 * What would settle the question: a stronger learner (end-to-end fine-tuning, which needs a GPU) and a larger held-out validation set, so that a gain of a few points can be
   told from noise.
+
+# Phase A: scale-up and node features (plan and gate, fixed before generation, 2026-12-09)
+
+Why. On `realistic-v2` the selected system decides correctly on 52% of the examples (target for the project: 0.80 on unseen business contexts). An error
+breakdown from stored scores (not part of any gate) found three things: the global threshold abstains on 35% of `realistic-v2` against 18% on validation, the
+workflow node is not an input of any scorer (the training data has 19 distinct nodes in 88,790 examples, so nothing could be learned from it anyway), and
+conditions that depend on the previous assistant turn ("Say the answer is wrong") are the weakest. Phase A tests whether more varied data, node and last-turn
+features and a threshold tuned on varied domains close part of the gap. No human is involved; every label is model-written and model-verified.
+
+| Set | Source | Scenarios / examples (planned) | Use |
+|---|---|---:|---|
+| `synth-train-v2` | 26 training groups, all 294 contexts, new seed | 300 / 1,613 | training, together with `synth-train-pilot-v1` |
+| `synth-val-v2` | the 3 `synth_val` groups, new seed | 60 / 321 | development (pooled with `synth-val-v1`), never fitted |
+| `synth-test-v1` | the 3 `synth_test` groups, never read before | 80 / 423 | confirmation, read once |
+
+Writer and annotators as for the pilot (Claude Sonnet 5.5 subagents, two blind passes, same acceptance criteria and leakage policy). All three sets use seen
+styles only.
+
+Candidates (all fixed here). Features: **F0** (the current 776 features) and **F1** (F0 plus six scalars: cosine of the node text with the condition and with the
+message, with the context, the same node-condition cosine relative to the other candidates, cosine of the last context turn with the condition, and of the message
+with the last context turn). Data: **D0** benchmark only, **D1a** benchmark + pilot + `synth-train-v2` at 20% of the training weight, **D1b** the same at 40%.
+Learner `st_lgbm` on MiniLM, parameters unchanged. The reference is F0 with D0.
+
+Gate on the pooled development sets (`synth-val-v1` and `synth-val-v2`, about 98 scenarios): the best candidate passes only if its Top-1 is at least **+0.03**
+above the reference, benchmark validation Top-1 is at least the reference minus 0.005 and validation unseen-service Top-1 at least the reference minus 0.01.
+The candidate with the highest pooled Top-1 that meets the two benchmark conditions is the one tested. If the gate fails, nothing is scaled further and the
+result is reported as it is. If it passes, the same configuration is refitted on bge-small, fused as before, and the result is confirmed once on `synth-test-v1`
+(the point estimate of the gain must be positive).
+
+Decision layer (fixed here): **T0** the threshold tuned on benchmark validation (current) against **T1** a threshold tuned on benchmark validation plus the
+two synthetic validation sets, the synthetic examples carrying 30% of the tuning weight. T1 is used only if it is not worse than T0 on `synth-test-v1` and
+the benchmark test split; its tuning data excludes `synth-test-v1`.
+
+Reads of protected sets. `realistic-v1`, `realistic-v2` and the benchmark test split are read once for this phase, after the choice above is final, and never
+used for training, tuning or selection. The comparison count is stated with the result: six data and feature candidates, two thresholds, two encoders.
