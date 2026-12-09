@@ -10,9 +10,11 @@ A scenario is a workflow node, its candidate conditions (keyed by a letter) and 
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import random
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -170,3 +172,40 @@ def build_records(scenarios: list[dict], cfg: ModelDataConfig | None = None) -> 
                 }
             )
     return out
+
+
+def main(argv: list[str] | None = None, prog: str | None = None) -> int:
+    """``pathwiser sets validate DIR``: check hand-written scenarios (``DIR/scenarios_*.json``) before they are submitted."""
+    parser = argparse.ArgumentParser(
+        prog=prog, description="Validate scenario files (format: docs/contributing-data.md)."
+    )
+    parser.add_argument("directory", type=Path, help="folder with scenarios_*.json files")
+    args = parser.parse_args(argv)
+    try:
+        scenarios, _ = load_scenarios(args.directory)
+        validate_scenarios(scenarios)
+        missing = [str(sc.get("id", "?")) for sc in scenarios if not str(sc.get("domain", "")).strip()]
+        if missing:
+            raise ScenarioError(f"every scenario needs a 'domain'; missing in: {', '.join(missing)}")
+    except (ScenarioError, json.JSONDecodeError, OSError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    warnings = []
+    for sc in scenarios:
+        exs = sc["examples"]
+        if len(exs) < 4:
+            warnings.append(f"{sc['id']}: only {len(exs)} examples (aim for 5 to 8)")
+        if all(e.get("gold") is not None for e in exs):
+            warnings.append(f"{sc['id']}: no no_match example")
+    n_nm = sum(e.get("gold") is None for sc in scenarios for e in sc["examples"])
+    n = sum(len(sc["examples"]) for sc in scenarios)
+    for w in warnings:
+        print(f"warning: {w}", file=sys.stderr)
+    print(
+        f"OK: {len(scenarios)} scenarios, {n} examples ({n - n_nm} route, {n_nm} no_match), {len(warnings)} warning(s)"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -12,6 +12,7 @@ COMMANDS: dict[tuple[str, str], tuple[str, str]] = {
     ("sets", "specs"): ("pathwiser.synth.spec", "sample scenario specifications"),
     ("sets", "prompt"): ("pathwiser.synth.prompts", "print the generation prompt for a specifications file"),
     ("sets", "check"): ("pathwiser.synth.check", "check generated scenarios against their specifications"),
+    ("sets", "validate"): ("pathwiser.synth.scenarios", "validate hand-written scenarios before submitting them"),
     ("sets", "build"): ("pathwiser.synth.build", "build an evaluation set from authored scenarios"),
     ("sets", "verify"): ("pathwiser.synth.verify", "turn blind annotations into a verification record"),
     ("scorers", "fit"): ("pathwiser.scorers.fit", "fit or load one scorer and store its scores"),
