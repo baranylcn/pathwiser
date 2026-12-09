@@ -48,6 +48,7 @@ def run(
     train_extra: Path | list[Path] | None = None,
     train_extra_share: float = 0.2,
     train_extra_fraction: float = 1.0,
+    save: Path | None = None,
 ) -> dict[str, Path]:
     for s in splits:
         if s not in ("val", "test") and s not in extras:
@@ -69,6 +70,8 @@ def run(
     if train_extra is not None and not getattr(build(baseline, st_model, params), "needs_train", False):
         raise ValueError(f"{baseline} does not train, so --train-extra has no effect")
     scorer = build(baseline, st_model, params)
+    if save is not None and not hasattr(scorer, "save"):
+        raise ValueError(f"{baseline} cannot be saved to disk (drop --save)")
     if hasattr(scorer, "log"):
         scorer.log = log
     fit_info: dict = {}
@@ -99,6 +102,9 @@ def run(
         val_for_fit = main_examples(load_split("val", data_dir)) if getattr(scorer, "needs_val", False) else None
         scorer.fit(train, val_for_fit)
         del train
+        if save is not None:
+            scorer.save(save)
+            log(f"  saved weights to {save}")
         fit_info = {"fit_seconds": round(time.perf_counter() - t0, 1)}
     info_base = {
         "scorer": baseline,
@@ -144,7 +150,13 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     p.add_argument("--final", action="store_true", help="allow scoring the test split")
     p.add_argument("--tag", help="variant name, stored as <baseline>__<tag>")
     p.add_argument("--param", action="append", metavar="KEY=VALUE", help="override a constructor argument (repeatable)")
-    p.add_argument("--load", type=Path, metavar="DIR", help="load saved weights instead of training (cross_encoder)")
+    p.add_argument(
+        "--load",
+        type=Path,
+        metavar="DIR",
+        help="load saved weights instead of training (cross_encoder, st_lr, st_lgbm, st_head)",
+    )
+    p.add_argument("--save", type=Path, metavar="DIR", help="save the fitted weights (st_lr, st_lgbm, st_head)")
     p.add_argument("--force", action="store_true", help="recompute scores that are already stored")
     p.add_argument(
         "--data", type=Path, default=DEFAULT_DATA_DIR, help="model-ready data directory (default: data/model/v1)"
@@ -186,6 +198,7 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
             train_extra=a.train_extra,
             train_extra_share=a.train_extra_share,
             train_extra_fraction=a.train_extra_fraction,
+            save=a.save,
         )
     except ValueError as e:
         p.error(str(e))

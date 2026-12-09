@@ -135,6 +135,32 @@ class TestFitWithTrainExtra(unittest.TestCase):
         self.assertEqual(info["version"], "toy-synth, toy-synth-2")
         self.assertEqual(info["examples"], 50)
 
+    def test_fitted_weights_can_be_saved_and_reloaded(self):
+        from unittest import mock
+
+        from pathwiser.scorers.embedding_pair import EmbeddingPairModel
+        from tests.helpers import FakeEncoder
+
+        weights = Path(self.tmp.name) / "weights"
+        params = {"train_examples": 40, "cache_dir": None}
+        with mock.patch.object(EmbeddingPairModel, "_encoder", lambda self: FakeEncoder()):
+            first = run("st_lr", ["val"], self.data, self.store, {}, params=params, save=weights, log=lambda s: None)
+            self.assertTrue((weights / "model.joblib").exists())
+            second = run(
+                "st_lr",
+                ["test"],
+                self.data,
+                self.store,
+                {},
+                final=True,
+                params=params,
+                load=weights,
+                log=lambda s: None,
+            )
+        self.assertTrue(first["val"].exists() and second["test"].exists())
+        with self.assertRaises(ValueError):
+            run("tfidf_lr", ["val"], self.data, self.store, {}, save=weights, log=lambda s: None)
+
     def test_training_free_scorers_refuse_it(self):
         with self.assertRaises(ValueError):
             run("random", ["val"], self.data, self.store, {}, log=lambda s: None, train_extra=self.syn)
