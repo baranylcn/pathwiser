@@ -1,0 +1,185 @@
+[
+ {
+  "id": "tr_100",
+  "node": {"name": "order_issue_triage", "description": "Classify a salon's report about a trade order by how urgently it needs handling."},
+  "conditions": {
+   "a": "Blocking problem: the salon cannot serve clients because goods are missing, crushed or leaking, such as a delivery that never arrived before a booked day.",
+   "b": "Minor fault: a fixable discrepancy that leaves the salon able to work, such as one wrong shade, a short-shipped item or an odd invoice line.",
+   "c": "Enquiry only: the salon asks about stock, order status, lead times or product details, with no fault in anything already received and nothing to correct."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "um so one of the lip glosses in our order came in the wrong shade, it's coral and we asked for berry, but no it's not a big deal, we have loads of stock so nobody's stuck, just send the right one whenever you can", "why": "wrong shade, explicitly not blocking"},
+   {"gold": "a", "ctx": [], "msg": "We have fourteen clients booked for lash lifts tomorrow morning and the carton that came today is soaked through and smells strongly of adhesive.", "why": "leaking goods needed for booked clients"},
+   {"gold": "c", "ctx": [["u", "Hi, I'm calling from Willowmere Beauty Bar about order 7781-K."], ["a", "Thanks. Is there a fault with something you received, or are you just checking on the order?"]], "msg": "The second one. Everything that came is fine, I'm just trying to work out when the retinol serums could reach us.", "why": "no fault, only asks about timing"},
+   {"gold": "c", "ctx": [["a", "Hello, you've reached trade support. Tell me about your order and I'll sort it by priority."]], "msg": "Sorry if this is a silly question, but I think we might add the new vitamin C line to our shelf, could you tell me whether it is in stock and how long it usually takes to arrive?", "why": "asks stock and lead time only"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [], "msg": "hey so the courier says our drop with all the nail tips and acrylic powder got sent back to your depot, and we've got a totally full book tomorrow so we're kind of stuck", "why": "delivery missing, blocks work (blocking not offered)"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [], "msg": "Good afternoon. Three cartons of foundation arrived with the bottles cracked and leaking, and we are hosting a bridal make-up showcase this Friday that cannot go ahead without them.", "why": "damaged goods block an event (blocking not offered)"}
+  ]
+ },
+ {
+  "id": "tr_101",
+  "node": {"name": "slot_reply_classifier", "description": "Work out what kind of information the customer's reply gives to the assistant's last question."},
+  "conditions": {
+   "a": "The customer names a day or time slot that suits them for the appointment.",
+   "b": "Caller reads out the order or repair number from their collection slip.",
+   "c": "Customer explains what is wrong with their current glasses, such as a bent frame.",
+   "d": "The customer says they do not remember or cannot find the requested detail.",
+   "e": "Patient mentions when they last had an eye test or quotes numbers from their prescription.",
+   "f": "Shopper declines to give the detail and wants to carry on without it."
+  },
+  "examples": [
+   {"gold": null, "nm": "oos", "ctx": [["a", "Welcome to Brightside Opticians. What day would suit you for the eye test?"]], "msg": "This is totally off topic, and I apologise, but is the Great Barrier Reef really dying? I read something awful last night and I can't stop worrying about it.", "why": "reef question, unrelated to optician"},
+   {"gold": "a", "ctx": [["u", "Hi, I need to book an eye test for my mum, sorry if that's a lot of trouble."], ["a", "Of course. When would you like to bring her in?"]], "msg": "I'm so sorry, would Thursday the 14th around ten be possible? If that's too early I could try the afternoon instead.", "why": "proposes a day and time"},
+   {"gold": "e", "ctx": [["u", "My lenses need redoing."], ["a", "Happy to help. Can you tell me about your current prescription or when you last had a test?"]], "msg": "Back in March last year the woman at the clinic on Marlow Street did my eyes and wrote down minus two point seven five for the right one.", "why": "recalls last test and prescription figure"},
+   {"gold": "c", "ctx": [["u", "hey need to sort my specs"], ["a", "Sure thing. What's going on with them?"]], "msg": "Well I sat on them last night, so now one arm sticks out like a wing, plus there's a nasty scratch on the left lens.", "why": "describes damage to current glasses"},
+   {"gold": "b", "ctx": [["a", "Thanks for calling Hartley Optical. Could I have the repair number from your collection slip?"]], "msg": "It's R-40917, it's printed right at the top of the damn slip. I already gave it to the last person.", "why": "gives the repair number"}
+  ]
+ },
+ {
+  "id": "tr_102",
+  "node": {"name": "member_services_router", "description": "Decide which society service the member is asking for."},
+  "conditions": {
+   "a": "Pay or query annual membership dues, including renewal notices, instalment plans, student or retired rates and receipts for a payment already made.",
+   "b": "Get access to the society's journals, for example a lost online login for the quarterly review, a missing print issue or an order for back issues.",
+   "c": "Register for or ask about the annual meeting, including early-bird fees, hotel room blocks, poster sessions and invitation letters for visa applications.",
+   "d": "Submit a manuscript or check on a paper already sent to one of the society's journals, including reviewer reports and decision letters.",
+   "e": "Update details on the membership record, such as a new institution, postal address or email, without touching any payment arrangements.",
+   "f": "Apply for a society grant, travel bursary or prize, or ask about the deadlines and eligibility rules for these awards."
+  },
+  "examples": [
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Quick question! 🌟 Where's a good sushi place near the station? Thanks so much!! 🍣", "why": "restaurant request, unrelated to the society"},
+   {"gold": "d", "ctx": [], "msg": "I sent a manuscript to the Annals of Maritime History in October and the editors still haven't replied. Could you tell me where it stands?", "why": "asks status of submitted paper"},
+   {"gold": "f", "ctx": [], "msg": "What's the deadline for the early-career travel bursary this year, and do postdocs count?", "why": "asks bursary deadline and eligibility"},
+   {"gold": "c", "ctx": [["a", "Good morning, member services. What can I do for you?"]], "msg": "Is the early-bird rate for the Lisbon meeting still open, and is there a block of rooms at the conference hotel?", "why": "asks meeting fee and hotel block"},
+   {"gold": "a", "ctx": [], "msg": "My membership might have lapsed? A letter says dues for 2027 are 85 pounds and I can't remember whether I paid, sorry if this is already sorted.", "why": "worried about whether dues were paid"},
+   {"gold": "e", "ctx": [["a", "Hello, how can I help with your membership today?"]], "msg": "Since I changed universities the post keeps going to my old office. Where do I fix that?", "why": "wants address and affiliation updated"}
+  ]
+ },
+ {
+  "id": "tr_103",
+  "node": {"name": "pool_account_router", "description": "Decide what the shipper wants from the pallet pool operator."},
+  "conditions": {
+   "a": "The shipper wants empty pallets collected from their yard or swapped for good ones.",
+   "b": "Customer asks about a charge on an invoice or statement for hire or lost pallets.",
+   "c": "Warehouse contact reports a batch of pallets with broken boards that need repair assessment."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "We've got a mountain of empties by the gate, maybe sixty of them, and the forklift driver keeps moaning about the space.", "why": "piled empties imply collection wanted"},
+   {"gold": "b", "ctx": [], "msg": "Honestly I think the monthly statement has a line called missing equipment for 1,840 and I'm worried we're being charged for pallets we sent back.", "why": "doubts a charge on the statement"},
+   {"gold": "a", "ctx": [["a", "Pallet pool customer line, how may I help?"]], "msg": "Please arrange for thirty-two pallets to be swapped at our Dockside 4 loading bay on Tuesday.", "why": "requests a pallet swap"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "You've reached the pallet pool. What do you need today?"]], "msg": "My brother's firm wants to start using your wooden pallets for their exports. How do we sign up, and what paperwork is needed?", "why": "new account signup, none of the branches"},
+   {"gold": "c", "ctx": [], "msg": "Trailer 8 inbound, fourteen Euro pallets with cracked stringers and loose deck boards, quarantined at door 3 pending repair grading.", "why": "reports broken pallets for repair"}
+  ]
+ },
+ {
+  "id": "tr_104",
+  "node": {"name": "parent_reply_typer", "description": "Identify what kind of information the parent's reply gives to the line's last question."},
+  "conditions": {
+   "a": "The parent gives the baby's age in days, weeks or months.",
+   "b": "Mum or dad describes a nursing problem, such as sore nipples or a shallow latch.",
+   "c": "Someone renting a pump says it is faulty, with weak suction or a stalling motor.",
+   "d": "Caller says the baby needs attention now and asks to carry on later.",
+   "e": "Parent quotes the rental agreement number or the name the pump is booked under."
+  },
+  "examples": [
+   {"gold": "e", "ctx": [["a", "To look up your rental, please send the agreement number or the name it is booked under."]], "msg": "Hello, it is 20-4471, under Olsen.\n\nThanks,\nMarit", "why": "supplies agreement number and booking name"},
+   {"gold": "b", "ctx": [["u", "Hi, I'd like some advice about feeding my newborn."], ["a", "Of course. What is going on with feeding at the moment?"]], "msg": "Her latch hurts a lot, especially on the left side, and I'm worried I'm not making enough milk.", "why": "painful latch and low supply worry"},
+   {"gold": "c", "ctx": [["a", "Thanks for calling. What seems to be wrong with your rental pump?"]], "msg": "The motor just cuts out after about two minutes and the suction is really weak. Also, does your shop sell nursing pads? Mine are almost gone.", "why": "pump motor and suction fault"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e"], "ctx": [["u", "Hi! 😊 I need some help with feeding."], ["a", "Of course! Could you tell me what the trouble is?"]], "msg": "Ouch, my nipples are so sore and cracked after every feed 😭 and she just won't latch deeply!", "why": "nursing problem, not a pump fault"},
+   {"gold": "a", "ctx": [["u", "Hello, I need advice on pumping."], ["a", "Happy to help. First, how old is your baby?"]], "msg": "Six weeks on Friday, nearly.", "why": "answers baby's age"}
+  ]
+ },
+ {
+  "id": "tr_105",
+  "node": {"name": "venue_enquiry_router", "description": "Route a conference organiser's request to the right venue team."},
+  "conditions": {
+   "a": "Reserve a conference room",
+   "b": "Amend catering order",
+   "c": "Cancel catering order",
+   "d": "Request AV equipment"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "Re: delegate lunch for the 3 June symposium"], ["a", "I can see your booking. What would you like to do with the catering?"]], "msg": "Strike the F&B line entirely, we've gone delegate-funded so release the deposit.", "why": "removes the whole catering order"},
+   {"gold": "a", "ctx": [["u", "hey are you the venue people?"], ["a", "Yes, Harbour Conference Centre. What do you need?"]], "msg": "So we need a room for about eighty people on the 9th of October, got anything left?", "why": "asks for a room on a date"},
+   {"gold": "a", "ctx": [["u", "I'm organising a regional teachers' forum."], ["a", "Lovely. Is it a space you are after, kit for the day, or food?"]], "msg": "First one's what we're short of, ninety of us, morning of 22 March.", "why": "'first one' is the space; needs a room"},
+   {"gold": "d", "ctx": [["u", "Hey, we've booked the Atrium Room for next Friday."], ["a", "Great. Is there anything you'll need on the day, such as sound or screens?"]], "msg": "Yep, two of the clip-on ones and a screen that doesn't flicker like it did last time.", "why": "wants clip-on mics and a screen"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d"], "ctx": [], "msg": "Our sponsors pulled out, so we no longer need the lunch for 150 on the 14th. Please scrap it.", "why": "wants catering cancelled (cancel not offered)"},
+   {"gold": "b", "ctx": [], "msg": "Can we bump the lunch down from 120 to 95? A few folks dropped out.", "why": "changes catering numbers"}
+  ]
+ },
+ {
+  "id": "tr_106",
+  "node": {"name": "dispatch_reply_handler", "description": "Decide how the customer reacts to the dispatcher's last answer."},
+  "conditions": {
+   "a": "The customer acknowledges the delivery slot or price and has nothing more to ask.",
+   "b": "Site manager wants the answer made more specific, such as a narrower arrival window.",
+   "c": "The caller says the information given conflicts with their order or what they see on site.",
+   "d": "Haulier switches to another matter, such as an invoice query or a different site.",
+   "e": "The buyer asks to change the order itself, such as a different grade or smaller tonnage."
+  },
+  "examples": [
+   {"gold": null, "nm": "oos", "ctx": [["u", "When will the sharp sand reach the Ashby site?"], ["a", "Your 20-tonne load of sharp sand is scheduled for Wednesday between one and three."]], "msg": "um sorry uh totally different thing but do you know how many moons Jupiter has my kid asked me this morning and I had no idea", "why": "astronomy question, unrelated to quarry"},
+   {"gold": "c", "ctx": [["u", "What load type is booked for the Fenwick Road job?"], ["a", "That job is booked for 18 tonnes of crushed granite, 40 mm, delivered to the north gate."]], "msg": "That's not right. Our order was for 6 mm limestone dust, and the north gate is shut until Friday.", "why": "contradicts load type and gate"},
+   {"gold": "a", "ctx": [["u", "How much for a 10 tonne load of Type 1 to Pooley Lane?"], ["a", "A 10-tonne load of Type 1 delivered to Pooley Lane is 412 pounds including haulage."]], "msg": "Cool, that works for me, nothing else needed", "why": "accepts price, no further questions"},
+   {"gold": "b", "ctx": [["a", "Your 20-tonne load of recycled aggregate will arrive tomorrow afternoon."]], "msg": "Afternoon is a big window for us, the crane crew leaves at three and I've nobody to unload after that.", "why": "implies wanting a narrower arrival window"},
+   {"gold": "d", "ctx": [["a", "Your Type 2 sub-base delivery to Marsh End is confirmed for Thursday."]], "msg": "Right. Separately, a statement landed in the post yesterday for September and I can't match a couple of the ticket numbers to anything we took.", "why": "moves on to an invoice query"}
+  ]
+ },
+ {
+  "id": "tr_107",
+  "node": {"name": "basket_order_confirmation", "description": "After the assistant summarises a picnic basket order, decide whether the customer confirms, changes, cancels or asks a question."},
+  "conditions": {
+   "a": "The customer approves the summary as written, for example by saying it looks right or to go ahead, with nothing to alter.",
+   "b": "A detail of the summary needs fixing: the delivery time, the drop-off spot, the number of guests or one of the menu items.",
+   "c": "Call off the entire order rather than changing it, for instance because the outing is cancelled or the weather turned.",
+   "d": "Before deciding, the customer asks a question, such as about allergens, prices, refund terms or what the basket contains, and neither approves nor changes anything."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "I'd like two deluxe baskets for Saturday at Elm Park."], ["a", "So that's two deluxe baskets to Elm Park gate B on Saturday at 1 pm, total 86 pounds. Shall I confirm?"]], "msg": "No, I'm not changing anything, the whole picnic is off because my aunt fell ill, so please drop it.", "why": "wants the whole order dropped"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d"], "ctx": [["a", "Summary: one family hamper, delivered to Quay Landing west dock at 11:30 on Sunday, 54 pounds. Is that right?"]], "msg": "That's the wrong dock, I said east, the one by the lighthouse. Fix it.", "why": "corrects the drop-off spot (change not offered)"},
+   {"gold": "a", "ctx": [["a", "To confirm: a vegetarian picnic basket for four, delivered to Rosewater Pier on Friday at 12:15, total 72 pounds. Shall I place it?"]], "msg": "Yes, perfect, go ahead. Oh, and by the way, your website kept freezing on the payment page last night, you might want to look at that.", "why": "approves; website remark is a side note"},
+   {"gold": "a", "ctx": [["a", "Just checking: boat basket for six, pickup at Dunmore Marina on Saturday at 9:45, 118 pounds. Is everything correct?"]], "msg": "Looks right to me, please go ahead and book it.", "why": "approves the summary"},
+   {"gold": "b", "ctx": [["a", "Your order: a picnic basket for three to Lakeside Meadow at 1 pm on Sunday, 129 pounds. Confirm?"]], "msg": "Two more friends have said yes, so we'll be five rather than three.", "why": "guest count changes"},
+   {"gold": "d", "ctx": [["a", "Summary: two seafood baskets to Cobb Wharf pier, Saturday 2 pm, 94 pounds. Do you confirm?"]], "msg": "Before I confirm anything, what exactly is in this thing? My daughter is allergic to shellfish and nobody here ever answers that.", "why": "asks contents and allergens before deciding"}
+  ]
+ },
+ {
+  "id": "tr_108",
+  "node": {"name": "river_group_intake", "description": "Decide what the person contacting the river volunteer group wants."},
+  "conditions": {
+   "a": "Join a river clean-up",
+   "b": "Report river pollution",
+   "c": "Borrow litter-picking gear"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "There's an oily sheen on the water below the Millbrook weir and it smells like diesel.", "why": "describes a pollution incident"},
+   {"gold": "a", "ctx": [], "msg": "Our book club is looking for something good to do for the river this month 🌿 any Saturday mornings where a group of eight could help out? 😊", "why": "group wants to take part in a clean-up"},
+   {"gold": "a", "ctx": [], "msg": "So I'm off work all of next Sunday, where do I turn up to help pick litter?", "why": "wants to volunteer on a date"},
+   {"gold": "c", "ctx": [], "msg": "Can our school group borrow twenty litter pickers and some waders for the 19th?", "why": "asks to borrow equipment"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Could you tell me how many calories are in a banana?", "why": "nutrition question, unrelated"}
+  ]
+ },
+ {
+  "id": "tr_109",
+  "node": {"name": "studio_enquiry_router", "description": "Decide what the person contacting the glass studio wants."},
+  "conditions": {
+   "a": "Book one or two places on a regular public workshop, such as the paperweight or ornament session, and ask about dates, prices and what is included.",
+   "b": "Customer is interested in buying a finished piece already on the shelves or website, such as a vase or lamp, and wants to know size, colour, stock or delivery.",
+   "c": "Someone wants to arrange a private event at the studio for a group, such as a corporate team day or birthday party, covering headcount, date and price.",
+   "d": "A buyer asks for something made specially to order, such as a matching glass set, a wedding gift or a large installation, and wants to discuss design and lead time.",
+   "e": "Report damage or a fault on an item already bought or delivered, such as a cracked vase or a chipped base, and seek a replacement or refund.",
+   "f": "Move or cancel a workshop place that is already booked, for example because of illness, a clash of dates or a change of plans.",
+   "g": "Ask about gift vouchers, whether that means buying one, checking the balance left on one or finding out how long it stays valid.",
+   "h": "Find out about visiting the studio, including opening hours, address, parking and step-free access for wheelchair users.",
+   "i": "Ask about working at the studio, such as an apprenticeship, a volunteer helper role or a technician job, and how to apply."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "f", "cands": ["a", "b", "c", "d", "e", "g", "h", "i"], "ctx": [], "msg": "I'm afraid I've got shingles, so I can't come to the ornament class on Saturday, can you move me to a later date? By the way, the heat in the hot shop last time nearly finished me, ha.", "why": "wants an existing booking moved (not offered)"},
+   {"gold": "d", "ctx": [["u", "hi, I've got an idea for my sister's wedding present"], ["a", "Lovely idea. Do you want to see what we have on the shelves, or have something made just for her?"]], "msg": "Second one, something with her initials on. How long would that take?", "why": "'second one' means made to order"},
+   {"gold": "b", "ctx": [], "msg": "Hello, is the tall amber ribbed vase (about 40 cm) from your autumn collection still available? Could you ship it to Norway?\n\nKind regards,\nTobias", "why": "asks availability and shipping of a vase"},
+   {"gold": "c", "ctx": [["u", "uh hi I'm calling about something for my team at work"], ["a", "Happy to help. Tell me a bit about what you have in mind."]], "msg": "Yeah, so there's like fourteen of us, um, and we were thinking maybe a Friday in November.", "why": "group of fourteen for a team event"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e", "f", "g", "h", "i"], "ctx": [], "msg": "Sorry if this is a daft question, but could someone make me six wine glasses in a deep green for my parents' ruby anniversary? I don't mind waiting.", "why": "wants a bespoke set made (not offered)"},
+   {"gold": "g", "ctx": [["u", "Good afternoon, I have a question about vouchers."], ["a", "Certainly. What would you like to know?"]], "msg": "I received a gift voucher for Christmas and should like to know whether it remains valid after the end of March, and how I may check what balance is left.", "why": "asks voucher validity and balance"}
+  ]
+ }
+]

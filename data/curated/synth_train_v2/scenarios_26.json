@@ -1,0 +1,807 @@
+[
+ {
+  "id": "tr_260",
+  "node": {
+   "name": "bulk_order_readback_check",
+   "description": "After reading back a bulk cement order, decide whether the customer confirms it, wants a change or drops it."
+  },
+  "conditions": {
+   "a": "The customer accepts the order exactly as read back (tonnage, cement grade, delivery date and site) and wants the plant to go ahead and book it now.",
+   "b": "The customer still wants this order but needs a detail altered first, such as the quantity, the cement type, the delivery day or the unloading site address.",
+   "c": "The customer is dropping this order altogether, for instance because the pour was postponed, the job fell through or another supplier was chosen."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "a",
+      "To confirm: 28 tonnes of bulk CEM II 42.5N, delivered to the Harlow Road batching site on Thursday 14 March, tipper unload between 7 and 10 am. Shall I book it?"
+     ]
+    ],
+    "msg": "Yes that all looks right, send it through.",
+    "why": "accepts the read-back order as stated"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "I need forty tonnes of bagged cement for the Ellerby warehouse slab next week."
+     ],
+     [
+      "a",
+      "I have 40 tonnes of CEM I 52.5R in 25 kg bags, delivered Tuesday 9 April to Ellerby Industrial Estate, Unit 6. Do you want me to place it?"
+     ]
+    ],
+    "msg": "No, please do not book it. The client has withdrawn the pour and we no longer require the material.",
+    "why": "drops the order because the pour was withdrawn"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "Can I get 18 tonnes of bulk cement to the quarry road job on Friday?"
+     ],
+     [
+      "a",
+      "Summary: 18 tonnes of bulk CEM III/A, Friday 22 November, tipper delivery to the Quarry Road compound. Shall I confirm it?"
+     ]
+    ],
+    "msg": "Our engineer has just told me the foundation design has been scrapped, so we won't be pouring anything this month.",
+    "why": "job scrapped, so order is dropped"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     [
+      "u",
+      "I am ordering cement for a culvert repair near Dunmore."
+     ],
+     [
+      "a",
+      "Understood. 12 tonnes of CEM II 32.5R in bulk to the Dunmore depot on Monday 3 June. Is that correct?"
+     ]
+    ],
+    "msg": "Before I answer, could you tell me who won the cricket match last evening? My supervisor was asking.",
+    "why": "cricket question, unrelated to the order"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "need 22 tonnes of bulk cement for the barn floor"
+     ],
+     [
+      "a",
+      "Got it: 22 tonnes of CEM II 42.5N, Wednesday 5 June, Farm Lane, Eastwick. Should I place it?"
+     ]
+    ],
+    "msg": "Nah don't scrap it, just push the delivery to Thursday, the lads can't do Wednesday.",
+    "why": "explicitly not cancelling, changes delivery day"
+   }
+  ]
+ },
+ {
+  "id": "tr_261",
+  "node": {
+   "name": "dive_desk_intent_router",
+   "description": "Work out what the diver wants from the school: courses, boat trips, gear, paperwork or changes to a booking."
+  },
+  "conditions": {
+   "a": "The diver wants to enrol on a certification course such as Open Water or Advanced and asks about start dates, prices or prerequisites.",
+   "b": "The diver wants to move an already booked boat trip or course session to a different date while keeping it, not cancelling it.",
+   "c": "The diver wants to hire diving equipment such as a wetsuit, regulator, BCD or tank for a dive that is already arranged, asking about sizes or rental rates.",
+   "d": "The diver has lost their certification card or needs completed training recorded, for example a replacement card or a missing logbook stamp.",
+   "e": "The diver wants to book a seat on a day boat to a dive site, or asks which sites the boat visits and when it leaves.",
+   "f": "The diver wants to cancel a booked boat trip or course place and asks about a refund or a credit voucher."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": [
+     "a",
+     "c",
+     "d",
+     "e",
+     "f"
+    ],
+    "ctx": [
+     [
+      "u",
+      "I have the Saturday wreck dive trip booked for six people."
+     ],
+     [
+      "a",
+      "Yes, I can see that booking, Saturday 15 June, departing 8 am. What can I help with?"
+     ]
+    ],
+    "msg": "Wedding got moved to saturday so none of us can be on the wreck boat that day, but we are all still very keen to dive it, sunday looks free on your calendar",
+    "why": "wants to keep the trip but on another day"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "We're booked on the Coral Gardens drift dive on the 20th, four of us."
+     ],
+     [
+      "a",
+      "Great, that is on the schedule. Is there anything else you need for it?"
+     ]
+    ],
+    "msg": "Cousin flew in with nothing but a mask and the water is only about fifteen degrees, what is she supposed to wear down there",
+    "why": "visitor has no exposure suit, implies hiring gear"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     [
+      "u",
+      "I have a question for the school."
+     ],
+     [
+      "a",
+      "Of course. What would you like to know?"
+     ]
+    ],
+    "msg": "I hold a divemaster rating and would like to enquire whether the school is recruiting freelance instructors for the coming summer season.",
+    "why": "job enquiry, no candidate covers staffing"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "a",
+      "Hello! Our Advanced Open Water course starts again on 3 May. Want to hear about it?"
+     ]
+    ],
+    "msg": "Go on then, what do I need to have done before I can join, and what's the fee?",
+    "why": "asks about prerequisites and price of the course"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     [
+      "u",
+      "Hi, it's about a booking."
+     ],
+     [
+      "a",
+      "Sure, which booking is it, and what would you like to do?"
+     ]
+    ],
+    "msg": "Good morning,\n\nMy doctor has signed me off diving for three months after surgery, and I hold a place on the 8 June night dive trip. Could you let me know what happens to the money I paid?\n\nRegards,\nPetra",
+    "why": "cannot dive for months, asks about refund of paid place"
+   }
+  ]
+ },
+ {
+  "id": "tr_262",
+  "node": {
+   "name": "donor_enquiry_triage",
+   "description": "Decide which service the donor needs: appointment, eligibility, results, changes or centre information."
+  },
+  "conditions": {
+   "a": "Is the person trying to book a donation slot?",
+   "b": "Does the person ask whether a health condition, medication, tattoo or recent trip would stop them from giving blood?",
+   "c": "Is the person waiting on results from an earlier donation, such as their blood group or a screening flag?",
+   "d": "Does the person need to move or cancel a donation appointment they already hold?",
+   "e": "Is the person asking where to find the centre or a mobile donation session, or when they are open?"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "Hello, I have a question."
+     ],
+     [
+      "a",
+      "Of course. How can I help?"
+     ]
+    ],
+    "msg": "I gave blood in September and still haven't heard what my blood group is.",
+    "why": "waiting for blood group from earlier donation"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "My sister won't stop going on about her parking fine, anyway, could you fit me in for a donation next week, preferably after five in the evening?",
+    "why": "asks for a donation slot, parking fine is a side topic"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "What's the best way to get red wine out of a carpet?",
+    "why": "household cleaning question, unrelated"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     [
+      "u",
+      "I am new in town."
+     ],
+     [
+      "a",
+      "Welcome! What can I do for you?"
+     ]
+    ],
+    "msg": "Is there a donation van anywhere near Millbrook this month, and what are the hours at the main site on Saturdays?",
+    "why": "asks about mobile session and opening hours"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "Question about giving blood."
+     ],
+     [
+      "a",
+      "Sure, go ahead."
+     ]
+    ],
+    "msg": "Got a tattoo at a parlour two weeks ago and I take water tablets for my ankles, would they still let me give blood? Oh, and my brother says the car park is rubbish.",
+    "why": "asks if tattoo and tablets block donation"
+   }
+  ]
+ },
+ {
+  "id": "tr_263",
+  "node": {
+   "name": "machine_report_classifier",
+   "description": "Classify a customer's vending machine report so it reaches the refund desk, the technician queue or the product quality log."
+  },
+  "conditions": {
+   "a": "The customer paid by coins or card but the machine dispensed nothing, so they want that failed purchase refunded.",
+   "b": "The machine itself is physically broken or unsafe, for example a jammed door, a coolant leak, a dead display or a grinding noise, and needs a technician visit.",
+   "c": "The customer received a product from the machine that is out of date, damaged or not what they selected, and is complaining about the item itself."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": [
+     "a",
+     "b"
+    ],
+    "ctx": [],
+    "msg": "A sandwich from your machine in the Dalton hospital lobby was three days past its use-by date. Who do I tell about that?",
+    "why": "complaint about an out-of-date product received"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "I have an issue with one of your machines."
+     ],
+     [
+      "a",
+      "I'm sorry to hear that. Please describe what happened."
+     ]
+    ],
+    "msg": "Hello,\n\nThe machine on level two of Brightwell station took £2.40 off my card but nothing dropped. Please can you put the money back.\n\nThanks,\nOmar",
+    "why": "charged but nothing dispensed, wants money back"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "The drinks machine at Corwen leisure centre swallowed my coins and gave me nothing."
+     ],
+     [
+      "a",
+      "I'm sorry about that. Would you like the money back, or should we send someone to repair it?"
+     ]
+    ],
+    "msg": "The first option, please. The amount was one pound eighty in coins.",
+    "why": "chooses the money-back option for failed purchase"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Water is pooling under the snack machine at the depot and its little door will not shut properly.",
+    "why": "leak and broken door, machine needs a technician"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Quick heads-up! 😊 The cold drinks machine at Pinewood college is making a horrible grinding noise and the display has gone dark!! Also, loved the free sample last month 🥤",
+    "why": "grinding noise and dead display, sample remark is aside"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Bought a flapjack from the machine at Orsett bus depot, mouldy on one side and the date on the wrapper was last March",
+    "why": "mouldy out-of-date item received"
+   }
+  ]
+ },
+ {
+  "id": "tr_264",
+  "node": {
+   "name": "registry_front_desk_intent",
+   "description": "Find out what the registry user is trying to do with credits, projects or their account."
+  },
+  "conditions": {
+   "a": "Project owner wants to register a new carbon project and asks what documents are needed.",
+   "b": "Buyer wants to purchase credits and asks about available vintages and the price per tonne.",
+   "c": "Credit holder wants to retire credits to claim an offset against their own emissions.",
+   "d": "Account holder wants to move credits to another registry account, such as a client's.",
+   "e": "Developer asks how far a submitted verification audit or issuance request has progressed.",
+   "f": "User asks for a retirement certificate or serial number list as proof of a past retirement.",
+   "g": "Account administrator wants to change company details, authorised signatories or user logins."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "We're short about 4,000 tonnes for this year's net-zero claim while my colleague deals with our auditors. What cookstove credits from 2022 or later can we buy, and at what price?",
+    "why": "wants to buy cookstove credits, auditors are aside"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "I manage a woodland in the Highlands."
+     ],
+     [
+      "a",
+      "Thanks for getting in touch. What would you like to do today?"
+     ]
+    ],
+    "msg": "Over three winters we planted around 300 hectares of native birch and think it might earn credits, but have no idea where to begin.",
+    "why": "wants to start a new carbon project"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "I hold some credits in your system."
+     ],
+     [
+      "a",
+      "Understood. What would you like to do with them?"
+     ]
+    ],
+    "msg": "Use up 250 of them so my firm can say our flights this year are cancelled out. Sorry, off topic, is the portal always slow on Mondays?",
+    "why": "wants to cancel out flights by using credits"
+   },
+   {
+    "gold": "g",
+    "ctx": [
+     [
+      "a",
+      "Welcome to the registry help desk. How may I assist you?"
+     ]
+    ],
+    "msg": "Our authorised signatory has left the company and we must replace her on the account from 1 March.",
+    "why": "replace signatory on the account"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Can you recommend a decent hiking route near Lake Garda? Also my laptop keeps freezing on startup.",
+    "why": "hiking and laptop trouble, unrelated"
+   }
+  ]
+ },
+ {
+  "id": "tr_265",
+  "node": {
+   "name": "stable_booking_detail_capture",
+   "description": "Decide what kind of detail the rider's reply supplies while taking down a lesson or livery booking."
+  },
+  "conditions": {
+   "a": "Pick a lesson day",
+   "b": "Share a mobile number",
+   "c": "Provide an email address"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "a",
+      "Nearly done with your livery enquiry. How would the yard manager best reach you?"
+     ]
+    ],
+    "msg": "Just email me, it's tamsin.holt@holtfarm.example",
+    "why": "gives an email address"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": [
+     "a",
+     "b"
+    ],
+    "ctx": [
+     [
+      "u",
+      "Put me on the part-livery waiting list please."
+     ],
+     [
+      "a",
+      "Done, you're on it. Where should the yard office send your confirmation?"
+     ]
+    ],
+    "msg": "Oh, send it to jordan.bell@pennymail.example, I never check my texts.",
+    "why": "gives an email address, rejects phone"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "Can I book a trial lesson for my daughter?"
+     ],
+     [
+      "a",
+      "Of course. Shall I send the confirmation by text or by email?"
+     ]
+    ],
+    "msg": "Texts never reach us out at the farm, so the other one please.",
+    "why": "other one means email, texts rejected"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "a",
+      "Which day suits you best for the first lesson?"
+     ]
+    ],
+    "msg": "My boy is at school all week, so it would need to be when everybody's off, the weekend or the holidays.",
+    "why": "describes suitable days for lessons"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "I want to enquire about hacking out."
+     ],
+     [
+      "a",
+      "Sure. What number can the groom ring you on if the weather cancels the ride?"
+     ]
+    ],
+    "msg": "Is that the number of the little phone I carry around? It's 07700 900415, I never know if you need the code first.",
+    "why": "gives a mobile number in confused wording"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "a",
+      "Which email address should we use for your lesson reminders, your personal one or your work one?"
+     ]
+    ],
+    "msg": "The work one, hannah.cole at brightlane dot example.",
+    "why": "picks work email and spells it out"
+   }
+  ]
+ },
+ {
+  "id": "tr_266",
+  "node": {
+   "name": "race_office_intent",
+   "description": "Decide what the runner or entrant wants from the race office."
+  },
+  "conditions": {
+   "a": "Runner wants to carry their paid entry over to next year's race because of injury or a clash.",
+   "b": "Runner wants to know where and when to collect their race number and timing chip.",
+   "c": "Participant asks about the course itself, such as the route, hills, drink stations or cut-off times.",
+   "d": "Person wants to enter the race for the first time and asks about fees and the closing date."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "Race is on Sunday."
+     ],
+     [
+      "a",
+      "Yes. Is there something I can help you with ahead of the start?"
+     ]
+    ],
+    "msg": "Not one email has said where I'm supposed to show up for my number and chip before Sunday, damn it.",
+    "why": "annoyed that number and chip pickup is unexplained"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "Is it a flat race?"
+     ],
+     [
+      "a",
+      "There is a long gradual climb between kilometres 14 and 18. Would you like more detail?"
+     ]
+    ],
+    "msg": "Yeah go on, and how many drink points are there after that?",
+    "why": "wants more hill detail and drink stations"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "Hi, I'm entered in the October marathon."
+     ],
+     [
+      "a",
+      "Great. What can I do for you?"
+     ]
+    ],
+    "msg": "Physio says no running until January at the earliest, which rules out the October marathon I've paid for, so I'm hoping the money isn't wasted and I can run next year's edition instead.",
+    "why": "injured, wants entry used next year"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "hey so is entry still open for the spring 10k? how much is it",
+    "why": "asks about entry availability and fee"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     [
+      "a",
+      "Welcome to the race office. How can I help?"
+     ]
+    ],
+    "msg": "Dear race office,\n\nI run a small sports nutrition company and would like to take a stand at the expo before the start. Who handles trade space?\n\nKind regards,\nSophie",
+    "why": "trade stand request, none of the candidates covers it"
+   }
+  ]
+ },
+ {
+  "id": "tr_267",
+  "node": {
+   "name": "registrar_escalation_check",
+   "description": "Decide whether the customer should be passed to a human specialist or can keep going with the assistant."
+  },
+  "conditions": {
+   "a": "Customer needs a human for a hijacked domain, disputed renewal charge or failing transfer.",
+   "b": "Customer has a routine question the assistant can handle, such as DNS record settings, nameserver changes or renewal dates."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Changed the A record on Tuesday but the site still resolves to the old IP address.",
+    "why": "routine DNS propagation question"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     [
+      "u",
+      "Hi, I'm new to this."
+     ],
+     [
+      "a",
+      "Welcome. What can I help you with?"
+     ]
+    ],
+    "msg": "Sorry if this is silly, but do you also offer website hosting and email mailboxes, or only the domain names? I think my brother mentioned it.",
+    "why": "product question, neither escalation nor routine support"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "Someone has changed the nameservers on my domain and my shop is offline."
+     ],
+     [
+      "a",
+      "I'm sorry to hear that. Did you make the change yourself?"
+     ]
+    ],
+    "msg": "Of course I didn't, I never touched it, someone has clearly got into my account. Get me somebody who can actually do something.",
+    "why": "suspected hijack, demands a person"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "a",
+      "I'm the domain assistant. I can help with DNS, transfers and renewals, or I can pass you to a specialist. What would you like?"
+     ]
+    ],
+    "msg": "I'll take the latter, a real person would be better.",
+    "why": "latter option means specialist"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "a",
+      "I have your transfer request for brightpaw.example on file. It has been rejected twice. Shall I go through the reasons, or should a specialist look at it?"
+     ]
+    ],
+    "msg": "A specialist please. Also, is your invoice page supposed to be this slow? Mine took forever.",
+    "why": "asks for specialist, slow invoice page is aside"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "I got charged 89 dollars for a renewal I cancelled last month."
+     ],
+     [
+      "a",
+      "I can check the renewal history for you, or I can have the billing team review the charge."
+     ]
+    ],
+    "msg": "Option two, since I have already written to you twice.",
+    "why": "second option is the billing team review"
+   }
+  ]
+ },
+ {
+  "id": "tr_268",
+  "node": {
+   "name": "atelier_request_router",
+   "description": "Decide which job the designer is asking the sample factory to do."
+  },
+  "conditions": {
+   "a": "Is the designer asking for a first pattern sample to be cut from a tech pack or sketch?",
+   "b": "Does the designer want a price for a short production run of an approved style?",
+   "c": "Is the user asking where a sample or run already in production stands, or when it will be ready?",
+   "d": "Does the designer want changes made to a sample after fitting, such as new grading, trims or a pattern correction?",
+   "e": "Is the person asking which fabrics, trims or minimum quantities the factory can source?",
+   "f": "Does the designer want to halt, pause or call off an order that is already in production?",
+   "g": "Is the question about shipping, courier pickup or customs paperwork for finished garments?",
+   "h": "Is the person asking about deposits, invoices or payment terms for an order?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "a",
+      "Welcome to the sample room. What can I do for you?"
+     ]
+    ],
+    "msg": "We signed off the linen shirt sample and need 120 pieces across four sizes, what would that cost?",
+    "why": "asks the price of a run of an approved sample"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     [
+      "a",
+      "Thanks for contacting the atelier team. How can we help?"
+     ]
+    ],
+    "msg": "Good afternoon,\n\nCould you confirm what deposit is due before you start our autumn coat run, and whether the balance is payable on delivery or net 30?\n\nBest wishes,\nMarta",
+    "why": "asks about deposit and payment terms"
+   },
+   {
+    "gold": "g",
+    "ctx": [
+     [
+      "a",
+      "Your run of 80 wrap dresses finished yesterday. Do you have a question about it?"
+     ]
+    ],
+    "msg": "um yeah so uh how do we get them over to our studio in lisbon is it you that books the courier or do we do that",
+    "why": "asks who arranges transport of finished dresses"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "It's not a change to the design or anything, I just need the whole batch halted for now, is that even possible?",
+    "why": "denies redesign, wants running batch halted"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "How tall is Mount Kilimanjaro?",
+    "why": "general knowledge, unrelated to the factory"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "a",
+      "I see you've uploaded a tech pack for the bomber jacket. What would you like to do with it?"
+     ]
+    ],
+    "msg": "Proto in M off this TP please, we'll grade after the fit session.",
+    "why": "requests first prototype cut from the tech pack"
+   }
+  ]
+ },
+ {
+  "id": "tr_269",
+  "node": {
+   "name": "dispatch_desk_handoff",
+   "description": "Decide whether the caller needs a human dispatcher or can be served by the automated assistant."
+  },
+  "conditions": {
+   "a": "Caller urgently needs a human for a no-show truck, damaged freight or a rate dispute.",
+   "b": "Caller wants a routine detail like a pickup window, tracking status or a bill copy."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Nobody turned up for our 7 am pickup at the Redfield warehouse and the dock is full of waiting pallets.",
+    "why": "no-show truck, urgent problem"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Just started hauling out of the Tulsa yard and we have no idea how your carrier setup works or who sorts the insurance certificate.",
+    "why": "carrier onboarding, neither urgent problem nor routine detail"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "Where is load LD-7390? It was due at noon."
+     ],
+     [
+      "a",
+      "Tracking shows it still at the Kansas terminal. I can send you the latest status, or bring in a dispatcher."
+     ]
+    ],
+    "msg": "Get the dispatcher on it, receiver closes in an hour.",
+    "why": "chooses dispatcher over the tracking status"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Hey what time is the pickup window tomorrow for the lumber load going out of Boise?",
+    "why": "routine pickup window question"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "Quick one about the produce load to Atlanta."
+     ],
+     [
+      "a",
+      "Sure. Do you want the current tracking status, or does something need a dispatcher's attention?"
+     ]
+    ],
+    "msg": "Needs a dispatcher, half the pallets arrived crushed. Oh, and can you swap the email on my account too?",
+    "why": "damaged freight needs dispatcher, email change is aside"
+   }
+  ]
+ }
+]

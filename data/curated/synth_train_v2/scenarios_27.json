@@ -1,0 +1,194 @@
+[
+ {
+  "id": "tr_270",
+  "node": {"name": "mason_enquiry_router", "description": "Decide what the caller wants from the stonemason's office."},
+  "conditions": {
+   "a": "Quote a new headstone",
+   "b": "Price a garden wall",
+   "c": "Book a site survey",
+   "d": "Estimate monument restoration",
+   "e": "Add names to existing stone",
+   "f": "Reschedule a site visit",
+   "g": "Dispute an invoice",
+   "h": "Cancel a quote"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Quick question before anything else."], ["a", "Of course. What can the stonemasons' office help you with?"]], "msg": "Do you take on apprentices? My nephew finishes school in June and he is mad about working with his hands. Also, your van was blocking my neighbour's drive last week.", "why": "asks about apprenticeships, which no candidate covers"},
+   {"gold": "f", "ctx": [], "msg": "um yeah so the guy was meant to come out on thursday to look at the wall site but i'm going to be at my sister's that day so can he come the week after instead", "why": "wants an already booked visit moved"},
+   {"gold": "g", "ctx": [], "msg": "hey, so the bill for the Pemberton stone is sixty quid more than what you told me, can that get sorted?", "why": "invoice higher than agreed, wants it checked"},
+   {"gold": "a", "ctx": [], "msg": "Following my father's funeral last week, our family is looking to have a suitable stone placed at his grave in the Marsh Lane cemetery. We would be grateful to know what that is likely to cost.", "why": "describes needing a grave marker and asks the cost"},
+   {"gold": "c", "ctx": [], "msg": "Hi Marta, could one of your team visit our plot on Wexcombe Lane to measure up and check the ground? No price needed yet. Also, our billing address changes in March. Thanks, Dilys", "why": "asks for measuring visit, not price; address is a side note"},
+   {"gold": "e", "ctx": [["a", "You had a polished black granite headstone set for the Fenwick family at Rosewell cemetery in 2019. What can we help you with today?"]], "msg": "Mum died in March, and she should lie beside Dad, with her name under his.", "why": "implies adding her name to the existing stone"}
+  ]
+ },
+ {
+  "id": "tr_271",
+  "node": {"name": "release_confirmation", "description": "Decide how the user responds after the warehouse reads back a lot release or bond entry and asks them to confirm."},
+  "conditions": {
+   "a": "The user agrees that the summarised lot details are correct and tells the warehouse to carry on with the duty-paid release, for example by saying yes or go ahead.",
+   "b": "The user says something in the summary is wrong, such as the quantity, lot number, bond reference or duty status, and wants it corrected before anything happens.",
+   "c": "The user does not want the release carried out now and asks to keep the goods in bond with the request left pending, without changing any detail."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "To confirm: release of lot BW-4417, 24 pallets of single malt, duty paid under excise ref DX-208, for collection tomorrow at 9am. Shall I go ahead?"]], "msg": "There's nothing wrong with it, no, so please don't change a thing, just release it. Sorry, I always get nervous with customs paperwork.", "why": "says nothing is wrong and wants release as summarised"},
+   {"gold": "b", "ctx": [["a", "Entry summary: lot 5521, 18 cartons of tobacco leaf, bond ref BR-90317, duty not yet paid, to be held for 30 days. Is that correct?"]], "msg": "um it's twenty cartons not eighteen because the other two came off the second truck", "why": "corrects the carton count in the summary"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [["u", "I need to get my wine out of the warehouse"], ["a", "Understood. Release of lot 3308, 40 cases of red wine, duty paid, ready for collection. Do you confirm?"]], "msg": "Can't do it today, the van's in the garage. Just keep it where it is and I'll ring when I can come.", "why": "wants to hold the lot, not proceed or amend"},
+   {"gold": "c", "ctx": [["u", "Please prepare the release of the olive oil."], ["a", "Release of lot 7710, 600 litres of olive oil, duty paid, ready for collection. Shall I proceed?"]], "msg": "Not yet. I'm still sorting the haulier, so can we leave it as it is for now?", "why": "defers the release and leaves the lot in bond"},
+   {"gold": "a", "ctx": [["u", "i want to take out the tea lot"], ["a", "Okay, I need the lot number."], ["u", "it's four four oh nine"], ["a", "Thanks. Lot 4409, 90 sacks of black tea, duty paid, collection Monday at eight. Should I go ahead with the release?"]], "msg": "yeah um that's all fine yes go on then", "why": "agrees with the summary and says go on"}
+  ]
+ },
+ {
+  "id": "tr_272",
+  "node": {"name": "chef_booking_detail_type", "description": "Work out what kind of detail the user just supplied while a private chef booking is being filled in."},
+  "conditions": {
+   "a": "The user says how many people will be eating, counting adults and children, whether as an exact number or a rough headcount.",
+   "b": "The user states what they want to spend on the meal, either per person or as a total for the evening, as a figure or a range.",
+   "c": "The user lists allergies, medical or religious food rules, or particular foods that the chef must leave out for any guest."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "I'd like a chef for our anniversary dinner"], ["a", "Lovely, congratulations! Is there anything the chef should steer clear of, for you or your guests?"]], "msg": "Pete can't have it, he swells up like a balloon. Also my sister might bring her dog, is that a problem?", "why": "Pete's reaction answers the foods-to-avoid question"},
+   {"gold": "c", "ctx": [["u", "Need a chef for my daughter's engagement lunch"], ["a", "Congratulations! Before I pass this on, please tell me about any dietary requirements or allergies among the guests."]], "msg": "The groom's family eat halal only and my mother-in-law ended up in A&E after a croissant once.", "why": "describes religious food rule and a reaction"},
+   {"gold": "b", "ctx": [["a", "Thanks for the details so far. Roughly what are you hoping to spend on the meal?"]], "msg": "I'd rather not go above what a good tasting menu costs at a restaurant, so around a hundred and ten a head.", "why": "gives a per-person spend figure"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["u", "Looking to book a chef for a dinner party"], ["a", "Happy to help. How many people will be at the table?"]], "msg": "Hello, we will be eleven including three children. Regards, Katya", "why": "gives a headcount, which is not offered"},
+   {"gold": "a", "ctx": [["a", "How many guests should the chef plan for?"]], "msg": "Eight, but two might drop out, so maybe six.", "why": "gives a rough guest count"},
+   {"gold": "b", "ctx": [["a", "Last thing, is there a price range per person you want the chef to stay within?"]], "msg": "nothing crazy, say fifty tops", "why": "answers the price-range question with a limit"}
+  ]
+ },
+ {
+  "id": "tr_273",
+  "node": {"name": "bindery_enquiry_router", "description": "Work out which service the customer is asking the bookbinding studio about."},
+  "conditions": {
+   "a": "The customer wants a worn, loose or damaged book repaired so it can be used again.",
+   "b": "Someone wants a custom sketchbook or journal made to their own size, paper and cover.",
+   "c": "A student needs copies of a thesis or dissertation bound to their university's submission requirements.",
+   "d": "Customer asks when an order already placed will be finished or ready to collect.",
+   "e": "Client wants to change or cancel a binding order that has already been placed.",
+   "f": "Caller asks about prices for binding a large batch, such as a club or school print run.",
+   "g": "Customer asks what cover materials, such as cloth, leather or gold lettering, can be chosen.",
+   "h": "Client wants a protective box, slipcase or wrapper made to fit a book they already own.",
+   "i": "Caller reports a flaw in a finished binding they collected and expects it put right."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "My gran's cookbook is falling apart, spine gone and half the pages loose in a carrier bag, and the last place I tried just shrugged at me.", "why": "describes a falling-apart book needing repair"},
+   {"gold": "c", "ctx": [["a", "Welcome to the bindery. How can we help today?"]], "msg": "Need three hardbound examiner copies of an MPhil, A4, navy buckram, gilt spine lettering, and the faculty office wants them in by the ninth.", "why": "examiner copies of a thesis for submission"},
+   {"gold": "g", "ctx": [], "msg": "What can the front be made of? Like is it only that cloth stuff or can I have real leather, and can you put my name on it in gold?", "why": "asks which cover materials and lettering are possible"},
+   {"gold": null, "nm": "sibling_removed", "intent": "h", "cands": ["a", "b", "c", "d", "e", "f", "g", "i"], "ctx": [["a", "Thanks for contacting the bindery. Who can I direct your enquiry to?"]], "msg": "Looking for a solander box for a four-volume set, volumes are 24 x 16 cm and 4 cm thick, drop-spine style.", "why": "wants a box for existing books, not a custom journal"},
+   {"gold": "h", "ctx": [["u", "Special collections at a small college, got a conservation query."], ["a", "Of course. What do you need?"]], "msg": "We have an 1840s quarter-calf Pickering in sound condition, leave the binding strictly alone. It just needs something acid-free to sit in so the boards stop warping.", "why": "wants protective housing without touching the binding"},
+   {"gold": "b", "ctx": [], "msg": "Can you make me a notebook, A5 landscape, with really thick paper for watercolours and sewn so it lays flat? That's what I'm after.", "why": "wants a custom sketchbook made to specification"}
+  ]
+ },
+ {
+  "id": "tr_274",
+  "node": {"name": "locker_support_router", "description": "Route a locker customer's message to the support flow that handles their problem."},
+  "conditions": {
+   "a": "OTP resend - collection code missing",
+   "b": "Door fault: code accepted, compartment stays shut",
+   "c": "Drop-off blocked: no free compartment at site",
+   "d": "Retention extension request before deadline",
+   "e": "Consumer RTS: raise return label for collected parcel",
+   "f": "Parcel past deadline, back at depot - redelivery",
+   "g": "Status delivered but compartment empty",
+   "h": "Damage claim on collected parcel",
+   "i": "Switch pickup locker after allocation"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "Hello, I'm standing at the locker outside Ferris Mall."], ["a", "Hello! What's happening there?"]], "msg": "Trying to leave a return parcel but the screen says there are no empty compartments at all.", "why": "cannot drop off because all compartments are taken"},
+   {"gold": "d", "ctx": [["u", "Hi! 😊 I have a parcel waiting in your locker"], ["a", "Hi there! How can I help with it?"]], "msg": "I'm away on holiday till the 20th 🌴 and I saw it only sits there for 3 days... will it vanish before I'm back? 😅", "why": "worried about deadline, wants more time to collect"},
+   {"gold": "e", "ctx": [["u", "Dear team, the jacket I received from locker 22 doesn't fit."], ["a", "Sorry to hear that. Would you like me to arrange for it to go back to the sender?"]], "msg": "Please arrange that, whichever is quickest. Regards, Anselm", "why": "accepts the offer to send the item back"},
+   {"gold": "b", "ctx": [["u", "Hello, so sorry to bother you"], ["a", "No bother at all. What's the matter?"]], "msg": "Sorry, I typed my code and the green light came on but the door just won't open, and I think my medication is inside, I tried it three times.", "why": "code accepted but door will not open"},
+   {"gold": "g", "ctx": [["u", "The app says my parcel was put in the locker yesterday."], ["a", "Thanks. Did you check the compartment number from your notification?"]], "msg": "Obviously I checked. It's empty. Totally empty, damn it. Open it up and see for yourselves.", "why": "compartment is empty although parcel shows delivered"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "Hi, you're chatting with the locker network helpdesk. What can I do for you?"]], "msg": "random question, but do you know who won the cup final last night?", "why": "sport trivia unrelated to lockers"}
+  ]
+ },
+ {
+  "id": "tr_275",
+  "node": {"name": "uniform_order_confirm", "description": "Decide how the customer replies after the shop reads back their uniform basket and asks whether to place the order."},
+  "conditions": {
+   "a": "Place the order as shown",
+   "b": "Change sizes or items",
+   "c": "Reserve items, pay later"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "Order summary: 2 navy blazers size 11-12, 3 white polo shirts size 10, 1 PE bag, total 98.50. Shall I place it?"]], "msg": "Yes that's everything, thanks.", "why": "accepts the read-back basket"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [["a", "Your basket: grey pinafore size 8, two blouses size 8, school tie, 74.20 in total. Place the order now?"]], "msg": "Could you put those aside for me until Saturday? I'll pay when I come in to try the pinafore.", "why": "wants items held and paid later"},
+   {"gold": "b", "ctx": [["a", "Summary: 1 green jumper size 6-7, 2 grey shorts size 6, total 41. Shall I confirm?"]], "msg": "Oh no, I just realised he grew loads over the summer, I'm not sure the 6 will go on him anymore, sorry, is that okay?", "why": "implies the sizes need changing"},
+   {"gold": "c", "ctx": [["a", "Your order: 3 summer dresses size 9-10, white socks pack, 63.80 in total. Shall I place it?"]], "msg": "Payday isn't until the 28th, but term starts the week before, and I'd hate for them to sell out of her size.", "why": "cannot pay yet, wants her size kept back"},
+   {"gold": "b", "ctx": [["u", "I'm ordering for my twins"], ["a", "Lovely. Summary: 2 blazers size 12, 2 pairs of trousers size 12, total 130. Is that all correct?"]], "msg": "Well the one's a lot bigger than the other so they can't both have the same, the lad's much broader.", "why": "twins need different sizes"}
+  ]
+ },
+ {
+  "id": "tr_276",
+  "node": {"name": "advisory_intake_router", "description": "Decide which advisory service the user is asking for."},
+  "conditions": {
+   "a": "The user describes a product, such as its materials, function or composition, and wants to know which tariff code it should be classified under.",
+   "b": "The user asks whether goods qualify for reduced or zero duty under a trade agreement, including questions about rules of origin and origin certificates.",
+   "c": "Customs has queried, rejected or reclassified a code the user already declared, and the user wants that classification reviewed or contested.",
+   "d": "The user knows the tariff code and asks what rate of duty, import VAT or other charges will be payable on the goods at the border.",
+   "e": "The user asks what the advisory service costs or how long it takes, or wants to commission a formal written classification opinion."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [], "msg": "I have a number, 6109.10, on my paperwork and I don't understand how much money it means I have to hand over when the container arrives. Is that even something you can tell me?", "why": "known code, asks what charges will be payable"},
+   {"gold": "e", "ctx": [], "msg": "Three days ago I asked what a written opinion costs and how long it takes and nobody has got back to me. Just give me a number and a date.", "why": "wants the price and turnaround of an opinion"},
+   {"gold": "a", "ctx": [["u", "We're about to ship our first insulated flasks to Canada."], ["a", "Thanks. Is it the tariff code you need worked out, or something else about the shipment?"]], "msg": "That one. Double-walled stainless steel, plastic screw lid, 500 ml, made to keep drinks hot.", "why": "describes the product to get a code"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e"], "ctx": [["u", "Hello, we import leather shoes for resale."], ["a", "Thanks for the background. What do you need from the service?"]], "msg": "Dear team, what percentage of duty and VAT do we pay at the border on 6403.99 leather footwear? Kind regards, Imre", "why": "asks for charges on a known code, not offered"},
+   {"gold": "c", "ctx": [["u", "I got a letter from customs this morning and I'm quite worried"], ["a", "I'm sorry to hear that. What does it say?"]], "msg": "It says they disagree with the one we declared and want to move us to a different heading. Does that mean we owe more?", "why": "customs challenges the declared code"},
+   {"gold": "b", "ctx": [], "msg": "so we make wooden toys in Porto and ship to a shop in Toronto, their customs guy keeps asking for something to prove we shouldn't pay full duty. no clue what paper that even is.", "why": "needs origin proof for reduced duty"}
+  ]
+ },
+ {
+  "id": "tr_277",
+  "node": {"name": "dock_desk_router", "description": "Decide what the buyer wants from the dockside wholesale desk."},
+  "conditions": {
+   "a": "Place a dock order",
+   "b": "Ask what's landed today",
+   "c": "Set up a standing order",
+   "d": "Report a spoiled delivery",
+   "e": "Arrange a collection slot",
+   "f": "Request a delivery run",
+   "g": "Query an invoice",
+   "h": "Open a trade account",
+   "i": "Return empty ice boxes"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "are you guys hiring? my cousin's after dock work and he can start in the spring", "why": "job enquiry, no candidate covers it"},
+   {"gold": "e", "ctx": [], "msg": "I've got a little cafe and want to come down and collect the fish myself first thing tomorrow, what time can I turn up?", "why": "wants to pick up in person at a set time"},
+   {"gold": "d", "ctx": [], "msg": "this morning's hake had a smell to it um not nice and the eyes were all cloudy and i can't put that on a plate", "why": "describes fish that arrived bad"},
+   {"gold": "g", "ctx": [], "msg": "Hi! 🐟 Our invoice for the week shows the langoustines twice, think there's a mix-up? Could someone check please! 🦐", "why": "duplicate charge on an invoice"},
+   {"gold": "a", "ctx": [], "msg": "Put me down for thirty kilos of mackerel and four crates of scallops for tomorrow, and pick up the damn phone this time.", "why": "places an order for fish"}
+  ]
+ },
+ {
+  "id": "tr_278",
+  "node": {"name": "courier_report_triage", "description": "Classify an incoming report to the courier cooperative by how quickly dispatch must act."},
+  "conditions": {
+   "a": "Urgent: someone is hurt or in danger, a bike or load is being stolen, or a time-critical delivery such as medicine is failing and dispatch must act within minutes.",
+   "b": "Standard: a live job has a problem to fix today but nobody is at risk, for example a wrong address, a closed or empty premises, or a late pickup.",
+   "c": "Low: feedback, suggestions, or pay and billing questions not tied to a job in progress, which can wait for office hours."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "Hey, got an issue with a job"], ["a", "Okay, tell me what's going on. Is anyone hurt or in danger?"]], "msg": "Nah, nothing like that. The label says 14 Quay Lane but the road stops at 12.", "why": "no danger, a wrong address on a live job"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c"], "ctx": [], "msg": "I've been standing outside the flats for twenty minutes and whoever ordered isn't answering the buzzer, what happens to the parcel now, is that normal?", "why": "live job problem, neither urgent nor low"},
+   {"gold": "a", "ctx": [], "msg": "Somebody just nicked my bike outside the chemist, with a box of insulin strapped on, and the customer is waiting. Someone call me NOW.", "why": "theft with time-critical medicine delivery"},
+   {"gold": "c", "ctx": [], "msg": "Is there somewhere I can suggest that the route map should show the cycle lanes? Or, um, is that not what this line is for? I just thought it'd be handy.", "why": "a suggestion unrelated to a live job"},
+   {"gold": "c", "ctx": [["u", "Dispatch, got something for ops"], ["a", "Go ahead. Is a job in progress that needs action now?"]], "msg": "Negative, nothing live. Want to flag my last settlement shows the zone-3 surcharge missing, whenever someone gets to it.", "why": "no live job, a pay query that can wait"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "The washing machine has started making a horrible banging noise and I've no idea what's wrong with it.", "why": "household appliance issue, unrelated to couriers"}
+  ]
+ },
+ {
+  "id": "tr_279",
+  "node": {"name": "member_request_router", "description": "Decide what the member wants from the skill-sharing network."},
+  "conditions": {
+   "a": "The member wants to learn a practical skill, such as bike repair, bread baking or basic plumbing, and be matched with a neighbour who can teach it.",
+   "b": "The member wants to sign up as a teacher and offer to pass on a skill of their own to others.",
+   "c": "The member wants to join a group workshop that is already scheduled, check its details or reserve a place.",
+   "d": "The member offers to lend a venue, tools or materials for workshops, such as a garage or sewing machines, rather than teach."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "I signed up weeks ago and nothing has happened"], ["a", "I'm sorry about that. Were you hoping to learn something or to share something?"]], "msg": "Share, obviously. Thirty years fixing bikes and nobody has even asked me about it.", "why": "wants to share and teach bike repair"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d"], "ctx": [], "msg": "Hey! 🌟 I've baked sourdough for years and would love to show other people how, who do I talk to to become a teacher? 🍞", "why": "wants to teach, not lend tools or venue"},
+   {"gold": "a", "ctx": [["u", "hey I've got a thing I need help with"], ["a", "Sure! Is it something you'd like to learn, or something you can help others with?"]], "msg": "Learn, definitely. I want to rewire an old lamp without frying myself, so someone patient would be great.", "why": "wants to learn lamp wiring from a teacher"},
+   {"gold": "d", "ctx": [["u", "Good afternoon. I have a question about the network."], ["a", "Good afternoon. How may I help you?"]], "msg": "Our double garage stands empty during the week, and there is a set of welding equipment in it. We would be happy for it to be used for lessons, though we do not intend to teach.", "why": "lends garage and tools, explicitly not teaching"},
+   {"gold": "c", "ctx": [], "msg": "My neighbour says there are still a couple of seats left at the candle-making evening at the community hall on the 14th, and I've never made anything in my life.", "why": "hints at joining a scheduled workshop"}
+  ]
+ }
+]

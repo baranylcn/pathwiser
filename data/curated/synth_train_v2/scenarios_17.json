@@ -1,0 +1,627 @@
+[
+ {
+  "id": "tr_170",
+  "node": {
+   "name": "lost_item_detail_slot",
+   "description": "Work out which kind of detail the caller just supplied while a lost item report is being logged."
+  },
+  "conditions": {
+   "a": "Describe the item's appearance",
+   "b": "State where it was lost",
+   "c": "Quote a serial or ID number"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I lost my phone on the number 12 bus yesterday and nobody has called me back."],
+     ["a", "I'm sorry about that, I'll log it now. What does the phone look like?"]
+    ],
+    "msg": "Black, cracked in the top left corner, red rubber case. Can we get on with it?",
+    "why": "gives colour, damage and case of the phone"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "hey, i left my laptop at the library"],
+     ["a", "Ok, I've noted that. Is there a serial number on it we can use to confirm it's yours?"]
+    ],
+    "msg": "Yeah, so there's a sticker on the bottom with the serial, QX-4471-80B I think.",
+    "why": "reads out a serial number"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hey, so I lost an umbrella on Tuesday."],
+     ["a", "Sorry to hear that! Could you describe it for me?"]
+    ],
+    "msg": "So it's the big one, dark green with a wooden handle, kinda bent at the tip.",
+    "why": "colour and shape of the umbrella"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Lost property office. I'll need a few details to log your report. Where do you think it went missing?"]
+    ],
+    "msg": "I had it when I stepped off the 14 at the Millbrook terminus, and by the time I reached the depot gate it was gone.",
+    "why": "implies the loss place, the terminus"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c"],
+    "ctx": [
+     ["u", "I'm calling about a lost umbrella."],
+     ["a", "I can log that. What does it look like?"]
+    ],
+    "msg": "It's a long navy umbrella with a duck-head handle and a bent rib, quite worn.",
+    "why": "describes appearance; no appearance condition offered"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hello, I've lost my glasses case."],
+     ["a", "I can log that. Where did you last have it?"]
+    ],
+    "msg": "Probably the swimming baths on Harker Street, in the changing rooms. Also, are you open on bank holiday Monday?",
+    "why": "names the place; opening hours is a side question"
+   }
+  ]
+ },
+ {
+  "id": "tr_171",
+  "node": {
+   "name": "records_request_intent",
+   "description": "Determine what the requester wants to do with the records unit."
+  },
+  "conditions": {
+   "a": "File a new request",
+   "b": "Check request progress",
+   "c": "Appeal a denial",
+   "d": "Challenge a redaction",
+   "e": "Narrow an open request",
+   "f": "Question the fee estimate",
+   "g": "Ask for expedited handling",
+   "h": "Withdraw a request"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Challenging the redactions on pp. 14-19 of release 7C-0384; the (b)(6) blanking is overbroad since the names are in the published council minutes.",
+    "why": "contests blanked passages in a released document"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     ["a", "Records unit, how can I help you today?"]
+    ],
+    "msg": "Forget it. Pull my request on the school bus contracts, I'm done waiting. Three weeks of nothing, damn it.",
+    "why": "wants the open request dropped"
+   },
+   {
+    "gold": "g",
+    "ctx": [
+     ["u", "Hi, I filed a request for the harbour dredging reports last month."],
+     ["a", "I can see it in the queue. What would you like to do with it?"]
+    ],
+    "msg": "The planning hearing is on the 9th, and the reports are useless to me after that.",
+    "why": "deadline implies a need for faster handling"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "My sourdough starter has gone grey on top and smells like nail polish remover.",
+    "why": "baking problem, unrelated to records"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["a", "Your estimate for request 5E-1180 has been sent: 340 pages at 0.10 each plus 4 hours of search time. How can we help?"]
+    ],
+    "msg": "Honestly that total looks far too high for what I asked, how did you get to it? Also my email on file is wrong, it should end in .org.",
+    "why": "questions the estimate total; email is a side point"
+   }
+  ]
+ },
+ {
+  "id": "tr_172",
+  "node": {
+   "name": "club_enquiry_router",
+   "description": "Decide what a parent needs from the youth football club after their message arrives."
+  },
+  "conditions": {
+   "a": "Parent wants to sign their child up for an upcoming trial session.",
+   "b": "Parent asks about buying, sizing or swapping club kit and training wear.",
+   "c": "Parent wants to say their child will miss a regular training session or league fixture.",
+   "d": "Parent wants to withdraw their child from a trial session that is already booked.",
+   "e": "Parent wants to question a monthly subscription payment taken from their account.",
+   "f": "Parent is asking where or when a training session or fixture takes place.",
+   "g": "Parent wants to raise a safeguarding or behaviour concern about someone at the club.",
+   "h": "Person wants to volunteer to help with coaching, refereeing or transport."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hi! Quick question about my daughter's football stuff 😊"],
+     ["a", "Of course! What can I help you with?"]
+    ],
+    "msg": "She has outgrown her red away shirt already! 😄 Could we swap it for a bigger size?",
+    "why": "wants to exchange a shirt for a larger size"
+   },
+   {
+    "gold": "h",
+    "ctx": [],
+    "msg": "Spare Saturday mornings here, and ten years of coaching under-elevens at my old village side.",
+    "why": "offers time and coaching experience"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "Your club took money out of my account again, and nobody has said why."],
+     ["a", "I'm sorry to hear that. What would you like to do about it?"]
+    ],
+    "msg": "Not cancelling anything, just explain why 38 pounds left my account twice this month. Damn annoying.",
+    "why": "disputes a double subscription charge"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "My son turned nine in March and he kicks a ball against the garage door every single evening."],
+     ["a", "Lovely! We have an under-tens trial on Saturday 14 June at the Millfield pitches."]
+    ],
+    "msg": "June the fourteenth is free for us, he'd be over the moon.",
+    "why": "date works, implies signing him up for the trial"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Mia isn't going to be at training on Thursday, she has a fever, but she's still playing the match on Sunday.",
+    "why": "reports absence from one training session"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e", "f", "g", "h"],
+    "ctx": [
+     ["u", "Hey! Question about the trial on Saturday 😊"],
+     ["a", "Sure! What would you like to know?"]
+    ],
+    "msg": "We're away at my sister's wedding that weekend, so could you take Theo off the trial list? 🙂⚽",
+    "why": "wants a booked trial place cancelled"
+   }
+  ]
+ },
+ {
+  "id": "tr_173",
+  "node": {
+   "name": "cafe_front_desk_dispatch",
+   "description": "Send the guest's message to the right team at the game cafe."
+  },
+  "conditions": {
+   "a": "Book a table",
+   "b": "Enter a tournament",
+   "c": "Get game recommendations",
+   "d": "Reserve a library game",
+   "e": "Book a party room",
+   "f": "See game night schedule",
+   "g": "Buy a gift voucher",
+   "h": "Report missing game pieces"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I've been drilling my dice-drafting deck all month and noticed the poster in your window for the spring finals.",
+    "why": "practising for a poster-advertised competition"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "Do you have, like, an evening where strangers just come and play together? Is that even a thing?"],
+     ["a", "Yes, we hold open game nights. Would you like to know when they run?"]
+    ],
+    "msg": "Ah good, yes please, which days is that?",
+    "why": "asks which days the open nights run"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     ["u", "I borrowed a box game from your shelf last week and something is off with it."],
+     ["a", "I'm sorry about that. What seems to be the problem?"]
+    ],
+    "msg": "There are these little wooden people-shaped bits and there's only five of them when the picture on the lid shows eight. Is that normal?",
+    "why": "fewer tokens than the box shows"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "I'm sorry, I'm not sure I'm asking in the right place."],
+     ["a", "No problem at all! What can I help you with?"]
+    ],
+    "msg": "Sorry, this might be a silly question, but are you hiring for weekends? I've run roleplaying sessions for years and would love to work somewhere like this.",
+    "why": "job enquiry, no hiring branch exists"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Third time asking: I need the back room for my daughter's tenth birthday on the 22nd, fifteen kids. Does anyone even read the inbox?",
+    "why": "wants the room for a children's party"
+   }
+  ]
+ },
+ {
+  "id": "tr_174",
+  "node": {
+   "name": "coldstore_request_branch",
+   "description": "Pick the handling path for a customer message about pallets at the cold store."
+  },
+  "conditions": {
+   "a": "Customer wants to book pallet space for a chilled or frozen delivery coming in.",
+   "b": "Customer asks about the recorded temperature of stored goods or a temperature alarm.",
+   "c": "Customer wants to arrange collection or release of pallets already held in store.",
+   "d": "Customer wants to change the date or length of an existing pallet booking.",
+   "e": "Customer wants to claim for goods that were damaged or spoiled while in storage."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hello, I have some pallets of yoghurt with you."],
+     ["a", "Welcome back. What can I help you with today?"]
+    ],
+    "msg": "Our driver said it felt quite warm in the room when he popped in, and there was a beeping thing going off. Is that okay for the yoghurt?",
+    "why": "worries about room warmth and an alarm"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e"],
+    "ctx": [],
+    "msg": "Reefer got held up at the border, so the Tuesday slot I booked is useless now. Shift it to Thursday, damn it.",
+    "why": "wants an existing booking moved; no change option"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "We've got twenty-two pallets of frozen peas coming off a lorry on the 14th and nowhere to put them.",
+    "why": "needs space for an incoming frozen load"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Hi, cold store here. What do you need?"]
+    ],
+    "msg": "Hey, got 8 pallets of cheese sitting with you and my truck is coming Thursday morning to take them away.",
+    "why": "truck arrives to collect stored pallets"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Half the prawns I stored with you came out soft and smelly. I want to be paid for the lost stock.",
+    "why": "demands compensation for spoiled goods"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Orchard is behind on picking, so our apples won't get to you until the 20th, which is three days later than we agreed.",
+    "why": "agreed delivery date shifts later"
+   }
+  ]
+ },
+ {
+  "id": "tr_175",
+  "node": {
+   "name": "unit_quote_confirmation",
+   "description": "After the unit quote is summarised, decide how the customer reacts to the confirm prompt."
+  },
+  "conditions": {
+   "a": "CNF - customer accepts the quoted unit, take deposit and book it",
+   "b": "AMD - change unit size, start date or term on the quote",
+   "c": "HOLD - keep quote open, customer will confirm later"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c"],
+    "ctx": [
+     ["u", "I need a 10x10 unit from the 1st, and I really don't have time for a long chat."],
+     ["a", "Here's the summary: a 10x10 climate-controlled unit at 119 per month from the 1st, with a 119 deposit due today. Shall I confirm?"]
+    ],
+    "msg": "Yes, charge the deposit already. I've been on this chat for twenty minutes.",
+    "why": "accepts and wants payment now; no accept option"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hoping to get a space for my sofa and boxes while my flat gets painted."],
+     ["a", "Got it: a 25 sq ft unit at 84 per month from the 12th, with a 3-month minimum. Do you want me to confirm it?"]
+    ],
+    "msg": "Can you keep that for me till Friday? I'm waiting to hear back from the landlord.",
+    "why": "asks to keep the offer open until Friday"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I'd like a medium unit for six months starting on the 3rd."],
+     ["a", "To confirm: a 50 sq ft drive-up unit for 6 months starting the 3rd at 140 per month. Is that correct?"]
+    ],
+    "msg": "Almost. Could we start on the 10th instead, and make it a 4 month term?",
+    "why": "changes start date and term"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Do you have anything big enough for the furniture from a two-bedroom flat?"],
+     ["a", "I can offer a 150 sq ft ground-floor unit at 210 per month from Monday, with a 1-month minimum. Shall I book it?"]
+    ],
+    "msg": "Fine by me, please go ahead for Monday.",
+    "why": "agrees to the offered unit"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Just to confirm, I have you down for a 35 sq ft unit with a lock supplied, 95 per month from the 20th. Shall I finalise this?"]
+    ],
+    "msg": "Yep sounds right to me, sign me up for that one.",
+    "why": "agrees to the summary"
+   }
+  ]
+ },
+ {
+  "id": "tr_176",
+  "node": {
+   "name": "provision_order_signoff",
+   "description": "The order summary has been read back; decide what the buyer wants to do with it."
+  },
+  "conditions": {
+   "a": "Vessel's master or purser agrees to the order as summarised and wants it dispatched.",
+   "b": "Buyer wants to add, remove or swap items or quantities on the summarised order.",
+   "c": "Buyer asks a question about prices, port charges or paperwork before deciding.",
+   "d": "Buyer accepts the order but wants dispatch held until the vessel's arrival or berth is confirmed."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Good morning, please quote 40 kg of fresh vegetables and 12 cases of bottled water for MV Aldern. Regards, Tomas"],
+     ["a", "Summary for MV Aldern: 40 kg fresh vegetables and 12 cases of bottled water, delivered to Berth 7 on 3 March, total 612. Shall I confirm?"]
+    ],
+    "msg": "Dear team, could we make it 18 cases instead? Regards, Tomas",
+    "why": "changes the quantity of the water"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "uh I need to order some um engine oil two drums for the uh Marisol Star"],
+     ["a", "Order summary: two 200-litre drums of engine oil delivered to the Marisol Star at anchorage B on Friday at 16:00, total 940. Shall I confirm?"]
+    ],
+    "msg": "yeah um that's right uh go ahead and send it out then",
+    "why": "agrees and asks to send it"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Order summary: 6 coils of 24 mm mooring rope and 3 replacement life rings delivered to Pier 4 on Thursday at 09:00, total 1,860. Would you like me to confirm?"]
+    ],
+    "msg": "Does that total include the pier delivery fee, or is that extra?",
+    "why": "asks whether a fee is in the price"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [
+     ["u", "We need 25 kg of frozen chicken and 10 kg of rice for the Nordvik."],
+     ["a", "Summary: 25 kg frozen chicken and 10 kg rice delivered to the Nordvik at quay 2 on Monday, total 288. Shall I confirm?"]
+    ],
+    "msg": "That's fine, but don't send anything until our agent tells you which berth we've been given. Could be quay 5 instead.",
+    "why": "accepts but holds dispatch until berth is known"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Summary: 3 cases of galley detergent and 50 m of hose for the Casper Reach, delivered on Wednesday morning, total 455. Please confirm."]
+    ],
+    "msg": "We agree to the order as stated, though please keep it back until the vessel has actually arrived; her ETA keeps slipping.",
+    "why": "accepts but holds dispatch until the ship arrives"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Order summary: 20 cartons of fresh milk and 8 trays of eggs delivered to the Ostra Wind on Tuesday at 10:30, total 372. Confirm?"]
+    ],
+    "msg": "Nearly there! 🙂 Could you make it ten trays instead? Thank you 🚢",
+    "why": "changes the number of egg trays"
+   }
+  ]
+ },
+ {
+  "id": "tr_177",
+  "node": {
+   "name": "tank_service_triage",
+   "description": "Classify the caller's reason for contacting the septic tank contractor."
+  },
+  "conditions": {
+   "a": "Does the user want to book a routine tank emptying?",
+   "b": "Is the user reporting an overflow, bad smell or backed-up drains?",
+   "c": "Is the user asking for the date of their last or next service?",
+   "d": "Does the user need an inspection report for selling the property?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Thanks for contacting us. What can I do for you?"]
+    ],
+    "msg": "Water's pooling in the garden near the lid thing and it stinks something awful.",
+    "why": "describes pooling water and a smell"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hi, I'm after some help with my septic tank."],
+     ["a", "Of course. What do you need?"]
+    ],
+    "msg": "I'd like it pumped out before the end of the month, it's been about three years. Also, do you clean kitchen grease traps?",
+    "why": "wants a pump-out; grease traps is a side question"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "um we're selling the house in june and the buyer's solicitor wants uh some kind of report on the tank, can you do that",
+    "why": "needs a tank report for a house sale"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Do you guys know when you last came out to ours? Can't find the receipt anywhere.",
+    "why": "asks for the date of the last visit"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [
+     ["u", "Is anyone actually there?"],
+     ["a", "Yes, sorry about the wait. What can I help you with?"]
+    ],
+    "msg": "Sewage is coming up through the shower drain downstairs and the whole bathroom stinks. Sort this out now.",
+    "why": "reports a backup; no problem-report option"
+   }
+  ]
+ },
+ {
+  "id": "tr_178",
+  "node": {
+   "name": "pool_answer_reaction",
+   "description": "Decide how the customer reacts to the answer the assistant has just given."
+  },
+  "conditions": {
+   "a": "Ask about warranty cover",
+   "b": "Ask about servicing plans",
+   "c": "Point out a mistake",
+   "d": "Wrap up the chat"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d"],
+    "ctx": [
+     ["u", "Good morning, could you tell me how long a vinyl liner usually lasts? Regards, Priya"],
+     ["a", "A vinyl liner typically lasts 8 to 12 years, depending on water chemistry and sun exposure."]
+    ],
+    "msg": "Dear installer, thank you. Is there any guarantee if the liner fails early? Priya",
+    "why": "asks about a guarantee; no warranty option"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hi, what does the 6 m pool package include for the pump? Thanks, Dev"],
+     ["a", "The 6 m package includes a 0.75 kW variable-speed pump, a sand filter and 2 years of manufacturer cover on the pump motor."]
+    ],
+    "msg": "Is that two years from delivery or from the day it is fitted? Regards, Dev",
+    "why": "asks when the cover period starts"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Sorry if this is silly, how deep is the shallow end on the standard model?"],
+     ["a", "The standard model has a shallow end of 1.1 m and a deep end of 1.6 m."]
+    ],
+    "msg": "Oh no, the brochure I have says 1.3 m for the shallow end. I'm worried I've misunderstood something, or maybe one of them is wrong?",
+    "why": "brochure contradicts the stated depth"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Each annual visit covers a chemical balance check, filter cleaning and an inspection of the pump and heater."]
+    ],
+    "msg": "Could I spread that over monthly payments rather than paying per visit?",
+    "why": "asks about paying for the service visits monthly"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Can you just tell me whether a 4 m plunge pool needs planning permission?"],
+     ["a", "Usually not if it sits below ground level and covers under 30 square metres, but check with your local authority."]
+    ],
+    "msg": "No, I don't need anything else, that's all I wanted to know. Damn, why couldn't the website just say that?",
+    "why": "says nothing more is needed"
+   }
+  ]
+ },
+ {
+  "id": "tr_179",
+  "node": {
+   "name": "crate_rental_followup",
+   "description": "After an answer about crate rental, decide what the customer does next."
+  },
+  "conditions": {
+   "a": "Compare crate sizes",
+   "b": "Work out the weekly rate",
+   "c": "Arrange crate returns",
+   "d": "Ask what lost crates cost"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Dear team, what size are your standard fruit crates? Regards, Anna"],
+     ["a", "Our standard crate is 600 x 400 x 200 mm and holds about 15 kg of produce."]
+    ],
+    "msg": "Thanks. What would the weekly rate be for 500 of them? Regards, Anna",
+    "why": "asks the weekly price for 500 crates"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Empty crates can be returned to any of our three depots during opening hours, or we can collect them from your site for a fee."]
+    ],
+    "msg": "And if I can't drive them over myself? Because last time nobody showed up at all.",
+    "why": "needs another way to get crates back"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["a", "The deposit is 4 per crate and it is refunded when the crates come back clean."]
+    ],
+    "msg": "Ha, ok. Anyway, do you know a good place for fish and chips round here?",
+    "why": "asks for restaurant advice"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Good afternoon. Do you rent crates to market stallholders by the day?"],
+     ["a", "We do. Rentals can run from a single day up to twelve months, with a small deposit per crate."]
+    ],
+    "msg": "Understood. What would you charge me if a few crates went missing during the season?",
+    "why": "asks the cost of missing crates"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [
+     ["a", "You can return crates to any depot or book a collection from your premises, and the deposit is refunded once they have been counted."]
+    ],
+    "msg": "We lost about forty of them when a grower went bust. What the hell do we owe you for those?",
+    "why": "asks the charge for lost crates"
+   }
+  ]
+ }
+]

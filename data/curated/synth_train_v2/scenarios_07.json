@@ -1,0 +1,581 @@
+[
+ {
+  "id": "tr_070",
+  "node": {
+   "name": "booking_summary_confirmation",
+   "description": "After the assistant reads back the summarised hall booking or tasting, decide whether the enquirer agrees, wants changes or backs out."
+  },
+  "conditions": {
+   "a": "Enquirer agrees the summarised booking is correct and wants it confirmed as it stands.",
+   "b": "Guest asks to alter part of the summary, such as the date, headcount, menu or room.",
+   "c": "Customer drops the enquiry and does not want the date held any longer."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hi! 😊 Can we pencil in Saturday 14 June for our daughter's christening, about 80 guests, with the buffet?"],
+     ["a", "Lovely! So that's Saturday 14 June, 80 guests, buffet menu in the Orchard Room, with a £600 deposit due within a week. Shall I confirm it?"]
+    ],
+    "msg": "Almost perfect! 🎉 Could we make it 95 guests though? Also the lemon drizzle at the tasting was the best thing ever, my mum is still talking about it!",
+    "why": "asks to raise headcount; cake praise is a side remark"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Need the Ballroom for a wedding reception 6 Sept, 120 covers, F&B min 5k."],
+     ["a", "I have the Ballroom held for 6 September, 120 covers, F&B minimum of £5,000 and a 25% deposit. Would you like me to confirm this booking?"]
+    ],
+    "msg": "Negative, release the hold. Client's gone elsewhere.",
+    "why": "rejects confirmation and releases the held date"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Here is your summary: a tasting for four on Thursday 3 April at 6 pm, set menu B, £40 per head. Shall I confirm it?"]
+    ],
+    "msg": "My sister finishes her shift at seven on Thursdays, so six o'clock is a stretch for her.",
+    "why": "hints that the time needs to change"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "I think I'm after a tasting thing for my cousin's engagement?"],
+     ["a", "Certainly: a tasting for six, Friday 9 May at 5 pm, £35 per head. Can I confirm that for you?"]
+    ],
+    "msg": "Sorry, is this where I renew my driving licence? I always mix up these buildings.",
+    "why": "asks about a driving licence, unrelated to the hall"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Good evening. I wish to enquire about a reception for sixty guests on 21 November."],
+     ["a", "Thank you. I have noted a reception for 60 guests on 21 November in the Garden Room, with a £450 deposit. Would you like me to confirm this?"]
+    ],
+    "msg": "That corresponds precisely with what my fiancé and I discussed, so you may proceed with the arrangements.",
+    "why": "agrees the summary matches and tells them to proceed"
+   }
+  ]
+ },
+ {
+  "id": "tr_071",
+  "node": {
+   "name": "cookery_desk_router",
+   "description": "Decide which kind of help the caller wants from the cooking school."
+  },
+  "conditions": {
+   "a": "Customer wants to reserve a seat on an upcoming cooking class or workshop.",
+   "b": "Student asks how the kitchen copes with food allergies and special diets during a class.",
+   "c": "Customer wants to drop out of a booked class and have the fee returned.",
+   "d": "Student wants to move an already paid class booking to another date.",
+   "e": "Buyer wants to purchase a gift voucher or use one they were given.",
+   "f": "Caller asks how to find the school, where to park or when to arrive."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Welcome back to Hazel Street Cookery School. I see a note about your nut allergy from your last class. Shall we talk about that?"]
+    ],
+    "msg": "Yes, finally! Last time the whole thing was a mess and I want to know what you're going to do about it this time.",
+    "why": "context shows the topic is the nut allergy handling"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "What's on in April?"],
+     ["a", "In April we run Thai Street Food on the 9th, Fresh Pasta on the 16th and Knife Skills on the 23rd. Which one interests you?"]
+    ],
+    "msg": "The second one, two places please.",
+    "why": "picks the pasta class and asks for two seats"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e", "f"],
+    "ctx": [
+     ["a", "Hi, welcome to Hazel Street Cookery School. How can I help?"]
+    ],
+    "msg": "Work trip, so I can't come to pasta night on 12 March after all. Please cancel my place and send the money back. Also, do you sell the aprons?",
+    "why": "wants cancellation and refund, not a move to another date"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["a", "Hey, thanks for getting in touch with Hazel Street Cookery School! What can I do for you?"]
+    ],
+    "msg": "so my train gets in at quarter to six and the knife skills thing starts at six, is it a long walk from the station?",
+    "why": "asks about reaching the school from the station"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I'm booked on the bread class for 3 May."],
+     ["a", "Yes, I can see you on Sourdough Basics, 3 May at 10 am. What would you like to know?"]
+    ],
+    "msg": "That's the morning of my daughter's recital, so I can't make it. Is there another Saturday where the same bread class runs? I've already paid for this one.",
+    "why": "wants the paid booking moved to another Saturday"
+   }
+  ]
+ },
+ {
+  "id": "tr_072",
+  "node": {
+   "name": "wholesale_desk_triage",
+   "description": "Sort each message to the wholesale desk by the kind of request it is."
+  },
+  "conditions": {
+   "a": "Studio wants swatches or a cut sample before buying a full roll of fabric.",
+   "b": "Customer reports that a delivered roll has a flaw, damage or the wrong colour.",
+   "c": "Buyer wants to order rolls of fabric, either new ones or a repeat of an earlier order.",
+   "d": "Designer asks whether a particular fabric is currently available or when it will be restocked.",
+   "e": "Customer wants to send back a roll they no longer need and get credit."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Hi team, is the oatmeal linen in the 150 cm width still available, or when is the next batch due? Regards, Priya",
+    "why": "asks about stock and restock date"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["a", "b", "c", "d"],
+    "ctx": [],
+    "msg": "we ordered 30 metres of the navy twill by mistake and the roll is still sealed in its plastic. how do we send it back for credit?",
+    "why": "unwanted but undamaged roll to return, not a fault report"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Hey, the printed cotton roll that came on Tuesday has a dye streak running through about four metres of it. Your driver was lovely, by the way, but this is a proper problem.",
+    "why": "reports a dye flaw in a delivered roll"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Reorder please: same two rolls of black denim we took in January.",
+    "why": "repeat order of previously bought rolls"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Our collection has been cancelled, and we wish to return two unopened rolls of crepe. Kindly advise how we may obtain a credit.",
+    "why": "returns unopened rolls for credit"
+   }
+  ]
+ },
+ {
+  "id": "tr_073",
+  "node": {
+   "name": "assistant_or_coordinator",
+   "description": "Decide whether the family can be helped by the automated assistant or needs a co-op coordinator."
+  },
+  "conditions": {
+   "a": "Answer from the co-op handbook",
+   "b": "Hand over to a coordinator"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "How much is the spring science trip?"],
+     ["a", "The spring science trip costs $18 per child, and parent chaperones go free."]
+    ],
+    "msg": "Thanks, but my son uses a wheelchair and I need to work out access with whoever organises the trips.",
+    "why": "individual access needs require the trip organiser"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "um yes hello I'd like to speak to whoever runs the co-op uh about joining the planning committee",
+    "why": "wants the person who runs the co-op"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Third time I'm explaining this. The term fees were taken twice from my account and nobody has fixed it. This is ridiculous.",
+    "why": "unresolved double charge needs a person"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "When does the writing class start?"],
+     ["a", "Creative Writing for ages 10 to 12 starts on Tuesday 9 September at 10 am in the library annex."]
+    ],
+    "msg": "Ugh, my youngest is only seven and I'm sick of digging through that clunky timetable page to find where she fits.",
+    "why": "needs timetable info the handbook can give"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Having moved to the area recently, I am considering joining in January and should be grateful to know which days the Latin classes are held.",
+    "why": "routine schedule question answerable from handbook"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Sorry, is this the dentist's office? I'm trying to move my appointment on Friday, I think I dialled the wrong number.",
+    "why": "caller wants a dentist, not the co-op"
+   }
+  ]
+ },
+ {
+  "id": "tr_074",
+  "node": {
+   "name": "mission_desk_router",
+   "description": "Decide what the delegate needs from the trade mission organiser."
+  },
+  "conditions": {
+   "a": "Company representative asks about visas, invitation letters or other entry paperwork for the destination country.",
+   "b": "Participant wants to arrange, move or check on buyer meetings during the mission.",
+   "c": "Delegate wants to withdraw from a mission they had already signed up for."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "We are part of the Lisbon food mission in October."],
+     ["a", "Thank you, your company is registered for the Lisbon food mission, 6 to 9 October. How may I assist?"]
+    ],
+    "msg": "Kindly arrange meetings with two olive oil importers on the second day. Our hotel was unsatisfactory last year, incidentally.",
+    "why": "requests importer meetings; hotel remark is a side note"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Welcome to the mission desk. What do you need today?"]
+    ],
+    "msg": "Can we swap our Wednesday 2 pm meeting with the Kowalski buyers for Thursday morning?",
+    "why": "wants to move a buyer meeting"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hello, I'm a bit worried about our trip to Nairobi."],
+     ["a", "I'm sorry to hear that. Could you tell me more about what's concerning you?"]
+    ],
+    "msg": "This may be silly, but the schedule shows no appointments for us on Tuesday and I think we were promised three buyer sessions. I don't know whether something fell through.",
+    "why": "missing buyer sessions on the schedule"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Please send me the invoice for our participation fee so that our finance department can arrange payment.",
+    "why": "invoice request, not visas, meetings or withdrawal"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I booked the Delhi trip for next spring."],
+     ["a", "Yes, you are signed up for the Delhi mission in April. What can I do for you?"]
+    ],
+    "msg": "Don't bother with meetings or visa things for me, I'm not going now. Take my name off the list.",
+    "why": "negates other services, wants out of the mission"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Need LOIs for the consular visa apps, 6 pax for Guangzhou. BTW the CEO's connecting flight via DXB is already ticketed, no action needed.",
+    "why": "asks for invitation letters for visas"
+   }
+  ]
+ },
+ {
+  "id": "tr_075",
+  "node": {
+   "name": "box_request_triage",
+   "description": "Sort each message from a box subscriber by what needs doing."
+  },
+  "conditions": {
+   "a": "Subscriber wants to skip deliveries for a few weeks, such as during a holiday.",
+   "b": "Customer wants to swap or drop vegetables in a coming box.",
+   "c": "Subscriber says a delivered box was missing, spoiled or contained the wrong produce.",
+   "d": "Customer asks to change the delivery day, address or drop-off spot.",
+   "e": "Subscriber wants to end the box subscription permanently and stop all charges."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Quick question about my box."],
+     ["a", "Of course, what would you like to know?"]
+    ],
+    "msg": "we're off to the coast for the first two weeks of August, so nobody will be home to take the delivery.",
+    "why": "away for two weeks, implies a temporary skip"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["a", "b", "c", "d"],
+    "ctx": [
+     ["u", "Morning!"],
+     ["a", "Morning! What can we do for you with your box?"]
+    ],
+    "msg": "Honestly we're moving abroad in March, so you can stop the boxes for good. Thanks for all the carrots over the years.",
+    "why": "ends subscription permanently, not a temporary skip"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Hello from Hollow Oak Farm, what can we do for you today?"]
+    ],
+    "msg": "I hope this isn't a silly question, but how do I stop my subscription completely? I'm worried the next invoice goes out before I've sorted it.",
+    "why": "wants to end the subscription entirely"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Swap the beetroot for extra potatoes this week? We've got loads of beets in the cellar already.",
+    "why": "swaps an item in the next box"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Hey, could you leave the box round the back by the shed instead of on the front porch? The dog gets at it.",
+    "why": "asks for a different drop-off spot"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Leeks are on the packing slip but there were none in the box that came this morning.",
+    "why": "listed produce missing from delivered box"
+   }
+  ]
+ },
+ {
+  "id": "tr_076",
+  "node": {
+   "name": "contract_request_triage",
+   "description": "Classify each message received by the cleaning company by the kind of matter it raises."
+  },
+  "conditions": {
+   "a": "A prospective client asks for a price or a site visit to quote a new nightly office cleaning contract, mentioning floor area, desks or visits per week.",
+   "b": "An existing client complains about a recent clean, such as missed bins, dirty washrooms or a cleaner who did not turn up, and expects follow-up.",
+   "c": "An existing client wants to change the signed contract itself, for example altering cleaning days, adding a floor, cutting hours or ending the agreement."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Good afternoon, you've reached Brightside Contract Cleaning. How can we help?"]
+    ],
+    "msg": "We're taking over the whole second floor from 1 September and need the nightly clean extended to cover it. Marta, by the way, is brilliant, she found my missing keys.",
+    "why": "wants the contract extended to an added floor"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Nobody has told us how commercial cleaning works and I honestly don't know where to start. We're a small accountancy firm moving into a 200 square metre unit next month, and I'm trying to work out what it would cost to have someone in every evening.",
+    "why": "new firm wanting to cost a nightly cleaning service"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "The third-floor kitchen was left filthy on Tuesday night."],
+     ["a", "I'm sorry about that. Was it only the kitchen, or other areas as well?"]
+    ],
+    "msg": "The bins too, they were still full on Wednesday morning. Unrelated, but could you also tell me when you're closed over Christmas week?",
+    "why": "adds missed bins to a complaint about a clean"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Can you send me last month's bill again? My boss lost it and keeps asking me for it.",
+    "why": "invoice copy request, not quote, complaint or contract change"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Our firm of solicitors occupies four floors in Leeds and requires a quotation for a nightly cleaning service, Monday to Friday. Might someone visit the premises?",
+    "why": "asks for a quote and a site visit"
+   }
+  ]
+ },
+ {
+  "id": "tr_077",
+  "node": {
+   "name": "pass_office_router",
+   "description": "Decide what the visitor wants from the ski resort pass office."
+  },
+  "conditions": {
+   "a": "The person wants to buy, upgrade or ask about prices and validity of lift passes, such as day tickets, multi-day passes or a season pass.",
+   "b": "The person wants to sign up for a new ski or snowboard lesson, either a private session with an instructor or a group class for adults or children.",
+   "c": "The person wants to rent or reserve equipment such as skis, boots, helmets or a snowboard for a day or longer, or asks about sizing.",
+   "d": "The person already has a lesson booked and wants to move it to another time, swap the instructor or cancel it, not make a new booking."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Looking to reserve a demo pair, all-mountain skis around 172 cm, plus boots in mondo 27, for 20 to 23 December.",
+    "why": "reserves demo skis and boots"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Is there an instructor free on Thursday morning for a two-hour private snowboard lesson? Just me, complete beginner.",
+    "why": "wants to book a new private lesson"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Hello again, I can see you were looking at our lift price page earlier. Can I help with that?"]
+    ],
+    "msg": "Yes please, there'll be four of us for five days in February, two adults and two teenagers.",
+    "why": "context is lift prices; describes group needing passes"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Tomorrow's 9 o'clock group lesson is a no go, my son woke up with a fever.",
+    "why": "booked lesson cannot be attended, needs move or cancel"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [
+     ["u", "Hey, got a question about next weekend."],
+     ["a", "Sure thing, what would you like to know?"]
+    ],
+    "msg": "Beginner group lesson for my two girls, aged 7 and 9, on Saturday morning, can you sign them up? They've never been on skis.",
+    "why": "new lesson sign-up, not a change to a booked one"
+   }
+  ]
+ },
+ {
+  "id": "tr_078",
+  "node": {
+   "name": "visit_booking_reply_type",
+   "description": "Decide what kind of detail the customer's reply gives to the question the assistant just asked."
+  },
+  "conditions": {
+   "a": "Does the reply give a date or time window for the visit?",
+   "b": "Is the customer naming the stove, fire or fuel that is connected to the chimney?",
+   "c": "Is a postcode or street address included in the reply?",
+   "d": "Has the customer quoted a job or invoice reference from an earlier visit?",
+   "e": "Is the customer admitting they do not know or cannot recall the detail being asked for?",
+   "f": "Does the customer decline to hand over the requested detail?"
+  },
+  "examples": [
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "I need my chimney done."],
+     ["a", "Certainly. What is the postcode of the property?"]
+    ],
+    "msg": "Why would a chimney man need to know where I live before he's even told me a price? I'd rather keep that to myself for now.",
+    "why": "reluctant to give the postcode"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Looking for a sweep before winter."],
+     ["a", "Of course. What kind of appliance or fuel is connected to the chimney?"]
+    ],
+    "msg": "it's a wood burner, we mostly burn birch logs. oh and the gutter on that side is hanging off, annoying",
+    "why": "names the wood burner and fuel; gutter is aside"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I'd like to arrange a sweep."],
+     ["a", "Happy to help. When would suit you for the visit?"]
+    ],
+    "msg": "Any weekday morning in the week of 17 March works, although I have a dentist appointment on the Tuesday.",
+    "why": "gives a window of dates for the visit"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Need a sweep soon."],
+     ["a", "Sure thing. What date would work best for you?"]
+    ],
+    "msg": "how much do you charge for a standard sweep, and is there a call-out fee on top?",
+    "why": "asks about pricing instead of giving any requested detail"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Booking a chimney sweep for the 19th."],
+     ["a", "Understood. Which postcode will the sweep be coming to?"]
+    ],
+    "msg": "YO7 3HQ. Come on, I've told you twice already, it's the cottage at the end of Cooper's Lane.",
+    "why": "supplies postcode and address after being asked"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "My chimney was swept last autumn but the sweep missed a bit."],
+     ["a", "Sorry to hear that. Can you give me the job reference from your last visit?"]
+    ],
+    "msg": "On the invoice: SW-20931. And honestly, the guy left soot all over my rug too, I'm not impressed.",
+    "why": "quotes the earlier job reference; soot is a side gripe"
+   }
+  ]
+ },
+ {
+  "id": "tr_079",
+  "node": {
+   "name": "alert_account_router",
+   "description": "Decide what the resident wants to do with their emergency alert subscription."
+  },
+  "conditions": {
+   "a": "Update phone or email",
+   "b": "Add an alert category",
+   "c": "Opt out of all alerts"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "what's a good way to get red wine out of a carpet?",
+    "why": "household cleaning tip, unrelated to alerts"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Hello, please add flood warnings for Millbrook Lane to my subscription alongside the ones I already receive. Thanks, Hannah",
+    "why": "wants an extra alert category"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Welcome to the Riverbend alert service. How can I help?"]
+    ],
+    "msg": "Take me off the list altogether, I get far too many messages.",
+    "why": "wants to stop receiving all alerts"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "My old mobile is being cancelled on Friday."],
+     ["a", "Understood. Would you like to switch your alerts to a different contact?"]
+    ],
+    "msg": "Switch it to 07700 900233, please. Also, nobody has fixed the streetlight outside number 9 for weeks.",
+    "why": "gives a new phone number; streetlight is a side topic"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I keep getting texts from you about road closures."],
+     ["a", "Those come with your subscription. Would you like to keep receiving them, or change something?"]
+    ],
+    "msg": "Neither, I've had enough of them. Cancel the lot.",
+    "why": "refuses to keep any alerts, cancels all"
+   }
+  ]
+ }
+]

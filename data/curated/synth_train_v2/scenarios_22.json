@@ -1,0 +1,183 @@
+[
+ {
+  "id": "tr_220",
+  "node": {"name": "delegate_desk_handoff", "description": "Decide whether a delegate's message can be answered by the assistant or must go to a visa letter officer."},
+  "conditions": {
+   "a": "Answer fee or deadline question",
+   "b": "Hand over visa letter problem"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "Consulate appointment is next Tuesday and the invitation letter you sent has my surname spelled wrong. Separately, where's the cloakroom at the venue?", "why": "visa letter error needs officer; cloakroom is a side remark"},
+   {"gold": "a", "ctx": [["a", "Welcome to the conference desk. What can I do for you?"]], "msg": "Four registrations from our lab are waiting on PI sign-off. How long does the early-bird tier stay open for group bookings?", "why": "asks about early-bird fee deadline"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Hi, this is the conference help desk. What do you need?"]], "msg": "Any chance you can send over the poster template for Thursday's session? Supervisor's on my back about it.", "why": "template request, neither fees/deadlines nor visa letters"},
+   {"gold": "b", "ctx": [["a", "Good day, how can I help with your conference registration?"]], "msg": "Somebody typed the wrong month on my visa letter: it says March and the conference is in May, and I must get it fixed before my embassy visit. Also, last year's lanyards were awful, just saying.", "why": "wrong date on visa letter; lanyard comment is aside"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Need to swap my oral slot with a colleague's, we're both in session 4B. Can you update the programme?", "why": "slot swap, not fees/deadlines nor visa letter"},
+   {"gold": "a", "ctx": [], "msg": "Does the student rate on the main track cover postdocs, or only enrolled PhD candidates?", "why": "registration fee eligibility question"}
+  ]
+ },
+ {
+  "id": "tr_221",
+  "node": {"name": "vendor_reply_classifier", "description": "Work out what kind of answer the vendor just gave to the licensing desk's last question."},
+  "conditions": {
+   "a": "Is the vendor giving a trading licence reference number?",
+   "b": "Is the vendor naming the pitch where they want to trade?",
+   "c": "Is the vendor saying their hygiene inspection has not happened yet?"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "Which pitch are you applying to trade from?"]], "msg": "Corner by the canal bridge, next to the flower stall.", "why": "names a location to trade from"},
+   {"gold": "c", "ctx": [["a", "Please give me the reference from your food hygiene inspection."]], "msg": "Reference? Nobody has come to look at my cart yet. Is that even something I need before I start?", "why": "says no inspection has taken place"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "What's your trading licence number?"]], "msg": "Random question, but do you know who won the match last night?", "why": "sports chit-chat, unrelated"},
+   {"gold": "b", "ctx": [["u", "I wish to apply for a Saturday trading slot."], ["a", "Certainly. Which pitch would you like to trade from?"]], "msg": "Harbour Square, please. I should also mention that the last letter from the council was addressed to the wrong street.", "why": "answers with a pitch; council letter is aside"},
+   {"gold": "a", "ctx": [["a", "Could you give me your trading licence number?"]], "msg": "It's TL-70516. Also, my generator was loud yesterday and a neighbour complained, so I may need to talk about that later.", "why": "gives a licence number; generator complaint is aside"}
+  ]
+ },
+ {
+  "id": "tr_222",
+  "node": {"name": "poison_line_intent_router", "description": "Decide what kind of exposure or enquiry the caller is phoning the poison information line about."},
+  "conditions": {
+   "a": "Caller reports that someone swallowed a household cleaner, solvent or garden chemical, or got it on their skin or in their eyes, and asks what to do right now.",
+   "b": "Caller says a child has eaten or chewed medicine, such as tablets, syrup or vitamins, and wants to know how dangerous the amount taken could be.",
+   "c": "Caller asks whether a plant, berry or wild mushroom that someone ate or touched is poisonous, or wants help identifying what it was.",
+   "d": "Caller reports an adult who took too much of a prescribed or over-the-counter medicine, by mistake or through a dosing mix-up, and asks about the risks.",
+   "e": "Caller is worried about a pet or farm animal that ate something toxic, such as chocolate, rat bait or human medication, and needs guidance for the animal.",
+   "f": "Caller describes breathing in fumes, smoke, carbon monoxide or gas at home or work and asks whether symptoms mean they must leave or seek care.",
+   "g": "Caller became ill after eating spoiled, undercooked or contaminated food and wants to know whether the stomach symptoms need medical attention.",
+   "h": "Caller reports a bite or sting from a snake, spider, jellyfish or insect and asks about first aid and how urgent it is.",
+   "i": "Caller became ill after swallowing or drinking contaminated water, such as well water, pond or lake water or a pool, and asks whether to seek care."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "My little boy got into my handbag a while ago."], ["a", "Okay, stay with me. How old is he, and do you know what he got hold of?"]], "msg": "Two and a half. I can't say the name, little white ones, and the strip has five empty.", "why": "toddler and missing tablets from context"},
+   {"gold": "e", "ctx": [["u", "Our labrador got into the pantry while we were out."], ["a", "Thanks for calling. Do you know what she ate and roughly how much?"]], "msg": "A whole bar of dark chocolate, the wrapper's in shreds by the sofa.", "why": "dog ate chocolate, per context"},
+   {"gold": "a", "ctx": [], "msg": "I got oven cleaner in my eye while scrubbing the grill an hour ago and it is still stinging badly. Do I just keep rinsing it?", "why": "chemical cleaner in eye"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Poison information line. What's happening?"]], "msg": "Nothing's happened, thankfully. Do you have a leaflet on poison-proofing the house? Our daughter's about to start crawling.", "why": "prevention leaflet request, no exposure"},
+   {"gold": "i", "ctx": [], "msg": "It is not something we ate, as all of us had different meals. The only thing we share is our well water, which has smelled of sulphur since the flooding, and we have all had cramps.", "why": "illness from well water, food ruled out"},
+   {"gold": null, "nm": "sibling_removed", "intent": "i", "cands": ["a", "b", "c", "d", "e", "f", "g", "h"], "ctx": [], "msg": "Both of my girls swallowed a lot of stagnant pond water while swimming and now both have stomach cramps. Unrelated, but the donation receipt I was promised last year never arrived.", "why": "ill after swallowing pond water, not food"}
+  ]
+ },
+ {
+  "id": "tr_223",
+  "node": {"name": "climbing_desk_router", "description": "Decide which gym service the climber is contacting the front desk about."},
+  "conditions": {
+   "a": "Book a belay test",
+   "b": "Give route-setting feedback",
+   "c": "Renew a climbing pass",
+   "d": "Reschedule a belay test"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "I have a belay test booked for this weekend."], ["a", "I can see Saturday at 10:00. What would you like to do with it?"]], "msg": "I can't make Saturday because my shift got moved. Could we do Sunday afternoon? Also, the chalk bucket by the bouldering wall is empty.", "why": "moves an existing test; chalk is aside"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Do you rent out the main wall for a kids' birthday party?", "why": "party hire is none of the options"},
+   {"gold": "b", "ctx": [], "msg": "That blue route in the cave feels like the setter forgot some of us have short arms. The third move is a total reach.", "why": "comment on how a route was set"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "My locker key snapped in half in the door this morning and my shoes are still inside.", "why": "broken locker key, not covered"},
+   {"gold": "c", "ctx": [], "msg": "So I've got one climb left on my 10-visit card, how do I top it up? Also did the water fountain move?", "why": "asks to top up pass; fountain is aside"},
+   {"gold": "a", "ctx": [["u", "I want to climb the rope walls with my daughter."], ["a", "For ropes you need to pass our belay test first. Want me to find you a slot?"]], "msg": "Yes please, anything midweek after six.", "why": "accepts a new test slot per context"}
+  ]
+ },
+ {
+  "id": "tr_224",
+  "node": {"name": "registry_front_door", "description": "Decide which land registry service the caller needs."},
+  "conditions": {
+   "a": "Search property ownership",
+   "b": "Lodge a transfer",
+   "c": "Check application status",
+   "d": "Correct a register entry",
+   "e": "Order certified deed copy"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "Good morning, I'm selling my late mother's cottage. Regards, Priya"], ["a", "Thank you, Priya. Are you looking to submit paperwork or find something out?"]], "msg": "Hi again, the signed forms are ready. Please tell me how to get them to you. Thanks, Priya", "why": "wants to submit signed sale forms for the transfer"},
+   {"gold": "d", "ctx": [["a", "Welcome to the registry. How can I help you today?"]], "msg": "According to the register my boundary runs through my garage, but the 2019 survey puts it two metres east.", "why": "register shows wrong boundary"},
+   {"gold": "e", "ctx": [["u", "Good morning, I am preparing a court filing and need something from you. Marta"], ["a", "Happy to help. What do you need from the registry?"]], "msg": "Dear team, my solicitor says the court wants an officially stamped duplicate of the 1998 conveyance for flat 6. Kind regards, Marta", "why": "needs stamped duplicate of a deed"},
+   {"gold": "c", "ctx": [["u", "Good afternoon. I submitted an application three weeks ago."], ["a", "Thank you. How can I help with that application?"]], "msg": "I would like to know whether it has been processed yet. The reference I was given is TR-83091.", "why": "asks progress of a submitted application"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e"], "ctx": [], "msg": "Sorry if this is silly, but I'm about to buy a house and I'm worried the seller doesn't really own it. Could someone look up who is the registered owner of 14 Marlow Lane and whether there is a loan against it?", "why": "wants an ownership lookup, not a deed copy"},
+   {"gold": "a", "ctx": [], "msg": "Please tell me who currently holds title to plot 27 on Quarry Road. Incidentally, the opening hours on your website appear to be out of date.", "why": "asks who owns a plot; website remark is aside"}
+  ]
+ },
+ {
+  "id": "tr_225",
+  "node": {"name": "drilling_inbound_triage", "description": "Classify the incoming message to the drilling contractor by what it is about."},
+  "conditions": {
+   "a": "Site worker reports an injury or a dangerous near miss at a drill site",
+   "b": "Crew lead reports a rig fault or broken equipment that has stopped drilling",
+   "c": "Subcontractor or visitor asks for a site access pass or induction slot",
+   "d": "Client wants to book a rig and crew for an upcoming job"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Sorry to bother you, but I think the final invoice for last month's boreholes is wrong. The metres charged seem too high to me?", "why": "invoice query, no candidate covers billing"},
+   {"gold": "d", "ctx": [["u", "We have wells to put down on our estate."], ["a", "Glad to help. Is this for a job you want to schedule with us?"]], "msg": "Yes, six boreholes to 80 metres, ideally starting in early March.", "why": "client wants to book drilling work"},
+   {"gold": "a", "ctx": [], "msg": "One of the roughnecks got his hand crushed between the pipe and the rack this morning. The medic is with him now.", "why": "worker injured on site"},
+   {"gold": "c", "ctx": [["a", "Drilling contractor line, how can I help?"]], "msg": "um yeah so my team is the surveyors and uh we need to get onto the Kestrel Ridge site on Monday and I think we need like a pass or an induction or something", "why": "visitor asking for pass or induction"},
+   {"gold": "b", "ctx": [], "msg": "Top drive stopped turning at two and mud pump pressure reads zero, so the whole crew has been standing around since.", "why": "equipment fault halting drilling"},
+   {"gold": "d", "ctx": [["a", "Thanks for calling. Is this about booking a rig and crew for a new job, or something happening on a site right now?"]], "msg": "Oh, the first one I think? Sorry, we haven't started anything yet.", "why": "picks the new-job booking option"}
+  ]
+ },
+ {
+  "id": "tr_226",
+  "node": {"name": "exchange_case_handoff", "description": "Decide whether the assistant can keep helping or the case needs staff, and which staff."},
+  "conditions": {
+   "a": "Student or parent has a general question about application deadlines, host family matching or programme fees that standard programme information can answer.",
+   "b": "Student has a problem with a visa appointment, embassy paperwork or consular documents that needs a case officer to look at the file.",
+   "c": "Student already abroad reports an urgent problem with their host family, health or safety that needs a welfare coordinator to call back quickly."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "My host dad's been yelling at me every night this week, and yesterday he locked the front door so I slept at a friend's place. I don't feel okay going back.", "why": "urgent host family safety problem abroad"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Good day, you've reached the exchange agency help desk. What can I do for you?"]], "msg": "Dear exchange team, could you send me a reference letter confirming my semester abroad for my university's credit transfer? Thanks, Lukas", "why": "document request, no candidate fits"},
+   {"gold": "b", "ctx": [["u", "I need help with my student visa."], ["a", "I'm sorry to hear that. What exactly is going wrong?"]], "msg": "The embassy rejected my application because my host family's letter was missing a signature, and I fly out in nine days.", "why": "embassy rejection needs case officer"},
+   {"gold": "c", "ctx": [["u", "Hi! I'm in Portugal on my exchange year 😊"], ["a", "Great to hear from you! How can I help today?"]], "msg": "Help! 😅 My host mum was just taken to hospital and I'm alone at home with her little kids and I don't know what to do!", "why": "emergency with host family while abroad"},
+   {"gold": "a", "ctx": [], "msg": "when's the deadline to apply for the autumn programme in Canada, and does the fee include flights?", "why": "general deadline and fee question"},
+   {"gold": "c", "ctx": [], "msg": "Placement HF-3908 in Ostrava: host parent intoxicated, minor requesting emergency relocation tonight. Need the duty welfare coordinator on this.", "why": "urgent welfare case needing coordinator"}
+  ]
+ },
+ {
+  "id": "tr_227",
+  "node": {"name": "pickup_confirmation", "description": "Decide how the donor reacts to the summary of the donation pickup that was just read back."},
+  "conditions": {
+   "a": "The donor agrees the summary is correct and wants the pickup to go ahead.",
+   "b": "The donor wants to alter the pickup slot, address or list of items.",
+   "c": "The donor wants to call off the pickup and keep or place the items elsewhere."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "Hi, booked a pickup for my old wardrobe and some boxes."], ["a", "Great. To confirm: Thursday 2-4pm at 18 Birch Road, one wardrobe and four boxes. Shall I lock that in?"]], "msg": "My cousin's just offered to take the lot, so no need to come now.", "why": "items go elsewhere so pickup unnecessary"},
+   {"gold": "a", "ctx": [["u", "I'd like someone to collect a dining table and chairs."], ["a", "So that's a dining table and six chairs from 7 Quay Street on Saturday between 9 and 11. Is that all correct?"]], "msg": "That works, I'll leave them by the gate.", "why": "accepts the summary and prepares for pickup"},
+   {"gold": "c", "ctx": [["a", "Just to confirm, I have a Monday pickup at 4 Orchard Close for two bags of clothes and a lamp. Do you want to keep this booking?"]], "msg": "Hi Dana, please remove it, I won't need the collection after all. Thanks, Ruth", "why": "asks to remove the booking"},
+   {"gold": "b", "ctx": [["a", "I have you down for Tuesday at 3pm, 22 Fern Avenue, one sofa and a box of toys. Is this right?"]], "msg": "Could we do Wednesday instead, same time?", "why": "asks for a different day"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c"], "ctx": [["a", "To confirm: Thursday 2-4pm at 31 Mill Road, a bookcase and three bags of coats. Is that correct?"]], "msg": "Not quite, my sister will be home on Friday instead, so can you come then and take her armchair as well?", "why": "wants changes to day and items, not cancel"},
+   {"gold": "c", "ctx": [["u", "Need a van for my kitchen stuff 😊"], ["a", "Of course! To confirm: Friday 1-3pm at 9 Willow Lane, two boxes of crockery and a microwave. Shall I go ahead?"]], "msg": "Change of plan! 😊 Forget the van, thanks anyway!", "why": "drops the pickup entirely"}
+  ]
+ },
+ {
+  "id": "tr_228",
+  "node": {"name": "colo_desk_router", "description": "Decide what the customer needs from the data centre operations desk."},
+  "conditions": {
+   "a": "Book rack access",
+   "b": "Request remote hands",
+   "c": "Report a power fault",
+   "d": "Order extra power feed",
+   "e": "Check ticket status"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [], "msg": "Status on INC-20877? Cross-connect still showing pending after 36 hours.", "why": "asks progress of an open ticket"},
+   {"gold": "d", "ctx": [], "msg": "um so we just racked another two big servers in cabinet fourteen and uh the circuit is basically maxed out so we need another feed put in", "why": "needs additional power capacity"},
+   {"gold": "c", "ctx": [["u", "Something odd is going on with our cabinet."], ["a", "Sorry to hear that. What are you seeing?"]], "msg": "Both power supplies on the storage array dropped at the same moment and the PDU display is dark.", "why": "describes a power failure"},
+   {"gold": "a", "ctx": [["a", "Welcome to the colo desk, how can I help?"]], "msg": "Quick favour! 😊 Our engineer will be on site Thursday afternoon and needs to get into cage 7 to swap a drive. Can we sort a slot?", "why": "engineer needs physical access visit"},
+   {"gold": "b", "ctx": [], "msg": "hey can someone on site reseat the fibre patch in rack C9 for us? we're stuck overseas. oh and the lobby coffee machine is broken lol", "why": "asks staff to do hands-on work; coffee aside"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e"], "ctx": [], "msg": "We're adding two GPU servers to cabinet 14 and need another 16A feed on a separate PDU. Also, can someone confirm our cross-connect invoice is correct?", "why": "wants extra power feed, not a fault report"}
+  ]
+ },
+ {
+  "id": "tr_229",
+  "node": {"name": "registry_service_router", "description": "Decide which court registry service the user is asking for."},
+  "conditions": {
+   "a": "The user wants to file a new document or application in an open case.",
+   "b": "The user wants to know when and where their hearing takes place.",
+   "c": "The user wants to move an already scheduled hearing to a later date.",
+   "d": "The user wants a certified copy of a judgment or court order.",
+   "e": "The user wants to pay a filing fee or fine."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "I got a paper about my neighbour dispute thing but I can't see where or when I'm meant to turn up. Is there a way to find out?", "why": "unsure of hearing time and place"},
+   {"gold": "a", "ctx": [["a", "Court registry assistant. What can I help you with?"]], "msg": "Judge needs my signed witness statement before the 20th and my lawyer is away, so it's all on me.", "why": "needs to submit a statement to the court"},
+   {"gold": "c", "ctx": [["u", "I have a hearing coming up on the 9th."], ["a", "I see it. Do you need the details of that hearing?"]], "msg": "No, I know the details already. I need to push it to a later week because my witness is abroad.", "why": "wants hearing postponed, not details"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Hello! You've reached the court registry. How can I help?"]], "msg": "Thanks for being there! 😊 Do you keep a list of approved interpreters I could hire for my hearing?", "why": "interpreter list, not covered"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e"], "ctx": [["a", "Court registry, what do you need today?"]], "msg": "uh hi um I got a letter that my case is on the calendar but I lost it, so can you tell me what time I'm supposed to be there and which courtroom", "why": "wants hearing time and room, not to reschedule"}
+  ]
+ }
+]

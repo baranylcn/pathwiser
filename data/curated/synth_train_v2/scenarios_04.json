@@ -1,0 +1,596 @@
+[
+ {
+  "id": "tr_040",
+  "node": {
+   "name": "confirm_grant_change_request",
+   "description": "After summarising a requested grant change, decide whether the researcher confirms it or wants it altered."
+  },
+  "conditions": {
+   "a": "The researcher agrees the summarised request is correct and wants it submitted exactly as stated.",
+   "b": "The researcher wants to alter some detail of the summarised request before it is submitted."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "hey I need to move some money from equipment to travel on my project"],
+     ["a", "Got it. To confirm: transfer 3,800 from equipment to travel on grant HX-2291, effective next month. Shall I send this to the finance officer for approval?"]
+    ],
+    "msg": "Yeah that's exactly what I had in mind, my conference is in March so the sooner it goes through the better.",
+    "why": "agrees with the summary and wants it sent soon"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "um I want to push the end date of my project back by three months"],
+     ["a", "Okay, I will request a no-cost extension of grant NK-5520 from 30 June to 30 September. Shall I submit the request?"]
+    ],
+    "msg": "Um, no, there's nothing wrong with that, I don't need anything changed, so, uh, go ahead and send it.",
+    "why": "negates any need to change, tells it to submit"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "can you set up the travel claim for my fieldwork trip"],
+     ["a", "Summary: fieldwork trip to Tromso, 12 to 19 September, flights and lodging, 2,450 charged to grant LW-3317. Do you confirm?"]
+    ],
+    "msg": "The dates, hm, I think my flight actually leaves a day earlier than that.",
+    "why": "hints that the dates in the summary are wrong"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "I would like to request an extension to my interim report."],
+     ["a", "Summary: extend the interim report for grant PT-8802 from 15 March to 15 April. Shall I submit this?"]
+    ],
+    "msg": "Before we continue, might you tell me what the weather is expected to be in Lisbon next week?",
+    "why": "weather question, unrelated to the grant office"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "To confirm: I will submit a no-cost extension for grant DQ-6107, moving the end date to 31 January. Is that correct?"]
+    ],
+    "msg": "Could you please inform me when the next call for early-career fellowship applications opens?",
+    "why": "asks about a funding call, neither confirm nor change"
+   }
+  ]
+ },
+ {
+  "id": "tr_041",
+  "node": {
+   "name": "charter_detail_reply_classifier",
+   "description": "Classify what kind of detail the customer just supplied in reply to the assistant's question during a yacht charter enquiry."
+  },
+  "conditions": {
+   "a": "The user gives a date or period for the charter, such as a start day, a week in late June or the dates of a regatta they plan to attend.",
+   "b": "The user states how many people will be aboard, counting adults, children and guests, for example 'six of us' or 'a family of five'.",
+   "c": "The user chooses among the options the assistant just listed, such as a yacht by name or position in the list, or skippered versus bareboat.",
+   "d": "The user states how many cabins or sleeping berths they need, for example three double cabins or two doubles plus a saloon bunk."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [
+     ["u", "I'd like to charter a 40-foot sloop for August."],
+     ["a", "Nice choice. How many cabins do you need on board?"]
+    ],
+    "msg": "Three double cabins please, and one of them should have its own heads.",
+    "why": "states cabin count, which is not offered; guest count is the sibling"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Which dates do you want the yacht for?"]
+    ],
+    "msg": "June 14th to the 21st, damn it, it's already on the form so why are you asking again?",
+    "why": "gives a date range"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I want to book the Adriatic trip, and this is the third time I'm asking."],
+     ["a", "Apologies for the delay. How many people will be sailing with you?"]
+    ],
+    "msg": "Six. Same as in my first email.",
+    "why": "a bare number that answers the crew-size question"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hi, sorry, I'm looking at a week in Croatia with my kids, I hope that's not too basic a request."],
+     ["a", "Not at all. We have the Bavaria 38 'Maris', the Lagoon 42 catamaran, or the Oceanis 46. Which one interests you?"]
+    ],
+    "msg": "Maybe the middle one, if that's okay? Sorry, I really have no idea which is best for a family.",
+    "why": "picks the second listed yacht by position"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "How many cabins will you require for the charter?"]
+    ],
+    "msg": "We will manage with two private double rooms; the teenagers may sleep in the saloon.",
+    "why": "describes sleeping arrangements amounting to two cabins"
+   }
+  ]
+ },
+ {
+  "id": "tr_042",
+  "node": {
+   "name": "fencing_handoff_gate",
+   "description": "Decide whether the customer can continue with the automated assistant or should be passed to a person, and to which team."
+  },
+  "conditions": {
+   "a": "The customer is happy to carry on with the automated assistant, for example to book a free measuring visit, browse panel colours or get a rough price per metre.",
+   "b": "The customer wants a person from the estimating team for a complicated or custom job, such as a sloped site, a sliding electric gate or a fence matching a boundary wall.",
+   "c": "The customer wants a person from the aftercare team to deal with a problem on work already installed, such as a sagging gate, a warped panel or a warranty claim."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b"],
+    "ctx": [
+     ["a", "Welcome to the fencing desk. How can I help?"]
+    ],
+    "msg": "That sliding, uh, door-thing for the driveway that you fitted in March, it jams halfway now. Is that something a person can look at? Is that even possible?",
+    "why": "wants a person for a fault on an installed gate (not offered)"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Our back garden is about eighteen metres along the lane and I'm just trying to get a feel for what panels would cost, nothing fancy.",
+    "why": "wants a rough price, no sign of needing a person"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "hey I got a gate from you guys last year"],
+     ["a", "Thanks for getting in touch. What's going on with it?"]
+    ],
+    "msg": "so the whole thing drags on the ground now and one hinge is half out of the post",
+    "why": "symptom of a fault on an installed gate"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "My plot slopes quite steeply and the fence has to follow the line of an old stone wall, which I suspect isn't a standard job.",
+    "why": "describes a non-standard new fence needing an estimator"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "hey can I speak to someone about a sliding gate with a keypad? we've got a really narrow drive",
+    "why": "wants an estimator for a custom electric gate"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "It sounds like the fence you had fitted needs attention. Shall I put you through to the aftercare team?"]
+    ],
+    "msg": "yeah go on then, hope they actually pick up this time",
+    "why": "accepts the offered transfer to aftercare"
+   }
+  ]
+ },
+ {
+  "id": "tr_043",
+  "node": {
+   "name": "member_line_router",
+   "description": "Route a farmer's enquiry to the right desk of the dairy co-op."
+  },
+  "conditions": {
+   "a": "Pickup scheduling - tanker run times, missed or skipped collection, route or day change",
+   "b": "Lab results Q - SCC, TBC, fat/protein, antibiotic screen figures",
+   "c": "Milk cheque / payments - deductions, advance dates, price per litre queries",
+   "d": "Member admin - join the co-op, share capital, quota transfer, herd owner change",
+   "e": "Reject/dump dispute - load refused or discarded at farm or plant, compensation claim"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Lab email only says 'over threshold' for Thursday's sample and nothing else, by how much though?",
+    "why": "wants the actual figure of a lab test"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "okay so what is the best way to slow cook a lamb shoulder for like eight people um",
+    "why": "cooking question, unrelated"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["a", "b", "c", "d"],
+    "ctx": [],
+    "msg": "Driver refused to take my morning milk saying it smelled off, so now I'm not paid for 1,800 litres. I want to put in a claim.",
+    "why": "disputes a refused load and claims compensation (not offered)"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "On Monday the driver left without loading because the tank read above the limit; I wish to dispute that and be paid for the 2,400 litres I lost.",
+    "why": "disputes a refused load and seeks payment"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Sorry if this is silly, but my dad handed the herd over to me last month and I think his share has to be moved to my name? I'm worried I'll miss some deadline.",
+    "why": "wants his share transferred to the new herd owner"
+   }
+  ]
+ },
+ {
+  "id": "tr_044",
+  "node": {
+   "name": "lc_answer_reaction",
+   "description": "After an answer about a letter of credit, decide how the exporter reacts to it."
+  },
+  "conditions": {
+   "a": "The exporter is satisfied with the explanation and will act on it, for example by shipping or presenting documents, with no further question about that point.",
+   "b": "The exporter wants the same point explained further, such as how the presentation period is counted or the exact wording required on a bill of lading.",
+   "c": "The exporter says the answer is wrong or conflicts with what the issuing bank or the credit text says, for instance about partial shipments.",
+   "d": "The exporter leaves the point and raises a new matter, such as fees, another credit, or an amendment unrelated to the answer just given."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Our credit LC-4471 expires 15 April; is it okay if the bill of lading is dated 28 March?"],
+     ["a", "Yes, as long as the latest shipment date in the credit is 31 March or later. You then have 21 days from the bill of lading date to present, which fits inside the expiry."]
+    ],
+    "msg": "Good, then I can tell the freight forwarder to book the vessel today.",
+    "why": "will act on the answer, nothing more to ask"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Why did the bank refuse my documents?"],
+     ["a", "The invoice showed the consignee as 'Delta Foods Ltd' while the credit says 'Delta Foods Limited'. Banks treat this as a discrepancy unless the credit allows minor differences."]
+    ],
+    "msg": "Our buyer in Lagos has just sent us another purchase order for 60,000 dollars and wants payment by credit as well.",
+    "why": "moves to a different, new credit"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Can I ship in two lots under this credit?"],
+     ["a", "No, partial shipments are not allowed unless the credit says so. Check field 43P."]
+    ],
+    "msg": "That's wrong. The credit says partial shipments allowed, I'm looking at it right now, so which is it?",
+    "why": "contradicts the answer using the credit text"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [
+     ["u", "What documents do I need to present under a sight credit?"],
+     ["a", "Typically a commercial invoice, packing list, full set of original bills of lading and a certificate of origin, as listed in field 46A of the credit."]
+    ],
+    "msg": "What would the confirmation fee be on a credit like this one, by the way?",
+    "why": "raises a new matter (fees), not offered; asking for detail is the sibling"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Your documents were refused because the draft was presented after the credit's presentation period had expired."]
+    ],
+    "msg": "I do not understand how the presentation period is counted; could you explain it in more detail, including which date it starts from?",
+    "why": "does not understand and asks for a fuller explanation"
+   }
+  ]
+ },
+ {
+  "id": "tr_045",
+  "node": {
+   "name": "courier_request_router",
+   "description": "Work out what the customer wants from the courier scheduling service."
+  },
+  "conditions": {
+   "a": "The customer wants to book a courier to collect parcels on a coming day.",
+   "b": "The customer wants to change the time or address of a pickup already booked.",
+   "c": "The customer asks whether an item is too large or too heavy for the courier.",
+   "d": "The customer needs a driver today and asks whether a same-day job is possible.",
+   "e": "The customer says the booked driver has not arrived or collected the parcel."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Your pickup is confirmed for tomorrow between 9 and 11 at 14 Alder Lane. Anything else?"]
+    ],
+    "msg": "Could it be the afternoon instead? I'm out until one.",
+    "why": "asks to move the booked slot to afternoon"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Thursday morning, two boxes from my shop, and I'm sick of ringing round. Can you do it or not?",
+    "why": "wants a pickup on a future day"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "I booked a collection for this morning and honestly this is getting ridiculous."],
+     ["a", "I'm sorry to hear that. What seems to be the problem?"]
+    ],
+    "msg": "Nobody has turned up. The slot was 10 to 12 and it's nearly three, so where is my driver?",
+    "why": "booked driver never came"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Courier desk. What can I do for you?"]
+    ],
+    "msg": "Good afternoon, the item is a rolled carpet, 2.4 metres long and roughly 35 kilos, and I'm unsure it would go in your vans. Regards, Dilip",
+    "why": "doubts the carpet fits the vans, so asks about size limits"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Can you email me an invoice for the six pickups we had last month? The accountant needs it.",
+    "why": "invoice request, no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "tr_046",
+  "node": {
+   "name": "recycling_service_desk_router",
+   "description": "Decide what a business customer of the recycling cooperative is asking for."
+  },
+  "conditions": {
+   "a": "The business wants to start a regular collection of sorted cardboard or paper, for example a weekly pickup for a shop or office, and asks about days and frequency.",
+   "b": "The business reports that a scheduled collection was missed, with the crew not arriving or leaving full bins behind, and wants someone to come back.",
+   "c": "The business wants to order more bins or swap its current ones for a different size, such as a 1100-litre container instead of 240-litre bins.",
+   "d": "The business asks which materials are accepted and how to sort them, for example whether greasy takeaway boxes, glass jars or soft plastics belong in the bin.",
+   "e": "The business asks for a certificate or report showing how many tonnes it recycled, for example for a sustainability audit or a public tender.",
+   "f": "The business wants a single pickup of a large or bulky load of recyclables, such as pallets of shrink wrap after a warehouse clear-out or an office refit.",
+   "g": "The business disputes an invoice or contamination surcharge, for example being billed for a bin the crew marked as contaminated.",
+   "h": "The business wants to pause, cancel or set an end date for its collection contract, for example because it is closing a site.",
+   "i": "The business asks about collecting hazardous or electrical items, such as fluorescent tubes, batteries or old monitors, that are not part of the normal sorted streams.",
+   "j": "The business wants to change the collection day or pickup address of its existing service because its opening hours or premises have changed."
+  },
+  "examples": [
+   {
+    "gold": "j",
+    "ctx": [
+     ["u", "Hello, we have a collection with you on Tuesdays."],
+     ["a", "Thank you. What would you like to do about your Tuesday collection?"]
+    ],
+    "msg": "From next month we'll be closed on Tuesdays because of new opening hours, so could the collection move to Thursday, if that isn't too much trouble? I hope that's possible.",
+    "why": "wants the existing weekly collection moved to another day"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "f",
+    "cands": ["a", "b", "c", "d", "e", "g", "h", "i", "j"],
+    "ctx": [
+     ["a", "Hi, this is the recycling co-op desk. What can I do for you?"]
+    ],
+    "msg": "hey so we're clearing out the old warehouse next week and there's like twenty pallets of baling wire and plastic wrap, can someone come take it all once?",
+    "why": "one-off bulky pickup (not offered); regular collection is the sibling"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "do those coffee cups with the plastic lining go in with the paper or not",
+    "why": "asks what is accepted and how to sort"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome. How can I help with your recycling today?"]
+    ],
+    "msg": "We've just taken over a bakery and the crates and flour sacks keep piling up week after week, and I'm worried about the fire inspector. How do other shops deal with it?",
+    "why": "describes ongoing build-up, needs a regular collection"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Your firm's account shows 41 tonnes of paper and cardboard collected over the last twelve months."]
+    ],
+    "msg": "Is there a way to get that on a letter with the co-op's stamp, because the council wants it for a contract I'm bidding on?",
+    "why": "wants an official tonnage certificate for a tender"
+   }
+  ]
+ },
+ {
+  "id": "tr_047",
+  "node": {
+   "name": "apc_handoff_check",
+   "description": "Decide whether the researcher can continue with the automated assistant or needs a member of staff."
+  },
+  "conditions": {
+   "a": "The researcher wants to speak to a member of staff about their case instead of the automated assistant.",
+   "b": "The researcher is content to continue with the automated assistant, such as checking a charge's status."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "My article got accepted in a journal that I think is hybrid, can the office pay the fee?"],
+     ["a", "I can check that. 'Annals of Soil Mechanics' is hybrid and eligible if your institution has an agreement. Shall I look up the agreement?"]
+    ],
+    "msg": "This is complicated, sorry: the publisher invoiced me personally and the deadline is Friday, so a real person would help.",
+    "why": "asks for a real person"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Need a human on a Plan S compliance query, rights retention statement conflicts with the publisher's CC-BY embargo terms.",
+    "why": "complex compliance case, needs staff"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Do you want to carry on with me, or would you prefer to be put through to a member of staff?"]
+    ],
+    "msg": "The latter, please. Oh, and the lift in your building has been out for a week.",
+    "why": "picks the staff option, side complaint about the lift"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "has my invoice for the APC been paid yet"],
+     ["a", "Invoice 2290 from the publisher was paid on 3 March. Would you like me to keep going, or do you want a member of staff?"]
+    ],
+    "msg": "nah you're fine, that was all I needed",
+    "why": "stays with the assistant, no staff needed"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "Can I get my article fee covered?"],
+     ["a", "I can check eligibility. Which journal is it?"]
+    ],
+    "msg": "Is it going to rain in Edinburgh on Saturday, do you know?",
+    "why": "weather question, unrelated"
+   }
+  ]
+ },
+ {
+  "id": "tr_048",
+  "node": {
+   "name": "rental_detail_type",
+   "description": "Decide what kind of detail the customer's reply supplies for a rehabilitation equipment rental."
+  },
+  "conditions": {
+   "a": "The user gives a date for delivery, collection or the start of the rental.",
+   "b": "The user gives their height or weight so the equipment can be sized.",
+   "c": "The user says which type of equipment they want, such as crutches or a walker.",
+   "d": "The user says how long they expect to need the equipment."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "To size your crutches, what is your height?"]
+    ],
+    "msg": "Five foot four, or maybe five three in the morning, is that going to be a problem?",
+    "why": "gives their height"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [
+     ["u", "i need something to walk with after my hip op"],
+     ["a", "I can set that up. Next I need a few details so we send the right one."]
+    ],
+    "msg": "Around 180 centimetres tall and maybe 85 kilos if that helps",
+    "why": "gives height and weight (not offered); equipment type is the sibling"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "When would you like the walker delivered?"]
+    ],
+    "msg": "Friday the 12th, the day after I come home from hospital.",
+    "why": "gives a delivery date"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "hi, I'm getting a knee operation next week and need crutches"],
+     ["a", "Good luck with the operation. To pick the right crutch length I need your height. How tall are you?"]
+    ],
+    "msg": "About one seventy, and by the way the parking at your depot was a nightmare last time.",
+    "why": "gives height; parking complaint is a side topic"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "For how long do you expect to need the equipment?"]
+    ],
+    "msg": "um well the surgeon said I'll see him again after the six weeks of no weight on the leg so probably till then I guess",
+    "why": "implies about six weeks"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Which item would you like to rent?"]
+    ],
+    "msg": "Something I can rest my shin on and roll around the flat with, since my arms are useless after the shoulder op.",
+    "why": "describes a knee scooter as the item wanted"
+   }
+  ]
+ },
+ {
+  "id": "tr_049",
+  "node": {
+   "name": "return_reply_classifier",
+   "description": "Classify the information the user gives in reply to a question during the reusable packaging return process."
+  },
+  "conditions": {
+   "a": "The user gives the postcode or street address where the packaging will be collected from.",
+   "b": "The user states how many containers, crates or cups they have to return.",
+   "c": "The user says which kind of packaging they are returning, such as deposit bottles or stackable crates.",
+   "d": "The user picks one of the return slots or collection days that were offered.",
+   "e": "The user names the brand, logo or scheme sticker printed on the packaging."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "How many crates are you returning?"]
+    ],
+    "msg": "About forty, maybe a few more",
+    "why": "gives an approximate quantity"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "I can collect on Tuesday morning or Thursday afternoon. Which suits you?"]
+    ],
+    "msg": "Second one works better for us.",
+    "why": "picks the second offered slot"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "i want to send back my cups"],
+     ["a", "Sure. What's your postcode so I can find the nearest drop-off?"]
+    ],
+    "msg": "Random question, do you know any good podcasts about gardening?",
+    "why": "podcast chat, unrelated to the scheme"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e"],
+    "ctx": [
+     ["u", "I've got a load of stuff to give back."],
+     ["a", "Happy to help. What are you returning?"]
+    ],
+    "msg": "Those big square plastic tubs olives come in, the ones with a handle on the side.",
+    "why": "says the kind of packaging (not offered); brand or logo is the sibling"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "I need to confirm who owns these. Is there a scheme name or logo on them?"]
+    ],
+    "msg": "A little green leaf on the lid and the letters TC, that's all.",
+    "why": "reports the logo and letters on the packaging"
+   }
+  ]
+ }
+]

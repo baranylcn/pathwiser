@@ -1,0 +1,619 @@
+[
+ {
+  "id": "tr_000",
+  "node": {
+   "name": "bin_helpline_router",
+   "description": "Decide what the resident is contacting the council waste helpline about."
+  },
+  "conditions": {
+   "a": "Householder says their scheduled bin collection was skipped and wants it picked up.",
+   "b": "Caller asks which day or week their household bins are normally emptied.",
+   "c": "Resident wants a pickup booked for a bulky item such as a sofa or fridge.",
+   "d": "Customer needs a cracked, stolen or lost wheelie bin swapped for a working one.",
+   "e": "Member of the public reports rubbish dumped illegally on a street or verge.",
+   "f": "Household wants an extra or bigger bin because the current one cannot hold their waste."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Council waste helpline, what can I do for you?"]
+    ],
+    "msg": "hey, the wheelie bin got cracked right down the side when the truck lifted it, need a new one",
+    "why": "damaged bin needs replacing"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e", "f"],
+    "ctx": [
+     ["u", "Hi, I've got a bin problem"],
+     ["a", "Sorry to hear that. What's happened?"]
+    ],
+    "msg": "my brown bin vanished overnight, someone must've nicked it. can I get a new one sent out?",
+    "why": "stolen bin to be replaced, not an extra bin"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hello I have a question about my rubbish"],
+     ["a", "Of course. What would you like to know?"]
+    ],
+    "msg": "The lorry never came down our road on Thursday and the black bin is still full, it's been sitting out since morning.",
+    "why": "describes a skipped collection"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hi, I'm not sure who to ask about this"],
+     ["a", "You've reached the waste helpline. What do you need?"]
+    ],
+    "msg": "I've got this old fridge freezer thing that obviously doesn't fit in the bin, is there some way the council takes those away? or is that not a thing",
+    "why": "oversized appliance needs removal"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Put my bins out on the wrong night again, third time this month. Is it Tuesday or Wednesday for Alder Close? Nobody ever damn tells me.",
+    "why": "unsure of collection night, asks which day"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "hey got a bin question"],
+     ["a", "Go ahead, what do you need?"]
+    ],
+    "msg": "with a new baby we're going through so many nappies, the one grey bin is overflowing every week. can we get a second one?",
+    "why": "bin too small, wants a second one"
+   }
+  ]
+ },
+ {
+  "id": "tr_001",
+  "node": {
+   "name": "device_support_triage",
+   "description": "Work out whether the contact is about a fault, usage help or reordering supplies for a medical device."
+  },
+  "conditions": {
+   "a": "Is the user reporting that a device is faulty, alarming or showing an error?",
+   "b": "Does the caller need guidance on setting up, cleaning or correctly using a device?",
+   "c": "Is someone trying to reorder consumables like filters, tubing or sensor tips?"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Our infusion pump on ward four started beeping nonstop twenty minutes ago and the display has gone an odd orange colour.",
+    "why": "describes alarm and odd display, a fault"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Damn, who even won the cricket last night? Nobody tells me anything.",
+    "why": "sports chat unrelated to devices"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Good afternoon. The glucose meter in our clinic shows no readings and displays error code E-47; I do not need operating instructions, as our staff are fully trained.",
+    "why": "error code fault, explicitly not usage help"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Welcome back. Your last order included single-use sensor tips for the bedside monitors. What can we do for you today?"]
+    ],
+    "msg": "We're down to the last two since the Monday rush, and the next surgical list is full.",
+    "why": "running out of the tips, needs resupply"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "um so my dad just came home with this oxygen concentrator thing and uh the nurse showed us once but we forgot which filter you wash and how often",
+    "why": "forgot how to clean the device"
+   }
+  ]
+ },
+ {
+  "id": "tr_002",
+  "node": {
+   "name": "dev_support_intake",
+   "description": "Identify what kind of help the developer needs from API platform support."
+  },
+  "conditions": {
+   "a": "Developer wants a brand-new API key created for a project or environment.",
+   "b": "Engineer asks why their calls are being throttled with 429 responses.",
+   "c": "Account owner wants a higher request quota for their production app.",
+   "d": "Developer asks when a deprecation takes effect and which endpoints are affected.",
+   "e": "Customer disputes an API usage charge or an unexpected invoice line.",
+   "f": "Developer needs help with authentication, such as OAuth tokens or request signing.",
+   "g": "Developer wants an exposed or compromised API key disabled right away.",
+   "h": "Engineer needs step-by-step help porting existing code to the new SDK version.",
+   "i": "Developer asks whether the API is down or having an ongoing incident.",
+   "j": "Representative of a company wants help with an enterprise contract or security review."
+  },
+  "examples": [
+   {
+    "gold": "h",
+    "ctx": [
+     ["u", "Hi, my team just got an email about a new SDK release."],
+     ["a", "Yes, v3 went out this week. What can I help you with?"]
+    ],
+    "msg": "About forty files in our checkout service import the old client package, and I'd like them running on the new one without breaking anything. Where would I even start?",
+    "why": "wants to migrate code to new version"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome to developer support! What can I help you with?"]
+    ],
+    "msg": "Hi! 😊 My old key works perfectly, no problems there at all, I just need a fresh one for our new mobile project! 🙌",
+    "why": "old key fine, wants a new key"
+   },
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "Staging secret got pasted into a public Slack channel by mistake, so it has to be shut off immediately. Unrelated, but the webhooks docs page has a broken link.",
+    "why": "leaked key must be disabled, docs link aside"
+   },
+   {
+    "gold": "i",
+    "ctx": [],
+    "msg": "Could you please advise whether there is a known outage at present? All of our calls have been failing with gateway errors since approximately ten o'clock this morning.",
+    "why": "asks about an outage, gateway errors"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "g",
+    "cands": ["a", "b", "c", "d", "e", "f", "h", "i", "j"],
+    "ctx": [
+     ["a", "Hello, you're through to API developer support. How can we help?"]
+    ],
+    "msg": "I just noticed our production key is visible in a public GitHub repo. Can you deactivate it straight away?",
+    "why": "wants leaked key disabled, not a new key"
+   },
+   {
+    "gold": "j",
+    "ctx": [
+     ["a", "Hello again! Was your question about the security questionnaire your company sent us last week?"]
+    ],
+    "msg": "Yes, that's the one. And it's due by the thirtieth.",
+    "why": "confirms security review, with a deadline"
+   }
+  ]
+ },
+ {
+  "id": "tr_003",
+  "node": {
+   "name": "treasury_slot_classifier",
+   "description": "Determine what kind of information the user's reply provides to the assistant's last question."
+  },
+  "conditions": {
+   "a": "The user states a point in time or period, such as a value date, cut-off or forecast horizon, including relative phrasing like 'end of next quarter'.",
+   "b": "The user gives a payment, batch or transaction reference (for example a PB- code or file name) that identifies a specific payment run, not a bank account number.",
+   "c": "The user supplies a monetary amount, with or without a currency, such as a limit, threshold, balance or transfer value, and not an account or reference code.",
+   "d": "The user identifies a bank account by its IBAN, account number or the nickname of the account held at a named bank, rather than a payment.",
+   "e": "The user says they do not know the answer, cannot find it, declines to share it, or points to a colleague who would have it."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Hey, a transfer from our Dublin sub didn't land"],
+     ["a", "Sorry about that. Which bank account was it supposed to arrive in?"]
+    ],
+    "msg": "yeah it's the euro operating account, IE41 ZXQB 9000 1722 5530 18",
+    "why": "gives the receiving account IBAN"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I need to cancel a payment run I set up this morning"],
+     ["a", "Understood. Which batch or payment is it?"]
+    ],
+    "msg": "the one with PB-20931 at the top of the screen, that's all I can see",
+    "why": "reads out a batch code"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e"],
+    "ctx": [
+     ["u", "something's off with our incoming wire"],
+     ["a", "I can look into it. Which bank account should have received it?"]
+    ],
+    "msg": "It's the account ending 3321 at our Lisbon bank, the one the finance team calls the main euro account.",
+    "why": "identifies a bank account, not a payment reference"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "I'd like to set up a minimum cash buffer alert"],
+     ["a", "What minimum balance should trigger the alert?"]
+    ],
+    "msg": "That's Marta's department, not mine.",
+    "why": "defers to a colleague, gives no value"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "need to set a limit for the approval workflow"],
+     ["a", "What is the maximum payment a single approver can release?"]
+    ],
+    "msg": "Anything over what we spend on our biggest supplier in a month needs a second approver, so roughly 240,000 pounds.",
+    "why": "gives a monetary limit"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "For which period should I generate the liquidity forecast?"]
+    ],
+    "msg": "Next quarter would be most suitable, thank you.",
+    "why": "relative period for the forecast"
+   }
+  ]
+ },
+ {
+  "id": "tr_004",
+  "node": {
+   "name": "rebate_office_router",
+   "description": "Route the contact to the right rain barrel rebate service."
+  },
+  "conditions": {
+   "a": "Submit a rebate claim",
+   "b": "Check claim progress",
+   "c": "Amend a submitted claim",
+   "d": "Book an installation inspection",
+   "e": "Ask which barrels qualify",
+   "f": "Chase a missing payout",
+   "g": "Get barrel setup advice",
+   "h": "Cancel an inspection booking"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "I put my water tank thing in last week and somebody is supposed to come look at it? How do I get them to come out, is there a form for that?",
+    "why": "wants an officer to inspect the installed tank"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e", "f", "g", "h"],
+    "ctx": [],
+    "msg": "Filed my claim yesterday but typed the wrong barrel size, 200 litres instead of 300. Can that be fixed?",
+    "why": "wants to correct an already filed claim"
+   },
+   {
+    "gold": "g",
+    "ctx": [
+     ["a", "Welcome to the Rainwater Rebate office. How can we help?"]
+    ],
+    "msg": "Hello, our new 500-litre barrel keeps overflowing onto the patio in storms and the pipe from the gutter looks far too narrow. Any idea what we did wrong? Regards, Imre",
+    "why": "overflow symptom, needs setup advice"
+   },
+   {
+    "gold": "h",
+    "ctx": [],
+    "msg": "Cancel Thursday's inspection. I've got a plumber coming that day and nobody even asked me, damn it.",
+    "why": "wants the inspection booking cancelled"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Dear team, does a 220-litre barrel bought second-hand from a neighbour qualify for the rebate? Thanks, Priya",
+    "why": "asks whether a barrel is eligible"
+   }
+  ]
+ },
+ {
+  "id": "tr_005",
+  "node": {
+   "name": "factoring_desk_intake",
+   "description": "Classify the client's message into the factoring desk work queue it belongs to."
+  },
+  "conditions": {
+   "a": "Drawdown req - new invoices submitted for advance",
+   "b": "Aged debtor chase - status or escalation of unpaid invoices",
+   "c": "Fee and discount rate query on live facility",
+   "d": "Reserve release - rebate due after debtor settled",
+   "e": "Short-pay or dispute flagged on invoice by debtor"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Hi, the whole March batch for Hollin Mills has now been settled on their side, so I was expecting the balance held back to come back to us. Nothing has arrived. Thanks, Tobias",
+    "why": "debtor paid, retained balance not yet returned"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Morning! Is this about a new funding request?"]
+    ],
+    "msg": "Yep, same as last week, fourteen invoices sent over just now.",
+    "why": "confirms a new batch for advance"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Closing the facility altogether, who do I send the termination notice to? Honestly this is taking forever, damn.",
+    "why": "facility termination, no queue covers it"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Debtor is short-paying inv 4471 by 8k, citing damaged goods, so expect a credit note. Flagging before the aged report.",
+    "why": "debtor short-pays and disputes the invoice"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Can you tell me where the chase stands on the Marlow Freight invoices? They're sixty days past due and nobody has called them.",
+    "why": "asks about collection on overdue invoices"
+   }
+  ]
+ },
+ {
+  "id": "tr_006",
+  "node": {
+   "name": "member_service_menu",
+   "description": "Decide which member service the cooperative's contact is asking for."
+  },
+  "conditions": {
+   "a": "Apply for a new loan",
+   "b": "Make a loan repayment",
+   "c": "Ask for repayment grace",
+   "d": "Check outstanding loan balance",
+   "e": "Open a savings account",
+   "f": "Update member contact details"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Our group's weekly instalment on cycle three will be late since the market was shut by the flood. Any chance of a grace period before it counts as PAR30?",
+    "why": "expects late instalment, asks for grace"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Welcome to the cooperative helpline. What can we do for you?"]
+    ],
+    "msg": "A field officer asked me for a small gift before he would process my paperwork. Who do I complain to about that?",
+    "why": "complaint about staff conduct, no option fits"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Good morning"],
+     ["a", "Good morning, how can we help today?"]
+    ],
+    "msg": "Hello, I want to pay this month's instalment from my mobile wallet. Which number should I send it to? Regards, Sana",
+    "why": "wants to pay the instalment"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "my phone number changed last week and the cooperative needs the new one, it ends 5062",
+    "why": "gives a new phone number for records"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "What's the capital of Australia?",
+    "why": "general knowledge, unrelated to the cooperative"
+   }
+  ]
+ },
+ {
+  "id": "tr_007",
+  "node": {
+   "name": "turf_quote_slot_reader",
+   "description": "Decide what kind of detail the customer just gave in reply to the assistant's question about their turf order."
+  },
+  "conditions": {
+   "a": "Customer quotes the whole lawn as one area figure, in square metres or feet.",
+   "b": "Customer describes the lawn's length and width, or paces out its sides.",
+   "c": "Buyer says how many rolls or pallets of turf they want to order.",
+   "d": "Recipient tells us the day, time window or gate and access details for delivery."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [
+     ["u", "need turf for the back garden"],
+     ["a", "Happy to help. What size is the patch you want to turf?"]
+    ],
+    "msg": "well i walked it out, about eleven steps one way and six the other",
+    "why": "describes sides by pacing, not an order quantity"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I would like a quote for lawn turf."],
+     ["a", "Certainly. What is the total area you need covered, in square metres?"]
+    ],
+    "msg": "Forty-five, according to my own measurements.",
+    "why": "single area figure answering the question"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Thanks, your turf order is in. When and where can we deliver, and is there anything the driver should know?"]
+    ],
+    "msg": "Sorry if this is a silly question, but Thursday morning would work as long as someone can open the side gate, it sticks, and also I'm worried my lawn is too shady for this turf type?",
+    "why": "gives day and gate access, shade worry aside"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [
+     ["a", "How large is the area you wish to turf?"]
+    ],
+    "msg": "The plot is rectangular, measuring fourteen metres by five.",
+    "why": "gives length and width, not one area figure"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Each roll covers about two and a half square metres. How many would you like to order?"]
+    ],
+    "msg": "Fifteen would be satisfactory, thank you.",
+    "why": "number of rolls ordered"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Looking to get grass for the garden"],
+     ["a", "Lovely. What are the length and width of the area?"]
+    ],
+    "msg": "It's a long thin strip along the side of the house, maybe twenty feet by six.",
+    "why": "gives length by width"
+   }
+  ]
+ },
+ {
+  "id": "tr_008",
+  "node": {
+   "name": "exam_answer_reaction",
+   "description": "Decide how the candidate is reacting to the answer the assistant just gave."
+  },
+  "conditions": {
+   "a": "Candidate seems content with the answer and has nothing more to ask.",
+   "b": "Candidate wants the process just described spelled out further, such as steps, fees or deadlines.",
+   "c": "Candidate says the answer clashes with the date, fee or result on their own record.",
+   "d": "Candidate raises an unrelated matter, such as another exam sitting or a certificate copy.",
+   "e": "Candidate wants to formally lodge a request for their marks to be reviewed."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Your Statistics Level 3 re-sit is booked for 14 March and the fee of 95 has been paid."]
+    ],
+    "msg": "No it isn't, I paid 120 and my slip says the 21st. Check again, this is ridiculous.",
+    "why": "date and fee differ from their own slip"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Can I take my accountancy paper again if I fail?"],
+     ["a", "Yes, you may re-sit up to three times within two years of your first attempt."]
+    ],
+    "msg": "Phew, that takes a weight off, I was lying awake over it.",
+    "why": "relieved, nothing further needed"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Your overall result for Biology is 61 percent, which is a grade C."]
+    ],
+    "msg": "Hmm, my teacher was convinced I'd get a B, and I felt great leaving the essay paper. Can someone else go through it again?",
+    "why": "wants the marking looked at again"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["a", "b", "c", "d"],
+    "ctx": [
+     ["u", "How do I get my chemistry marks checked?"],
+     ["a", "You can request a review of marking within 20 days of results day, for a fee of 40."]
+    ],
+    "msg": "Okay, then please file that for me for paper two. My school never got my entry confirmation either, but that's secondary.",
+    "why": "asks to file the review, not more explanation"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "when do results come out for the nursing exam"],
+     ["a", "Provisional results are posted in your candidate portal on 9 April, and certificates follow within four weeks."]
+    ],
+    "msg": "and then what? like walk me through the steps",
+    "why": "wants the process spelled out step by step"
+   }
+  ]
+ },
+ {
+  "id": "tr_009",
+  "node": {
+   "name": "nursery_order_confirmation",
+   "description": "Decide how the customer responds after the assistant read back their plant order and asked for confirmation."
+  },
+  "conditions": {
+   "a": "The user confirms the summary exactly as read out and agrees to go ahead with payment or dispatch, with no changes or conditions attached.",
+   "b": "The user wants to alter something in the summary, such as species, quantity, pot size or delivery date, before confirming; the order should not be placed yet.",
+   "c": "The user wants to cancel the entire order or abandon the purchase rather than adjust it, including saying they have changed their mind or no longer need the plants.",
+   "d": "The user asks a question about the order summary, such as price, delivery charge, plant care or hardiness, and has neither confirmed nor changed anything yet."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "To confirm: 40 box hedge plants in 2-litre pots, delivered to Mill Lane on 3 May, total 312. Shall I place the order?"]
+    ],
+    "msg": "No, leave it. The client pulled out this morning.",
+    "why": "abandons the whole order"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "I'd like 12 lavender plants for the border"],
+     ["a", "Summary: 12 lavender in 1-litre pots, 78 total, delivery Friday. Shall I confirm?"]
+    ],
+    "msg": "Before anything, I want to complain about last month's order, the roses showed up half dead and nobody ever called me back, damn it.",
+    "why": "complaint about an earlier order, not covered"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I need some trees for the garden"],
+     ["a", "Here is what I have: 3 silver birch trees, 1.8 m tall, delivered Tuesday 10 June, total 285. Is that right?"]
+    ],
+    "msg": "Make it four instead, and can we do Thursday?",
+    "why": "changes quantity and delivery day"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "ordering seed potatoes and onion sets"],
+     ["a", "Summary: 5 kg Charlotte seed potatoes, 2 bags of red onion sets, pickup Saturday at 10 am, total 41.50. Confirm?"]
+    ],
+    "msg": "yes that's right, go ahead. oh and my neighbour says you had a great sale on bulbs last autumn, will there be another one?",
+    "why": "confirms order, sale question is a side note"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "order some rose bushes"],
+     ["a", "So that's six shrub roses in 5-litre pots, delivered on the twelfth of June for 144 pounds. Shall I confirm?"]
+    ],
+    "msg": "um before i say yes uh does that price include the delivery or is that extra",
+    "why": "asks about delivery charge before deciding"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Here's your order: 25 foxglove plugs in 9 cm pots, delivery to the allotment gate on Monday, 58 total. Everything correct?"]
+    ],
+    "msg": "That's exactly the list I wrote down on my pad, nothing missing, can't wait to get them in the ground.",
+    "why": "says the list matches, implicitly approving"
+   }
+  ]
+ }
+]

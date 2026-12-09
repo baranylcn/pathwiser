@@ -1,0 +1,830 @@
+[
+ {
+  "id": "tr_230",
+  "node": {
+   "name": "claim_explanation_followup",
+   "description": "Decide how the patient reacts after the office explained a statement or an insurance claim."
+  },
+  "conditions": {
+   "a": "The patient wants a detailed walk-through of how the statement amounts were calculated.",
+   "b": "The patient insists the stated balance is wrong and suspects the claim was coded or processed incorrectly.",
+   "c": "The patient is satisfied with the explanation and is ready to pay the remaining balance."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "Could you tell me why my statement dated the 3rd of October shows $212.40 owing?"
+     ],
+     [
+      "a",
+      "Your plan applied a $150 deductible and $62.40 coinsurance to the radiology claim, which leaves $212.40 as your share."
+     ]
+    ],
+    "msg": "Thank you, that is clear to me now. I would like to pay the remaining $212.40 today by debit card.",
+    "why": "understands and wants to pay the balance"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": [
+     "a",
+     "c"
+    ],
+    "ctx": [
+     [
+      "u",
+      "why was I billed $340 for the knee x-ray"
+     ],
+     [
+      "a",
+      "Your insurer denied the claim as out of network, so the full $340 became your responsibility."
+     ]
+    ],
+    "msg": "That's wrong. I went to an in-network clinic and your coding people clearly screwed this up. Fix it.",
+    "why": "disputes the charge as a billing mistake (not offered)"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "I got a bill for $89 from the lab and I'm not sure why."
+     ],
+     [
+      "a",
+      "That charge is for the blood panel on 14 September. Your insurer paid $41 and the remaining $89 is your lab copay."
+     ]
+    ],
+    "msg": "I'm sorry if this is a silly question, but I'm fairly sure that's wrong. The front desk told me in August that the lab work was fully covered, so I'm worried I've been billed by mistake.",
+    "why": "believes the bill is a mistake"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "Why is there a 'facility fee' on my statement from 2 November? Nobody mentioned that."
+     ],
+     [
+      "a",
+      "The facility fee of $186 is charged by the hospital for use of the outpatient suite. Would you like me to go through each line of the statement with you?"
+     ]
+    ],
+    "msg": "Yeah, go on then. Might as well, since nobody bothered to explain it the first time.",
+    "why": "accepts the offered line-by-line walk-through"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "What is this $58 'adjustment' on my insurance statement?"
+     ],
+     [
+      "a",
+      "That adjustment is the discount your plan negotiated with the provider. It reduces what they are allowed to charge you."
+     ]
+    ],
+    "msg": "Okay, thank you, but I'm sorry, I'm still a bit lost on how they decided on that number. Could you walk me through how the discount was worked out? I'm worried I'll misread it again.",
+    "why": "asks how the adjustment was calculated"
+   }
+  ]
+ },
+ {
+  "id": "tr_231",
+  "node": {
+   "name": "storm_report_intake",
+   "description": "Work out what the caller needs from the council storm damage line."
+  },
+  "conditions": {
+   "a": "Reporting a fallen tree or large limb lying across a public road or pavement, including partial obstructions that traffic has to swerve around.",
+   "b": "Reporting a tree or branch that has come down inside a private garden or onto a house, where the council only needs a record and advice rather than road clearance.",
+   "c": "Asking about a storm damage report already lodged, such as when a crew will arrive or what the reference number shows."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "A big oak from next door came down in the night and it's lying across our back lawn with its top touching the shed roof. I'm worried it'll slip further. I don't even know whose job this is.",
+    "why": "tree down in private garden, no road"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": [
+     "a",
+     "c"
+    ],
+    "ctx": [],
+    "msg": "hey, a huge branch came down in my front garden last night and flattened the fence, nothing on the street though. who do i tell about it?",
+    "why": "private garden damage, not road and not a status query"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Good morning. A substantial willow has fallen across Marden Lane near the allotments and vehicles cannot pass in either direction. Kindly arrange for it to be cleared.",
+    "why": "tree blocking a public road"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "Hi, the storm last night did some damage."
+     ],
+     [
+      "a",
+      "I'm sorry to hear that. Can you tell me what happened?"
+     ]
+    ],
+    "msg": "The cherry tree at the back of our plot split in half and one side is sitting on our conservatory roof. It's cracked a pane.",
+    "why": "tree fell on own house, private property"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "a",
+      "Thanks for calling back. Your report from Tuesday, reference ST-40817, shows a crew has been assigned to the fallen beech on Dunmore Road. Anything else I can help with?"
+     ]
+    ],
+    "msg": "And when will the men with the saws actually come round, do you know?",
+    "why": "asks when crew arrives for existing report"
+   }
+  ]
+ },
+ {
+  "id": "tr_232",
+  "node": {
+   "name": "service_request_triage",
+   "description": "Classify an incoming piano service request by the kind of work it needs."
+  },
+  "conditions": {
+   "a": "Std tune, home piano, pitch drift only (no faults)",
+   "b": "Tone/touch complaint - voicing or regulation job, not just pitch",
+   "c": "Venue prep - hall piano, tune + voice before fixed event date"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "The piano at St Aldric's hall has the spring recital on 14 May and the conductor is already muttering about the A. Nobody has touched it since the choir camp.",
+    "why": "hall piano with a fixed upcoming event"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "My piano bangs out too loud and I can't play quietly at all, it just sounds harsh like a banjo. The notes are in tune though, my daughter's teacher checked.",
+    "why": "tone and touch problem, pitch is fine"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": [
+     "a",
+     "c"
+    ],
+    "ctx": [],
+    "msg": "hey, the grand in our church hall plays unevenly, a couple of keys stay down a bit and the tone is really sharp and nasal. no event coming up, we just want it sorted",
+    "why": "voicing and regulation job, no event, hall piano"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "a",
+      "Hello, Treble and Tune bookings. What can we do for you?"
+     ]
+    ],
+    "msg": "My upright is due its yearly tuning. It has drifted flat over the winter, but nothing else is wrong with it.",
+    "why": "routine home tuning, no faults"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": [
+     "a",
+     "c"
+    ],
+    "ctx": [],
+    "msg": "um so my piano at home the, uh, the keys feel really uneven some are heavy and some are way too light and the sound is kind of dull can somebody come and look at that",
+    "why": "touch and tone problem at home, not just pitch"
+   }
+  ]
+ },
+ {
+  "id": "tr_233",
+  "node": {
+   "name": "holder_detail_reply",
+   "description": "Classify what kind of information the shareholder's reply supplies to the registrar's question."
+  },
+  "conditions": {
+   "a": "The shareholder gives a holder reference number or the number printed on a certificate.",
+   "b": "The shareholder states a quantity of shares or an amount of money.",
+   "c": "The shareholder says they have lost the document or cannot find the requested number.",
+   "d": "The shareholder declines to provide the information, for instance for security or privacy reasons."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "I want to sell part of my holding."
+     ],
+     [
+      "a",
+      "Sure. To find your record I need your holder reference number, it starts with an H and is on your latest dividend statement. Do you have it to hand?"
+     ]
+    ],
+    "msg": "um no I don't have it with me at the moment, it's all in the, uh, the loft somewhere",
+    "why": "cannot produce the number requested"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "I need to record that my aunt passed some shares to me."
+     ],
+     [
+      "a",
+      "I'm sorry for your loss. How many shares are being passed to you?"
+     ]
+    ],
+    "msg": "She had 450 of them, I think it says that on the letter from her solicitor.",
+    "why": "gives a number of shares"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "I never got my dividend for this year."
+     ],
+     [
+      "a",
+      "I can check that. Please give me your holder reference number so I can find your record."
+     ]
+    ],
+    "msg": "My April dividend statement has it in the top corner, I'm reading it now: H0047-2291-K.",
+    "why": "reads out the holder reference"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     [
+      "u",
+      "I want to change my bank details for dividends."
+     ],
+     [
+      "a",
+      "To verify you, can you give me the account number of the bank where your dividends are currently paid?"
+     ]
+    ],
+    "msg": "I'd rather not give that out in a chat window. Can't you check who I am some other way?",
+    "why": "refuses to share the account number"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     [
+      "u",
+      "I need the transfer form for my late husband's shares."
+     ],
+     [
+      "a",
+      "I can help with that. Could you please state the holder reference number from his last statement?"
+     ]
+    ],
+    "msg": "I am afraid I am not willing to disclose that number through this channel, as I do not consider it secure.",
+    "why": "explicitly declines to give the number"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     [
+      "u",
+      "Hi, I'm checking on my dividend."
+     ],
+     [
+      "a",
+      "Sure. What is your holder reference number?"
+     ]
+    ],
+    "msg": "Actually my question is different: how do I appoint a proxy to vote for me at the June AGM if I cant attend?",
+    "why": "new registry question, not an answer to the prompt"
+   }
+  ]
+ },
+ {
+  "id": "tr_234",
+  "node": {
+   "name": "editorial_desk_router",
+   "description": "Decide what the person contacting the peer review office is trying to do."
+  },
+  "conditions": {
+   "a": "Is the user accepting an invitation to referee a submitted paper?",
+   "b": "Does the user want more time to deliver a review report they already agreed to write?",
+   "c": "Is the user turning down an invitation because the topic is outside their field or they are too busy?",
+   "d": "Is the user unsure where or how to submit a finished review through the editorial system?",
+   "e": "Has the user already accepted a review but now needs to back out because of workload, illness or travel?",
+   "f": "Is the user an author chasing the status of their own manuscript under review?",
+   "g": "Does the user report a conflict of interest with the authors of the paper they were asked to review?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "Hello, I'm doing a review for the journal."
+     ],
+     [
+      "a",
+      "Welcome back. What can I help you with?"
+     ]
+    ],
+    "msg": "The bee colony paper is due on Friday but my laptop broke and I'm away at my sister's wedding till Sunday. Can I have until the Wednesday after? Oh, and my email address changed because I moved universities.",
+    "why": "asks for extension; email change is a side note"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     [
+      "a",
+      "Thank you for agreeing to review manuscript 8841. Your report is due on the third of March."
+     ]
+    ],
+    "msg": "okay um and where do I actually, uh, put it when I'm done, is there a link or do I just email it",
+    "why": "asks where to submit the finished review"
+   },
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "I am not withdrawing for lack of time. Rather, I have realised that the corresponding author of this manuscript was my doctoral supervisor, and I do not believe I can assess the work impartially.",
+    "why": "not workload; supervisor relationship is a conflict"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "I'm so sorry to say this, and I hope it isn't rude, but this paper on perovskite films is really outside what I know. I mostly work on soil bacteria and I'm worried I'd do the authors a disservice. Is it okay if I say no?",
+    "why": "declines invitation, outside expertise"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "g",
+    "cands": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f"
+    ],
+    "ctx": [],
+    "msg": "I shouldn't be the one judging the paper you sent. The lead author is my brother-in-law's research partner and we have held joint grants. Also, the honorarium voucher from last year never arrived.",
+    "why": "conflict of interest with authors, not workload"
+   }
+  ]
+ },
+ {
+  "id": "tr_235",
+  "node": {
+   "name": "admissions_menu",
+   "description": "Decide what the parent wants from the kindergarten admissions office."
+  },
+  "conditions": {
+   "a": "Join waiting list",
+   "b": "Book a visit",
+   "c": "Change visit date",
+   "d": "Ask about fees",
+   "e": "Check application status"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "do you have any places for September"
+     ],
+     [
+      "a",
+      "We're fully booked for September, but we can add your child to the waiting list. Would you like me to do that?"
+     ]
+    ],
+    "msg": "yeah go on then, do that for us. her name is Imogen, she turns three in June",
+    "why": "agrees to be added to the waiting list"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "what's the best way to get red wine out of a carpet",
+    "why": "unrelated household question"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": [
+     "a",
+     "b",
+     "d",
+     "e"
+    ],
+    "ctx": [],
+    "msg": "Our tour is already on your calendar for Thursday the 14th, but I need it moved to a later day. Please move it, don't make a second booking.",
+    "why": "wants existing visit moved (not offered)"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "My mother has just been admitted to hospital, so I won't be able to make the tour on the 9th.",
+    "why": "cannot attend booked visit, implies new date"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "is it possible to see the rooms before we apply?"
+     ],
+     [
+      "a",
+      "Of course. We run tours on Tuesday and Thursday mornings. Would you like me to book you in?"
+     ]
+    ],
+    "msg": "Tuesday's good for us, whichever morning slot is free.",
+    "why": "picks a day to book the offered tour"
+   }
+  ]
+ },
+ {
+  "id": "tr_236",
+  "node": {
+   "name": "batch_launch_confirmation",
+   "description": "Decide how the client responds after the batch summary is shown and confirmation is requested."
+  },
+  "conditions": {
+   "a": "Is the user agreeing to start the labelling batch exactly as summarised?",
+   "b": "Does the user want to change the scope, such as the volume or the label classes, before launch?",
+   "c": "Is the user dropping the order altogether instead of starting it?",
+   "d": "Is the user asking a question about the quote, price or delivery date before deciding?"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     [
+      "u",
+      "I need boxes drawn around pedestrians and cyclists in street photos."
+     ],
+     [
+      "a",
+      "To confirm: 12,000 street images, bounding boxes for 6 classes, 98% target accuracy, delivery on 20 January, estimated $7,350. Shall I start?"
+     ]
+    ],
+    "msg": "Can you send over your signed NDA and data security certificate for our legal team first?",
+    "why": "legal paperwork request, none of the branches"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     [
+      "u",
+      "We need sentiment tags on customer chat logs."
+     ],
+     [
+      "a",
+      "Here is the summary: 30,000 chat logs, 3 sentiment labels, delivery on 20 January, estimated $5,400. Shall I go ahead?"
+     ]
+    ],
+    "msg": "Hm, the last batch this size was a lot cheaper and came back faster than the 20th. Why is this one different?",
+    "why": "questions the price and date before deciding"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "I need people to mark where the cars are in my dashcam clips."
+     ],
+     [
+      "a",
+      "Got it. That's 800 video clips, each marked with car boxes, finished by 3 March for $2,900. Is that right to go?"
+     ]
+    ],
+    "msg": "Yep that all looks right to me, go ahead and get your people started on it.",
+    "why": "approves the summary as is"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "I would like transcripts for a set of interview recordings."
+     ],
+     [
+      "a",
+      "To confirm: 45 hours of audio, English transcripts with speaker labels, delivery on 15 February, $1,980. Ready to start?"
+     ]
+    ],
+    "msg": "I regret to inform you that my department has withdrawn the funding, so we will not be proceeding. Please close the request.",
+    "why": "withdraws the order entirely"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "I want my product photos sorted into categories."
+     ],
+     [
+      "a",
+      "Just to confirm: 5,000 product photos, 4 categories (shoes, bags, hats, belts), delivery on 10 April. Shall I start the job?"
+     ]
+    ],
+    "msg": "Almost! Just one tweak, can we make it six instead? 😊 👍",
+    "why": "wants six categories instead of four"
+   }
+  ]
+ },
+ {
+  "id": "tr_237",
+  "node": {
+   "name": "pond_reading_reply",
+   "description": "Classify the kind of information supplied in reply to the monitoring team's data question."
+  },
+  "conditions": {
+   "a": "Give a numeric reading",
+   "b": "State date or time",
+   "c": "Report a missed measurement"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "Logging my weekly pond reading."
+     ],
+     [
+      "a",
+      "Okay. When was the reading taken?"
+     ]
+    ],
+    "msg": "Right after the Monday shift briefing, about ten past seven in the morning.",
+    "why": "describes when the reading was taken"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     [
+      "u",
+      "Submitting the freeboard measurement for Pond 3."
+     ],
+     [
+      "a",
+      "What was the freeboard in metres?"
+     ]
+    ],
+    "msg": "Before I do that, I need to raise a seepage alarm. There's a wet patch at the toe of the dam wall that looks new. Also the site kettle is broken again.",
+    "why": "raises a seepage alert, no candidate fits"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "Piezometer P-14 readings for today."
+     ],
+     [
+      "a",
+      "Please give the water level reading for P-14."
+     ]
+    ],
+    "msg": "It was 4.82 metres below the collar. Also the access road near gate 2 is getting muddy.",
+    "why": "provides the measured level"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "Daily readings from the north pond."
+     ],
+     [
+      "a",
+      "Were you able to take the staff gauge reading at 06:00?"
+     ]
+    ],
+    "msg": "No, not this morning. The gate to the pond was locked.",
+    "why": "reading was not taken"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "Weekly dam inspection log."
+     ],
+     [
+      "a",
+      "What was the seepage flow measured at weir W2?"
+     ]
+    ],
+    "msg": "Didn't get one, the weir was choked with silt and we had no way to clear it. The truck radio is dead as well, by the way.",
+    "why": "could not measure the flow"
+   }
+  ]
+ },
+ {
+  "id": "tr_238",
+  "node": {
+   "name": "collection_booking_answer",
+   "description": "Classify what kind of information the customer's reply gives while booking a shredding collection."
+  },
+  "conditions": {
+   "a": "Give pickup address",
+   "b": "State volume of material",
+   "c": "Choose a collection slot",
+   "d": "Provide contact details",
+   "e": "Specify type of material",
+   "f": "Postpone answering"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     [
+      "u",
+      "Hello, we need a collection of confidential paperwork before month end. Thanks, Priya"
+     ],
+     [
+      "a",
+      "Of course. What name and phone number should the driver use for the visit?"
+     ]
+    ],
+    "msg": "Hello, Priya Nandakumar, 07700 900431. We might want a quote for recycling old toner as well, but that can wait. Thanks, Priya",
+    "why": "gives name and phone number"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     [
+      "a",
+      "What kind of material do you need destroyed?"
+     ]
+    ],
+    "msg": "Years of tenancy agreements and payroll printouts, and the drives from two old laptops.",
+    "why": "describes the kinds of material"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     [
+      "a",
+      "Thanks for calling Greyline Shredding. Where should our truck collect from?"
+     ]
+    ],
+    "msg": "Is there some sort of paper I get afterwards to prove it was all chewed up? A receipt for the shredding, I suppose, is that even a thing?",
+    "why": "asks about destruction proof, not the question asked"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     [
+      "u",
+      "hey, need to shred a pile of old files"
+     ],
+     [
+      "a",
+      "Sure thing! How many boxes are we talking about?"
+     ]
+    ],
+    "msg": "Hang on, let me go check and I'll get back to you later this week.",
+    "why": "defers answering until later"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "a",
+      "Welcome to Greyline Shredding. How much material do you have for us?"
+     ]
+    ],
+    "msg": "About thirty banker boxes, all stacked by the loading dock. Parking is tight there so the van will need to reverse in.",
+    "why": "gives the box count"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "Can you collect from our office next week?"
+     ],
+     [
+      "a",
+      "Yes. We have a van free Tuesday afternoon or Wednesday morning. Which would you like?"
+     ]
+    ],
+    "msg": "The earlier of the two works for us.",
+    "why": "picks the Tuesday afternoon slot"
+   }
+  ]
+ },
+ {
+  "id": "tr_239",
+  "node": {
+   "name": "foundation_help_desk",
+   "description": "Determine which foundation service the person contacting the help desk is after."
+  },
+  "conditions": {
+   "a": "A maintainer wants to propose their open source project for the foundation's incubation programme.",
+   "b": "A company representative wants to join the foundation as a new paying corporate member.",
+   "c": "Someone asks for permission to use the foundation's trademark or logo on a product or event.",
+   "d": "A corporate member wants to renew an existing membership or switch to a different fee tier.",
+   "e": "A member asks for an invoice, receipt or tax document for fees already paid.",
+   "f": "A contributor needs a corporate contributor licence agreement countersigned so employer-owned work can be accepted.",
+   "g": "Someone reports a third party misusing the foundation's name or pretending to be an official project.",
+   "h": "A corporate member wants to end their membership and stop receiving invoices."
+  },
+  "examples": [
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "hey, my PR to the parser library is stuck because the maintainers say my employer has to sign something with you folks first",
+    "why": "PR blocked on employer contributor agreement"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Our renewal at Gold level is coming up but we want to move down to Silver this year. Unrelated, one of our devs asked whether you have a Slack channel for packaging help.",
+    "why": "tier change at renewal; Slack is a side question"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": [
+     "a",
+     "b",
+     "c",
+     "e",
+     "f",
+     "g",
+     "h"
+    ],
+    "ctx": [
+     [
+      "u",
+      "Hi, I'm with Northvale Labs and we're members."
+     ],
+     [
+      "a",
+      "Welcome back. What can I help you with today?"
+     ]
+    ],
+    "msg": "I've been trying to get someone to confirm our renewal for three weeks. Our Silver membership lapses on 30 June and I want it kept going, not cancelled. Damn it, just renew it.",
+    "why": "wants membership renewed, not ended (not offered)"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "We are not asking to become members. We just have a small database library with about 300 contributors that we'd like to bring into your incubation programme.",
+    "why": "project proposal, explicitly not membership"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     [
+      "a",
+      "Welcome to the foundation help desk. What can I do for you?"
+     ]
+    ],
+    "msg": "Our company is leaving the foundation at the end of the quarter, so please stop the membership and the invoices.",
+    "why": "ends membership and invoicing"
+   },
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "Hi! 😊 Just spotted a website selling 'official' project-branded USB sticks and it looks like they're pretending to be you! Thought you would want to know! 🚨",
+    "why": "reports a third party misusing the name"
+   }
+  ]
+ }
+]

@@ -1,0 +1,581 @@
+[
+ {
+  "id": "tr_030",
+  "node": {
+   "name": "supplier_issue_triage",
+   "description": "Classify the supplier contact by the kind of issue the workroom customer is raising."
+  },
+  "conditions": {
+   "a": "Report faulty or damaged goods",
+   "b": "Chase a late delivery",
+   "c": "Query an invoice charge"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "I'm a bridal workroom owner and I've bought from you for years."],
+     ["a", "Welcome back. What can we help you with today?"]
+    ],
+    "msg": "A client of mine has her heart set on a dusty sage satin ribbon, and nothing in your catalogue comes close to that shade.",
+    "why": "implies wanting a custom-dyed shade; no candidate covers it"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "It's the 19th and those zips were meant to be here before the weekend. Three coats sitting on the rail, workroom doing nothing. Where the hell are they?",
+    "why": "describes goods overdue past promised date"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "The horn buttons from box 14 are splitting straight down the middle, a third of them at least, so I can't sew them on. Also, do you do a trade rate above 500 pounds?",
+    "why": "buttons arrived cracked; trade rate is a side remark"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Sorry if this is silly, but I think I was charged twice for the ribbon order in October and I'm worried I've misread the statement. Could someone look at it please?",
+    "why": "suspects a double charge on an invoice"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Those metal snaps you sent on Tuesday, I've tried them on the first jackets."],
+     ["a", "Thanks for letting us know. Is something wrong with the snaps you received?"]
+    ],
+    "msg": "Yes, the whole lot. Second time this year and I'm sick of it.",
+    "why": "confirms the delivered snaps are faulty"
+   }
+  ]
+ },
+ {
+  "id": "tr_031",
+  "node": {
+   "name": "after_tariff_answer",
+   "description": "Decide how the driver reacts after the assistant has quoted a fee, rate or parking rule."
+  },
+  "conditions": {
+   "a": "The driver is content with the quoted fee or pass terms and needs nothing more.",
+   "b": "The driver doubts the quoted fee or time and wants their own ticket checked.",
+   "c": "The driver drops this and asks about something else, like EV bays or a lost ticket."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I am wondering what the overnight price is on the east deck."],
+     ["a", "Overnight parking on the East Deck is 14 pounds from 6 pm to 8 am."]
+    ],
+    "msg": "Funny, the place across the road wants 20 for the same hours, so the car stays here tonight.",
+    "why": "compares favourably and decides to proceed"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "The daily maximum on Level 3 is 22 pounds, counted from the time on your entry ticket."]
+    ],
+    "msg": "Hm, really? Can someone double check that for me?",
+    "why": "doubts the quoted maximum, asks for a check"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "The lost ticket fee is a flat 30 pounds, payable at the exit kiosk."]
+    ],
+    "msg": "Right, and is there anywhere to plug the car in while I'm parked?",
+    "why": "moves on to charging bays"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "whats the weekend rate on the north lot"],
+     ["a", "Weekends on the North Lot are a flat 9 pounds per day, however long you stay."]
+    ],
+    "msg": "Nope, that's not what I got charged. Paid 13 for saturday, got the ticket right here if someone can look at it.",
+    "why": "says the quote contradicts what they paid"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c"],
+    "ctx": [
+     ["u", "Can you tell me how long I get to leave after paying at the machine?"],
+     ["a", "After paying at a pay station you have 15 minutes to reach the exit barrier."]
+    ],
+    "msg": "My ticket was stamped 4:40 and the barrier only let me out at 5:10, so I'm not sure that rule matches what happened. Could somebody look at my ticket?",
+    "why": "doubts the quoted time and wants ticket checked"
+   }
+  ]
+ },
+ {
+  "id": "tr_032",
+  "node": {
+   "name": "round_customer_router",
+   "description": "Work out what a customer on a recurring hedge round wants to do next."
+  },
+  "conditions": {
+   "a": "Customer wants to move or skip an upcoming trimming visit on their round.",
+   "b": "Customer asks about seasonal prices or a quote for a longer or taller hedge.",
+   "c": "Customer reports a problem with a finished trim, like uneven cuts or leftover clippings.",
+   "d": "Customer wants to end the recurring service altogether and stop all future visits."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I had your hedge people round on Thursday, I think, or maybe it was Wednesday."],
+     ["a", "Thanks for getting in touch. What would you like to talk about regarding that visit?"]
+    ],
+    "msg": "I don't know what it's called, the top bit, but it looks all wavy and there's stuff left on the path. Is that even how it should look?",
+    "why": "complains about wavy top and leftover clippings"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d"],
+    "ctx": [
+     ["u", "Evening, it's about my fortnightly round."],
+     ["a", "Hello! What can I do for you about your round?"]
+    ],
+    "msg": "Need the next cut-back on the leylandii pushed out by two weeks, we're at the cottage until the 20th. Round carries on as normal after that.",
+    "why": "wants to defer one visit, not cancel the service"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Does anyone there ever pick up the phone?"],
+     ["a", "Sorry to hear that. How can I help today?"]
+    ],
+    "msg": "Just give me the autumn price for a 40 metre beech hedge along the back, I've been waiting a week for a quote from your lot.",
+    "why": "asks for a seasonal price on a long hedge"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Hey, we're selling the place in March so no more visits from now on, thanks.",
+    "why": "ends the service permanently"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "hey, it's Mrs Holt from Alder Lane"],
+     ["a", "Hello Mrs Holt, what can I do for you today?"]
+    ],
+    "msg": "We've got builders in all next week and the garden's full of scaffolding, so Tuesday isn't going to work.",
+    "why": "describes a clash with the booked visit"
+   }
+  ]
+ },
+ {
+  "id": "tr_033",
+  "node": {
+   "name": "meet_handoff_check",
+   "description": "Decide whether the person needs a live organiser or can continue with the automated assistant."
+  },
+  "conditions": {
+   "a": "The person has a table or payment problem that needs a live organiser.",
+   "b": "The person asks a routine question about hours, stall fees or parking.",
+   "c": "The person is ready to reserve a dealer table through the automated booking flow."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Our shop would like to sponsor the next meet and hang a banner above the entrance. Where can I send the artwork?",
+    "why": "sponsorship proposal, covered by none of the branches"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Paid for a table back in October, but the confirmation shows another dealer's name on it and he says it's his.",
+    "why": "double-allocated table dispute needing a person"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Quick one, what time do dealers get in on Saturday? And is there any parking close by?",
+    "why": "routine hours and parking questions"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome to the swap meet assistant. Is this about booking a dealer table, or a general question?"]
+    ],
+    "msg": "Neither, I am afraid. It concerns a refund that was promised to me, and I would prefer to speak with an organiser.",
+    "why": "refund matter, wants a live organiser"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Crate-digging all winter and the van is now stuffed with Northern Soul 45s! 🎶 Need a spot to sell them in March 😊",
+    "why": "implies wanting a dealer table to sell records"
+   }
+  ]
+ },
+ {
+  "id": "tr_034",
+  "node": {
+   "name": "salt_enquiry_router",
+   "description": "Decide which kind of enquiry a wholesale customer of the salt works is making."
+  },
+  "conditions": {
+   "a": "The customer wants to order or reorder bulk road salt for winter gritting, for example several tonnes delivered to a council depot before the first frost.",
+   "b": "The customer asks for technical specifications or certificates for industrial salt, such as grain size, purity percentage or food-grade documentation.",
+   "c": "The customer wants to move or cancel a delivery that is already scheduled, for example sending a tipper lorry to another site, but not place a new order.",
+   "d": "The customer asks about an invoice, credit note or payment terms for salt already supplied, for example a price per tonne that differs from the agreed quote.",
+   "e": "The customer reports a problem with delivered salt, such as lumps, moisture, contamination, or a load that weighed less than the ticket said.",
+   "f": "The customer wants to discuss a seasonal supply contract or framework agreement covering a whole winter, rather than a single one-off order."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Forecast says minus six on Thursday and our depot is down to about two days of grit. Can you get a few lorries out to us?",
+    "why": "needs bulk grit delivered before the freeze"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "QA here needs the sodium chloride content of the industrial grade, and whether any anti-caking agent is in it, before we change the brine process.",
+    "why": "asks for purity and composition details"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["a", "Welcome to the salt works customer assistant. What would you like to talk about?"]
+    ],
+    "msg": "We are a county council and would like to agree supply for the whole of next winter in one go rather than ordering month by month. Separately, the old address is still on your invoices.",
+    "why": "wants a winter-long contract; address remark is secondary"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Thanks for calling the salt works. Is it about a past delivery, a future one, or a new order?"]
+    ],
+    "msg": "uh the past one um the one for the Hartley plant um the price came out at eighty nine pounds a tonne and uh we agreed seventy six",
+    "why": "billed price differs from agreed price"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hello, I'm after some help with salt"],
+     ["a", "Of course. What do you need help with?"]
+    ],
+    "msg": "There's a school project on how salt gets out of the ground, my nephew has it, could he look round the site or have someone answer a few questions?",
+    "why": "site visit for education; no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "tr_035",
+  "node": {
+   "name": "shop_front_desk_router",
+   "description": "Decide whether the person wants the walk-in queue, a fixed appointment or a gift voucher."
+  },
+  "conditions": {
+   "a": "The customer wants to join the walk-in queue or find out how long the wait is right now, for example whether anyone can fit them in this afternoon.",
+   "b": "The customer wants to book, move or cancel a fixed appointment with a particular barber for a specific day and time.",
+   "c": "The customer wants to buy, check or redeem a gift voucher, for example as a present for someone else or with a code from a card."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["a", "Welcome to the shop assistant. How can I help?"]
+    ],
+    "msg": "Can you settle an argument, is a tomato a fruit? Also what's the weather doing at the weekend?",
+    "why": "general knowledge, unrelated to the barbershop"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hiya! 😊"],
+     ["a", "Hello! What can I help you with today?"]
+    ],
+    "msg": "I'm in town for an hour and my hair is a total disaster 😅 any chance someone can squeeze me in without a booking?",
+    "why": "wants a same-day slot without booking"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Dario has me down for Saturday at 11:30 but I need it the week after.",
+    "why": "wants to move an existing appointment"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Nah I don't need a cut myself, just want a voucher for my dad's birthday.",
+    "why": "buying a voucher, explicitly not a haircut"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hey, quick question."],
+     ["a", "Sure, go ahead. What would you like to know?"]
+    ],
+    "msg": "Brother-in-law has everything and hates ties, though he keeps moaning about his beard. Christmas is coming and I need something I can wrap.",
+    "why": "hints at a giftable voucher for someone else"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome! Would you like to book an appointment for later, or wait in the walk-in queue now?"]
+    ],
+    "msg": "Second one, obviously. Ten minutes I've been stood here and nobody has even looked at me.",
+    "why": "picks the walk-in queue offered second"
+   }
+  ]
+ },
+ {
+  "id": "tr_036",
+  "node": {
+   "name": "range_front_office_router",
+   "description": "Route the incoming archery range message to the right internal desk."
+  },
+  "conditions": {
+   "a": "LH: book or amend a standard 1-2 archer lane slot",
+   "b": "BC: multi-week beginner course enrolment, intake dates, waitlist",
+   "c": "CS: club shoot scores, rankings and HC queries",
+   "d": "Kit hire: loan bows, arrows, armguards, availability",
+   "e": "GP: group or party day, birthdays, corporate team events"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Thanks for contacting the range. Do you need a lane, a course place, or something else?"]
+    ],
+    "msg": "Something else. I don't own a bow, can I borrow one when I turn up on Friday?",
+    "why": "wants to borrow a bow"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["a", "b", "c", "d"],
+    "ctx": [],
+    "msg": "Twelve of us from the office want a team-building afternoon and nobody has ever held a bow. Is that something you do? Also, is there a cafe on site?",
+    "why": "one-off corporate group afternoon, not a course"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["b", "c", "d", "a"],
+    "ctx": [
+     ["u", "hey, got a question about hiring lanes"],
+     ["a", "Hi! Go ahead, what would you like to know?"]
+    ],
+    "msg": "So it's my daughter's 10th next month and we'd like the range for her and about eight friends for an afternoon, with someone showing the kids what to do. Do you do that?",
+    "why": "children's party for nine, not a standard lane slot"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Can I get on the next BC intake? Zero target experience, shot field with a 34 lb longbow before. Also, any lockers for my tab and guard?",
+    "why": "asks for beginner course intake; lockers are secondary"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "No beginner course for me, I've shot for years. Just need a lane for Thursday at six.",
+    "why": "declines course, wants a single lane slot"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Good afternoon. I took part in the Sunday club shoot."],
+     ["a", "Good afternoon. How can I help regarding the shoot?"]
+    ],
+    "msg": "I should like to know where I finished, and whether the score alters my handicap for the winter league.",
+    "why": "asks about ranking and handicap after the shoot"
+   }
+  ]
+ },
+ {
+  "id": "tr_037",
+  "node": {
+   "name": "deposit_ticket_triage",
+   "description": "Classify the help desk ticket about an already deposited dataset by what the researcher needs."
+  },
+  "conditions": {
+   "a": "Retract a published dataset",
+   "b": "Ask how to cite data",
+   "c": "Upload a corrected version"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c"],
+    "ctx": [],
+    "msg": "Dear colleagues, may I request that the dataset deposited under my name last spring be removed from public access? Participant consent did not extend to open release, and no replacement will be published.",
+    "why": "wants takedown with no replacement, not a new version"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c"],
+    "ctx": [],
+    "msg": "Our soil sample dataset needs pulling from the repository, the funder embargo should have run until 2028 and it went public by mistake. Nothing to re-upload, just take it down. Also, who handles storage quotas?",
+    "why": "premature release, wants it taken down, no new files"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hello, I need some help with a dataset I published last year."],
+     ["a", "Of course. Would you like it updated with new files, or taken down from the repository?"]
+    ],
+    "msg": "Taken down, please, it should never have been public in the first place.",
+    "why": "chooses takedown over updating"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Welcome to the data repository helpdesk. How can I help you today?"]
+    ],
+    "msg": "After depositing I spotted two mislabelled columns in my CSV, and I have a fixed file ready. How do I get it onto the record?",
+    "why": "has a fixed file to replace the deposit"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hi, my dataset got accepted yesterday."],
+     ["a", "Congratulations! Is there anything you need?"]
+    ],
+    "msg": "A reviewer wants it listed in my reference section and I have no idea what the entry should look like.",
+    "why": "needs the citation format for the dataset"
+   }
+  ]
+ },
+ {
+  "id": "tr_038",
+  "node": {
+   "name": "salon_request_router",
+   "description": "Decide which kind of request the nail bar customer is making."
+  },
+  "conditions": {
+   "a": "Book a new treatment",
+   "b": "Rearrange an existing slot",
+   "c": "Plan a group session",
+   "d": "Check treatment prices",
+   "e": "Ask about aftercare",
+   "f": "Report a chipped manicure",
+   "g": "Call off a booking",
+   "h": "Buy a gift card"
+  },
+  "examples": [
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Someone told me to avoid hot water for a while after gel polish. Is that true, and for how long?",
+    "why": "asks how to look after gel nails"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "g",
+    "cands": ["a", "b", "c", "d", "e", "f", "h"],
+    "ctx": [],
+    "msg": "My Friday 3 o'clock manicure is off, please take it out of the diary and don't offer me another time.",
+    "why": "wants the booking removed, not moved"
+   },
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "Cancel my two o'clock, I've had enough of being messed about, you kept me waiting forty minutes last time.",
+    "why": "wants the booking cancelled"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     ["u", "Hello"],
+     ["a", "Hi there, what can I do for you?"]
+    ],
+    "msg": "Mum's 60th is coming up and she loves having her nails done. I'd like to give her something she can spend whenever she wants.",
+    "why": "describes buying a present she can redeem later"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "No idea what it's called, the shiny stuff, but a big piece came off my thumb after just three days. Is that even meant to happen? Can someone put it right?",
+    "why": "reports a chipped nail finish and wants it fixed"
+   }
+  ]
+ },
+ {
+  "id": "tr_039",
+  "node": {
+   "name": "volunteer_reply_type",
+   "description": "Classify what kind of information the volunteer's reply gives to the question the assistant just asked."
+  },
+  "conditions": {
+   "a": "The volunteer states a date or time, such as a training evening, a callout hour or a boat maintenance slot.",
+   "b": "The volunteer states a crew role or qualification, such as helm, deck hand or the level of a first-aid certificate.",
+   "c": "The volunteer answers by choosing among the slots or boats the assistant just listed, rather than naming something new.",
+   "d": "The volunteer cannot give the detail yet, for instance because they are afloat, on shift or need to ask the coxswain first.",
+   "e": "The volunteer gives a vessel identifier, such as a hull number, a boat name or a trailer registration plate."
+  },
+  "examples": [
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Which boat needs the engine check before the weekend callouts?"]
+    ],
+    "msg": "The one with Mary Fenwick painted on the bow, round the back of the boathouse.",
+    "why": "identifies the boat by the name on its bow"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "I can offer Tuesday 19:00 or Thursday 19:30 for the casualty-care refresher. Which suits you?"]
+    ],
+    "msg": "Whichever's the later one. I'm on cox duty Tuesday nights, so the first is out.",
+    "why": "selects the later of the two offered slots"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I would like to register for the offshore callout team."],
+     ["a", "Certainly. Could you tell me what you are qualified to do on board?"]
+    ],
+    "msg": "Currently I hold the Powerboat Level 2 certificate and have helmed the inshore boat on several exercises, though never at night.",
+    "why": "gives certificate and helming experience"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "On which day did the pump failure on the lifeboat happen?"]
+    ],
+    "msg": "Saturday the 14th, I think, the one before the big storm. Also the thing with the radio that hisses, is that even meant to do that?",
+    "why": "gives the day; radio question is a side remark"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "What is your current first-aid certificate level, and when does it expire?"]
+    ],
+    "msg": "Not sure, Gareth handles all of that. I'll have to ask him first.",
+    "why": "cannot answer until asking someone else"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Please give me the date you can attend the knot-tying refresher."]
+    ],
+    "msg": "Forget the refresher for a sec, my pager has been dead for a week and nobody has sent a new battery pack, that's the real problem here.",
+    "why": "raises an equipment fault instead of answering"
+   }
+  ]
+ }
+]

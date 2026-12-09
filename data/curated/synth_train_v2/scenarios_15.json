@@ -1,0 +1,178 @@
+[
+ {
+  "id": "tr_150",
+  "node": {"name": "lesson_issue_triage", "description": "Classify what the learner is reporting or asking so the right team at the driving school handles it."},
+  "conditions": {
+   "a": "A booked lesson went wrong on the school's side: the instructor or car did not show up, or arrived so late that the slot was lost.",
+   "b": "Learner wants to move or cancel an upcoming driving lesson, for example because of illness, shift work or a clash with another appointment.",
+   "c": "Questions about the theory test: booking or rescheduling it, available dates, test centre locations and what to bring on the day.",
+   "d": "Complaint about how the instructor behaved or taught, such as shouting, constantly using a phone, or a lesson that felt unsafe.",
+   "e": "Anything about money owed or paid: prices, lesson packages, block-booking discounts, instalment plans or a payment that was taken twice."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "My lesson with Ravi on Tuesday was a mess."], ["a", "I'm sorry to hear that. Was the problem the timing, or how the lesson was taught?"]], "msg": "Second one. ADI had his phone out the whole MSM routine and let me drift on the roundabout approach without a word.", "why": "instructor on phone and unsafe teaching, chosen via context"},
+   {"gold": "c", "ctx": [], "msg": "Which test centres have theory slots in the first week of March, and do I need to bring my provisional licence?", "why": "asks about theory test dates and what to bring"},
+   {"gold": "b", "ctx": [["a", "Hi Tomasz, you have a lesson booked for Thursday at 18:00. Is there anything you need to tell us about it?"]], "msg": "Just got moved to nights at the warehouse, starting that very day.", "why": "new shift clashes with the booked lesson"},
+   {"gold": "a", "ctx": [], "msg": "Sorry if this is silly, but my instructor was supposed to collect me at 9 this morning and nobody has come. I've been outside for forty minutes and I'm starting to worry I got the address mixed up.", "why": "instructor did not turn up for the booked lesson"},
+   {"gold": "e", "ctx": [], "msg": "So I can see two charges of 340 pounds for my 10-lesson block on my statement, can you sort that out? Also my theory test is on the 21st, so nervous.", "why": "double payment; theory test is a side remark"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "Welcome to the driving school. What can I do for you?"]], "msg": "Quick one, what's the best way to tune a PID loop for a quadcopter hover? Overshoot is killing me.", "why": "drone control tuning, unrelated to driving school"}
+  ]
+ },
+ {
+  "id": "tr_151",
+  "node": {"name": "tool_desk_router", "description": "Work out what the resident needs from the tool library desk."},
+  "conditions": {
+   "a": "Resident wants to borrow a tool or piece of equipment from the library.",
+   "b": "The member is bringing back tools they borrowed and needs to check them in.",
+   "c": "Borrower asks for more time on tools they currently have at home.",
+   "d": "Resident wants to get on the waiting list for a tool someone else has out.",
+   "e": "Person wants to join the tool library or renew a membership that has lapsed.",
+   "f": "Borrower reports that a tool they took is broken, missing parts or unsafe to use.",
+   "g": "Resident offers to give their own tools or equipment to the lending collection.",
+   "h": "Resident offers their time to help repair, sharpen or maintain the library's tools.",
+   "i": "Caller asks about opening hours, the library's address or the workshop class schedule."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "Is the tile saw available this weekend?"], ["a", "Sorry, the tile saw is out until the 14th, Mr Hollis has it."]], "msg": "Okay, can I get my name down for it after that?", "why": "wants queue place for the saw that is checked out"},
+   {"gold": "a", "ctx": [["u", "I'm redoing the garden fence this weekend."], ["a", "Sounds like a fun project! Is there something I can help you with?"]], "msg": "I'm short a post-hole digger and a decent spirit level, honestly.", "why": "implies needing to borrow equipment"},
+   {"gold": null, "nm": "sibling_removed", "intent": "h", "cands": ["a", "b", "c", "d", "e", "f", "g", "i"], "ctx": [], "msg": "Retired joiner here 😊 and I'd love to give my Saturday mornings to fixing the sanders and drills! Where do I sign up?", "why": "offers time to repair tools, not to donate any"},
+   {"gold": "c", "ctx": [["u", "Sorry to bother you, I borrowed the wet vac last week and I think it's due soon."], ["a", "Yes, it's due back this Monday. Is that a problem?"]], "msg": "Could I possibly keep it a bit longer, if that's okay? The basement is still damp and I'd hate to leave it half done.", "why": "wants longer loan of the wet vac"},
+   {"gold": "f", "ctx": [["a", "Welcome to the Eastside Tool Library. What can I help with?"]], "msg": "The cordless drill I took home on Friday smells like burning and the chuck wobbles when it spins.", "why": "describes a faulty, unsafe borrowed drill"}
+  ]
+ },
+ {
+  "id": "tr_152",
+  "node": {"name": "followup_after_answer", "description": "Decide how the client reacts to the answer the assistant just gave about a make-up booking."},
+  "conditions": {
+   "a": "Client wants to know more about what the session includes, such as products or touch-ups.",
+   "b": "Client is satisfied with the answer and is ready to book or secure a date.",
+   "c": "Client asks whether the artist can travel to the wedding venue and what that costs."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "Hello, could you tell me the price of the bridal trial? Thanks, Priya"], ["a", "The bridal trial is 90 pounds for up to 90 minutes, and it is credited against your wedding-day booking."]], "msg": "Hi, that works for us. Could we lock in 14 June for the wedding? Kind regards, Priya", "why": "accepts the price and wants to secure a date"},
+   {"gold": "a", "ctx": [["a", "The airbrush foundation look for the shoot is 140 pounds for a two-hour call."]], "msg": "Is the base HD airbrush or silicone, and does the fee cover a touch-up kit for the bride's mum?", "why": "asks about products and touch-ups included"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Group sessions for up to six people take about three hours."]], "msg": "Thanks. Separately, could you email me a copy of the invoice from my shoot in March? My accountant needs it.", "why": "invoice copy request, none of the options"},
+   {"gold": "a", "ctx": [["a", "Our group package covers up to six people with a full face each."]], "msg": "Dear Marta, does that include setting lashes for everyone, or only the face? Best, Dana", "why": "asks what is included in the package"},
+   {"gold": "c", "ctx": [["u", "What's the day rate for a bridal party of five, MUA plus assistant?"], ["a", "About four hours for five people, starting from 7 a.m. if you need to be done before the 11 o'clock ceremony."]], "msg": "Noted. Is that figure the same on location, say at the manor out in the Cotswolds? Mileage, parking, all that.", "why": "asks about travelling to the venue and its cost"}
+  ]
+ },
+ {
+  "id": "tr_153",
+  "node": {"name": "kite_club_handoff_check", "description": "Decide whether the member needs a person from the club or can keep chatting with the assistant."},
+  "conditions": {
+   "a": "Is the user asking for a decision only the committee can make, such as field permission for a private event or a stall pitch?",
+   "b": "Is something urgent happening at the field right now, such as an injury, a lost child, a tangled line across the road or a landowner dispute?",
+   "c": "Is the question a routine one about festival dates, workshop schedules or kite building tips that the assistant can answer itself?"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "Who would I even ask about flying kites in the farmer's meadow for my daughter's birthday? Is that something the club decides? Also she wants a dragon one.", "why": "needs permission to use a field; dragon kite is side detail"},
+   {"gold": "a", "ctx": [], "msg": "Our company wants to set up a little stall with free pastries at the festival day on the 12th. Someone has to say yes to that, right? Our van is red by the way.", "why": "stall pitch needs committee approval"},
+   {"gold": "b", "ctx": [["u", "We're flying at the north field right now."], ["a", "Great! Is everything going fine out there?"]], "msg": "Not really, one of the kids has fallen and it looks bad.", "why": "an injury at the field right now"},
+   {"gold": "c", "ctx": [], "msg": "When's the next beginners' workshop, and also I think the parking sign at the field gate is falling off, just so you know.", "why": "workshop schedule question; sign is a side note"},
+   {"gold": "b", "ctx": [["u", "Sorry, I think I may need some help, I'm at the festival field right now."], ["a", "No problem, tell me what is going on."]], "msg": "My little boy has wandered off near the launch area and I can't see him anywhere, I'm so sorry, I don't know who to tell.", "why": "child missing at the field, urgent"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "I keep getting emails from you."], ["a", "Sorry about that. What would you like me to do about them?"]], "msg": "Take me off the mailing list, I've asked three times now and you keep sending me the damn newsletter.", "why": "unsubscribe request, no option covers it"}
+  ]
+ },
+ {
+  "id": "tr_154",
+  "node": {"name": "hack_desk_intake", "description": "Route an incoming message to the right workstream of the hackathon organising team."},
+  "conditions": {
+   "a": "SPN: sponsor asks about tier perks, logo placement or package invoice",
+   "b": "REG: participant sign-up, waitlist status, team roster edits",
+   "c": "JDG: judge or mentor onboarding, rubric access, panel slot swaps",
+   "d": "LOG: on-site logistics, load-in times, badge pickup, power and wifi, catering counts"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["a", "Thanks for volunteering as a judge, Elena. Is there something you were hoping to sort out before the event?"]], "msg": "Saturday's panel is at 2 and I still haven't seen anything on how we're meant to score the teams.", "why": "judge missing scoring rubric before panel"},
+   {"gold": "a", "ctx": [], "msg": "Our marketing lead noticed the gold-tier banner shows another company's logo bigger than ours, and we paid for top placement.", "why": "sponsor complains about logo placement"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Good afternoon, I have a question regarding the hackathon."], ["a", "Of course, what would you like to know?"]], "msg": "I would like to request a certificate of participation for my team members who attended last year's event; our university requires it for credit.", "why": "certificate request, no workstream covers it"},
+   {"gold": "d", "ctx": [["u", "Hi, I'm bringing a team of six next weekend."], ["a", "Great, glad you're joining. How can I help?"]], "msg": "Is there a power strip at each table, or should we bring our own? We have a lot of laptops and a 3D printer.", "why": "asks about power at the venue"},
+   {"gold": "b", "ctx": [["u", "We're team Basalt Owls, one of our four can't make it anymore."], ["a", "Sorry to hear. Do you want to drop that person or replace them?"]], "msg": "Replace, please. The new person is Priti Rao, same university.", "why": "swap a team member on the roster"}
+  ]
+ },
+ {
+  "id": "tr_155",
+  "node": {"name": "accounts_inbox_router", "description": "Decide which accounting task the staff member or volunteer is asking for."},
+  "conditions": {
+   "a": "Reissue a donor receipt",
+   "b": "Reallocate a restricted gift",
+   "c": "Check a fund balance"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "Hey, a donor gave us 5k for the youth garden but it landed in the general pot. That's wrong, right?", "why": "restricted gift sits in the wrong fund"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Is anybody in accounts actually answering today?"], ["a", "I'm here. What do you need?"]], "msg": "Three weeks and the October bake sale expense claim still hasn't been paid, this is ridiculous.", "why": "expense reimbursement, not among options"},
+   {"gold": "a", "ctx": [["a", "Accounts desk, how can I help?"]], "msg": "A supporter says he can't claim Gift Aid because the acknowledgement we mailed him has the wrong tax year on it.", "why": "faulty receipt needs to be sent again"},
+   {"gold": "a", "ctx": [], "msg": "Could you resend the donation receipt for the 180 quid from the Dunmore family? They lost the email.", "why": "asks to resend a receipt"},
+   {"gold": "c", "ctx": [["u", "I'm preparing the trustees' pack."], ["a", "Okay, what do you need from accounts?"]], "msg": "How much is left in the Riverside Library restricted fund? Also, the trustees' meeting moved to the 19th.", "why": "asks for fund balance; meeting date is aside"}
+  ]
+ },
+ {
+  "id": "tr_156",
+  "node": {"name": "enquiry_triage", "description": "Classify an incoming tree work enquiry so it goes to the right crew queue."},
+  "conditions": {
+   "a": "EMERG: storm or hazard tree, limb on road/property/lines, same-day callout",
+   "b": "SURVEY-QUOTE: planned fell, crown reduction or prune, no immediate hazard, site visit needed",
+   "c": "STUMP: grinding or root removal where the tree is already down"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Sorry if this is the wrong place, but I think I missed paying the invoice for the Hartley Road pruning job and I'm worried about late fees. Could someone tell me the due date?", "why": "invoice payment question, no queue fits"},
+   {"gold": "c", "ctx": [], "msg": "We felled the old sycamore last spring and now just have the stump by the patio, about 60 cm across. Would like it ground out and the area levelled.", "why": "stump of an already felled tree"},
+   {"gold": "b", "ctx": [], "msg": "The leylandii along our back fence have shot up to about eight metres and the neighbours are starting to grumble about the light.", "why": "planned reduction, no immediate hazard"},
+   {"gold": "b", "ctx": [], "msg": "I don't need anyone urgently, nothing's come down or anything. But could somebody come and price up chopping down the big ash in the garden?", "why": "not urgent, wants a fell quote"},
+   {"gold": "a", "ctx": [["u", "Hey, we've got a problem after the wind last night."], ["a", "Sorry to hear that. What happened?"]], "msg": "It's the big one by the gate, it's come down across the lane and the cable's sagging.", "why": "fallen tree across road near cable, urgent"}
+  ]
+ },
+ {
+  "id": "tr_157",
+  "node": {"name": "prevention_office_router", "description": "Determine what the caller needs from the fire prevention office."},
+  "conditions": {
+   "a": "The caller wants to schedule or reschedule a fire safety inspection for a commercial building, including annual inspections and re-inspections after a failed visit.",
+   "b": "Questions about fire code requirements, such as how many exits are needed, where extinguishers go or occupancy limits for a particular type of space.",
+   "c": "Caller wants to apply for a permit or licence, for example for fireworks, an open-air burn, a pop-up event or a temporary structure.",
+   "d": "Request for a copy of an earlier inspection report or a compliance certificate, for example for an insurer, a lender or a new lease.",
+   "e": "Caller wants to report a hazard in a building they do not own, such as blocked exits, broken alarms or overcrowding at a venue.",
+   "f": "Caller is disputing violations cited at an inspection, or asking for extra time to fix the issues listed in the notice.",
+   "g": "Caller wants to arrange a fire safety talk, evacuation drill or extinguisher training for a school, office or community group."
+  },
+  "examples": [
+   {"gold": "g", "ctx": [], "msg": "We run a youth club on Thursdays and wondered if someone could come show the kids how to use an extinguisher and do a proper drill.", "why": "wants extinguisher training and drill for a group"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "I wish to enquire about the procedure for becoming a volunteer firefighter with your department.", "why": "recruitment enquiry, no option covers it"},
+   {"gold": "f", "ctx": [], "msg": "Last week's citation for an expired extinguisher tag is wrong: the tag was renewed two days before the visit and I have the paperwork.", "why": "contests a cited violation"},
+   {"gold": "b", "ctx": [], "msg": "Nothing to book and no permit, I just want to know how many people can be in my cafe's back room before it counts as too crowded.", "why": "asks about occupancy limit, negates other intents"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "What time does the farmers market open on Sundays?", "why": "unrelated to fire prevention"}
+  ]
+ },
+ {
+  "id": "tr_158",
+  "node": {"name": "order_confirmation_gate", "description": "After the order summary, decide whether the exhibitor approves, changes, drops or questions it."},
+  "conditions": {
+   "a": "Approve the stand order",
+   "b": "Amend stand or pass details",
+   "c": "Withdraw from the fair",
+   "d": "Query the quoted charges"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "Summary: 12 sqm corner stand, hall 4, shipping handling and 6 exhibitor passes, total 4,860 euros. Shall I confirm this order?"]], "msg": "I note that the total appears to include a handling charge I do not recall discussing with your colleague.", "why": "doubts a charge in the quoted total"},
+   {"gold": "a", "ctx": [["u", "Hey, can you set me up with a 9 sqm stand in hall 2 for the spring show?"], ["a", "Draft: 9 sqm in hall 2, power and two passes, 2,300 euros. Want me to submit it?"]], "msg": "Sounds right to me, go ahead and lock it in.", "why": "agrees to the drafted order"},
+   {"gold": "c", "ctx": [["u", "Is the booth still available in hall 5?"], ["a", "Yes. 15 sqm, pallet shipping included, 3,400 euros. Shall I confirm?"]], "msg": "No. Management just killed the exhibiting budget, so we're not doing this show at all, damn it.", "why": "company pulls out of exhibiting"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Putting in the order for the autumn expo stand."], ["a", "Order summary: 12 sqm, hall 3, two passes, 2,950 euros. Confirm?"]], "msg": "Before I do, what time does the hall open on setup day? My truck driver needs to know when to turn up.", "why": "asks about setup day timing, not covered"},
+   {"gold": "b", "ctx": [["a", "Summary: 6 sqm stand, hall 1, three passes, 1,780 euros. Shall I confirm this order?"]], "msg": "Not yet, I'm not cancelling, I just need to swap hall 1 for hall 2 and make it four passes.", "why": "changes hall and passes, explicitly not withdrawing"}
+  ]
+ },
+ {
+  "id": "tr_159",
+  "node": {"name": "repair_quote_confirmation", "description": "After the quote summary, decide whether the customer accepts, changes the job or declines it."},
+  "conditions": {
+   "a": "Customer confirms the repair quote and wants the watchmaker to start the work.",
+   "b": "Customer wants to change something about the job, such as the strap, glass or collection date.",
+   "c": "Customer declines the quote and wants the clock or watch returned unrepaired."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "To confirm: full service on your 1960s wristwatch, 185 pounds, ready in three weeks. Shall I go ahead?"]], "msg": "Hold on, can you add a new brown strap as well?", "why": "asks to add a strap to the job"},
+   {"gold": "a", "ctx": [["a", "Recap: replace the mainspring in the carriage clock, 120 pounds, ready by the 18th. Okay to start?"]], "msg": "Sure, sounds fair, get going.", "why": "approves the recap"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Recap: regulate your pocket watch, 60 pounds, ready next Friday. Shall I start?"]], "msg": "Why is my grandfather clock STILL not back from the last visit? It's been two months, damn it.", "why": "chases another overdue job, not covered"},
+   {"gold": "c", "ctx": [["a", "Quote for the cuckoo clock: new bellows and a re-paint, 340 pounds. Do you want us to proceed?"]], "msg": "um no that's way too much for what it is uh just send it back to me the way it is i'll pick it up thursday", "why": "refuses quote and wants clock returned"},
+   {"gold": "a", "ctx": [["a", "Summary: clean and oil the mantel clock, replace the hand, 95 pounds. Is that all right?"]], "msg": "Yes, that sounds alright to me. I don't really understand all the parts, but you know best.", "why": "accepts the summarised repair"}
+  ]
+ }
+]

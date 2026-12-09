@@ -1,0 +1,602 @@
+[
+ {
+  "id": "tr_060",
+  "node": {
+   "name": "wardrobe_inbound_triage",
+   "description": "Decide which team queue an inbound wardrobe customer message belongs in."
+  },
+  "conditions": {
+   "a": "New lead: book survey visit",
+   "b": "Resched fitting appt",
+   "c": "Cancel install slot",
+   "d": "Quote rev after survey",
+   "e": "Snag report (first 30d post-fit)",
+   "f": "Spec change pre-cut (finish/handles)",
+   "g": "Crew ETA chase (day-of)",
+   "h": "Deposit / invoice query",
+   "i": "Warranty claim (carcass/frame, 30d+)",
+   "j": "Swatch / sample pack req"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "What's the capital of Australia? I always forget.",
+    "why": "general knowledge, unrelated to wardrobes"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Welcome to the wardrobe team! How can we help today?"]
+    ],
+    "msg": "Hi! 😊 Could we move my fitting from Thursday to the Tuesday after? Something came up at work!",
+    "why": "asks to move the fitting date"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "hi um i had my wardrobes fitted on monday"],
+     ["a", "Thanks for letting us know. What can I help you with regarding the fitting?"]
+    ],
+    "msg": "um yeah so two of the sliding doors on the left keep rubbing together and one of the drawer fronts is sitting crooked uh could someone come and sort it",
+    "why": "fresh fit with alignment faults to fix"
+   },
+   {
+    "gold": "g",
+    "ctx": [
+     ["a", "Hey, thanks for getting in touch. What do you need?"]
+    ],
+    "msg": "so the van was meant to be here between 8 and 12 and it's nearly 2 and my hallway is cleared out for it",
+    "why": "crew late on the day, wants an update"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Good afternoon, I have a question about my order."],
+     ["a", "Good afternoon. How may I help you?"]
+    ],
+    "msg": "I regret to inform you that we have decided not to proceed with the fitting, so please release the installation date of 14 March.",
+    "why": "gives up the install date entirely"
+   },
+   {
+    "gold": "j",
+    "ctx": [
+     ["u", "Hi, I'm thinking about a wardrobe for the spare room."],
+     ["a", "Lovely! What would you like to do next?"]
+    ],
+    "msg": "I'm not ready to book a survey yet, I'd just like a few oak and grey finish samples posted to me first.",
+    "why": "declines survey, asks for finish samples"
+   }
+  ]
+ },
+ {
+  "id": "tr_061",
+  "node": {
+   "name": "graduate_office_front_door",
+   "description": "Work out what the person contacting the graduate office needs about a thesis defense."
+  },
+  "conditions": {
+   "a": "The student wants to book a date and room for their thesis defense.",
+   "b": "The student wants to hand in the final corrected thesis file to the graduate office.",
+   "c": "A faculty committee member wants to share or update when they are free for a student's defense.",
+   "d": "The student wants to move an already booked defense to a different day or time."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Your defense is booked for 12 June at 10:00 in Room B214. Is there anything you need to change?"]
+    ],
+    "msg": "Yes, could we do the following Monday instead?",
+    "why": "asks for a different day after booking summary"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "This is Prof. Lindqvist: I can sit on Tomas's defense on either the 3rd or the 4th, mornings only. By the way, my building badge stopped working again.",
+    "why": "committee member gives availability; badge is a side issue"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [],
+    "msg": "I'm not sure what to call it, but my defense thing is on the 9th and my supervisor can't make it. Is it even possible to have it another day?",
+    "why": "wants an existing defense moved, not booked anew"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Corrections are all finished, so I'd like to submit the final version of my dissertation with the committee's changes. Also the lab printer on floor two keeps jamming.",
+    "why": "submits final thesis; printer is a side remark"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "hello, I'm not sure who to ask"],
+     ["a", "You've reached the graduate office. What do you need help with?"]
+    ],
+    "msg": "I need the paper that says I finished my degree, the one my new employer wants. Is that even something you do here?",
+    "why": "degree verification letter, not covered"
+   }
+  ]
+ },
+ {
+  "id": "tr_062",
+  "node": {
+   "name": "smithy_enquiry_desk",
+   "description": "Identify what a customer wants from the smithy when they get in touch."
+  },
+  "conditions": {
+   "a": "Is the customer asking for a price on a new custom gate or railing?",
+   "b": "Is the customer asking how far along an order already in the forge is?",
+   "c": "Does the customer want to alter the size or design of an order already placed?",
+   "d": "Does the customer want to call off an order?",
+   "e": "Is the customer bringing in a tool or blade to be sharpened or repaired?",
+   "f": "Is the customer asking when and how to pick up finished work?",
+   "g": "Is the customer asking for finished ironwork to be delivered and fitted on site?",
+   "h": "Is the customer asking about coatings such as galvanising, powder coat or wax?",
+   "i": "Is the customer asking about the deposit or the final balance owed?",
+   "j": "Does the customer want a place on a weekend forging class?"
+  },
+  "examples": [
+   {
+    "gold": "i",
+    "ctx": [
+     ["a", "Welcome to the smithy. What can we do for you?"]
+    ],
+    "msg": "The gate has been approved at 1,480 so I think the first half is due. Where do I send it?",
+    "why": "asks how to pay the first instalment"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "hello um is this the smithy"],
+     ["a", "Yes, this is the smithy. How can I help?"]
+    ],
+    "msg": "uh yeah sorry can you tell me what the weather's going to be like in lisbon next week",
+    "why": "weather question, unrelated"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Any news on my fire pit order from last month? Also, do you know a decent place nearby that sells firewood?",
+    "why": "asks about order progress; firewood is a side remark"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     ["u", "We've already got the quote for the spiral staircase."],
+     ["a", "Good. What would you like to know about it?"]
+    ],
+    "msg": "Dear team, can the staircase be hot-dip galvanised, or is powder coating the only choice for outdoor use? Regards, Pieter",
+    "why": "asks about galvanising versus powder coat"
+   },
+   {
+    "gold": "j",
+    "ctx": [],
+    "msg": "I've emailed three times about the weekend forging class and not one reply. Is there a seat left or not?",
+    "why": "wants a place on the forging class"
+   }
+  ]
+ },
+ {
+  "id": "tr_063",
+  "node": {
+   "name": "learner_reaction_check",
+   "description": "Decide how the learner reacted to the answer the assistant just gave."
+  },
+  "conditions": {
+   "a": "The learner is happy with what they were told about their lessons and has nothing else to ask.",
+   "b": "The learner says the tutor, session time, level or attendance the assistant quoted does not match what they know.",
+   "c": "The learner moves on to another matter within the programme, such as a different course, another family member or paperwork."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "When is my next reading session?"],
+     ["a", "Your next session with Mr Okafor is Tuesday at 4 pm at the Elm Street library."]
+    ],
+    "msg": "random one, but how long do you boil an egg for a runny yolk?",
+    "why": "cooking question, nothing to do with the programme"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "What reading level am I at?"],
+     ["a", "Your latest assessment places you at Level 2, which is roughly grade 4 reading."]
+    ],
+    "msg": "Level 2? Damn, I passed the Level 3 check in October and Ms Aldana signed it off.",
+    "why": "level quoted contradicts what learner knows"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Which tutor have I been matched with?"],
+     ["a", "Your tutor is Ms Brandt, and you meet on Wednesdays at 5 pm."]
+    ],
+    "msg": "Okay, and what about the one for my husband? Also I still haven't renewed my library card, what a pain.",
+    "why": "asks about a match for another person"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Who is my tutor?"],
+     ["a", "You are matched with Mr Tran, and you meet on Mondays at 6 pm."]
+    ],
+    "msg": "Funny, because I've been waiting at the Monday session for three weeks and a lady called Priya is the one who shows up.",
+    "why": "describes a different tutor than quoted"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "How many sessions have I done?"],
+     ["a", "Our records show 11 sessions completed so far."]
+    ],
+    "msg": "That doesn't sound right to me. I think it's more, about twenty I'd say, I've been coming since spring.",
+    "why": "disputes the session count"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Your next tutoring session is Thursday at 3 pm in Room 4 at Hartley Library. Anything else I can help with?"]
+    ],
+    "msg": "No that covers it, thanks a lot. I'll bring my workbook.",
+    "why": "satisfied, nothing more to ask"
+   }
+  ]
+ },
+ {
+  "id": "tr_064",
+  "node": {
+   "name": "exporter_enquiry_router",
+   "description": "Decide which licence topic an exporter is contacting the helpdesk about."
+  },
+  "conditions": {
+   "a": "The exporter wants to find out whether their goods or destination require a licence at all.",
+   "b": "The exporter wants to submit a first-time application for goods or a destination that were never licensed before.",
+   "c": "The exporter wants to know how far a submitted licence application has progressed.",
+   "d": "The exporter wants to renew a licence that is close to its expiry date.",
+   "e": "The exporter wants to correct details on a licence already issued, such as the consignee, quantity or destination country."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e"],
+    "ctx": [],
+    "msg": "Our licence for the valve shipments expires on 30 November. We would like to continue it for a further year; nothing about the goods or the buyer will change.",
+    "why": "wants renewal of an expiring licence (not offered)"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "The licence says 400 units but my customer just bumped the order to 650. Damn, nobody warned me that was a problem.",
+    "why": "issued licence quantity no longer matches the order"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome! You can ask about licences for controlled goods here. What are you shipping?"]
+    ],
+    "msg": "carbon fibre tubes, two metres long, going to Korea, is that a problem?",
+    "why": "asks if the goods need a licence"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "um hi so we've never exported thermal imaging scopes before and we have a buyer in Chile who wants forty of them so i need to put in the request for permission to ship them",
+    "why": "first-time application for new goods"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "hello, I have a paper from you"],
+     ["a", "Of course. Which licence is it, and what would you like to do with it?"]
+    ],
+    "msg": "It's the one for the night vision lenses, number ends 7731, and it stops in January. Is it possible to carry it on for another year or do I start over?",
+    "why": "wants to extend an expiring licence"
+   }
+  ]
+ },
+ {
+  "id": "tr_065",
+  "node": {
+   "name": "permit_office_call_router",
+   "description": "Route a caller to the right section of the extraction permit office."
+  },
+  "conditions": {
+   "a": "Is the caller asking how to get permission to open a new quarry or pit?",
+   "b": "Is the caller asking to extend or renew a permit that is about to run out?",
+   "c": "Is the caller reporting dust, noise or blast vibration from a site?",
+   "d": "Is the caller asking about royalties or fees owed on extracted material?",
+   "e": "Is the caller filing or asking about a periodic compliance or tonnage return?",
+   "f": "Is the caller asking about an inspection date or its findings?",
+   "g": "Is the caller asking to hand a permit over to a new operator?",
+   "h": "Is the caller asking whether a plot of land may be used for extraction?",
+   "i": "Is the caller asking about closing a site and restoring the land?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "my permit for the sand pit has only got till the end of March on it and i don't want to get caught out",
+    "why": "permit nearly expires, wants to keep it going"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "A letter arrived saying we owe 18,400 for last year's tonnage and I'm not sure how or where to pay it.",
+    "why": "fee demand on extracted material"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "so the houses down from the gravel pit shake every afternoon around three, dishes rattling and everything. who do I tell?",
+    "why": "describes blast vibration from a pit"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "Hi, I run the Dunmore limestone site."],
+     ["a", "Thanks. What would you like to do today?"]
+    ],
+    "msg": "Your portal keeps bouncing the Q3 tonnage sheet with some useless error, and the deadline is tomorrow.",
+    "why": "cannot file the periodic tonnage return"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "I'd like a copy of the environmental assessment that was filed for the Ridgeback quarry, for a school project.",
+    "why": "public records request, no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "tr_066",
+  "node": {
+   "name": "league_desk_router",
+   "description": "Decide what a person contacting the league desk wants to do."
+  },
+  "conditions": {
+   "a": "Register a team",
+   "b": "Rearrange a fixture",
+   "c": "Sign up as referee"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Our five-a-side group from the bakery has been playing for fun for years and we finally want to play in a proper league this autumn.",
+    "why": "informal side wants to enter the league"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "I've got my whistle, a level 2 certificate and free Sunday mornings.",
+    "why": "offers to officiate matches"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "We've been put down to play on Good Friday at 9 am, half my squad works, this date is a joke. Needs shifting.",
+    "why": "wants the scheduled match date changed"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["a", "Welcome to the league desk. What do you need?"]
+    ],
+    "msg": "Sorry, where do I get a passport photo taken nearby, is that even something you do?",
+    "why": "passport photo, unrelated to the league"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "We're a new under-12 girls' side and need to get entered for the spring season.",
+    "why": "new team wants entry"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Heads up, the pitch is under about six inches of water this Saturday, no way anyone is kicking a ball on it.",
+    "why": "unplayable pitch implies match must move"
+   }
+  ]
+ },
+ {
+  "id": "tr_067",
+  "node": {
+   "name": "grant_desk_intent",
+   "description": "Work out what the community group wants from the climate grant help desk."
+  },
+  "conditions": {
+   "a": "Check grant eligibility",
+   "b": "Start a new application",
+   "c": "Upload supporting evidence",
+   "d": "Request deadline extension",
+   "e": "Chase decision status",
+   "f": "Appeal a refusal"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Welcome to the climate adaptation grant desk. How can we help?"]
+    ],
+    "msg": "Can you recommend an engineer who can design a flood barrier for our village hall?",
+    "why": "contractor referral, no candidate covers it"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Good morning, this is the grant help desk. What can I do for you?"]
+    ],
+    "msg": "Dear team, our allotment society is ready to put in a bid for the rainwater tank project, please set us up with the form. Regards, Imani",
+    "why": "wants to begin an application"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Would a registered charity operating a community orchard qualify to receive money from this fund?",
+    "why": "asks whether the group qualifies"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "We got the letter about the seawall project."],
+     ["a", "I can see that application was not funded in this round. What can I do for you?"]
+    ],
+    "msg": "Well that's rubbish. How do we get someone to look at it again?",
+    "why": "wants a rejected bid reviewed"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I'm still working on the cost tables."],
+     ["a", "The submission window for your application closes on Friday 18 October. Is that a problem?"]
+    ],
+    "msg": "Yes. Two more weeks would do it.",
+    "why": "asks for more time on the closing date"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "hi we sent in our bid for the coastal path back in june"],
+     ["a", "Thanks, I can help with that. What do you need?"]
+    ],
+    "msg": "it's been months and still nothing, the committee keeps asking me what's happening",
+    "why": "waiting on a decision after months"
+   }
+  ]
+ },
+ {
+  "id": "tr_068",
+  "node": {
+   "name": "lab_booking_confirm",
+   "description": "Interpret the researcher's reply after the assistant summarised an instrument reservation."
+  },
+  "conditions": {
+   "a": "Confirm the reservation",
+   "b": "Swap time or instrument",
+   "c": "Cancel the session"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c"],
+    "ctx": [
+     ["u", "I need the confocal microscope next week."],
+     ["a", "I have the Zeiss confocal for Tuesday 14 May, 09:00 to 13:00 with a trained operator. Shall I confirm it?"]
+    ],
+    "msg": "Tuesday's no good, the cell cultures won't be ready until Thursday. Could it be that morning?",
+    "why": "wants the slot moved, not cancelled or confirmed"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Book the flow cytometer for Friday please."],
+     ["a", "Flow cytometer reserved for Friday 7 June, 14:00-17:00. Do you want me to confirm this booking?"]
+    ],
+    "msg": "Supplier says the antibodies are a month away, so there is nothing to run that day and no point holding it.",
+    "why": "no reason to keep the slot, drops it"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Reserve the NMR for me on Monday afternoon."],
+     ["a", "NMR (400 MHz) held Monday 3 June, 13:00-16:00. Please confirm?"]
+    ],
+    "msg": "Samples from my student need the 600 one, the 400 won't resolve what we're after.",
+    "why": "needs a different instrument"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I want the machine that makes tiny images of cells."],
+     ["a", "Okay, that is the scanning electron microscope, Thursday at 10:00 for two hours. Is this correct?"]
+    ],
+    "msg": "Almost, but I need it for three hours not two, my samples take ages to get ready.",
+    "why": "wants longer duration"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Book the plate reader for Wednesday morning."],
+     ["a", "Plate reader, Wednesday 19 June, 09:00 to 11:00, under your group code BIO-22. Shall I go ahead?"]
+    ],
+    "msg": "That's correct, thanks.",
+    "why": "accepts the summarised booking"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "um i need the mass spec on the twelfth"],
+     ["a", "I can offer the mass spectrometer on the twelfth, 13:00 to 17:00, plus the mandatory safety induction at 12:30. Do you want me to book both?"]
+    ],
+    "msg": "yep uh yes please that's fine both of them",
+    "why": "agrees to book both items"
+   }
+  ]
+ },
+ {
+  "id": "tr_069",
+  "node": {
+   "name": "carpet_request_triage",
+   "description": "Classify an incoming carpet cleaning request by type and urgency."
+  },
+  "conditions": {
+   "a": "Is the user trying to book a regular clean for one or more rooms?",
+   "b": "Has something just been spilled so the user needs someone out urgently?",
+   "c": "Is the user asking what a job would cost by room or area?",
+   "d": "Is the user asking whether a long-standing or already-scrubbed mark can still be removed?"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "can I book the lounge and the two bedrooms for next Saturday? oh and do you guys do sofas too, the neighbour asked",
+    "why": "books rooms; sofa question is a side remark"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [],
+    "msg": "Red wine went all over my cream carpet about ten minutes ago. Can someone come out today?",
+    "why": "fresh spill needing urgent visit (not offered)"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "There's a coffee mark in the hallway that's been there since the summer and I've tried a couple of shop-bought sprays. Is it likely to come out?",
+    "why": "old treated stain, asks if removable"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Good afternoon, my toddler has just been sick on the living room carpet and I would appreciate someone attending today if at all possible.",
+    "why": "fresh mess, needs same-day help"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "how much would it be to do three bedrooms and a landing?",
+    "why": "asks the price for several areas"
+   }
+  ]
+ }
+]

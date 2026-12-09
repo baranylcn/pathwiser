@@ -1,0 +1,587 @@
+[
+ {
+  "id": "tr_180",
+  "node": {
+   "name": "intake_reply_classifier",
+   "description": "Decide what kind of intake detail the submitter's latest reply provides."
+  },
+  "conditions": {
+   "a": "Is the user giving the lot or batch ID marked on the sample bags?",
+   "b": "Does the reply contain the courier waybill number for the shipment?",
+   "c": "Is the user naming the elements or assay methods they want run?",
+   "d": "Is the user admitting that tags or paperwork are missing or unreadable?"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Which analyses should the lab run on this batch?"]
+    ],
+    "msg": "We need gold by fire assay and a multi-element ICP scan for copper, zinc and arsenic.",
+    "why": "lists elements and assay methods"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Sending drill core from the Kestrel Ridge programme next week."],
+     ["a", "Thanks. What lot number is stamped on the sample bags?"]
+    ],
+    "msg": "KR-4471-B, I think that's everything.",
+    "why": "code answers the lot number question"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "dropped a pallet at your depot yesterday"],
+     ["a", "Thanks. What's the waybill number from the courier's consignment note?"]
+    ],
+    "msg": "yeah hang on, it's WB 90817264 I think.",
+    "why": "code answers the waybill question"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d"],
+    "ctx": [
+     ["a", "Welcome to sample intake. What lot or batch ID is on the bags?"]
+    ],
+    "msg": "Everything on the bags is tagged GR-20418, and unrelated, but my last invoice got charged twice so someone should look at that.",
+    "why": "gives the batch tag, not a waybill"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Please give the lot and sample IDs from the bag labels."]
+    ],
+    "msg": "Bag tags are scuffed off in transit and the COC sheet didn't ship with the drop, so I've got no IDs to give you.",
+    "why": "tags and chain-of-custody sheet missing"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hi! I'm sending in some pegmatite chips 😊"],
+     ["a", "Lovely. What would you like us to test for?"]
+    ],
+    "msg": "Our investors are so curious how much lithium is hiding in these chips! 😄 Tantalum too, if any shows up!",
+    "why": "names lithium and tantalum to be analysed"
+   }
+  ]
+ },
+ {
+  "id": "tr_181",
+  "node": {
+   "name": "event_enquiry_router",
+   "description": "Work out what the client wants to do about their coffee cart event."
+  },
+  "conditions": {
+   "a": "Cancel a booked event",
+   "b": "Reschedule a booked event",
+   "c": "Add baristas or machines",
+   "d": "Report a service complaint"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "my sister's wedding is off, so we won't need the coffee van on the 14th anymore. Please take us off your list.",
+    "why": "event is off, wants booking removed"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Pax for the product launch jumped from 90 to 220, and a single bar can't clear the queue at peak.",
+    "why": "needs more capacity, implies more staff or machines"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [
+     ["a", "Daybreak Cart Co here. What can we do for you?"]
+    ],
+    "msg": "The venue pushed our festival to the 9th of August, so your cart needs to be there on that date instead. We're not cancelling, damn it, just moving it.",
+    "why": "wants date moved, cancel explicitly rejected"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Kindly advise whether the cart booked for 12 October may be transferred to the 19th, as the marquee company has altered our schedule.",
+    "why": "asks to move booking to a new date"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Sorry if I'm overreacting, but the barista at Saturday's office party was really short with my boss, and the oat milk ran out within the hour, and I'm worried it reflects on me. Also the parking at the venue was dreadful, though that's not your fault.",
+    "why": "complains about rude barista and shortage"
+   }
+  ]
+ },
+ {
+  "id": "tr_182",
+  "node": {
+   "name": "pool_support_handoff",
+   "description": "Decide whether the swimmer can continue with the automated assistant or needs a staff member."
+  },
+  "conditions": {
+   "a": "The parent or swimmer wants an injury or accident at the pool written into the incident log.",
+   "b": "The swimmer is happy to carry on with the assistant for lane slots and lesson times.",
+   "c": "The member wants a manager to handle a complaint about a lifeguard's or coach's behaviour."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "can i get lane 4 tomorrow"],
+     ["a", "I can book that for you here, or connect you with the front desk if you'd prefer. What time would you like?"]
+    ],
+    "msg": "nah no need for the desk, just put me down for 7pm tomorrow",
+    "why": "declines staff, continues booking with assistant"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Thanks for filling in the feedback form about the lifeguard's behaviour last Saturday. Would you like a manager to call you about it?"]
+    ],
+    "msg": "Yes please, the sooner the better.",
+    "why": "accepts a manager call about the lifeguard"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Last night my daughter cut her foot on a broken tile edge in the shallow end and I'd like it written into the accident log.",
+    "why": "asks for an injury to be logged"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c"],
+    "ctx": [
+     ["u", "my kid got hurt at your pool"],
+     ["a", "I'm sorry to hear that. What happened?"]
+    ],
+    "msg": "Look, my son slipped at the diving blocks and split his chin open, so get it into your accident book properly, damn it.",
+    "why": "wants injury logged, not a behaviour complaint"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "That Tuesday kids squad coach keeps snapping at the little ones and honestly I'm not ok with it, can I talk to someone in charge?",
+    "why": "complains about coach conduct, wants manager"
+   }
+  ]
+ },
+ {
+  "id": "tr_183",
+  "node": {
+   "name": "dojo_front_desk_router",
+   "description": "Decide which dojo service the student or parent is asking about."
+  },
+  "conditions": {
+   "a": "The student or parent asks about regular class times, trial lessons or joining a weekly class, such as Monday kids' karate or adult evening judo.",
+   "b": "The member wants to enter or withdraw from a competition, for example registering a child for the regional kata championship or asking about weigh-in deadlines.",
+   "c": "The member wants to pause, freeze or end their membership or monthly direct debit, for instance because of injury or moving; not for changing class times.",
+   "d": "The student wants to book or ask about a belt grading exam, for example testing for brown belt, including dates, fees and syllabus."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Coach thinks Leo is ready to face fighters from other clubs at the county event in April. What do we have to do before the deadline?",
+    "why": "wants to enter a competition against other clubs"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hi, my 9-year-old wants to start karate."],
+     ["a", "Welcome! What would you like to know?"]
+    ],
+    "msg": "Which evenings does the beginner kids' class run at Eastgate, and can he try one first?",
+    "why": "asks class times and a trial"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [],
+    "msg": "Sensei told me I'm ready to test for brown belt next month. How do I put my name down and what does it cost?",
+    "why": "wants to book a belt grading, not a competition"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I hurt my shoulder last week"],
+     ["a", "Sorry to hear that. What can I help with on your dojo account?"]
+    ],
+    "msg": "I'm not leaving karate for good, I just want my payments put on hold for a couple of months. Is that even possible? I don't know what you call it.",
+    "why": "wants membership payments paused, not ended"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "hey so sensei says I can go for my green belt next time, what's the fee and when is the next one?",
+    "why": "asks fee and date for a belt grading"
+   }
+  ]
+ },
+ {
+  "id": "tr_184",
+  "node": {
+   "name": "report_desk_router",
+   "description": "Decide which type of report or records request the resident is making."
+  },
+  "conditions": {
+   "a": "The resident wants to report that something they own was stolen, like a bike or tools.",
+   "b": "A caller wants to report graffiti, a keyed car or other deliberate property damage.",
+   "c": "The user was scammed out of money online or by phone and wants to report it.",
+   "d": "Person requests a copy or written proof of an already filed report, usually for an insurer.",
+   "e": "The user is following up on a report they filed earlier or adding details to it.",
+   "f": "A resident wants to report a lost wallet, phone or similar item that was not stolen.",
+   "g": "The caller complains about neighbour nuisances like loud parties or illegally parked cars."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Paid 410 for a console on a marketplace app and the seller blocked me and deleted the listing. Brilliant.",
+    "why": "paid online, seller vanished, a scam"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Insurer says they can't settle my claim for the break-in unless they get something in writing from you. I already reported it at the time, reference 24-0173.",
+    "why": "needs written proof of existing report"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "I'm not sure which form I need"],
+     ["a", "No problem. What do you need from the police records desk?"]
+    ],
+    "msg": "A job offer in Canada needs some paper saying I've never been in trouble with the police. Is that even something you do?",
+    "why": "wants a clearance certificate, no candidate covers it"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Came out this morning and someone has keyed the whole side of my car, I think? Is this where I report that?",
+    "why": "deliberate damage to a car"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "I seem to have mislaid my leather wallet on the number 14 bus yesterday afternoon; I cannot ascertain whether anyone has handed it in.",
+    "why": "mislaid wallet, not stolen"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "um i'm not trying to file a new report i already did that two weeks ago i just want to know if anybody has looked at it yet",
+    "why": "follows up on an earlier report, not a new one"
+   }
+  ]
+ },
+ {
+  "id": "tr_185",
+  "node": {
+   "name": "audit_desk_handoff",
+   "description": "Decide whether the assistant can keep answering or a human auditor should take over."
+  },
+  "conditions": {
+   "a": "Answer audit scope questions",
+   "b": "Escalate to a human auditor"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I need to talk to one of your auditors about the legal letter we got over our checkout page.",
+    "why": "legal letter needs a human auditor"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "what does WCAG 2.2 AA actually cover"],
+     ["a", "It covers perceivable, operable, understandable and robust content, including contrast and keyboard access. Anything else?"]
+    ],
+    "msg": "ok cool, and does the audit include pdf docs or just web pages?",
+    "why": "asks what the audit scope includes"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "How long does an audit of a 40 page site usually take? Sorry if that's silly, I just want a rough idea.",
+    "why": "scope and duration question, assistant can answer"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Your report flagged 3 critical issues yet our screen reader tests pass, so get me a real auditor, now.",
+    "why": "disputes findings, demands a human auditor"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["a", "Welcome to the accessibility audit desk. How can I help?"]
+    ],
+    "msg": "uh what's the weather going to be like in lisbon this weekend do you know",
+    "why": "weather question unrelated to audits"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "we got the audit report back yesterday"],
+     ["a", "Thanks for letting me know. Do you have questions about the findings, or would you rather speak to a consultant?"]
+    ],
+    "msg": "uh i think i'd rather speak to someone um about the remediation plan and what it's going to cost",
+    "why": "wants a person for remediation and cost"
+   }
+  ]
+ },
+ {
+  "id": "tr_186",
+  "node": {
+   "name": "visit_followup_slot_type",
+   "description": "Classify what kind of information the participant's reply to the site's question supplies."
+  },
+  "conditions": {
+   "a": "The participant gives a date, day or time for a visit, such as 'next Tuesday morning' or 'the 14th after 3 pm', or says when they are free.",
+   "b": "The participant describes a symptom, side effect or change in health since the last visit, such as dizziness, a rash or nausea, even vaguely or with a start date.",
+   "c": "The participant lists medicines, supplements or other treatments they currently take, including doses or recent changes, such as a new antibiotic from their GP.",
+   "d": "The participant answers a yes or no confirmation, for example agreeing to a blood draw or confirming that they have fasted for eight hours.",
+   "e": "The participant gives contact details, such as a new phone number, email or address, or names a carer or driver to call instead."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Which weekday morning suits you best for visit four?"]
+    ],
+    "msg": "Can you tell me when the stipend for my last visit will be paid? It's been three weeks.",
+    "why": "asks about stipend payment, supplies no requested detail"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I need to book my next visit"],
+     ["a", "Of course. When are you free to come in for visit five? Mornings and afternoons are both fine."]
+    ],
+    "msg": "Thursday the 19th after two would work, and by the way the parking validation machine at your garage is broken again.",
+    "why": "gives a day and time, side remark about parking"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "My details have changed"],
+     ["a", "Thanks for letting us know. Which phone number should the nurse use from now on?"]
+    ],
+    "msg": "It's 0412 667 308 now. Also, the chairs in your waiting room are really uncomfortable, someone should look at that.",
+    "why": "gives a new phone number, side complaint about chairs"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "hey, quick update"],
+     ["a", "Thanks for checking in. Have you noticed any changes in how you feel since the last dose?"]
+    ],
+    "msg": "honestly the room keeps spinning whenever i stand up, since sunday",
+    "why": "describes dizziness with a start day"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Calling about visit three at the site"],
+     ["a", "Before the draw, please confirm that you have fasted for at least eight hours and have not taken the study drug yet today."]
+    ],
+    "msg": "Confirmed on both counts, no deviations.",
+    "why": "confirms fasting and no dose"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hello, writing ahead of my visit next week."],
+     ["a", "Thank you. Please tell us which medicines or supplements you are taking at the moment."]
+    ],
+    "msg": "Dear study team, my GP prescribed something for a chest infection on Friday, and I have kept up the usual vitamin D tablets. Regards, Helen",
+    "why": "mentions a new prescription and a supplement"
+   }
+  ]
+ },
+ {
+  "id": "tr_187",
+  "node": {
+   "name": "wholesale_desk_triage",
+   "description": "Decide whether the buyer can be served by the assistant or needs a sales rep."
+  },
+  "conditions": {
+   "a": "Self-serve OK: stock, spec and cert lookups, lot status",
+   "b": "Rep handoff: parcel pricing, memo terms, claims, RTV"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Hi! 😊 We'd love to negotiate a bulk parcel of 500 ct mixed tourmaline with your sales rep, can someone ring us? 💎",
+    "why": "bulk parcel negotiation with a rep"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "looking at the Colombian emerald oval on your list"],
+     ["a", "Do you need the report details for that stone here, or should I put you through to a sales rep?"]
+    ],
+    "msg": "ah no here is fine, thanks",
+    "why": "declines the rep, wants details from the assistant"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "the ruby cabochons I ordered arrived and some stones are chipped"],
+     ["a", "Sorry to hear that. Would you like me to connect you to a sales rep who handles damage claims?"]
+    ],
+    "msg": "Right, um, yes please I think that would be better",
+    "why": "accepts handoff to the claims rep"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Quick one, what's the minimum cetane on EN 590 road diesel? My rig keeps knocking on cold starts.",
+    "why": "diesel question unrelated to gemstones"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Where the hell is the lab report for lot ZR-731? The portal says it's uploaded and I see nothing. Just send me the link.",
+    "why": "cert lookup the assistant can do"
+   }
+  ]
+ },
+ {
+  "id": "tr_188",
+  "node": {
+   "name": "beach_patrol_ops_router",
+   "description": "Work out which lifeguard operations task the staff member needs next."
+  },
+  "conditions": {
+   "a": "Swap shifts with a colleague",
+   "b": "Request time off",
+   "c": "File a rescue incident note",
+   "d": "Look up my upcoming roster",
+   "e": "Restock the first-aid kit",
+   "f": "Report broken equipment",
+   "g": "Update lifeguard certificate"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "need friday off, my cousin's getting married. i've told three people already, just take me off the rota",
+    "why": "asks to be taken off Friday"
+   },
+   {
+    "gold": "g",
+    "ctx": [
+     ["u", "quick question about my profile"],
+     ["a", "Sure, what do you need?"]
+    ],
+    "msg": "Lifeguard cert got renewed last week, where do I put the new expiry date?",
+    "why": "renewed certificate expiry to record"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "The jet ski at north station keeps stalling halfway through the patrol loop.",
+    "why": "describes a faulty rescue vehicle"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "What do seasonal lifeguards get paid per hour this summer, and is there a weekend bonus?",
+    "why": "pay rates, not covered by any candidate"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Looking to swap my 0600-1400 at T3 Sun with Okafor's Sat close, she's ok with it.",
+    "why": "trading shifts with a colleague"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "We pulled a swimmer out near the groyne about 1530 yesterday, needs writing up. Also the bin by tower 4 is overflowing again.",
+    "why": "rescue to be written up, bin is a side remark"
+   }
+  ]
+ },
+ {
+  "id": "tr_189",
+  "node": {
+   "name": "co_op_member_router",
+   "description": "Decide what the fisher wants help with from the cooperative."
+  },
+  "conditions": {
+   "a": "The fisher wants to arrange selling an upcoming landing through the cooperative auction.",
+   "b": "A member asks how much of their quota for a species is still unused.",
+   "c": "The skipper wants to book ice, fuel or a berth at the cooperative's quay.",
+   "d": "The fisher wants to know today's price paid per kilo for a species.",
+   "e": "Member wants to correct or dispute a weight recorded on a landing slip.",
+   "f": "The vessel owner wants to renew a fishing licence or update crew registrations.",
+   "g": "Member wants to know when payment for an already-sold landing will arrive."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Hake quota, how much is left? Last week you told me 'plenty' and now the app says nothing.",
+    "why": "asks remaining quota for hake"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "g",
+    "cands": ["a", "b", "c", "d", "e", "f"],
+    "ctx": [
+     ["u", "Good morning, I landed mackerel on Tuesday."],
+     ["a", "Good morning. How can I help with that landing?"]
+    ],
+    "msg": "Invoice 0381 was settled at the auction on Tuesday; may I ask on which date the funds will reach my account?",
+    "why": "asks when payment for a sold landing arrives"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Heading out before dawn tomorrow"],
+     ["a", "Safe trip. Is there anything you need arranged first?"]
+    ],
+    "msg": "600 litres of diesel and four boxes of ice, please, loaded on the Selkie Rose before we leave at 4.",
+    "why": "orders fuel and ice at the quay"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "got about 400 kg of sole coming in thursday evening, can u put it in the auction",
+    "why": "wants an upcoming landing put up for sale"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "Skipper's licence expires at the end of the month, and I need to update the deckhand list too. Also the quay lights have been out since Monday.",
+    "why": "licence renewal and crew list, lights are a side remark"
+   },
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "I'm not sure what you call it, but the money for last week's catch, the part that goes into my bank, hasn't shown up. Also my nephew wants to know if kids can visit the quay.",
+    "why": "waiting for payment of sold catch, nephew is a side remark"
+   }
+  ]
+ }
+]

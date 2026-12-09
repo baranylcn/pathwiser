@@ -1,0 +1,176 @@
+[
+ {
+  "id": "tr_130",
+  "node": {"name": "workshop_request_router", "description": "Decide which workshop service a customer is asking about when they contact the luthier."},
+  "conditions": {
+   "a": "Setup adj: bridge, soundpost, nut, pegs",
+   "b": "Damage repair: cracks, open seams, neck or button",
+   "c": "Appraisal or valuation cert for insurance/resale",
+   "d": "Bow service: rehair, regrip, rebalance",
+   "e": "Rental or rent-to-own enq, fractional sizes",
+   "f": "WIP status check or pickup scheduling"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [], "msg": "Good afternoon. The hair on my bow has become sparse and glossy, and it no longer grips the string, no matter how much rosin I apply.", "why": "worn bow hair needs rehairing"},
+   {"gold": "e", "ctx": [["a", "Welcome! Are you calling about renting a fractional-size instrument, or is it something else?"]], "msg": "The renting, yes. My daughter is outgrowing her half size by January.", "why": "confirms rental for a growing child"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Hello, I have a question about your workshop services. Regards, Tomas"], ["a", "Of course. What would you like to know?"]], "msg": "Hello, do you take commissions for a new cello built to order? If so, what is your current waiting list? Regards, Tomas", "why": "new-build commission, no candidate covers it"},
+   {"gold": "a", "ctx": [["a", "Is this about repairing damage such as a crack, or about a setup adjustment such as the bridge or soundpost?"]], "msg": "The second one. The sound has gone dull since the weather turned. Thanks, Irena", "why": "second option is setup adjustment"},
+   {"gold": "f", "ctx": [["a", "Hello, you have reached the workshop. How can I help?"]], "msg": "Is my viola ready yet? I left it two weeks ago under the name Kovacs.", "why": "asks about an instrument already in the shop"}
+  ]
+ },
+ {
+  "id": "tr_131",
+  "node": {"name": "rights_request_triage", "description": "Classify an incoming rights and permissions request by the kind of use being requested."},
+  "conditions": {
+   "a": "The requester wants to reprint a chapter or article in a printed anthology or journal.",
+   "b": "The requester wants to license one of the press's books for translation into another language.",
+   "c": "The requester asks to reuse a figure, map or photograph from a book.",
+   "d": "The requester wants students to read a chapter online through a course site."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["u", "I'm assembling the reading for my spring module, one chapter from a book of yours."], ["a", "Thanks. Please tell me how the chapter will be used."]], "msg": "Around forty students will open chapter four from a login page on the university's learning portal until the end of April.", "why": "online course access, not offered; printed reprint is a sibling"},
+   {"gold": "d", "ctx": [["a", "Rights and permissions desk. What is your request about?"]], "msg": "My lecturer wants everyone in the seminar to pull up a chapter of your book on the module page without buying it.", "why": "chapter available to a class on a course page"},
+   {"gold": "c", "ctx": [], "msg": "Can I use Figure 3.2, the map of Bronze Age trade routes, in my conference slides?", "why": "reuse of a map from a book"},
+   {"gold": "b", "ctx": [], "msg": "A small press in Turkey wants to turn my book into Turkish and I'm not sure what you call that. Do I need a licence from you for it?", "why": "foreign-language edition of a book"},
+   {"gold": "b", "ctx": [], "msg": "Our Lisbon publishing house would like to bring out a Portuguese edition of Rivers of the Early Medieval North. Who handles the contract?", "why": "wants a Portuguese edition of a book"},
+   {"gold": "a", "ctx": [["u", "Hello, I edit an anthology on migration history."], ["a", "Great, what do you need from us?"]], "msg": "We want Chapter 7 of Okonkwo's Border Lives in the printed volume, about 6,000 words, print run 1,500.", "why": "reprint of a chapter in a printed anthology"}
+  ]
+ },
+ {
+  "id": "tr_132",
+  "node": {"name": "flooring_reply_classifier", "description": "Classify what kind of information the customer's last reply provides to the assistant's question."},
+  "conditions": {
+   "a": "The customer says when the fitters should come to lay the flooring.",
+   "b": "The customer states the room dimensions or floor area.",
+   "c": "The customer proposes when a surveyor can visit to measure up."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "Roughly how large is the room you would like to have carpeted?"]], "msg": "The lounge is approximately four metres by five and a half, with a small bay recess on the front wall.", "why": "gives room dimensions"},
+   {"gold": "a", "ctx": [["u", "my vinyl has arrived at the store, got the text this morning"], ["a", "Great news! Which days next week could our fitters come to lay it?"]], "msg": "Anything except Wednesday works, I'm off work the rest of the week.", "why": "availability for the fitting"},
+   {"gold": "c", "ctx": [["u", "Good morning, I wish to renew the flooring in two bedrooms."], ["a", "Certainly. When may our surveyor visit to take measurements?"]], "msg": "Saturday morning would suit me best for the measuring visit. Incidentally, do you also remove the old carpet?", "why": "gives a time for the measuring visit"},
+   {"gold": "a", "ctx": [["u", "Hello, my laminate order is confirmed. Regards, Dana"], ["a", "Thanks Dana. Which day would you like the fitting team to arrive?"]], "msg": "Tuesday the 14th in the morning works best for us. Thanks, Dana", "why": "date answers the fitting question"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [["u", "hey I want a quote for carpet in my hallway and stairs"], ["a", "Sure thing! What day suits you?"]], "msg": "thursday after 2 works for someone to pop round and measure everything up first", "why": "offers a time for measuring, not fitting"}
+  ]
+ },
+ {
+  "id": "tr_133",
+  "node": {"name": "courier_handoff_check", "description": "Decide whether the customer needs a human agent or can continue with the automated assistant."},
+  "conditions": {
+   "a": "The user reports an urgent problem needing a person: a needlestick or exposure injury, a spill or split container, or a missed pickup of full bins.",
+   "b": "The existing customer has a routine question the assistant can answer, such as the collection day, ordering new sharps containers, or requesting a copy of a consignment note."
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "Hi, we're a dental practice on your Tuesday route."], ["a", "Hello! How can I help with your collection?"]], "msg": "We're nearly out of the small yellow boxes and there are three weeks until the next visit.", "why": "needs more containers, a routine order"},
+   {"gold": "b", "ctx": [], "msg": "Our Thursday pickup was moved to Friday last month and I can't tell which day we're on now.", "why": "asks which collection day applies"},
+   {"gold": "a", "ctx": [], "msg": "One of my nurses just got stuck with a needle while the bin was being closed, we need someone to talk to us right now. Also, can you confirm when next month's invoice goes out?", "why": "needlestick injury needs a person"},
+   {"gold": "a", "ctx": [], "msg": "A sharps box split open at the base when we lifted it and there are syringes across the storeroom floor.", "why": "split container with spilled sharps"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "we just took over a vet clinic across town and want a quote to get its waste picked up, is that you guys?", "why": "new customer quote, neither urgent nor routine"}
+  ]
+ },
+ {
+  "id": "tr_134",
+  "node": {"name": "brokerage_ticket_triage", "description": "Classify the customer's support request by category."},
+  "conditions": {
+   "a": "The customer wants to transfer an account or holdings in from another broker.",
+   "b": "The customer asks what happened to a buy or sell order.",
+   "c": "The customer needs a tax form, statement or trade confirmation."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "um hi so I have a question about my account"], ["a", "Sure, what do you need?"]], "msg": "so uh no I'm not selling anything or closing it, I just want to bring my whole retirement account over from my old broker", "why": "moving an account in, explicitly not selling"},
+   {"gold": "c", "ctx": [], "msg": "I need the, um, the thing for taxes with all the stuff I sold last year, a ten ninety nine or something? Is that even something you give out?", "why": "wants the annual tax form"},
+   {"gold": "b", "ctx": [["a", "Welcome to brokerage support! What can we help with?"]], "msg": "Hi! 😊 I tapped sell on my 40 shares of Lumen Grid this morning and it still says working, is it stuck? 🙈", "why": "sell order has not completed"},
+   {"gold": "a", "ctx": [], "msg": "My old brokerage keeps emailing to ask why I'm leaving, and I'd like all my shares to sit with your firm by the end of the month.", "why": "shares moving in from another firm"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Welcome. How may I direct your enquiry?"]], "msg": "I would like to know whether your firm offers margin lending, and what the current rate is.", "why": "margin lending is not among the categories"}
+  ]
+ },
+ {
+  "id": "tr_135",
+  "node": {"name": "hosting_support_router", "description": "Decide what the hosting customer needs help with."},
+  "conditions": {
+   "a": "Reset a mailbox password",
+   "b": "Tune spam filter rules",
+   "c": "Migrate mailboxes in",
+   "d": "Configure mail clients",
+   "e": "Query a hosting invoice",
+   "f": "Release quarantined mail",
+   "g": "Raise mailbox storage quota",
+   "h": "Manage aliases and forwards"
+  },
+  "examples": [
+   {"gold": "f", "ctx": [], "msg": "A supplier says they sent me the signed contract on Monday. It isn't in my inbox, and the daily digest lists something from them as held.", "why": "held message from a sender must be released"},
+   {"gold": null, "nm": "sibling_removed", "intent": "f", "cands": ["a", "b", "c", "d", "e", "g", "h"], "ctx": [], "msg": "Sorry if this is silly, but I think an important email from my accountant got stopped by the filter. Could someone please let just that one message through to my inbox?", "why": "wants one held message released, not rule changes"},
+   {"gold": "d", "ctx": [["a", "Welcome back! Is this about getting your email onto a device, or something else?"]], "msg": "yeah the phone, i just got a new one and nothing's on it", "why": "affirms getting email onto a new phone"},
+   {"gold": "a", "ctx": [["a", "Hello! You have reached hosting support. What do you need?"]], "msg": "I'm locked out of the sales@ mailbox, whoever set it up before me changed the password.", "why": "locked out, needs password reset"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Hello, what year did the Berlin Wall come down? Regards, Paul", "why": "general knowledge, unrelated to email hosting"}
+  ]
+ },
+ {
+  "id": "tr_136",
+  "node": {"name": "wine_answer_reaction", "description": "Decide how the member reacts to the assistant's last answer."},
+  "conditions": {
+   "a": "The member chooses to pause deliveries for a few months and keep the membership.",
+   "b": "The member decides to end the membership altogether.",
+   "c": "The member is content with the reply and has nothing further to ask."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "Sorry if this is a silly question, but money is tight at the moment, can I do anything about the next boxes?"], ["a", "Yes, you can pause deliveries for up to three months and resume any time, with no fee."]], "msg": "Oh okay, I think that is what I would like then, sorry, can we do that please?", "why": "accepts the pause option offered"},
+   {"gold": "c", "ctx": [["u", "when does my june box ship?"], ["a", "Your June selection ships on the 12th and should arrive within three business days."]], "msg": "Ah, nice, that works for me. Cheers.", "why": "content with the shipping date"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c"], "ctx": [["u", "Why was I charged 89 dollars on the 3rd?"], ["a", "That was your quarterly Reserve Red selection, billed before it ships."]], "msg": "Understood. I don't want these boxes anymore, please close my account completely.", "why": "wants to end the membership (not offered)"},
+   {"gold": "c", "ctx": [["u", "Can I swap the Malbec in my next box?"], ["a", "Yes, swaps are open until the 5th of the month through your account page."]], "msg": "Brilliant, I'll do it tonight. Unrelated, but your website text is tiny on my phone.", "why": "satisfied with the swap answer; side remark"},
+   {"gold": "c", "ctx": [["a", "Your next box ships on the 18th and holds six bottles from the Alpine White set. Does that answer your question?"]], "msg": "That clears it up, thank you. Nothing else from me.", "why": "content, nothing further"},
+   {"gold": "b", "ctx": [["u", "Good afternoon. I received a bottle that was corked."], ["a", "We are sorry about that. A replacement bottle can be sent with your next shipment."]], "msg": "Thank you, but this is the third such bottle this year, and I wish to end my membership. Please also note that my address has changed.", "why": "decides to end the membership; address is a side note"}
+  ]
+ },
+ {
+  "id": "tr_137",
+  "node": {"name": "dock_scheduling_router", "description": "Decide what the carrier wants to do with a dock appointment."},
+  "conditions": {
+   "a": "The carrier wants to book a new dock appointment for an inbound truck.",
+   "b": "The carrier wants to move an already booked appointment to a different time.",
+   "c": "The carrier wants to cancel a booked appointment and not rebook it."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["a", "I see appointment 7714 at door 9 for 0600 tomorrow. What would you like to do with it?"]], "msg": "Kill it, shipper isn't releasing the freight till next week. I'll call back to book when it's ready.", "why": "drops the appointment, no new time"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [["a", "Terminal scheduling. Which appointment are we looking at?"]], "msg": "Scrap the 14:00 slot for trailer 4471, the load isn't ready and we won't be coming this week at all.", "why": "cancel without a new time (not offered)"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c"], "ctx": [], "msg": "My driver has a time on Tuesday but he won't make it, got stuck behind an accident. Can he come Wednesday morning instead?", "why": "moves an existing booking (not offered)"},
+   {"gold": "b", "ctx": [["a", "Hi, dock scheduling here. What do you need today?"]], "msg": "Not cancelling, just need my 3pm door time pushed back to like 5, we're stuck in traffic.", "why": "shift existing slot, explicitly not cancelling"},
+   {"gold": "a", "ctx": [["u", "Hello, I drive for a haulier with a load going to your terminal on Friday."], ["a", "Okay. What can I help with?"]], "msg": "It's 22 pallets of garden tools, and nobody has told us when to arrive or at which door.", "why": "no slot yet, so needs a new appointment"},
+   {"gold": "a", "ctx": [], "msg": "Need a delivery slot for Friday, 18 pallets of frozen peas, reefer unit running, ETA around ten.", "why": "asks for a new slot"}
+  ]
+ },
+ {
+  "id": "tr_138",
+  "node": {"name": "tenancy_clean_triage", "description": "Classify the incoming request about an end-of-tenancy cleaning job."},
+  "conditions": {
+   "a": "Book an end-of-tenancy clean",
+   "b": "Claim a guarantee re-clean",
+   "c": "Request a proof-of-clean receipt",
+   "d": "Move a booked visit"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "Two days after you finished, the letting agent's check-out inspection found grease on the oven and mould on the bathroom grout.", "why": "post-clean failure, covered by guarantee"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "Thanks for getting in touch. How can I help with your clean?"]], "msg": "who won the world cup in 1998", "why": "general trivia, unrelated"},
+   {"gold": "a", "ctx": [], "msg": "Sorry, I'm moving out of my flat on the 29th and my landlord says it has to be professionally cleaned. I've never done this before, can I book you?", "why": "wants to book a clean"},
+   {"gold": "d", "ctx": [], "msg": "Need to shift the visit on job ref EOT-5521 from Fri AM to Mon PM. Tenancy end date unchanged, access via keysafe.", "why": "reschedules an existing job"},
+   {"gold": "c", "ctx": [], "msg": "The agent keeps saying they can't release my deposit until they have something from you showing the flat was done professionally.", "why": "needs paperwork proving the clean"}
+  ]
+ },
+ {
+  "id": "tr_139",
+  "node": {"name": "skip_hire_request_router", "description": "Decide which skip hire service the customer is asking for."},
+  "conditions": {
+   "a": "Order a skip delivery",
+   "b": "Arrange a skip collection",
+   "c": "Get a road-placement permit",
+   "d": "Query an overweight charge"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [], "msg": "ok the skip's full to the brim, when can you come and haul it off?", "why": "full skip needs collecting"},
+   {"gold": "a", "ctx": [], "msg": "need a 6 yarder on my drive saturday, mostly garden junk", "why": "wants a skip delivered"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "Hi! What can I do for you today?"]], "msg": "hey what's the weather usually like in spain in may", "why": "travel chat, unrelated to skips"},
+   {"gold": "d", "ctx": [["u", "i got a bill for more than the quote"], ["a", "I'm sorry to hear that. What does the bill say?"]], "msg": "it says extra for being too heavy, but it was only old tiles and bricks, how can the weight be that much", "why": "disputes a weight surcharge"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Hi, I've got a garden project on."], ["a", "Sure, how can I help?"]], "msg": "About thirty bags of soil to clear and a broken fence panel, do you hire out a grab lorry for the soil? Also my neighbour's music is far too loud, sorry.", "why": "grab lorry hire is not covered; music is aside"},
+   {"gold": "c", "ctx": [["u", "i ordered a skip but my house has no driveway"], ["a", "Thanks. Where will the skip be placed?"]], "msg": "On the road outside, right on the street. Does the council need to say it's ok or something?", "why": "road placement needs a permit"}
+  ]
+ }
+]

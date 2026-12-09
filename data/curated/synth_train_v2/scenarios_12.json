@@ -1,0 +1,572 @@
+[
+ {
+  "id": "tr_120",
+  "node": {
+   "name": "crossing_escalation_check",
+   "description": "Decide whether the caller needs a council officer or can stay with the automated crossing-guard assistant."
+  },
+  "conditions": {
+   "a": "Is there a danger at a crossing, or a complaint serious enough that a council officer should take over?",
+   "b": "Is this a routine matter, such as a guard's shift or a standard crossing report, that the automated assistant can handle?"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "A guard wasn't at the Maple Street crossing this morning."],
+     ["a", "I'm sorry about that. I can log a missed-shift report for you. Would you like me to do that?"]
+    ],
+    "msg": "No, a car nearly hit two kids there just now. I need someone from the council on the phone.",
+    "why": "reports immediate danger and asks for an officer"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Which days is Mr. Okafor covering the Birch Lane crossing next week? Also the zebra stripes there are fading, but that's not urgent.",
+    "why": "shift lookup; faded paint is a minor aside"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "my daughter's school starts at 8:40 and I want to know if there will be somebody at the Ferry Road crossing then",
+    "why": "wants to know guard coverage, a routine lookup"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "The flashing beacon at the Alder Road crossing stays on all night."],
+     ["a", "I can file that as a standard crossing report right now, or I can transfer you to an officer. Which do you prefer?"]
+    ],
+    "msg": "The first one is fine, go ahead.",
+    "why": "chooses the standard report over an officer"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Could you kindly tell me who won the regional chess tournament last weekend?",
+    "why": "chess question unrelated to crossings"
+   }
+  ]
+ },
+ {
+  "id": "tr_121",
+  "node": {
+   "name": "planting_enquiry_router",
+   "description": "Work out what the supporter wants from the tree-planting charity."
+  },
+  "conditions": {
+   "a": "New vol reg for upcoming planting day (first-timer or returning)",
+   "b": "Corp sponsor enq - team-day pkgs, tiers, pricing",
+   "c": "Donor admin - receipts, gift-aid letters, annual statements",
+   "d": "Existing vol booking change - resched, swap site, cancel",
+   "e": "Day-of logistics - kit, PPE, meet pt, parking, weather call"
+  },
+  "examples": [
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "I signed up for Saturday's planting at Hollin Wood."],
+     ["a", "Thanks, you're down for the 9am session. Anything else?"]
+    ],
+    "msg": "Yeah, nobody told me where to meet or what to bring. Is it wellies or what? And where am I supposed to park, damn.",
+    "why": "asks about meeting point, kit and parking on the day"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "hey so my accountant keeps asking for something that shows I gave you lot 250 quid last March, have you got anything like that?",
+    "why": "needs proof of a past donation"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "so my boss wants to know what it would cost to get our whole sales team out planting for a day, who do I ask?",
+    "why": "company team day pricing enquiry"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Quick one, are you guys hiring anyone at the moment? I do project coordination for a living and fancy a change.",
+    "why": "job enquiry; no candidate covers employment"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I have a booking for a planting day."],
+     ["a", "Got it, I can see your slot at Cresswell Heath on the fourteenth. How can I help with it?"]
+    ],
+    "msg": "um yeah so uh i can't make it anymore my kid has a recital that morning so can you move me to the next one or just take me off",
+    "why": "wants to move or drop an existing booking"
+   }
+  ]
+ },
+ {
+  "id": "tr_122",
+  "node": {
+   "name": "dealership_desk_router",
+   "description": "Decide which department of the dealership should handle the farmer's request."
+  },
+  "conditions": {
+   "a": "New/used unit purchase enq (sales desk)",
+   "b": "Seasonal hire or lease quote - harvesters, sprayers",
+   "c": "Book routine PM or shop service slot (non-urgent)",
+   "d": "Warranty claim - failure inside cover period",
+   "e": "Parts order status - ETA, back-order chase",
+   "f": "Field breakdown - dispatch mobile tech (urgent)"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "f",
+    "cands": ["a", "b", "c", "d", "e"],
+    "ctx": [],
+    "msg": "Our baler stopped halfway through the second cut and rain is forecast tonight, can somebody come out to the field to get it going?",
+    "why": "urgent on-site repair, not a routine shop booking"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "My tractor is coming up on 500 hours."],
+     ["a", "Thanks for letting us know. What would you like to do about it?"]
+    ],
+    "msg": "Can we get it into the shop sometime in March, before seeding starts?",
+    "why": "wants a non-urgent service slot at the shop"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Paid forty grand for this sprayer in May and the boom control module has quit twice already. Not even a full season and I'm still the one out of pocket.",
+    "why": "early failure, expects the cost to be covered"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "We're farming another 300 acres next year and the old tractor is falling apart, and whatever replaces it we'll be owning for the next decade.",
+    "why": "plans to buy a replacement tractor"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Your order for the hydraulic hose kit was placed on Monday. What would you like to know about it?"]
+    ],
+    "msg": "Where's it at? I was told Friday at the latest.",
+    "why": "chasing the parts order delivery date"
+   }
+  ]
+ },
+ {
+  "id": "tr_123",
+  "node": {
+   "name": "reply_reaction_router",
+   "description": "Decide how the caller reacts to the answer the assistant just gave."
+  },
+  "conditions": {
+   "a": "Bowler says that answers it and is done for today.",
+   "b": "Customer asks for more detail on the fees, lane times or league rules just given.",
+   "c": "Customer thinks the price or rule quoted is wrong and cites what they saw elsewhere.",
+   "d": "Customer changes subject to booking a birthday party package for a child.",
+   "e": "Customer is ready to sign their team up for the league just described."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "What's the handicap setup for the Tuesday mixed doubles league?"],
+     ["a", "The Tuesday mixed doubles league uses 90 percent of 210, three games a night, starting at seven."]
+    ],
+    "msg": "Got it on the 90 percent of 210. Separate thing, does the pro shop do ball drilling and plugs, and what's the turnaround?",
+    "why": "pro shop drilling question, no candidate covers it"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Sorry, how much is a lane for an hour on Friday night?"],
+     ["a", "A lane for an hour on Friday evening is 38 dollars, up to six bowlers."]
+    ],
+    "msg": "Oh, um, sorry if this is silly, but my friend Dana booked last Friday and she said it was thirty-one? I just don't want to be overcharged, I think I'd feel awful paying more than I should.",
+    "why": "doubts quoted price, mentions a lower price elsewhere"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "League fees are 14 dollars per night, which covers three games and shoe rental."]
+    ],
+    "msg": "What portion of the fourteen dollars is prize fund versus lane rental?",
+    "why": "asks for a breakdown of the fee"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "The Thursday mixed league starts on the ninth and still has two team spots open."]
+    ],
+    "msg": "Perfect, we're a team of four, me and my cousins, so I'd like to put us down please. Sorry, also my cousin's shoes are size 14, is that going to be a problem?",
+    "why": "wants to register the team; shoe size is an aside"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "The Saturday open bowling rate is 6 dollars a game."]
+    ],
+    "msg": "Okay thanks. Actually, my son turns nine next month and we want to do his party here, what do you have for that? Also the vending machine ate my dollar last week.",
+    "why": "moves on to a birthday party; complaint is a side note"
+   }
+  ]
+ },
+ {
+  "id": "tr_124",
+  "node": {
+   "name": "clearance_handoff_check",
+   "description": "Decide whether the port agent needs a clearance officer or can continue with the automated assistant."
+  },
+  "conditions": {
+   "a": "Agent needs a clearance officer to take over a held, disputed or penalised container.",
+   "b": "Agent wants a routine status check or release-document lookup the assistant can handle."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Can you check container ZXQU 304417 for me?"],
+     ["a", "ZXQU 304417 is showing a customs hold placed on Tuesday. Is there anything else I can help with?"]
+    ],
+    "msg": "A hold?? Nobody told us. That's four days of demurrage already and the buyer is threatening to cancel, I need someone who can actually lift it. Also your gate hours page is wrong.",
+    "why": "needs a person to lift a customs hold; gate hours aside"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Good afternoon. Our consignment has been seized pending an inspection dispute, and I would like to speak with a duty officer who has the authority to review the case.",
+    "why": "seized cargo dispute, asks for an officer"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "is the vessel carrying my reefer still on schedule?"],
+     ["a", "It's expected at berth 3 on Thursday at 06:00. Anything else I can help with?"]
+    ],
+    "msg": "Who do I talk to about renting a forklift to unload it ourselves? We don't have one at our yard.",
+    "why": "equipment rental, neither candidate covers it"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "is container PLTU 771205 cleared yet"],
+     ["a", "PLTU 771205 was released at 09:40 this morning."]
+    ],
+    "msg": "Great, thanks. Unrelated, but do you know what the weather will be like in Lisbon next week?",
+    "why": "weather in another city, unrelated to the port"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "We have a truck booked for 2pm and I just need to know whether the paperwork on our reefer from last night went through yet.",
+    "why": "checking whether release paperwork is processed"
+   }
+  ]
+ },
+ {
+  "id": "tr_125",
+  "node": {
+   "name": "workshop_reply_classifier",
+   "description": "Identify what kind of information the customer's reply gives to the workshop's last question."
+  },
+  "conditions": {
+   "a": "The reply gives a concrete date or deadline for when the leather piece is needed or can be dropped off, for example a wedding or a trip.",
+   "b": "The reply supplies an order or repair reference, usually a short code from the confirmation email or the tag stitched on the item.",
+   "c": "The reply chooses one of the options the workshop just listed, such as a leather colour, thread or buckle finish, by naming or pointing to it.",
+   "d": "The reply says there is no deadline and the workshop may take as long as it needs, without giving any date."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [
+     ["u", "I want a tote bag made in the dark brown vegetable-tanned hide."],
+     ["a", "Lovely choice. By when do you need the bag finished?"]
+    ],
+    "msg": "There's no particular date, whenever you get to it is fine, I'm in no hurry.",
+    "why": "no deadline at all, so no date is given"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hello, I'd like my belt repaired, the buckle snapped."],
+     ["a", "We can replace it. We have a brass, a nickel or a matte black buckle in stock, which would you like?"]
+    ],
+    "msg": "Hi, the last one please. Thanks, Priya",
+    "why": "picks the last buckle option listed"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Which strap width do you want for the camera strap, 25 mm or 38 mm?"]
+    ],
+    "msg": "Wider, I guess.",
+    "why": "chooses the wider offered width"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "When do you need the wallet repair back by?"]
+    ],
+    "msg": "18th, no later than that.",
+    "why": "gives a deadline date"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Do you have a date you need the briefcase finished by?"]
+    ],
+    "msg": "It's just for me, nothing coming up, so honestly the shop can take its time.",
+    "why": "implies no deadline, no date given"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Can you give me the reference number from your repair tag?"]
+    ],
+    "msg": "5530, I'm reading it off the tag now.",
+    "why": "gives the number from the tag"
+   }
+  ]
+ },
+ {
+  "id": "tr_126",
+  "node": {
+   "name": "intake_reply_typer",
+   "description": "Identify what kind of information the customer's reply gives to the hearing aid service's last question."
+  },
+  "conditions": {
+   "a": "User states when they are available to come in for the fitting or repair.",
+   "b": "User picks one of the clinic locations or appointment slots the assistant offered.",
+   "c": "User supplies the make, model or serial number of their hearing aids.",
+   "d": "User describes the fault they notice, such as whistling, crackling or no sound."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "What seems to be wrong with your hearing aid?"]
+    ],
+    "msg": "Every time I put it in, there's a high squeal that goes away when I cup my hand over my ear.",
+    "why": "describes a whistling symptom"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I need my left hearing aid adjusted."],
+     ["a", "Certainly. When would you be able to come into the clinic?"]
+    ],
+    "msg": "I am free on Wednesday afternoons, and on any Friday before noon.",
+    "why": "gives availability"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Could you tell me the model or serial number printed on your hearing aid?"]
+    ],
+    "msg": "I don't know what model it is, but there's a tiny number on the back of the one behind my ear, it says 20418839.",
+    "why": "reads out a serial number"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "What problem are you having with your hearing aid?"]
+    ],
+    "msg": "Actually it's working fine, I wanted to ask whether my health insurer pays for new batteries. Also my neighbour's dog keeps barking.",
+    "why": "asks about insurance cover, gives no fault"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I need my hearing aid fitted."],
+     ["a", "We have an opening at the Riverside clinic on Tuesday at ten, or at the Hilltop clinic on Thursday at two. Which would you prefer?"]
+    ],
+    "msg": "Probably the second one, if that's okay? Sorry, I get a bit confused with the buses.",
+    "why": "picks the second offered slot"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hi I need to get my hearing aid cleaned."],
+     ["a", "Sure. What day can you come in?"]
+    ],
+    "msg": "Honestly I just want to know why the last bill was 80 dollars more than the quote, that's what's annoying me, damn it.",
+    "why": "billing complaint, gives no date"
+   }
+  ]
+ },
+ {
+  "id": "tr_127",
+  "node": {
+   "name": "assessment_request_router",
+   "description": "Determine what the client wants from the environmental consultancy."
+  },
+  "conditions": {
+   "a": "Developer wants a fee quote and timeline for a new impact assessment.",
+   "b": "Client asks for a progress update on an assessment already under way.",
+   "c": "Client wants to book a seasonal wildlife survey for their project site.",
+   "d": "Client needs help understanding regulator feedback on a report already submitted.",
+   "e": "Client wants a copy of a finished report, appendix or survey dataset.",
+   "f": "Client wants to postpone or cancel a wildlife survey that is already booked."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "f",
+    "cands": ["a", "b", "c", "d", "e"],
+    "ctx": [],
+    "msg": "Morning! 😊 The bat survey you booked for our quarry site next Tuesday has to be pushed back because the access road is flooded. Can we move it?",
+    "why": "wants an existing survey postponed, not a new booking"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "Landowner won't give us access to the marina site until next month, so can we push the otter survey back? Also, did you get my email about the invoice?",
+    "why": "postpone booked survey; invoice mention is a side point"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Apparently we need somebody to count the newts in our pond before we can apply for planning, how do we get that sorted?",
+    "why": "needs a wildlife survey arranged"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Any news on the Hartwell housing assessment? We were told the draft would be ready by the end of the month.",
+    "why": "asks how far an ongoing assessment is"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hi, I'm with a wind farm developer."],
+     ["a", "Welcome. What can we do for you today?"]
+    ],
+    "msg": "We are planning a twelve-turbine site near the coast and need a proper assessment done, what would it cost and how long would it take? Also your website's contact form is broken.",
+    "why": "wants a quote for a new assessment; form complaint aside"
+   }
+  ]
+ },
+ {
+  "id": "tr_128",
+  "node": {
+   "name": "grower_issue_triage",
+   "description": "Classify a grower's report by its category so it reaches the right team."
+  },
+  "conditions": {
+   "a": "Escalate seed quality failure",
+   "b": "Log delivery problem",
+   "c": "Escalate chemical safety incident"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Planted the certified wheat two weeks ago and barely a third has come up while the neighbour's field is thick.",
+    "why": "poor emergence points to seed quality failure"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "hey I've got a problem with an order"],
+     ["a", "Sorry to hear that. Please tell me what went wrong."]
+    ],
+    "msg": "i was quoted last year's price on the barley seed but the invoice shows more, can you look at it?",
+    "why": "price dispute on invoice, no candidate covers it"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "the truck showed up this morning with only 40 of the 60 bags we paid for, and one pallet is soaked.",
+    "why": "short and damaged delivery"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Good morning. Our consignment of sunflower seed, due on the third, has not arrived and the driver is not answering his phone.",
+    "why": "consignment has not arrived"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Thanks for contacting the grower support desk. Please describe the issue."]
+    ],
+    "msg": "Seed pallets came two days late and half the wrap was torn off, plus my cousin says your catalogue photos look different from the actual bags, whatever.",
+    "why": "late and damaged pallets; catalogue remark is aside"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I need to report something that happened on our farm."],
+     ["a", "I'm sorry to hear that. Can you tell me what happened?"]
+    ],
+    "msg": "One of my sprayer operators got a splash of the fungicide in his eyes yesterday and he's at the clinic now.",
+    "why": "operator injured by chemical splash"
+   }
+  ]
+ },
+ {
+  "id": "tr_129",
+  "node": {
+   "name": "delivery_desk_router",
+   "description": "Decide what the customer or retailer wants done with a furniture delivery job."
+  },
+  "conditions": {
+   "a": "Reschedule a delivery",
+   "b": "Report damaged item",
+   "c": "Cancel a delivery"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b"],
+    "ctx": [
+     ["a", "Furniture delivery desk, how can I help?"]
+    ],
+    "msg": "Retailer voided the sale, so scrap the Thursday two-man drop entirely. Don't rebook it, the job's dead.",
+    "why": "wants the job cancelled, explicitly not rebooked"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "I see your wardrobe delivery on Saturday morning. Do you want to do something with that booking?"]
+    ],
+    "msg": "Yes, scrap it, I'm not going to need it after all.",
+    "why": "wants the booking called off"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Opened the big box and the flat top part of the dining table has a long crack down it. Is that even something you handle?",
+    "why": "table top arrived cracked"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Need to re-slot the two-man delivery on job 7203 from Wednesday AM to Friday PM, customer's building has the lift booked out.",
+    "why": "move the delivery to another slot"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Your driver was supposed to come Tuesday but nobody told me and I was at work, damn it. Send them again on Thursday.",
+    "why": "missed visit, wants a new delivery day"
+   }
+  ]
+ }
+]

@@ -1,0 +1,500 @@
+[
+ {
+  "id": "tr_280",
+  "node": {
+   "name": "freight_desk_router",
+   "description": "Decide what the exporter wants from the freight forwarder's desk."
+  },
+  "conditions": {
+   "a": "Quote a new shipment",
+   "b": "Amend a booked shipment",
+   "c": "Track a container or flight",
+   "d": "Submit customs paperwork",
+   "e": "Cancel a booking"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d", "e"],
+    "ctx": [["a", "Welcome to Northgate Freight. What can I do for you?"]],
+    "msg": "We need to push our pallets from the Rotterdam sailing on the 9th to the sailing on the 16th.",
+    "why": "wants to move a booking to another sailing, not cancel"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Good morning. Could you provide a rate for twelve cartons of ceramic tiles, approximately 340 kilograms, moving by air from Valencia to Osaka?",
+    "why": "asks for a price on a new air shipment"
+   },
+   {
+    "gold": "d",
+    "ctx": [["a", "Booking FF-4471 is confirmed. Customs still needs your commercial invoice and packing list before the vessel cut-off. Ready to continue?"]],
+    "msg": "Yes, all scanned and ready! 😊 Sending them over now!",
+    "why": "agrees and is about to send the customs documents"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Our supplier revised the cargo weight, so booking SE-3390 needs to go from four pallets to six before cut-off.",
+    "why": "wants to change quantity on an existing booking"
+   },
+   {
+    "gold": "e",
+    "ctx": [["u", "hey, about booking SE-2208"], ["a", "Sure, I have SE-2208: two 40ft containers to Hamburg, sailing on the 3rd. What would you like to do with it?"]],
+    "msg": "nah, kill the whole thing, the buyer bailed",
+    "why": "wants the booking dropped entirely"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "I'm not asking to change or cancel anything. I just want to know where my big metal box is, the one on the boat that left Shenzhen last Tuesday.",
+    "why": "wants the location of a container, explicitly not changing it"
+   }
+  ]
+ },
+ {
+  "id": "tr_281",
+  "node": {
+   "name": "repair_counter_intake",
+   "description": "Work out what the customer needs at the shoe repair counter."
+  },
+  "conditions": {
+   "a": "Customer wants to collect finished repairs or ask whether a job is ready.",
+   "b": "Customer wants to leave shoes, boots or a bag for repair or resoling.",
+   "c": "Customer wants shoes or boots polished, cleaned or conditioned.",
+   "d": "Customer wants a price estimate for a repair before deciding to leave the item."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "I've got some brown shoes that went all dull and scuffy. Can someone make them look new again? I don't know what you call it, rubbing them with the cream?",
+    "why": "describes polishing and conditioning in lay terms"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Nothing to drop off today, just wondering roughly what a new set of heels would cost on my leather work boots.",
+    "why": "only wants a price, explicitly not leaving anything"
+   },
+   {
+    "gold": "b",
+    "ctx": [["a", "Good morning, welcome to the repair counter. How can I help?"]],
+    "msg": "Morning! Dreadful weather, my umbrella snapped on the way here too. Anyway, I'd like to leave these court shoes, the left sole has come away completely.",
+    "why": "leaving shoes for a sole repair, umbrella is a side remark"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Do you stock replacement laces in dark brown, flat, about 90 centimetres long?",
+    "why": "asks about buying laces, no candidate covers retail stock"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [],
+    "msg": "How much would it be to put new soles on a pair of walking boots? Just wondering before I bring them in.",
+    "why": "wants only a price estimate, not leaving or collecting"
+   }
+  ]
+ },
+ {
+  "id": "tr_282",
+  "node": {
+   "name": "studio_front_desk",
+   "description": "Decide what the caller wants from the pottery studio's kiln service and shop."
+  },
+  "conditions": {
+   "a": "Customer wants to buy glaze, underglaze or clay from the studio shop.",
+   "b": "Customer wants to book their pieces into an upcoming shared kiln firing.",
+   "c": "Member asks when a firing finished or when their pieces are ready to collect.",
+   "d": "Customer asks what the studio charges for firings and which temperatures it offers.",
+   "e": "Customer reports pieces that came out cracked, blistered or with a glaze fault.",
+   "f": "Customer wants to join a wheel-throwing or hand-building class at the studio.",
+   "g": "Customer wants to move or cancel a kiln slot they have already booked."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "g",
+    "cands": ["a", "b", "c", "d", "e", "f"],
+    "ctx": [["u", "Hi, I booked my mugs into Thursday's firing."], ["a", "Thanks, I can see your slot for Thursday's bisque firing. What can I help you with?"]],
+    "msg": "Thursday isn't going to work for me anymore. My wrist is in a cast until the 28th and I can't carry the boards in.",
+    "why": "implies moving an already booked slot, not a new booking"
+   },
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "Hey, I need to shift my kiln slot from Saturday to the weekend after, got a wedding to go to.",
+    "why": "wants to move a booked firing slot"
+   },
+   {
+    "gold": "d",
+    "ctx": [["u", "Hello, I'm new to the studio."], ["a", "Welcome! What can I do for you today?"]],
+    "msg": "Hi, what does the studio charge per shelf for a cone 6 glaze firing? Thanks, Marit",
+    "why": "asks about firing prices and cone"
+   },
+   {
+    "gold": "e",
+    "ctx": [["u", "Good afternoon. I collected my vases yesterday."], ["a", "Thank you for letting us know. Is there something about them you would like to discuss?"]],
+    "msg": "There is. Several small pits have appeared in the glaze of the largest vase, and one of the bowls has a hairline split along its base.",
+    "why": "describes glaze pitting and cracking, a firing fault"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I made six small bowls at my friend's house and they're only air-dried. No idea what happens next, how do I get them baked in one of your big ovens?",
+    "why": "wants dried pieces fired in a shared kiln"
+   }
+  ]
+ },
+ {
+  "id": "tr_283",
+  "node": {
+   "name": "air_report_triage",
+   "description": "Classify an incoming resident report by the type of air problem or urgency."
+  },
+  "conditions": {
+   "a": "Resident reports smoke from bonfires, burning rubbish, chimneys or wood stoves in their neighbourhood.",
+   "b": "Resident reports dust or grit from building sites, quarries or unpaved roads.",
+   "c": "Resident reports a strong chemical, sewage or industrial smell that keeps coming back.",
+   "d": "Resident reports a large blaze or toxic cloud that needs emergency services immediately.",
+   "e": "Resident wants an update on, or wants to add details to, an earlier report."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "For the past three evenings a sharp smell, something like rotten eggs mixed with solvent, has settled over our street. My neighbour's child has started to complain of headaches.",
+    "why": "describes a recurring chemical or sewage-type smell"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["u", "hey, quick question about the air stuff"], ["a", "Sure. Are you reporting something, or is it a different question?"]],
+    "msg": "Different one. Can I borrow a sensor to measure the air inside my flat? My landlord won't do it.",
+    "why": "wants a loan of a monitor, not a report"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "I filed a report last Monday about the smell near Tannery Road, reference AQ-5532. Has anyone looked at it yet?",
+    "why": "asks for an update on an earlier report"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "My car and windowsills are covered in fine grey powder every morning since they started knocking down the old mill. It's all over my washing too.",
+    "why": "describes dust from demolition work"
+   },
+   {
+    "gold": "d",
+    "ctx": [["a", "Thanks for contacting us about the black smoke on Quarry Lane. Is a large fire still burning, with people at risk of breathing in the smoke?"]],
+    "msg": "Hello, yes, it is and the wind is pushing it toward the houses. Thanks, Tomas",
+    "why": "confirms a large fire endangering people, an emergency"
+   },
+   {
+    "gold": "a",
+    "ctx": [["u", "um I want to report something about the air"], ["a", "Of course. What are you seeing or smelling?"]],
+    "msg": "um so the guy next door is burning like a huge pile of old fence panels and garden rubbish and uh the smoke is going straight into my kitchen window",
+    "why": "neighbour burning garden waste, smoke drifting in"
+   }
+  ]
+ },
+ {
+  "id": "tr_284",
+  "node": {
+   "name": "preorder_confirmation",
+   "description": "Decide how the florist responds after the pre-order summary has been read back."
+  },
+  "conditions": {
+   "a": "Is the user approving the pre-order exactly as summarised?",
+   "b": "Is the user asking to change the stems, colours or quantities?",
+   "c": "Is the user asking to move the order to a different delivery date?",
+   "d": "Is the user asking to drop the order entirely?"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [["u", "Need 15 buckets Avalanche rose 60cm for Thursday"], ["a", "Pre-order PO-2940: 15 buckets Avalanche rose 60 cm, 25 stems each, 375 stems total, delivery Thursday 5:30 am. Confirm?"]],
+    "msg": "Confirmed, 60s are right, Thursday 5:30 at the dock is fine. Send the pick ticket.",
+    "why": "approves the summary as read"
+   },
+   {
+    "gold": "d",
+    "ctx": [["a", "Here's your summary: 8 bunches of white lisianthus and 6 bunches of eucalyptus, delivery Monday 7 am. Shall I place it?"]],
+    "msg": "Oh no, my customer just cancelled the wedding 😢 Please scrap the whole thing, thank you so much! 🌸",
+    "why": "wants the whole order dropped"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d"],
+    "ctx": [["u", "Can you put together 20 bunches of ranunculus for Friday? Sorry if that's a lot."], ["a", "Pre-order PO-3187: 20 bunches of ranunculus, mixed colours, delivery Friday 6 am to your shop. Shall I confirm it?"]],
+    "msg": "Gosh, sorry, I think Friday might be too early, my cold room is being repaired. Is it possible to get them the following Tuesday instead? Sorry if that's a hassle.",
+    "why": "wants a later delivery date, order itself stays"
+   },
+   {
+    "gold": "b",
+    "ctx": [["a", "Summary: 12 bunches of peach garden spray roses, delivery Wednesday 6 am, 276.00 total. Do you want me to place it?"]],
+    "msg": "Almost! Swap the peach for coral and make it 15 bunches instead of 12. Also your driver left the gate open last time, FYI.",
+    "why": "changes colour and quantity; gate remark is a side note"
+   },
+   {
+    "gold": "c",
+    "ctx": [["u", "Can I get 30 sunflower stems for tomorrow?"], ["a", "Pre-order PO-4410: 30 sunflower stems, delivery tomorrow 6 am. Shall I place it as is?"], ["u", "Hmm, not sure about tomorrow."], ["a", "No problem. Would you like to keep the same order but change when it arrives, or change what is in it?"]],
+    "msg": "The first one please, Saturday works better.",
+    "why": "picks the change-of-timing option and names Saturday"
+   }
+  ]
+ },
+ {
+  "id": "tr_285",
+  "node": {
+   "name": "dealer_table_confirmation",
+   "description": "After the booking recap, decide what the dealer wants to do with the table reservation."
+  },
+  "conditions": {
+   "a": "Approve the table booking",
+   "b": "Amend badges or table size",
+   "c": "Withdraw the booking",
+   "d": "Hold the booking as provisional"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [["a", "I have you down for a 10 by 10 dealer table at the Oakridge Comic Fair, Saturday and Sunday, two badges, 340 dollars. Shall I confirm this?"]],
+    "msg": "um no don't confirm it uh I'm not coming anymore, the show clashes with another one so just take me off the list",
+    "why": "refuses confirmation and wants to be removed"
+   },
+   {
+    "gold": "d",
+    "ctx": [["u", "I'd like a table for the spring show."], ["a", "I have a corner table, 6 by 3 feet, Sunday only, 180 dollars, one badge. Do you want me to lock that in?"]],
+    "msg": "I'd love that, but I won't know until the end of next week whether my stock arrives from the printer.",
+    "why": "cannot commit yet, implies keeping it tentative"
+   },
+   {
+    "gold": "a",
+    "ctx": [["a", "To recap: two guest badges and one 8-foot dealer table for the autumn expo, 410 dollars due at the door. Is this correct?"]],
+    "msg": "Looks right to me, thanks. Book it.",
+    "why": "approves the recap"
+   },
+   {
+    "gold": "b",
+    "ctx": [["u", "I want a table at the comic show"], ["a", "Done: one standard table, one badge, Saturday only. Is that what you wanted?"]],
+    "msg": "Nearly, my friend is coming too to help carry the boxes so I need one more of those neck pass things, and make it both days.",
+    "why": "adds a badge and a day to the booking"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [["u", "I need a table for the artist alley thing"], ["a", "Reserved: one artist alley table, Saturday and Sunday, 150 dollars, due by 1 March. Shall I confirm it?"]],
+    "msg": "Can you just keep it for me for now without making it final? I need to ask my sister if she can watch the kids first.",
+    "why": "wants it held provisionally, not approved or withdrawn"
+   }
+  ]
+ },
+ {
+  "id": "tr_286",
+  "node": {
+   "name": "furniture_job_triage",
+   "description": "Classify the repair job a customer describes so the workshop can quote it correctly."
+  },
+  "conditions": {
+   "a": "Re-cover a whole piece",
+   "b": "Patch a rip or burn",
+   "c": "Rebuild a sagging seat",
+   "d": "Re-cover single cushions"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Quick one! 😊 My armchair seat has sunk right down in the middle and I can feel the springs now, ouch! Can you rebuild it? 🛋️",
+    "why": "seat has collapsed and needs rebuilding"
+   },
+   {
+    "gold": "b",
+    "ctx": [["a", "Hello, what are you looking to get done?"]],
+    "msg": "So I have a sofa with a, what do you call it, a cigarette hole? Burn mark on the arm, about the size of a coin. Also do you do curtains? But the sofa mostly.",
+    "why": "describes a burn mark; curtains are a side question"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [["a", "Welcome to the upholstery workshop. Tell us about the piece."]],
+    "msg": "okay so we really love the sofa but um just the two seat cushion covers have gone faded and worn thin, so we don't want the whole sofa redone, just new fabric for those two cushions",
+    "why": "wants only cushion covers renewed, not the whole piece"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Kid spilled bleach on the back cushion of our corner sofa and now there's a giant white blotch. Rest of it looks fine, it's driving me nuts. Damn thing looks awful.",
+    "why": "one stained cushion, rest fine, implies new cushion cover"
+   },
+   {
+    "gold": "a",
+    "ctx": [["u", "Hello, I'd like a quote for my three-seater."], ["a", "Certainly. Do you want only the seat cushions redone, or the whole sofa?"]],
+    "msg": "Dear workshop, the whole thing please, in dark green velvet if you have it. Regards, Helena",
+    "why": "chooses the whole sofa to be re-covered"
+   }
+  ]
+ },
+ {
+  "id": "tr_287",
+  "node": {
+   "name": "marina_office_router",
+   "description": "Decide what the boater needs from the marina office."
+  },
+  "conditions": {
+   "a": "The boater wants to reserve a berth in advance or extend a stay, asking about availability, nightly rates or the price per metre for a season.",
+   "b": "The boater wants to arrange a haul-out or launch with the travel lift, for example to antifoul the hull or store the boat ashore for winter.",
+   "c": "The boater wants diesel or petrol at the fuel dock, or asks about its opening hours, current prices or how to book a pump-out.",
+   "d": "The boater has a question about an invoice, a berthing fee, a late payment or a deposit that was already paid.",
+   "e": "The boater reports a fault at the berth, such as a dead shore-power pedestal, a leaking tap, or a neighbour's lines chafing.",
+   "f": "The boater is arriving by sea and needs help on approach: entrance instructions, the VHF channel to call on, or which pontoon to head for.",
+   "g": "The boater wants to cancel a reservation or end a berth contract, and asks about notice periods or cancellation terms.",
+   "h": "The boater asks about facilities ashore, such as showers, laundry, gate codes, parking or the chandlery opening times."
+  },
+  "examples": [
+   {
+    "gold": "h",
+    "ctx": [],
+    "msg": "Good morning. Could you please tell me whether the shower block is open all night, and how I may obtain a new gate code for my guests?",
+    "why": "asks about showers and gate code"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [["u", "Hi"], ["a", "Welcome to the marina office, how can I help you?"]],
+    "msg": "Could you explain how to file a self-employed tax return in the spring?",
+    "why": "tax question unrelated to the marina"
+   },
+   {
+    "gold": "f",
+    "ctx": [["u", "Hello, we are on passage and not yet customers."], ["a", "Welcome. How can the marina help you?"]],
+    "msg": "Hello marina team, we are a 12 m ketch about two hours out and will reach your entrance after dark. We have never entered your harbour before and the chart shows a dogleg past the breakwater. Best, Ingrid",
+    "why": "approaching after dark, needs entrance guidance"
+   },
+   {
+    "gold": "b",
+    "ctx": [["a", "Welcome to the marina office. Is this about berthing, hauling the boat out, or something else?"]],
+    "msg": "The middle one I think? The one with the big crane.",
+    "why": "picks hauling out, the crane lift"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Damn it, the fuel dock was shut again when I got there at five. What time does it actually close? Also my last invoice looks off, but I'll sort that later.",
+    "why": "asks fuel dock hours; invoice is a side remark"
+   }
+  ]
+ },
+ {
+  "id": "tr_288",
+  "node": {
+   "name": "studio_inbox_router",
+   "description": "Work out what the person contacting the interior design studio wants."
+  },
+  "conditions": {
+   "a": "Is the user asking to start a new design project or book a first consultation?",
+   "b": "Is the user asking about mood boards, colour palettes or concept drafts for an existing project?",
+   "c": "Is the user asking about the delivery or status of ordered furniture, fabric or fittings?"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [["u", "Hi, anybody there?"], ["a", "Welcome to the studio. How can we help today?"]],
+    "msg": "We just bought a 1930s semi and want someone to redo the living room and kitchen. Also, do you know a good plumber? But mainly, how do we get started?",
+    "why": "wants to begin a new project; plumber is a side question"
+   },
+   {
+    "gold": "c",
+    "ctx": [["a", "Hello, how can we help you today?"]],
+    "msg": "Been in all week and still no sofa, it was meant to be at my place by the 3rd.",
+    "why": "missing sofa delivery"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Anyone know whether the Fed held the funds rate, or did the dot plot move?",
+    "why": "central bank question unrelated to interior design"
+   },
+   {
+    "gold": "b",
+    "ctx": [["a", "Welcome back. How can I help?"]],
+    "msg": "Honestly, I keep staring at the sage green and walnut palette you sent over and I just don't think it feels like us.",
+    "why": "doubts the colour palette of the current project"
+   },
+   {
+    "gold": "b",
+    "ctx": [["a", "Good to see you, what can we do for you today?"]],
+    "msg": "Those pictures of how my bedroom could look, the collage with the little fabric squares, that lamp is way too fancy for me.",
+    "why": "reacts to a mood board collage of her project"
+   }
+  ]
+ },
+ {
+  "id": "tr_289",
+  "node": {
+   "name": "sample_shipment_handoff",
+   "description": "Decide whether a person from the team must step in or the assistant can continue."
+  },
+  "conditions": {
+   "a": "Is the sender stuck with a parcel held by customs, damaged, lost or disputed, in a way that needs a staff member to investigate?",
+   "b": "Is the sender asking about preparing or tracking a sample shipment, such as labels, forms, courier tracking or delivery times?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Want to send a few little perfume bottles to a friend in Canada as samples, what do I need to fill in?",
+    "why": "asks which forms are needed to send samples"
+   },
+   {
+    "gold": "b",
+    "ctx": [["u", "uh hello"], ["a", "Hi, this is the sample shipment service. What do you need?"]],
+    "msg": "yeah so uh I sent a box to Chile on Monday and I just want to see where it is right now",
+    "why": "wants courier tracking for a box"
+   },
+   {
+    "gold": "a",
+    "ctx": [["a", "Hello, how can I help with your sample shipment today?"]],
+    "msg": "Customs in Korea has been holding my package for nine days and they want a certificate I've never heard of.",
+    "why": "parcel held by customs needs investigation"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Team, the carton of tea samples we sent to Lyon arrived crushed and two tins are leaking. Please have someone investigate and refund the freight. Regards, Dmitri",
+    "why": "damaged shipment and refund request"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["a", "Hi, you've reached the sample shipment desk. What can I do?"]],
+    "msg": "Hey, do you also store stuff? Like could you keep 40 boxes of fabric swatches for a couple months before they go out?",
+    "why": "asks for warehousing, neither candidate covers it"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [["a", "Welcome. Tell me what you need for your sample shipment."]],
+    "msg": "Could I become a reseller of your shipping service in Poland?",
+    "why": "reseller partnership, not routine help or a parcel problem"
+   }
+  ]
+ }
+]

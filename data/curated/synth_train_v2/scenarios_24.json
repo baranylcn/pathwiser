@@ -1,0 +1,598 @@
+[
+ {
+  "id": "tr_240",
+  "node": {
+   "name": "fleet_support_router",
+   "description": "Decide which kind of help a fleet manager is asking for from the tracking and maintenance software."
+  },
+  "conditions": {
+   "a": "The fleet manager wants to see where a vehicle is right now or review a truck's past routes, including cases where GPS positions look stale or missing.",
+   "b": "The user describes a warning light, fault code or mechanical symptom reported by a driver and wants to know how serious it is.",
+   "c": "The user needs to add, remove or reassign a vehicle, driver or tracking unit on the account, for example when onboarding new trucks or swapping a device.",
+   "d": "The user asks about fuel consumption, idling time or driver scoring reports, such as exporting a monthly fuel summary or understanding a harsh-braking score.",
+   "e": "The user wants to book, move or cancel a scheduled service appointment or safety inspection for a vehicle at a workshop."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Third time asking: the new tracker for truck 14 still isn't linked and the old one is still on the account. Just swap them over, damn it.",
+    "why": "wants tracking unit swapped on the account"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hi, quick question about one of our vans."],
+     ["a", "Sure, which vehicle and what's going on?"]
+    ],
+    "msg": "It's the Transit with the plate ending 482. The driver says an orange engine light came on and it feels sluggish going uphill.",
+    "why": "driver-reported warning light and symptom"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Good morning, I manage a fleet of refrigerated trailers."],
+     ["a", "Good morning. What can I help you with today?"]
+    ],
+    "msg": "Please could you display the route driven by trailer unit 7 yesterday afternoon; its position on the map has not refreshed since noon.",
+    "why": "route history and stale map position"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I'm trying to pull some numbers for my board meeting."],
+     ["a", "Happy to help. Do you need fuel consumption and idling figures, or the live location and route history of your vehicles?"]
+    ],
+    "msg": "First one, for the whole month.",
+    "why": "picks the fuel and idling option offered"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hello, I have a question about our account."],
+     ["a", "Of course, what would you like to know?"]
+    ],
+    "msg": "Somebody in finance says the subscription cost jumped this quarter and nobody told me why.",
+    "why": "billing question, no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "tr_241",
+  "node": {
+   "name": "sensor_handoff_gate",
+   "description": "Decide whether the user can keep talking to the self-service assistant or needs a person from the team."
+  },
+  "conditions": {
+   "a": "Is the user asking how to use or configure the platform, like setting a dashboard alert threshold or finding a firmware release?",
+   "b": "Is a sensor or gateway failing in production, with lost telemetry or a failed firmware flash, so that an on-call engineer should take over?",
+   "c": "Is the user asking for a person to handle commercial matters, such as an invoice dispute, a licence renewal quote or a site-visit contract?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Morning, we have a problem at the pump station."],
+     ["a", "Sorry to hear that. What are you seeing?"]
+    ],
+    "msg": "Since last night's update the vibration sensors on line 3 have gone silent and the dashboard graphs are flat. The plant manager keeps asking me about it.",
+    "why": "telemetry lost after update, production failure"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hi, I'm the procurement lead at a brewery."],
+     ["a", "Welcome. How can I help you today?"]
+    ],
+    "msg": "Licence for the cold-room monitoring package expires in March and my boss wants numbers before budget talks.",
+    "why": "needs renewal pricing from a person"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "We got charged twice for the Q3 gateway subscription."],
+     ["a", "I can answer general billing questions, but a duplicate charge needs someone to review it. Want me to bring in a person from the accounts team?"]
+    ],
+    "msg": "Yes, loop them in. PO and SOW refs are on the invoice.",
+    "why": "accepts a person for the billing dispute"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "A lawyer at our company says we have to ask you to wipe everything stored about our old factory. Is that even a thing you can do? I don't know the right word for it.",
+    "why": "data deletion request, covered by none"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "the gateway on the roof has been blinking red since the storm and none of the temperature probes are reporting",
+    "why": "gateway down, probes silent in the field"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome to sensor platform support. What can I do for you?"]
+    ],
+    "msg": "Where do I set the alert threshold for the humidity probes in the dashboard?",
+    "why": "self-service configuration question"
+   }
+  ]
+ },
+ {
+  "id": "tr_242",
+  "node": {
+   "name": "after_answer_reaction",
+   "description": "Work out how the customer reacts after the assistant has answered a question about their curtains or blinds."
+  },
+  "conditions": {
+   "a": "The customer is content with the answer about their curtains or blinds and has nothing more to ask, maybe just saying thanks or that this settles it.",
+   "b": "The customer wants the explanation spelled out further, for example how to take window measurements, what a fabric lining does or how the fitting works.",
+   "c": "The customer moves to a new topic, such as ordering another set of blinds, booking a repair visit or asking for fabric samples.",
+   "d": "The customer doubts or disagrees with the answer, saying a measurement, price or lead time does not match their quote or what they were told before."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "How long until my made-to-measure curtains arrive?"],
+     ["a", "Made-to-measure curtains take about three weeks from confirmation, so around the 25th for yours."]
+    ],
+    "msg": "ah right, that works for us then",
+    "why": "accepts the delivery estimate"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [
+     ["a", "For an inside-mount roller blind your window recess needs to be at least 6 cm deep."]
+    ],
+    "msg": "Hang on, how does that work exactly? Where does the bracket even go in a narrow recess?",
+    "why": "asks for more explanation, not disputing"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "What fabric should I pick for a south facing bedroom?"],
+     ["a", "A blackout lining with a thermal backing would help with heat and glare."]
+    ],
+    "msg": "sorry, how does the backing part work exactly",
+    "why": "wants the thermal backing explained"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "What's the total for the two roman blinds in the lounge?"],
+     ["a", "The two roman blinds in the lounge come to $412 including fitting."]
+    ],
+    "msg": "That doesn't seem like the number on the paper I was given, the quote or estimate or whatever it's called.",
+    "why": "price differs from the quote they hold"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Standard delivery for blinds is 10 to 14 working days."]
+    ],
+    "msg": "Different question: do you repair broken blind cords? The one on my kitchen blind snapped yesterday.",
+    "why": "moves on to a repair request"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Do you charge extra to remove the old curtain tracks?"],
+     ["a", "Removal of old curtain tracks is included in the fitting fee."]
+    ],
+    "msg": "Right, finally. That settles it, nothing else from me.",
+    "why": "impatient but satisfied, no more questions"
+   }
+  ]
+ },
+ {
+  "id": "tr_243",
+  "node": {
+   "name": "radio_club_front_desk",
+   "description": "Decide what the person contacting the amateur radio club wants to do."
+  },
+  "conditions": {
+   "a": "Candidate wants to book a seat at the club's next licence examination session.",
+   "b": "Member asks about signing up for the next field day or contest weekend.",
+   "c": "Newcomer wants advice on study books and courses to prepare for a licence exam.",
+   "d": "Member wants to renew yearly club dues or update their membership details.",
+   "e": "Member reports that a club repeater is silent, noisy or not linking properly.",
+   "f": "Member asks to borrow club gear such as a handheld transceiver or antenna mast.",
+   "g": "Visitor asks about clubhouse opening hours or how to reach the committee."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d", "e", "f", "g"],
+    "ctx": [
+     ["u", "Hello, I'm new to this radio thing."],
+     ["a", "Welcome! What would you like to do?"]
+    ],
+    "msg": "Finished the green book last night and feel ready, so how do I get my name down for the actual test?",
+    "why": "wants to book the exam, not study help"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Hello, I'm calling for my husband."],
+     ["a", "Sure, what do you need help with?"]
+    ],
+    "msg": "His membership card says it runs out at the end of the month so I need to pay for another year. Also what time does the clubhouse close on Fridays?",
+    "why": "main request is renewal; hours are secondary"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "I want to get the ham licence thing but no idea which book or course I'm supposed to start with, is there a list somewhere?",
+    "why": "asks for study material guidance"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Is the club doing anything outdoors this summer?"],
+     ["a", "Yes, we run a field day on the last weekend of June, with portable stations in the park and a 24-hour contest."]
+    ],
+    "msg": "Great, put me down for the overnight shift.",
+    "why": "signs up for the field day"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Good evening, you've reached the radio club assistant. How may I help?"]
+    ],
+    "msg": "Good evening. I wish to reserve a place at your next licence examination; could you tell me how to proceed?",
+    "why": "reserve exam seat"
+   }
+  ]
+ },
+ {
+  "id": "tr_244",
+  "node": {
+   "name": "studio_request_router",
+   "description": "Decide what the client wants from the tattoo studio."
+  },
+  "conditions": {
+   "a": "Book a design consultation",
+   "b": "Reschedule a session",
+   "c": "Get aftercare advice",
+   "d": "Cancel a booking"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "um so I have a wedding that just got moved to the same weekend as my appointment on the fourteenth and uh I still want the tattoo just not that day",
+    "why": "keeps the tattoo but needs another date"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hi, I have a few questions about getting a back piece."],
+     ["a", "Happy to help. What would you like to do?"]
+    ],
+    "msg": "I don't want to book the actual session yet, just sit down with an artist and talk through the design first.",
+    "why": "wants a design chat before any session"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "What's the best way to cook a medium-rare steak?",
+    "why": "cooking question, unrelated to the studio"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d"],
+    "ctx": [],
+    "msg": "Double shift got dumped on me for Thursday, right when my sleeve session is, and I'm not giving up on that sleeve.",
+    "why": "wants to keep the booking on another day"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Three days ago I got a forearm piece done and now it's peeling and a bit tight and itchy. No idea what I'm supposed to put on it.",
+    "why": "healing symptoms, needs care guidance"
+   }
+  ]
+ },
+ {
+  "id": "tr_245",
+  "node": {
+   "name": "membership_answer_followup",
+   "description": "Classify the member's reaction to the answer the assistant just gave about their warehouse club membership."
+  },
+  "conditions": {
+   "a": "Member is happy with the answer about their membership and has nothing else to ask.",
+   "b": "Member wants the details behind the answer, such as fee tiers, cashback rules or card limits.",
+   "c": "Member disputes the answer because the renewal date, fee or cashback differs from their card.",
+   "d": "Member moves to another membership question, like adding a household card or upgrading the tier."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "The executive tier costs 120 a year and includes 2 percent cashback on purchases."]
+    ],
+    "msg": "so does that include fuel too",
+    "why": "asks what the cashback covers"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Your membership renews on 3 March and the fee will be taken from the card on file."]
+    ],
+    "msg": "Okay, about time someone just said it. Nothing else from me.",
+    "why": "satisfied and done"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "What does the basic membership include?"],
+     ["a", "Basic membership gives access to all warehouse locations and the member-only price list."]
+    ],
+    "msg": "Hello, one of the cordless drills I bought last week has a battery that overheats and I would like to return it for a refund. Thanks, Marta",
+    "why": "product return, no candidate covers it"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "The basic card gives you the member price list at any of our warehouses."]
+    ],
+    "msg": "Sister keeps using my card at the till, can she get her own somehow?",
+    "why": "wants a second card for a relative"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "When does my membership run out?"],
+     ["a", "Your membership expires on 17 September."]
+    ],
+    "msg": "That's strange, the card in my wallet says something different, or maybe I'm reading the wrong line.",
+    "why": "date seems to differ from the card"
+   }
+  ]
+ },
+ {
+  "id": "tr_246",
+  "node": {
+   "name": "stitchwork_intake",
+   "description": "Decide what the customer of the embroidery service needs next."
+  },
+  "conditions": {
+   "a": "The customer wants a price quote for embroidering a logo or name on a batch of garments, including questions about stitch counts, setup fees or minimum quantities.",
+   "b": "The customer wants to place an order with already approved artwork, giving garment types, sizes and thread colours.",
+   "c": "The customer is sending or preparing artwork, for instance asking whether a logo file can be digitised or which file formats the digitiser accepts.",
+   "d": "The customer asks where their finished order is or when it will be ready, including questions about collection and courier tracking.",
+   "e": "The customer reports a problem with finished embroidery, such as puckering, wrong spelling or loose threads, and wants it corrected or refunded.",
+   "f": "The customer wants to add names, numbers or small extra items to an existing order before production starts."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "The hoodies for our netball team were supposed to be here by the weekend and the match is on Saturday. Nobody has told us anything.",
+    "why": "asks where the order is, deadline looming"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I'd like to place an order for 25 navy polo shirts with our approved logo on the left chest, in white thread. Sizes are mostly M and L.",
+    "why": "places order with approved artwork"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hi, I ordered some aprons last month."],
+     ["a", "Thanks for getting in touch. What can I help you with?"]
+    ],
+    "msg": "I need a copy of the VAT invoice for them, our accountant is asking for it",
+    "why": "invoice copy, no candidate covers it"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Got a vector EPS of the crest, but the client's file is a 300 dpi PNG with a gradient. Will your digitiser be able to turn that into a DST or do I need to clean it up first?",
+    "why": "asks about digitising a logo file"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "Before you start stitching, can we still add each player's surname on the back? There are three more players too.",
+    "why": "adds names to an existing order"
+   }
+  ]
+ },
+ {
+  "id": "tr_247",
+  "node": {
+   "name": "depot_gate_desk",
+   "description": "Work out what the caller to the container depot desk is asking for."
+  },
+  "conditions": {
+   "a": "Haulier wants to book a collection slot to pick up empty containers.",
+   "b": "Shipping line agent asks about storage charges or demurrage on boxes sitting in the yard.",
+   "c": "Surveyor or leasing company asks for an inspection report or damage survey of a container.",
+   "d": "Haulier wants to change or cancel a collection slot that is already booked.",
+   "e": "Driver asks about gate directions, opening hours or documents needed on arrival.",
+   "f": "Customer needs a container repaired, washed or fumigated before its next release.",
+   "g": "Haulier wants to drop off an empty container and needs the return instructions."
+  },
+  "examples": [
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "We have a 40ft high cube coming back to you on Thursday."],
+     ["a", "Noted. Once it's here we can either carry out a damage survey or a repair and cleaning job. Which would you like?"]
+    ],
+    "msg": "The second one, the floor has a split.",
+    "why": "chooses repair and cleaning"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "morning, got a question about two boxes of ours"],
+     ["a", "Morning! Which containers are you asking about?"]
+    ],
+    "msg": "Two 20 footers that have been sat in your yard since the start of the month, getting a bill that seems massive and i want to know how its worked out",
+    "why": "questions yard storage bill"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "uh, yeah, hi, so I booked a pickup slot for tomorrow at ten but the truck broke down, so can we move it to thursday morning or just drop it entirely",
+    "why": "changes or cancels an existing slot"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hi, surveyor here from a leasing company."],
+     ["a", "Hello, what do you need?"]
+    ],
+    "msg": "EOR plus condition survey with photos please for the 40HC that came off the vessel last Tuesday, and is the gate still open past six?",
+    "why": "wants survey report; gate hours secondary"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d", "e", "f", "g"],
+    "ctx": [
+     ["a", "Depot desk, how can I help you?"]
+    ],
+    "msg": "Need a slot to pick up three empties on Friday and your portal keeps erroring, so someone just book it.",
+    "why": "new booking, not changing an existing one"
+   }
+  ]
+ },
+ {
+  "id": "tr_248",
+  "node": {
+   "name": "permit_office_menu",
+   "description": "Decide which service the resident or driver wants from the parking permit office."
+  },
+  "conditions": {
+   "a": "Resident wants to apply for a new annual parking permit for their home address.",
+   "b": "Resident wants to renew an existing parking permit before it expires.",
+   "c": "Driver wants to appeal a parking fine or penalty notice they believe was unfair.",
+   "d": "Resident asks for a one-day or weekend visitor permit for a guest's car.",
+   "e": "Resident needs to update the registered plate after buying or replacing a car.",
+   "f": "Applicant asks which documents or proof of address are accepted for a permit.",
+   "g": "Driver wants to pay an outstanding penalty notice or check the payment deadline.",
+   "h": "Resident reports a lost, stolen or damaged permit and wants a replacement.",
+   "i": "Carer, tradesperson or disabled badge holder asks about a special permit for working visits or access needs.",
+   "j": "Resident wants to cancel a permit and get a refund after moving away."
+  },
+  "examples": [
+   {
+    "gold": "i",
+    "ctx": [
+     ["a", "Permit office here. What can I help with?"]
+    ],
+    "msg": "Mum has a blue badge and I look after her most days but I'm parking out the front of her flat, the warden has already hovered twice",
+    "why": "carer needing access parking for a badge holder"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e", "f", "g", "h", "i", "j"],
+    "ctx": [],
+    "msg": "A penalty notice dated the 9th of November for overstaying in a resident bay was issued to me, yet my permit was valid on that date. I wish to contest it formally.",
+    "why": "contests the fine, not paying it"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "This ticket is a joke. My permit was on the dashboard the whole time, so I'm not paying a penny and want it overturned.",
+    "why": "refuses to pay, wants the fine overturned"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Guests arrive Saturday and leave Monday, they'll park on my street and I'm not letting them get ticketed. Where's the guest pass, damn it?",
+    "why": "wants a weekend visitor permit"
+   },
+   {
+    "gold": "j",
+    "ctx": [
+     ["u", "Hello, I'm in a bit of a rush, sorry."],
+     ["a", "No problem. What can I do for you?"]
+    ],
+    "msg": "Sorry if this is a silly question, I'm moving to another city next month and I think I've still got months left on my permit, can I hand it back and get something refunded?",
+    "why": "cancel permit and refund after moving"
+   }
+  ]
+ },
+ {
+  "id": "tr_249",
+  "node": {
+   "name": "payroll_help_router",
+   "description": "Decide which payroll task the employer wants help with."
+  },
+  "conditions": {
+   "a": "Employer wants to run or reopen the pay cycle for the current period.",
+   "b": "Employer asks to add a new hire or update an employee's salary, bank details or tax code.",
+   "c": "Employer asks about payroll tax filings, such as quarterly returns or year-end forms.",
+   "d": "Employer wants to correct a mistake on one employee's issued payslip, such as wrong hours or overtime.",
+   "e": "Employer wants to cancel a submitted pay run or reverse payments that were sent in error.",
+   "f": "Employer asks how to set up or change pension, holiday accrual or benefit deductions.",
+   "g": "Employer is locked out of their account or needs to add or remove a pay run approver.",
+   "h": "Employer asks about the provider's fees, invoices or subscription plan.",
+   "i": "Employer wants a payroll report, like cost summaries or a list of employer contributions."
+  },
+  "examples": [
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "Login's broken again, the code you send never arrives and payday is tomorrow, sort it.",
+    "why": "locked out of the account"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Payroll support here. How can I help today?"]
+    ],
+    "msg": "New starter on monday, need to get her on the system with her bank details and stuff",
+    "why": "adding a new hire with bank details"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hey there! Got a quick question 😊"],
+     ["a", "Sure thing, what's up?"]
+    ],
+    "msg": "Our accountant says the government wants a final summary of everyone's earnings and tax for the year before the end of January 🎉 Can you help me get that sent off?",
+    "why": "year-end tax filing, described indirectly"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "e",
+    "cands": ["a", "b", "c", "d", "f", "g", "h", "i"],
+    "ctx": [
+     ["u", "Hi, we have an urgent situation with this morning's payments."],
+     ["a", "I'm sorry to hear that, what happened?"]
+    ],
+    "msg": "alright so please stop the whole run that went out this morning, it was the wrong batch and none of the money should reach the staff",
+    "why": "wants the submitted run cancelled, not a new one"
+   },
+   {
+    "gold": "i",
+    "ctx": [],
+    "msg": "Pull a breakdown of total pay by department for last quarter, the accountant wants it.",
+    "why": "asks for a payroll cost report"
+   }
+  ]
+ }
+]

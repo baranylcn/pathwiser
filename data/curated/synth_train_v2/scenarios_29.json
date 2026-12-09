@@ -1,0 +1,580 @@
+[
+ {
+  "id": "tr_290",
+  "node": {
+   "name": "graffiti_job_detail_capture",
+   "description": "Classify what kind of information the user's reply gives to the detail the assistant just asked for."
+  },
+  "conditions": {
+   "a": "The user gives the location of the graffiti, such as a street address, a house number, or which wall, shutter or bridge of a named building is affected.",
+   "b": "The user says when the graffiti first appeared or was noticed, for example 'last Tuesday', 'over the bank holiday weekend' or 'about three weeks ago'.",
+   "c": "The user supplies a reference code from an earlier report or quotation, such as a ticket number in a confirmation email or a council case number.",
+   "d": "The user states when crews can get access to the site, for example a weekday morning, 'after the shop closes' or 'any time next week'.",
+   "e": "The user says they cannot or will not provide the requested detail, for example they do not know who owns the wall or have no reference to hand.",
+   "f": "The user chooses one of the cleaning options the assistant has just listed, for example by naming it, quoting its price, or pointing to its place in the list."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Thanks for reporting the tagging on your loading bay door. When did it first show up?"]
+    ],
+    "msg": "Dear team, it was already there last Tuesday when I opened the shutters. Regards, Ines",
+    "why": "gives the day the graffiti was first seen"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "How much would it be to get the paint off my shop front?"],
+     ["a", "We can do a standard pressure wash at 180, a chemical gel treatment at 260, or the gel plus an anti-graffiti coating at 340. Which would you like?"]
+    ],
+    "msg": "Go with the middle one then.",
+    "why": "picks the second listed cleaning option"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e", "f"],
+    "ctx": [
+     ["u", "I reported tagging on the side of our community hall."],
+     ["a", "Thanks. When could our crew get onto the site to start the cleaning?"]
+    ],
+    "msg": "Our caretaker only unlocks the side gate on Thursdays, so nobody else can get in before then.",
+    "why": "implies Thursday is the only day crews can enter"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I would like to report graffiti on a railway bridge."],
+     ["a", "Understood. Where exactly is the bridge located?"]
+    ],
+    "msg": "It is the footbridge over Calder Lane, beside the number 14 bus stop, on its eastern abutment.",
+    "why": "names the street, landmark and part of the bridge"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I am calling about a quote I was sent for removing posters."],
+     ["a", "Of course. Could you read me the reference from your quote email?"]
+    ],
+    "msg": "Um, I think it starts with Q and then 7038-B? Sorry, that is what is printed at the top of the email, I hope it is right.",
+    "why": "reads out a quote reference code"
+   }
+  ]
+ },
+ {
+  "id": "tr_291",
+  "node": {
+   "name": "agency_incident_triage",
+   "description": "Classify the issue reported by a client or staff member into a handling category."
+  },
+  "conditions": {
+   "a": "Replace a missing worker",
+   "b": "Log a conduct complaint",
+   "c": "Fix a timesheet error",
+   "d": "Extend a booked shift"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hi, I wanted to ask about something."],
+     ["a", "Of course. What is it about?"]
+    ],
+    "msg": "I'm a kitchen porter looking for regular weekend work. How do I get on your books?",
+    "why": "job seeker wants to register; no category covers it"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "One of the waiters on Saturday spent half the evening on his phone and told a guest to wait her turn when she asked for a refill.",
+    "why": "describes rude, unprofessional behaviour of a waiter"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Thanks for contacting the agency. What is going on with your booking?"]
+    ],
+    "msg": "It's twenty to six, the event starts at six, and we asked for four porters but only two have turned up.",
+    "why": "booked staff absent, needs substitutes"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "hi i work for you as a waiter sometimes"],
+     ["a", "Hello, which of your shifts is this about?"]
+    ],
+    "msg": "Friday at the town hall, they only paid me for six hours but I stayed nine because the party ran late.",
+    "why": "recorded hours are wrong on a finished shift"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Need to flag something on tonight's banquet job."],
+     ["a", "Sure, what do you need?"]
+    ],
+    "msg": "Client's running over, need the 4 FOH and 2 KPs held till 01:00. Can we extend and get the OT rate confirmed?",
+    "why": "wants staff kept on past the booked end time"
+   }
+  ]
+ },
+ {
+  "id": "tr_292",
+  "node": {
+   "name": "alumni_front_desk_router",
+   "description": "Decide which alumni office service the person is contacting us about."
+  },
+  "conditions": {
+   "a": "The person wants to register for, or find details of, an upcoming class reunion, such as the date, the venue and ticket prices for their graduating year.",
+   "b": "The person wants to sign up as a mentor for current students, or to be matched with an alumnus mentor for career advice.",
+   "c": "The person wants to make a donation or pledge, or to change an existing recurring gift, to the annual fund or a named scholarship.",
+   "d": "The person wants to update their directory record, for instance a new address, employer, surname or email, so that the office can reach them.",
+   "e": "The person needs proof of their degree, such as a replacement copy of a lost diploma or a letter confirming graduation for an employer.",
+   "f": "The person wants to stop or cut down newsletters, mailings and fundraising calls from the association and be left off its contact lists.",
+   "g": "The person wants to join or help organise a regional chapter event, like a city meetup or networking evening, as opposed to a class reunion."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Your alumni job board form crashes every time I submit it, and all I want is one posting for my firm up there. Fix it.",
+    "why": "job board posting is not covered by any service"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "Why am I getting a text from your office every week?"],
+     ["a", "Which messages do you mean, the newsletter or the fundraising calls?"]
+    ],
+    "msg": "Both, damn it. Enough already.",
+    "why": "wants all newsletters and fundraising contact to stop"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Can I set up a standing monthly gift of 40 dollars toward the engineering bursary?",
+    "why": "wants a recurring donation to a named fund"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "My basement flooded, the framed degree from 1998 is pulp, and my new employer wants proof I actually graduated. Great timing.",
+    "why": "needs replacement proof of degree for employer"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Hello, I'm not sure I'm in the right place."],
+     ["a", "You've reached the alumni office. What can we do for you?"]
+    ],
+    "msg": "Since I got married in the spring I've changed surname, and I'm worried the post is still going to my old name and the old flat. Sorry if that's silly.",
+    "why": "name and address changed, wants record corrected"
+   }
+  ]
+ },
+ {
+  "id": "tr_293",
+  "node": {
+   "name": "crowdfunding_help_menu",
+   "description": "Work out what the campaign owner or backer needs help with."
+  },
+  "conditions": {
+   "a": "Launch a new campaign",
+   "b": "Withdraw raised funds",
+   "c": "Request a backer refund",
+   "d": "Edit a live campaign page",
+   "e": "Report a suspicious project",
+   "f": "Change a pledge amount",
+   "g": "Track reward shipping"
+  },
+  "examples": [
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "Hi, I'm looking at the Fennel and Birch cookware project."],
+     ["a", "Got it. Are you thinking of backing it, or is something wrong with it?"]
+    ],
+    "msg": "A problem. The creator's photos look lifted from another company's website, so I think it's a scam.",
+    "why": "claims the project is fake and stolen content"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Welcome to the campaign support desk. What can I do for you?"]
+    ],
+    "msg": "My campaign closed on the 3rd at 112 percent of goal. When and how does the money reach my bank account?",
+    "why": "creator asks how to receive the raised money"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "Hi, I backed the Moss Lamp project last week."],
+     ["a", "Thanks for getting in touch. What can I help you with?"]
+    ],
+    "msg": "I don't want my money back, I still love the lamp, I just think 80 is too much and want to lower it to 50. Is that allowed?",
+    "why": "wants lower pledge, explicitly not a refund"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Password keeps coming back wrong and the reset email never arrives, so I'm locked out of my account.",
+    "why": "account login problem is not covered"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Just noticed the video on our campaign page still shows the old prototype, and the shipping estimate is out of date too.",
+    "why": "live page content is outdated and needs changing"
+   }
+  ]
+ },
+ {
+  "id": "tr_294",
+  "node": {
+   "name": "treasury_helpdesk_router",
+   "description": "Decide which treasury platform task the user needs help with."
+  },
+  "conditions": {
+   "a": "Client wants to understand why a payment file was rejected by the bank.",
+   "b": "The user wants to change the assumptions or time horizon of a cash forecast.",
+   "c": "Admin wants to add or remove an approver or change approval limits.",
+   "d": "The user needs to connect a new bank account or repair a broken bank feed.",
+   "e": "Payer wants to edit the beneficiary or amount of a payment awaiting release.",
+   "f": "The accountant wants to match bank statement lines against entries in the ledger.",
+   "g": "The user wants to stop or recall a payment that has already been released."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "hey quick one"],
+     ["a", "Sure, how can I help?"]
+    ],
+    "msg": "so we're hiring three analysts next month, do you run onboarding webinars for the platform?",
+    "why": "asks about training sessions; no option covers it"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Our CFO left last week, so please take her off as approver on all payment batches and put Marcus on instead.",
+    "why": "swap of approvers on payment batches"
+   },
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "Please do not amend anything; the wire to Brandt Logistics was released this morning in error and must be pulled back before it reaches them.",
+    "why": "released wire must be recalled, not edited"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Are you looking to change something in the forecast, the payment runs or the bank connections?"]
+    ],
+    "msg": "Yeah the first one, we need it out to 26 weeks instead of 13.",
+    "why": "first option is the forecast; extends its horizon"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "We just opened an account with Northvale Bank for the Polish subsidiary and need its balances pulled in. Also, the dashboard font is way too small.",
+    "why": "wants new bank account connected; font is side issue"
+   }
+  ]
+ },
+ {
+  "id": "tr_295",
+  "node": {
+   "name": "award_answer_followup",
+   "description": "Decide how the applicant reacts to the answer the foundation just gave."
+  },
+  "conditions": {
+   "a": "The user is happy with the explanation about the application, deadline or award payment and wraps up, for instance by saying that fits their plans.",
+   "b": "The user wants the point just explained broken down further, for example which documents count, what dates apply or how an amount is worked out.",
+   "c": "The user doubts the answer and says their award letter, portal or an earlier email shows a different deadline, amount or eligibility status."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "To renew the Ashgrove Merit Award you must upload your spring transcript by 15 March."]
+    ],
+    "msg": "Does that have to be the sealed one from the registrar?",
+    "why": "asks which kind of transcript counts"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Award instalments are paid on the first working day of October and February, straight into your student account."]
+    ],
+    "msg": "Oh, that's the week before my rent is due, so that works out nicely.",
+    "why": "payment dates suit them, nothing more to ask"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c"],
+    "ctx": [
+     ["a", "Applicants must submit two reference letters, and one of them must come from a teacher at your current school."]
+    ],
+    "msg": "Hello, could you explain what counts as a teacher at my current school? Would a supply teacher or a head of year be enough? Regards, Priya",
+    "why": "asks for more detail on the rule, no dispute"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Is my Ellery Grant payment still on for the 20th?"],
+     ["a", "According to our schedule, Ellery Grant payments go out on 28 November."]
+    ],
+    "msg": "Sorry, I don't think I need it explained, I just think that date is wrong? My award letter says the 20th, and I already told my landlord.",
+    "why": "claims letter contradicts the stated payment date"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c"],
+    "ctx": [
+     ["u", "How much of the grant is taxable?"],
+     ["a", "Grants used for tuition and compulsory fees are generally not taxable, while amounts spent on living costs may be."]
+    ],
+    "msg": "So what counts as living costs exactly? Rent, groceries, a laptop? Give me a straight list, damn it.",
+    "why": "asks for further detail, does not dispute or finish"
+   }
+  ]
+ },
+ {
+  "id": "tr_296",
+  "node": {
+   "name": "pickup_quote_reaction",
+   "description": "Classify the customer's reaction to the quote or pickup window just given."
+  },
+  "conditions": {
+   "a": "Cust OK w/ quoted rate and window, ready to book",
+   "b": "Cust queries size band or weight surcharge on the quote",
+   "c": "Cust asks for different slot, e.g. same-day or later date"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Collection tomorrow between 14:00 and 16:00 for your 18 kg parcel, 11.50."]
+    ],
+    "msg": "That window falls within the hours the front desk is staffed, and the price is within what our department has budgeted.",
+    "why": "window and price both suit, implies acceptance"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "We can collect tomorrow between 14:00 and 16:00 for 11.50."]
+    ],
+    "msg": "Could it go earlier, like before nine?",
+    "why": "asks for an earlier pickup time"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Quote for collecting two boxes from Ferris Street, please?"],
+     ["a", "Two boxes at 40x30x30 cm each, collected Thursday: 19.00, including the oversize band surcharge."]
+    ],
+    "msg": "Hi, why was that put in the oversize band? The two boxes together are well under 10 kg. Thanks, Dennis",
+    "why": "questions the size band surcharge on the quote"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Pickup tomorrow in the 13:00 to 15:00 window, 14.00."]
+    ],
+    "msg": "No changes needed, that price and window are fine. Go ahead.",
+    "why": "declines changes, accepts and proceeds to booking"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "How much for collecting a 5 kg parcel today?"],
+     ["a", "Same-day collection for 5 kg is 16.00, with pickup within three hours."]
+    ],
+    "msg": "Random question, what's the capital of Australia again?",
+    "why": "general knowledge question unrelated to couriers"
+   }
+  ]
+ },
+ {
+  "id": "tr_297",
+  "node": {
+   "name": "apiary_shop_front_desk",
+   "description": "Decide which customer service request the beekeeper is making."
+  },
+  "conditions": {
+   "a": "Wants to buy hive boxes, frames or foundation and needs help choosing between standard sizes such as Langstroth or National.",
+   "b": "Asks to reserve queen bees or nucleus colonies for spring delivery, including marked or wing-clipped queens and the dispatch week.",
+   "c": "Cancel an order outright before it has been dispatched; this is a full cancellation, not an amendment to address or items.",
+   "d": "Needs to change the delivery address, date or contents of an order that has not yet shipped, without cancelling it.",
+   "e": "Reports that goods arrived broken, for instance cracked frames, split hive boxes or a dented smoker, and wants a replacement or credit.",
+   "f": "Asks where a dispatched parcel is, or when it will arrive, including worries about live bees travelling longer than expected.",
+   "g": "Looking for protective clothing such as veils, jackets or gloves and unsure which size or style suits them.",
+   "h": "Wants advice on treating colonies for pests and diseases such as varroa, including which products are in stock and temperature limits for use.",
+   "i": "Wants to open a wholesale or commercial account with volume pricing because they run many colonies or several apiaries.",
+   "j": "Wants to send back unused equipment for a refund, or asks about the returns policy and how long refunds take."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Welcome to the hive shop. What can I do for you today?"]
+    ],
+    "msg": "Do you rent out honey extractors by the weekend? Mine broke and I have full supers waiting.",
+    "why": "equipment rental is not covered by any option"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "I'm not looking to change the address or anything, I want the whole order cancelled before it ships.",
+    "why": "full cancellation, explicitly not an amendment"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Hello! How can I help with your order?"]
+    ],
+    "msg": "Sorry if this is silly, but the box that arrived this morning is crushed and I think some frames inside are cracked. Can you fix this?",
+    "why": "goods arrived damaged, wants it put right"
+   },
+   {
+    "gold": "h",
+    "ctx": [],
+    "msg": "Sticky board shows 14 mites a day on my Langstroth colonies and the supers are still on. Thoughts?",
+    "why": "mite count implies need for varroa treatment advice"
+   },
+   {
+    "gold": "j",
+    "ctx": [
+     ["u", "Good afternoon."],
+     ["a", "Good afternoon. How may I assist you?"]
+    ],
+    "msg": "On the third of May I purchased a ventilated jacket, but my plans have since changed and it remains unworn in its bag. Could you advise how this might be handled?",
+    "why": "unused jacket, wants to send back for refund"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Two marked, clipped queens for the second week of May, please. Also, your checkout page was painfully slow last night.",
+    "why": "orders queens; checkout speed is a side remark"
+   }
+  ]
+ },
+ {
+  "id": "tr_298",
+  "node": {
+   "name": "member_office_triage",
+   "description": "Classify the message the co-housing office received by what it is about."
+  },
+  "conditions": {
+   "a": "Is the user reporting a fault, mess or safety problem in a shared building or facility?",
+   "b": "Is the user asking about a rota duty, such as swapping or missing a cooking, cleaning or bin turn?",
+   "c": "Is the user enquiring about visiting or joining the community as a prospective member?"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Unfortunately my turn to cook on Thursday the ninth clashes with a family wedding. May I exchange it with another resident?",
+    "why": "wants to swap a cooking rota turn"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "The washing machine in the common house is leaking across the floor. Also, is the Saturday potluck still on?",
+    "why": "leaking machine is the problem; potluck is a side question"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "um so we've been renting a flat across town for a couple of years and uh my wife and I saw your community on a documentary and we were wondering what it would take to you know come and have a look around",
+    "why": "outsiders curious about visiting and possibly joining"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "What's the best way to cook a rack of lamb?",
+    "why": "cooking question unrelated to the community office"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hi, I'm one of the residents at Oakfield."],
+     ["a", "Hello! What would you like help with?"]
+    ],
+    "msg": "On the 14th I have a hospital appointment, right when I'm down for bins and cleaning the common house.",
+    "why": "cannot do assigned rota duty on that day"
+   }
+  ]
+ },
+ {
+  "id": "tr_299",
+  "node": {
+   "name": "collections_reply_followup",
+   "description": "Decide how the debtor reacted to what the collector just said."
+  },
+  "conditions": {
+   "a": "Debtor OK with proposed PP terms, move to DD mandate sign-off",
+   "b": "Debtor wants itemised SOA, principal vs interest and late fees",
+   "c": "Debtor contests balance: already paid, goods short or not delivered"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Our records show 8,420 outstanding on invoice INV-7731 from Calloway Timber, 61 days overdue."]
+    ],
+    "msg": "I thought that one was already settled? Could there be a mix-up, I'm fairly sure we paid it by transfer in March.",
+    "why": "claims the invoice was already paid"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I got your letter about the unpaid Hollis Brothers invoice."],
+     ["a", "Yes. We can settle 9,600 in six monthly instalments of 1,600 starting 1 July, by direct debit. Does that suit you?"]
+    ],
+    "msg": "Yes, six months is fine. Where do I sign?",
+    "why": "agrees to instalment plan, asks to sign"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "How much do we still owe on the Hollis account?"],
+     ["a", "The outstanding balance is 9,600 as at 14 May."]
+    ],
+    "msg": "Meanwhile it's my daughter's school trip next week and nothing is packed yet.",
+    "why": "family chatter unrelated to the debt"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "What's the total on the Marlow Tiles account?"],
+     ["a", "The total owed is 12,950 as at 3 June, including 2,950 in late charges."]
+    ],
+    "msg": "Show me how that's worked out, line by line. One lump number is useless to me.",
+    "why": "demands itemised breakdown of the balance"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["a", "Our records show 3,180 outstanding on your invoice dated 2 February; we'd like to agree a repayment date."]
+    ],
+    "msg": "Do you know if it's going to rain this weekend? We have a barbecue planned.",
+    "why": "weather question unrelated to the invoice"
+   }
+  ]
+ }
+]

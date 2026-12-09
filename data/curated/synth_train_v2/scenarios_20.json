@@ -1,0 +1,189 @@
+[
+ {
+  "id": "tr_200",
+  "node": {"name": "voter_office_front_door", "description": "Decide which election office service the caller is looking for."},
+  "conditions": {
+   "a": "New reg intake - first-time registrant",
+   "b": "COA / name change on an existing record",
+   "c": "Polling place lookup (PPL) - assigned site for election day",
+   "d": "VBM application - absentee ballot request",
+   "e": "Mail ballot tracking - receipt and status",
+   "f": "Party affiliation switch",
+   "g": "Reg status check - active or inactive?",
+   "h": "Removal request - cancel own registration",
+   "i": "Poll worker recruitment signup"
+  },
+  "examples": [
+   {"gold": "h", "ctx": [], "msg": "Next Tuesday I fly out for good, and I imagine my name has no business staying on the county list after that.", "why": "leaving permanently, wants name off the rolls"},
+   {"gold": "b", "ctx": [], "msg": "I got married in the spring and my name is different now, is it even possible to get that fixed on my voter card thing?", "why": "married name needs updating on record"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Good afternoon. I have a question for the elections office."], ["a", "Of course. What would you like to do today?"]], "msg": "Good afternoon. Could you please tell me where I may collect a nominating petition, as I intend to stand for the school board?", "why": "candidate filing, not covered by any service"},
+   {"gold": "c", "ctx": [["u", "Hi! 😊 Election season is here!"], ["a", "Great to hear from you. What can I help with?"]], "msg": "Election day is Tuesday and I honestly have no clue which building I'm supposed to walk to with my ID! 😅 The school on Alder Lane or the church?", "why": "asks which building to vote at"},
+   {"gold": "a", "ctx": [], "msg": "um so I just turned eighteen last week and uh my mom says I should be on the list for voting but I've honestly never done anything about that", "why": "newly eligible, never registered"}
+  ]
+ },
+ {
+  "id": "tr_201",
+  "node": {"name": "compost_subscriber_triage", "description": "Work out what the subscriber needs from the composting service."},
+  "conditions": {
+   "a": "Vacation hold - skip pickup weeks, sub stays active",
+   "b": "Contam tag dispute - customer contests a rejected-bin notice",
+   "c": "Churn request - end sub permanently",
+   "d": "FC bag redemption - finished compost pickup or delivery",
+   "e": "Hardware issue - cracked or missing bin, lid, liner"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [["u", "Hello, I've got a problem with the green bin you gave us."], ["a", "Sorry to hear that. What's going on with it?"]], "msg": "The top part cracked right across when the truck guy dropped it, and now raccoons are getting inside every night.", "why": "cracked lid, needs replacement hardware"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d", "e"], "ctx": [["a", "Welcome to Greenloop Compost. What can I do for you today?"]], "msg": "Come March we'll be living in Lisbon permanently, so nobody will be left here to fill the bin.", "why": "permanent move means ending subscription, not pausing"},
+   {"gold": "a", "ctx": [["u", "Hi, sorry, I'm not sure who to ask about this."], ["a", "No problem at all. What do you need?"]], "msg": "Please don't cancel anything, I love the service! We're only away for six weeks in August though, so I think the pickups would need to stop and then start again after? Sorry if that's a silly request.", "why": "temporary pause, explicitly not cancelling"},
+   {"gold": "b", "ctx": [], "msg": "An orange tag was stuck on my bin this morning saying there was plastic inside, but all I put in was coffee grounds and eggshells.", "why": "contests contamination notice"},
+   {"gold": "c", "ctx": [["u", "Property manager for Fernwood Court calling."], ["a", "Thanks for calling. What do you need today?"]], "msg": "HOA voted at the March meeting to drop the organics program, so Fernwood comes off your route as of April 1. You can zero out our account.", "why": "permanent end of service, account closure"}
+  ]
+ },
+ {
+  "id": "tr_202",
+  "node": {"name": "books_answer_reaction", "description": "Classify how the user reacts to the answer just given by bookkeeping support."},
+  "conditions": {
+   "a": "Has this explanation cleared things up so the user can carry on?",
+   "b": "Does the user ask to be walked through the exact clicks in the software?",
+   "c": "Is the user reporting that their numbers still look wrong after trying this?",
+   "d": "Is the user switching to another topic, like payroll or tax filing?"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["u", "hey how do I void an invoice?"], ["a", "Open the invoice, choose More, then Void. Voided invoices stay in your records but no longer count toward totals. Is there anything else you need, for example help with payroll or sales tax returns?"]], "msg": "yeah the sales tax one actually", "why": "picks a different topic offered by assistant"},
+   {"gold": "c", "ctx": [["a", "Duplicate bank feed lines usually come from connecting the same account twice. Remove the older connection and the extra transactions will disappear after the next sync."]], "msg": "Hmm 😅 I removed the duplicate connection but my reports still show a balance 640 higher than the bank!", "why": "fix tried, figures still wrong"},
+   {"gold": "b", "ctx": [["u", "Good morning. How do I match a bank deposit to an invoice?"], ["a", "In the Banking tab, select the deposit and click Match next to the invoice it pays. The invoice then shows as paid."]], "msg": "Could you please show me exactly where the Match button is, step by step? I cannot find it on my screen.", "why": "asks for step-by-step screens"},
+   {"gold": "a", "ctx": [["a", "Card sales are booked on the day the payment provider pays out, which is usually one or two days after the actual sale. That is why the daily totals in your books differ from your till reports."]], "msg": "Ahh okay, so card sales get booked a day or two late, that's why my totals never matched. Right, I can sort out my books now.", "why": "understood the reason, ready to proceed"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["a", "To reconcile a Stripe payout, open the Banking tab, select the deposit and match it to the invoices it covers. The difference should then show as zero."]], "msg": "right, now what about payroll, how do i add my two part timers", "why": "moves on to payroll, a new topic"}
+  ]
+ },
+ {
+  "id": "tr_203",
+  "node": {"name": "partner_portal_next_step", "description": "Pick the onboarding action an overseas distributor wants to take next."},
+  "conditions": {
+   "a": "Sign distribution agreement",
+   "b": "Book agent training",
+   "c": "Get sales collateral",
+   "d": "Check territory rights",
+   "e": "Amend signed contract"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "Our lawyers finished reading the document you emailed and our director is ready to put his name on it.", "why": "ready to sign the unsigned agreement"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e"], "ctx": [], "msg": "Sorry to bother you, but we're happy with the agency contract exactly as it is, no changes at all, and I just want to know how we sign it and where to send it back? I hope that's alright.", "why": "wants to sign unchanged draft, not amend"},
+   {"gold": "d", "ctx": [], "msg": "May I ask whether another distributor already holds the rights for southern Chile?", "why": "asks about territory exclusivity"},
+   {"gold": "e", "ctx": [["a", "Welcome to the partner portal. What would you like to do?"]], "msg": "hey so we signed the contract back in March but the minimum order needs to drop from 500 to 300 units, can we change that?", "why": "changes a term of a signed contract"},
+   {"gold": "b", "ctx": [], "msg": "My new sales team starts Monday and they know absolutely nothing about your pumps 😊 Is there a course they could sit in on?", "why": "team needs product training"}
+  ]
+ },
+ {
+  "id": "tr_204",
+  "node": {"name": "pickup_detail_reply_type", "description": "Identify what kind of detail the customer's reply gives for a bulky pickup."},
+  "conditions": {
+   "a": "The customer names the furniture or appliances that need to be taken away.",
+   "b": "Caller gives the size, weight or total volume of the load.",
+   "c": "Customer states a day or time window that suits them for the pickup."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c"], "ctx": [["u", "Good morning, I would like to arrange a collection."], ["a", "Certainly. To quote correctly, how large is the load in total?"]], "msg": "In total the pile comes to approximately five cubic metres, and I would estimate three hundred kilograms.", "why": "gives volume and weight, not items or date"},
+   {"gold": "c", "ctx": [["a", "Thank you. When would you like the crew to come by?"]], "msg": "Tomorrow would work fine.", "why": "answers with a day"},
+   {"gold": "a", "ctx": [["u", "Need a bulk pickup booked for a house clearance."], ["a", "Happy to help. Which items are we taking?"]], "msg": "One three-seater sofa, a double divan base and a chest freezer, the freezer being WEEE so it needs the separate bay.", "why": "lists specific items"},
+   {"gold": "a", "ctx": [["a", "Which items would you like us to take away?"]], "msg": "Umm the couch plus a couple of mattresses, and maybe the little fridge too", "why": "names furniture and appliances"},
+   {"gold": "b", "ctx": [["a", "How big is the load? A rough weight or volume is enough."]], "msg": "How the hell should I know exactly? A full transit van load, and two blokes couldn't shift it last time.", "why": "describes load size by van load and weight"}
+  ]
+ },
+ {
+  "id": "tr_205",
+  "node": {"name": "registry_service_selector", "description": "Choose which registry service the person is contacting us about."},
+  "conditions": {
+   "a": "Check application status",
+   "b": "Fix clerical error",
+   "c": "Add parent details",
+   "d": "Get apostille",
+   "e": "Change child's name",
+   "f": "Make a complaint",
+   "g": "Book counter appointment",
+   "h": "Order certified copy",
+   "i": "Register late birth"
+  },
+  "examples": [
+   {"gold": "h", "ctx": [], "msg": "A certified copy of my birth certificate is required for my passport application; how may I obtain one?", "why": "needs a certified copy"},
+   {"gold": "b", "ctx": [], "msg": "So the clerk typed Jonsen instead of Jensen on my son's certificate, can that be fixed? Also the new office looks great by the way.", "why": "misspelt surname needs correcting"},
+   {"gold": "i", "ctx": [["u", "hello uh I'm calling about my grandmother"], ["a", "Sure, how can I help with that?"]], "msg": "uh so she was born at home in nineteen fifty one and nobody ever wrote it down anywhere and now she needs a paper for her pension", "why": "birth never recorded, needs late registration"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e", "f", "g", "h", "i"], "ctx": [], "msg": "Hello, I already hold a certified copy of my birth certificate and now need it apostilled for use in Spain. How do I submit it? Regards, Marta", "why": "wants apostille on existing copy, not a new copy"},
+   {"gold": "a", "ctx": [["u", "Registry customer here with a pending filing."], ["a", "Thanks. What do you need?"]], "msg": "Filing ref BR-48217, lodged 3 March, still sitting at 'in processing' with no update. Where does it stand?", "why": "asks status of pending filing"},
+   {"gold": "g", "ctx": [["u", "hey quick one"], ["a", "Hi! How can I help?"]], "msg": "Can I just turn up at your counter on Thursday morning, or do I need a slot? I'm hopeless with online forms.", "why": "asks about visiting the counter and slots"}
+  ]
+ },
+ {
+  "id": "tr_206",
+  "node": {"name": "trip_booking_reply_classifier", "description": "Decide which kind of trip detail the teacher's reply provides."},
+  "conditions": {
+   "a": "The teacher gives the calendar date or date range of the excursion.",
+   "b": "Staff member states how many pupils and accompanying adults are going.",
+   "c": "Teacher flags pupils with allergies, medical needs or mobility requirements to plan for.",
+   "d": "Whoever is booking supplies a purchase order or payment reference for the trip deposit.",
+   "e": "The group leader says what time the party must leave or get back."
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "booking a trip for year 5"], ["a", "Great. Do any of the children need special arrangements, like allergies, medical needs or wheelchair access?"]], "msg": "Two of 'em, one has an epipen and the other can't manage stairs", "why": "reports allergy and mobility needs"},
+   {"gold": "b", "ctx": [["u", "Hello, planning a day at the science museum"], ["a", "Lovely. Who will be coming along?"]], "msg": "Basically two full classes, and I've got three colleagues and a couple of parents helping out.", "why": "describes group makeup, i.e. headcount"},
+   {"gold": null, "nm": "sibling_removed", "intent": "e", "cands": ["a", "b", "c", "d"], "ctx": [["a", "Nearly there. Do you have the coach logistics for me?"]], "msg": "okay so um the coach needs to be at the school gate at like quarter past eight in the morning and then um bring us back by half past three", "why": "gives departure and return times, not a date"},
+   {"gold": "e", "ctx": [["u", "need the coach sorted for the Thornfield trip"], ["a", "Of course. What times does the coach need to be at the school?"]], "msg": "Out at eight forty-five, back by three, same as I told your colleague last week. Write it down this time.", "why": "states leave and return times"},
+   {"gold": "a", "ctx": [["a", "Which date are you planning the trip for?"]], "msg": "Tuesday the ninth would work for us.", "why": "answers with a date"},
+   {"gold": "d", "ctx": [["u", "I already sent the deposit last week."], ["a", "Thanks. Please give me the purchase order or payment reference so I can match it."]], "msg": "PO 60917-B, and that's the second time I've sent it. Honestly your website kept logging me out as well, it's ridiculous.", "why": "supplies PO reference; website gripe is a side issue"}
+  ]
+ },
+ {
+  "id": "tr_207",
+  "node": {"name": "bench_job_dispatch", "description": "Route a customer enquiry to the right workshop queue."},
+  "conditions": {
+   "a": "Resize job - ring sizing up or down",
+   "b": "Setting repair - loose or missing stone, worn prongs",
+   "c": "Engrave add-on - text or monogram on a piece",
+   "d": "Ticket status - is the piece ready for pickup?"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "Got an engagement ring I'd like looked at."], ["a", "Sure, what seems to be wrong?"]], "msg": "That little diamond in the middle rattles around when I shake the ring, and I'm scared it'll fall out one day.", "why": "loose stone, needs setting repair"},
+   {"gold": "a", "ctx": [["a", "Your wedding band is on the bench and measures a size N. What would you like us to do with it?"]], "msg": "Half a size up should do it.", "why": "wants ring made larger"},
+   {"gold": "d", "ctx": [["a", "Hello! What can I do for you today?"]], "msg": "I dropped off a bracelet thing two weeks ago and the lady said a call would come when it's all done? Is that still happening or do I just come by?", "why": "asks whether finished piece is ready"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Do you guys do valuations for insurance? Got my nan's necklace and I need a paper for it.", "why": "valuation request, no such queue"},
+   {"gold": "c", "ctx": [], "msg": "Damn it, I told your counter guy twice I wanted our initials cut inside the cufflinks, so put them on the job already.", "why": "wants initials engraved"}
+  ]
+ },
+ {
+  "id": "tr_208",
+  "node": {"name": "rental_desk_intake", "description": "Determine what the rental customer needs from the equipment hire desk."},
+  "conditions": {
+   "a": "The customer wants to hire a crusher, haul truck or drill rig for a new job.",
+   "b": "Client reports a fault or breakdown on equipment on site and needs a technician.",
+   "c": "The hirer asks to extend the lease on machines already on site.",
+   "d": "Customer wants to send leased equipment back early and arrange pickup.",
+   "e": "Account contact asks about an invoice, deposit or fuel surcharge on their statement.",
+   "f": "Customer wants operator training or certification for staff using the leased machines.",
+   "g": "Someone asks when equipment will be delivered or trucked to the mine site."
+  },
+  "examples": [
+   {"gold": "g", "ctx": [["a", "Thanks for contacting the rental desk. How can I help?"]], "msg": "Where the hell is my drill rig? It was meant to be trucked out to the Kestrel pit by Monday morning and nobody has called me.", "why": "asks where the delivery is"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Who do I talk to about a job as a diesel fitter at your depot? I'm a licensed mechanic.", "why": "job enquiry, not a rental service"},
+   {"gold": "b", "ctx": [["u", "Our site manager asked me to call about the truck."], ["a", "Sure, what's going on with it?"]], "msg": "The truck you sent us makes a horrible grinding noise from the back and a lot of black smoke, so the drivers stopped using it this morning.", "why": "describes a breakdown on site"},
+   {"gold": "a", "ctx": [], "msg": "We got a small gold permit up at Dunmore Ridge and need a mobile crusher plus a drill rig for about eight weeks from next month. Separately, last month's statement had the wrong ABN on it, but that's another matter.", "why": "new hire request; invoice detail is a side note"},
+   {"gold": "c", "ctx": [], "msg": "Rain wrecked our schedule and the drill rig won't be done by the 30th, we're gonna need it another three weeks or so.", "why": "needs equipment kept longer"}
+  ]
+ },
+ {
+  "id": "tr_209",
+  "node": {"name": "seed_order_confirm_gate", "description": "Decide how the user responds after the assistant summarises their seed order."},
+  "conditions": {
+   "a": "Is the user happy with this order summary and ready to place it?",
+   "b": "Does the user want to amend a species, quantity or delivery detail?",
+   "c": "Is the user calling off the whole order?",
+   "d": "Is the user asking something about the seeds or terms before deciding?"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "I need seed for our creek bank planting"], ["a", "To confirm: 200 g of tussock grass mix and 50 g of sedge seed, couriered to 14 Millrace Road on 6 May for $84.20. Shall I place the order?"]], "msg": "Sounds right, go for it", "why": "agrees to the summary"},
+   {"gold": "c", "ctx": [["a", "Here's your summary: 150 g of wildflower mix for the verge, delivery on 3 June, total $61. Do you want me to confirm this?"]], "msg": "Oh no, change of plans! 🙈 The garden club cancelled the planting day, so please don't send anything at all!", "why": "wants the entire order dropped"},
+   {"gold": "b", "ctx": [["u", "Placing an order for wetland restoration seed."], ["a", "Summary: 300 g of rush seed and 100 g of sedge seed, courier to the depot on 12 May. Is that correct?"]], "msg": "Dear team, could you swap the rush seed for a second sedge species and move delivery to 19 May? Kind regards, Liam", "why": "changes species and delivery date"},
+   {"gold": "d", "ctx": [["a", "Your order: 80 g of native daisy seed, collection at the depot on 8 July, total $39.50. Shall I confirm?"]], "msg": "Is that enough for a plot of about forty square metres?", "why": "asks about coverage before confirming"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d"], "ctx": [["a", "Summary of your order: 250 g of saltbush seed and 90 g of grass mix, courier on 21 June, $102.30. Shall I go ahead?"]], "msg": "Actually don't bother with any of it, our group lost the grant money so we aren't planting this year.", "why": "wants whole order dropped, not changed"}
+  ]
+ }
+]

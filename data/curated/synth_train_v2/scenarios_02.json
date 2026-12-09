@@ -1,0 +1,602 @@
+[
+ {
+  "id": "tr_020",
+  "node": {
+   "name": "foundation_enquiry_router",
+   "description": "Decide which scholarship administration topic the applicant or awardee is asking about."
+  },
+  "conditions": {
+   "a": "App status chk: submitted, awaiting panel decision",
+   "b": "Deadline ext / late submission request, open round",
+   "c": "Disbursement query: pay date, amount, missing instalment",
+   "d": "Renewal of continuing award for next acad yr"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "My daughter's grant covers her first year at the polytechnic."],
+     ["a", "Thanks for explaining. What do you need help with?"]
+    ],
+    "msg": "She'd like it to carry on into the next one, how does that work?",
+    "why": "wants the award continued next year"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Hello, I have a question about my scholarship."],
+     ["a", "Sure. Which part of it?"]
+    ],
+    "msg": "The second instalment was due on the 14th and my bank account still shows nothing.",
+    "why": "missing award payment"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "I sent in the paperwork thing back in March, the essay and all the forms, and nobody has said anything since. Is it still being looked at or did it get lost?",
+    "why": "asks where a submitted application stands"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Welcome to the foundation helpline. How can I help?"]
+    ],
+    "msg": "our company would like to fund a new scholarship in our founder's name. Who should we talk to?",
+    "why": "prospective donor, no candidate covers it"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hey, quick question!"],
+     ["a", "Of course, what would you like to know?"]
+    ],
+    "msg": "Our university only released my transcript yesterday 😅 so I will be about three days past the cut-off. Is there any wiggle room? Thanks so much!",
+    "why": "will miss deadline, wants leniency"
+   }
+  ]
+ },
+ {
+  "id": "tr_021",
+  "node": {
+   "name": "visit_booking_reply_classifier",
+   "description": "Classify what kind of information the buyer's reply gives to the assistant's question while arranging a showroom visit."
+  },
+  "conditions": {
+   "a": "Is the buyer proposing a day or time for their showroom visit?",
+   "b": "Is the buyer quoting an account number or an earlier order reference?",
+   "c": "Is the buyer saying they cannot fix a visit time yet and will confirm later?"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b"],
+    "ctx": [
+     ["a", "Which day would you like to come to the showroom?"]
+    ],
+    "msg": "ah no clue yet honestly, our head buyer hasn't even booked her flights. I'll ping you once she has, ok?",
+    "why": "cannot fix a time yet, will confirm later"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I want to see the autumn range."],
+     ["a", "Lovely. Which day would you like to come in?"]
+    ],
+    "msg": "The regional manager hasn't signed off the travel budget, so we're stuck waiting.",
+    "why": "waiting on approval, no date possible yet"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Need to book a visit for our shop team."],
+     ["a", "Happy to arrange that. When would suit you best?"]
+    ],
+    "msg": "Flights land late on the 9th, so the morning of the 10th would be the earliest we could manage.",
+    "why": "implies the 10th morning as the visit time"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "To find your record, could you give me your account number or a reference from your last order?"]
+    ],
+    "msg": "uh it's account number seven seven two uh three nine one I think",
+    "why": "reads out an account number"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Can I book a slot for the spring-summer preview?"],
+     ["a", "Of course. What date works for your team?"]
+    ],
+    "msg": "We can't pick one just yet, we are waiting on our own stock count first. I'll email once we know.",
+    "why": "defers the date until later"
+   }
+  ]
+ },
+ {
+  "id": "tr_022",
+  "node": {
+   "name": "post_policy_answer_reaction",
+   "description": "Decide how the instructor reacts after the assistant has explained a desk copy or examination copy rule."
+  },
+  "conditions": {
+   "a": "Does the instructor seem content with the desk copy policy just explained, with nothing left to ask?",
+   "b": "Does the instructor accept the policy and now want to start a desk copy request?",
+   "c": "Does the instructor contradict the explanation, saying someone at the publisher told them something different?"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Desk copies are free for courses of 30 or more students and usually arrive within 5 working days. Does that cover what you needed?"]
+    ],
+    "msg": "So my 45 students more than clear the bar 🎉 Lovely, that settles my mind, thank you!!",
+    "why": "relieved, nothing further needed"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c"],
+    "ctx": [
+     ["a", "Desk copies of adopted titles ship within 5 working days and are free for courses of 30 or more students. Is that clear?"]
+    ],
+    "msg": "Yes, that works for my course of 60. Please go ahead and set up the request for the organic chemistry text, I will give you my school address.",
+    "why": "accepts and wants to start the request"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "What is the policy for desk copies of the Statistics workbook?"],
+     ["a", "Desk copies of the workbook are only available together with the main text, and only for courses with 30 or more students."]
+    ],
+    "msg": "That is not what our regional representative stated last month. She assured me that the workbook would be supplied separately.",
+    "why": "cites a representative who said otherwise"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "How long do desk copies take?"],
+     ["a", "Usually 5 working days from approval."]
+    ],
+    "msg": "Fine, go ahead and file the request for Marlow's Macroeconomics then. Also, side note, the exam copy portal logs me out every few minutes, which is rather annoying.",
+    "why": "asks to file the request; portal remark is aside"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Examination copies for adopted titles are issued once the adoption form is confirmed with the department chair. Does that answer your question?"]
+    ],
+    "msg": "Noted, so adoption form first and then the exam copy follows. That's me done, cheers.",
+    "why": "understood and finished"
+   }
+  ]
+ },
+ {
+  "id": "tr_023",
+  "node": {
+   "name": "kiosk_service_router",
+   "description": "Work out which counter service the customer is asking for at the kiosk."
+  },
+  "conditions": {
+   "a": "The customer wants a spare cut from an existing house, padlock or mailbox key, including restricted-profile blanks where stock needs checking first.",
+   "b": "The customer wants a car key or remote fob copied or programmed, for example a transponder spare because the only working key was lost.",
+   "c": "The customer wants something engraved, such as a pet tag, name plate or ring inscription, and asks about lettering, fonts or turnaround.",
+   "d": "The customer needs a wristwatch fixed while they wait, for instance a battery change, a new strap or pin, a stuck crown or cracked glass.",
+   "e": "The customer asks practical questions about the kiosk itself, such as opening hours, location, how to pay or how long jobs usually take, without ordering a service."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "um hi there"],
+     ["a", "Hello, welcome to the kiosk. What can we do for you?"]
+    ],
+    "msg": "yeah so our dog got out last week and uh the little disc on his collar is worn smooth so nobody could read our phone number, I need a new one made with the number cut into it",
+    "why": "needs a pet tag with lettering made"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Need 200 uncut 6-pin brass blanks, trade pricing. Do you supply the trade or only retail?",
+    "why": "wholesale blank order, not a listed service"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Good morning! Is it a key, an engraving or a watch today?"]
+    ],
+    "msg": "Last one. It just stopped on my wrist during a meeting yesterday and the hands haven't moved since.",
+    "why": "watch has stopped, needs repair"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "um hello I've got a few things"],
+     ["a", "No problem, what is the first one?"]
+    ],
+    "msg": "okay so uh my mother in law wants to know if you do shoes, but first I need a spare of my front door key, the one with the wavy sides",
+    "why": "main request is a house key copy"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hi, I have a question."],
+     ["a", "Of course, how can I help?"]
+    ],
+    "msg": "Could I get a refund on the keyring torch I bought here last month? The bulb died after two days, but I have the receipt.",
+    "why": "product refund, no candidate covers it"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Is that the little booth near the escalators or the proper shop inside? And are you open late on Saturdays, I can never tell.",
+    "why": "asks location and opening hours"
+   }
+  ]
+ },
+ {
+  "id": "tr_024",
+  "node": {
+   "name": "market_office_router",
+   "description": "Route a vendor's message to the right part of the market office process."
+  },
+  "conditions": {
+   "a": "The vendor wants to reserve a table or stall for a market day, or asks which dates, table sizes and daily fees are available.",
+   "b": "The vendor asks about market rules or reports a problem with another trader, such as permitted goods, set-up and pack-down times, licences or pitch encroachment.",
+   "c": "The vendor wants to cancel, move or get money back for a table that is already booked, or says they cannot attend the booked day."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Hey, welcome to the market office. What do you need?"]
+    ],
+    "msg": "hey, any tables left for the 18th? just a small one, I'm only selling old vinyl",
+    "why": "wants a table for a given date"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hey quick one"],
+     ["a", "Sure, go ahead."]
+    ],
+    "msg": "so I think I dropped my wallet near the coffee van on Sunday, did anyone hand one in?",
+    "why": "shopper lost property, not covered"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I need to talk about my neighbour at the market."],
+     ["a", "Of course. What happened?"]
+    ],
+    "msg": "Third Saturday in a row. His racks are on my half of the pitch again, so do something about it, damn it.",
+    "why": "complaint about another trader encroaching"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "I'd like to book a double table for the first Sunday of next month. Also, is there anywhere nearby that sells cheap coffee for the vendors?",
+    "why": "books a table; coffee question is a side remark"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Pulling out of the 22nd, the trailer's in the shop. Can the deposit roll over to the 29th or is it forfeit?",
+    "why": "cancels booked pitch, asks to move deposit"
+   }
+  ]
+ },
+ {
+  "id": "tr_025",
+  "node": {
+   "name": "advice_desk_router",
+   "description": "Decide which advisory topic the farmer is raising with the consultancy."
+  },
+  "conditions": {
+   "a": "The farmer wants help reading soil analysis results, such as pH, phosphorus or potassium levels, organic matter or what a lab report means for a specific field.",
+   "b": "The farmer wants a fertiliser plan or application rates for a crop, including nitrogen timing, split doses and which product mix suits a particular field.",
+   "c": "The farmer describes symptoms of disease or pest damage, like spots, mildew, wilting or chewed leaves, and wants to identify the cause or choose a treatment.",
+   "d": "The farmer wants to book a field visit or soil sampling appointment with an adviser, or change the date of one already booked.",
+   "e": "The farmer asks about invoices, subscription fees or payment for the advisory service itself rather than any agronomy question.",
+   "f": "The farmer wants to know which rules or grant schemes apply to them, such as nitrate zone limits, spraying buffer strips or scheme deadlines."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Sorry if this is a silly question, but the lab sheet for my north paddock came back with a couple of numbers in red and I think one of them is 5.4. Should I be worried?",
+    "why": "worried about lab sheet values"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Hi, you've reached the advice desk. What's going on at the farm?"]
+    ],
+    "msg": "Wheat leaves have orange dusty patches that rub off on my gloves, started on the lower ones and it's creeping up",
+    "why": "describes symptoms of a leaf disease"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Hello, I've got two things."],
+     ["a", "Go ahead, I'm listening."]
+    ],
+    "msg": "Okay, first I need 3 tonnes of winter barley seed for drilling, and second my cousin wants to hire a combine harvester. Do you do either?",
+    "why": "seed purchase and machinery hire, not covered"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I'm putting 40 acres into oilseed rape this autumn and want it to come up strong, so what does it need to be fed and when?",
+    "why": "asks what to feed a crop and when"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "I farm near the river, about a mile from the reservoir."],
+     ["a", "Thanks. What would you like to check?"]
+    ],
+    "msg": "Forgive me for fretting, but is that area under the nitrate rules, and am I even allowed to spread slurry there after October? I really don't want a fine.",
+    "why": "asks which nitrate rules apply to the location"
+   }
+  ]
+ },
+ {
+  "id": "tr_026",
+  "node": {
+   "name": "seed_desk_handoff",
+   "description": "Decide whether the member should be passed to a volunteer or can keep getting packet help from the assistant."
+  },
+  "conditions": {
+   "a": "Pass to a volunteer",
+   "b": "Keep helping with packets"
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "My tomato packet from last spring didn't sprout at all."],
+     ["a", "I'm sorry about that. Would you like me to look up the packet's batch notes?"]
+    ],
+    "msg": "No, I'd rather have a real person look at it. Also the car park by the shed is a mud pit, just so you know.",
+    "why": "declines lookup, wants a person"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Welcome to the seed library. How can I help?"]
+    ],
+    "msg": "I want to register my allotment as a host for this year's planting swap day. The address is 14 Orchard Lane and I can take about thirty people.",
+    "why": "event hosting registration, neither a person nor packets"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I've asked about this three times now."],
+     ["a", "Sorry about the confusion. The loan limit is six packets per household per season."]
+    ],
+    "msg": "What the lady at the desk told my wife doesn't match that, and the bean packets she took home are being counted against us. This needs sorting out properly.",
+    "why": "unresolved dispute implies needing staff"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "how many packets can i borrow"],
+     ["a", "You can borrow six packets per household per season. Is that clear?"]
+    ],
+    "msg": "got it, and do you have any carrot ones left?",
+    "why": "continues asking about packet availability"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Any chance I could talk to an actual person about the swap day stall? I've got loads of questions.",
+    "why": "asks for a person"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "May I speak with a volunteer about borrowing seeds?"],
+     ["a", "Certainly. If it is a simple matter, such as finding a packet or checking loan limits, I can help right away. Would you prefer to carry on here?"]
+    ],
+    "msg": "Certainly, that would be perfectly acceptable. I merely wish to know which tomato varieties are on the shelf.",
+    "why": "agrees to carry on with the assistant"
+   }
+  ]
+ },
+ {
+  "id": "tr_027",
+  "node": {
+   "name": "uniform_answer_followup",
+   "description": "Classify the customer's reaction right after the assistant answered a uniform question."
+  },
+  "conditions": {
+   "a": "Ack, answer fine, close out",
+   "b": "Follow-up on spec: fabric, sizing, logo placement",
+   "c": "Pushback on quoted price or lead time",
+   "d": "Pivot to reorder or return of delivered stock"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "How long for 80 scrub sets with embroidered logos?"],
+     ["a", "Standard lead time for that quantity is 6 weeks from artwork approval."]
+    ],
+    "msg": "Six weeks is far too long, our ward opens in four. And the invoice from last time had the wrong cost centre on it.",
+    "why": "objects to the lead time; invoice is aside"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "what fabric are the chef jackets made of"],
+     ["a", "The standard chef jacket is a 65/35 poly-cotton twill, 210 gsm."]
+    ],
+    "msg": "um okay that works, so next I need to send back the aprons we got last week, they came in grey instead of black",
+    "why": "moves on to returning delivered aprons"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "What is the minimum order for school blazers?"],
+     ["a", "The minimum is 25 pieces per style."]
+    ],
+    "msg": "Understood. Separately, our procurement office requires a copy of your ethical sourcing certificate for the tender file. Where can I obtain one?",
+    "why": "asks for a compliance document, not covered"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Do you do the nurse tunics in plus sizes?"],
+     ["a", "Yes, sizes run from XS to 5XL."]
+    ],
+    "msg": "ok cool, and can the pocket go on the right instead? matron likes it that side",
+    "why": "asks about pocket placement on the tunic"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "What's the wash temperature for the kitchen whites?"],
+     ["a", "They can be machine washed at up to 60 degrees."]
+    ],
+    "msg": "Sixty works, the laundry contractor runs every load at that.",
+    "why": "answer suits them, nothing more needed"
+   }
+  ]
+ },
+ {
+  "id": "tr_028",
+  "node": {
+   "name": "audit_intake_reply_type",
+   "description": "Determine what kind of information the applicant's reply provides to the assistant's intake question."
+  },
+  "conditions": {
+   "a": "The user gives a certificate or application reference, such as the code on their plastic-free badge or in the confirmation email.",
+   "b": "The user gives a date or period, for example the audit day, an event opening date or the month their renewal falls due.",
+   "c": "The user picks one of the options the assistant listed, for instance shop audit or event audit, by naming it or describing it.",
+   "d": "The user says they do not know or do not have the requested detail yet and would need to look it up or ask someone.",
+   "e": "The user refuses to hand over the requested detail, saying it is private, unnecessary or that they will not share it in chat."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I need an audit booked."],
+     ["a", "Sure. What date would you like the on-site audit to take place?"]
+    ],
+    "msg": "Fourteenth of March, like it says on the form I already sent. Come on.",
+    "why": "gives the audit date"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I'd like to renew my certification."],
+     ["a", "Of course. Could you tell me the certificate reference printed on the badge in your window?"]
+    ],
+    "msg": "My predecessor installed the badge and I have not yet located the paperwork. I shall have to ask him.",
+    "why": "does not have the reference yet"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "We're running a stall at a weekend fair."],
+     ["a", "Understood. Which review do you need: a shop audit, an event audit or a supplier check?"]
+    ],
+    "msg": "Whichever fits pop-up stands that only last a couple of days.",
+    "why": "describes the event audit option"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "Can you check my application?"],
+     ["a", "Certainly. Please give me the application reference from your confirmation email."]
+    ],
+    "msg": "I'm not handing that over in a chat window, sorry, you can look me up by shop name. Also your logo on the website looks pixelated, just saying.",
+    "why": "refuses to share the reference"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Please tell me the date on which your event will open."]
+    ],
+    "msg": "Before I answer, could you please explain what the annual fee for a stall certificate would be?",
+    "why": "asks about fees instead of answering"
+   }
+  ]
+ },
+ {
+  "id": "tr_029",
+  "node": {
+   "name": "desk_query_router",
+   "description": "Decide which kind of desk query the user is making."
+  },
+  "conditions": {
+   "a": "Trader wants to see current open positions or net exposure for a commodity or book.",
+   "b": "Clerk wants the status or terms of a specific contract, like delivery window, quantity or pricing basis.",
+   "c": "User wants to know whether payment for a delivered cargo has been received or settled.",
+   "d": "Trader asks for live or historical prices, forward curve levels or basis for a commodity.",
+   "e": "Clerk wants to correct, amend or cancel a trade that was already booked."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e"],
+    "ctx": [
+     ["a", "Desk assistant here. What do you need?"]
+    ],
+    "msg": "Has the money for the Rotterdam wheat cargo come through yet? The seller keeps asking us.",
+    "why": "asks whether payment arrived for a cargo"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Quick question."],
+     ["a", "Go ahead."]
+    ],
+    "msg": "My terminal login got locked after three tries. Who resets it?",
+    "why": "IT access issue, not covered"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "I entered a maize sale this morning."],
+     ["a", "Noted. What would you like to do about it?"]
+    ],
+    "msg": "I got the amount wrong, it says five hundred tonnes but it should be five thousand. Can that be changed?",
+    "why": "wants to correct a booked trade"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "hey"],
+     ["a", "Hi! What can I do for you?"]
+    ],
+    "msg": "hey what's the delivery window on the sugar deal with Tamsin's lot? Also the coffee machine on our floor is dead again, just so you know.",
+    "why": "asks contract delivery window; coffee is aside"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I'm chasing the cocoa shipment from last month."],
+     ["a", "Understood. Which part of it do you want to check?"]
+    ],
+    "msg": "Whether the invoice got paid yet. Oh and can somebody tell facilities the lift is out on four?",
+    "why": "asks about payment of the cargo invoice"
+   }
+  ]
+ }
+]

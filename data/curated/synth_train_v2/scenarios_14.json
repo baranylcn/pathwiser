@@ -1,0 +1,716 @@
+[
+ {
+  "id": "tr_140",
+  "node": {
+   "name": "pickup_confirmation_gate",
+   "description": "After summarising a scrap pickup booking, decide whether the customer confirms it, wants it moved, or wants it cancelled."
+  },
+  "conditions": {
+   "a": "Confirm the pickup booking",
+   "b": "Reschedule the pickup",
+   "c": "Cancel the pickup"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": [
+     "a",
+     "c"
+    ],
+    "ctx": [
+     [
+      "u",
+      "Hi, I think I have about 400 kg of copper pipe and some aluminium sheet, sorry if that's too little to bother with."
+     ],
+     [
+      "a",
+      "Not at all. I have a pickup pencilled in for Thursday 14 May between 8 and 10 am at 22 Alder Lane, roughly 400 kg of mixed copper and aluminium. Shall I confirm it?"
+     ]
+    ],
+    "msg": "Oh, sorry, I've just realised my brother is away Thursday and nobody will be home to open the gate. I think it might need to go to Friday morning instead, if that's not too much bother?",
+    "why": "asks to move the slot; neither confirm nor cancel"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": [
+     "a",
+     "c"
+    ],
+    "ctx": [
+     [
+      "a",
+      "To confirm: collection of about 1.2 tonnes of steel offcuts from Unit 7, Harrow Industrial Estate, on Friday 3 July at 1 pm. Is that correct?"
+     ]
+    ],
+    "msg": "Collection on Friday won't work, the tractor that hauls our offcuts is in the garage until Monday. Can we do Monday afternoon?",
+    "why": "wants a different day, keeps the job"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "i've got a pile of car batteries and some old radiators out the back"
+     ],
+     [
+      "a",
+      "Okay. So that's a pickup of around 300 kilograms of batteries and radiators on Tuesday the ninth at ten in the morning at 5 Quarry Road. Do you want me to lock that in?"
+     ]
+    ],
+    "msg": "uh yep that all sounds right to me",
+    "why": "agrees to the summarised pickup"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "a",
+      "Confirming your pickup: about 250 kg of brass fittings and old radiators on Wednesday 18 March, 8 to 10 am, at 14 Tanner's Row. Shall I go ahead?"
+     ]
+    ],
+    "msg": "Our gate lock is being swapped on Wednesday morning and the locksmith won't be done until after lunch, so nobody can let your truck in before about 2.",
+    "why": "describes a conflict with the slot, implying a later time"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "a",
+      "Confirming your collection: roughly 90 kg of galvanised gutter and downpipe at 3 Willow Court on Friday between 1 and 3 pm. Is that right?"
+     ]
+    ],
+    "msg": "Somebody from the skip firm took the whole pile of old gutters away this morning, so there's nothing left for you to collect.",
+    "why": "material is gone, so the pickup is pointless"
+   }
+  ]
+ },
+ {
+  "id": "tr_141",
+  "node": {
+   "name": "counter_request_router",
+   "description": "Work out what the person at the pawn counter wants to do next."
+  },
+  "conditions": {
+   "a": "The customer wants an appraisal to find out what an item is worth.",
+   "b": "Borrower wants to pay off a pawn loan in full and take their item back.",
+   "c": "Someone with an open loan asks to extend it by paying only the interest owed.",
+   "d": "The client asks how much they owe on a loan and when it is due.",
+   "e": "A shopper wants to buy or reserve a pre-owned item from the display cases.",
+   "f": "Caller has misplaced the pawn ticket and still needs to claim their item.",
+   "g": "Walk-in wants to sell an item to the shop for cash, with no loan involved.",
+   "h": "Someone is bringing in an item to pawn and wants a new loan against it."
+  },
+  "examples": [
+   {
+    "gold": "f",
+    "ctx": [
+     [
+      "u",
+      "I'd like to collect the ring I left with you in the spring, the one for the money."
+     ],
+     [
+      "a",
+      "Of course. Do you have your pawn ticket with you?"
+     ]
+    ],
+    "msg": "No, I don't think so. I put the little slip in a coat pocket and then the coat went to the charity shop. Is that even allowed, getting it back?",
+    "why": "ticket lost, still wants the ring back"
+   },
+   {
+    "gold": "h",
+    "ctx": [
+     [
+      "a",
+      "Your gold bracelet has been appraised at about 420 dollars. I can lend up to 250 against it, or the shop can buy it from you for 310. Which would you prefer?"
+     ]
+    ],
+    "msg": "Keep it as the loan please, I'll be back for it in January.",
+    "why": "chooses the loan option from the assistant's offer"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Twice now I've asked what my dad's old Omega is actually worth and twice I got a runaround. Just give me a damn number.",
+    "why": "wants a value figure for a watch"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "g",
+    "cands": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "h"
+    ],
+    "ctx": [],
+    "msg": "I'm clearing out my late uncle's tool collection and want to sell the whole lot to the shop for cash today.",
+    "why": "wants an outright sale, not offered"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "I've got a loan on a Fender guitar, due on the 18th."
+     ],
+     [
+      "a",
+      "I can see the loan on the Fender. What would you like to do with it?"
+     ]
+    ],
+    "msg": "Not extending it, no. Got my bonus yesterday so I'll pay the whole thing off and take the guitar home today.",
+    "why": "rejects extension, wants full payoff and item back"
+   }
+  ]
+ },
+ {
+  "id": "tr_142",
+  "node": {
+   "name": "pilotage_desk_triage",
+   "description": "Decide what the caller needs from the pilot dispatch desk."
+  },
+  "conditions": {
+   "a": "The shipping agent wants to book a pilot for a vessel arriving at or leaving the harbor.",
+   "b": "Vessel operator asks to shift the time of a pilotage that is already booked.",
+   "c": "Caller wants to cancel a pilot booking because the ship is no longer sailing.",
+   "d": "Ship's master wants to check when the pilot is due to board a booked job.",
+   "e": "A harbor user asks about pilotage fees, tariffs or invoices for past jobs."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     [
+      "a",
+      "Pilot dispatch desk, go ahead."
+     ]
+    ],
+    "msg": "Your pilot scraped our fender along the quay wall on Tuesday and nobody has filed a word about it. I want to report this incident properly, damn it.",
+    "why": "damage report; no candidate covers incidents"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     [
+      "a",
+      "Pilot dispatch. How may we assist you today?"
+     ]
+    ],
+    "msg": "Good morning,\n\nCould you send me the pilotage charges for the MV Nordkap call on 3 March? We need them to reconcile our port costs.\n\nRegards,\nMaren",
+    "why": "asks for charges of a past call"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "So we've got a bulk carrier arriving Thursday night around 2200 and she'll need a pilot.",
+    "why": "requests a pilot for an arriving ship"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     [
+      "u",
+      "I have a pilot booked for the tanker Aurelia tomorrow morning."
+     ],
+     [
+      "a",
+      "I can see that booking for tomorrow. Is there something you want done with it?"
+     ]
+    ],
+    "msg": "Nothing to change or cancel, honestly. I only need the boarding time so our line handlers know when to be at the quay.",
+    "why": "rejects change and cancel, asks boarding time"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "a",
+      "Pilot dispatch, what can I do for you?"
+     ]
+    ],
+    "msg": "Her charterer has scrubbed the Santa Lucia's voyage altogether, so we won't need a pilot on Saturday any more.",
+    "why": "voyage dropped, booking no longer needed"
+   }
+  ]
+ },
+ {
+  "id": "tr_143",
+  "node": {
+   "name": "bakery_front_router",
+   "description": "Find out whether the customer wants a tasting, a new custom order or to collect a cake."
+  },
+  "conditions": {
+   "a": "Book a flavour tasting",
+   "b": "Order a custom cake",
+   "c": "Schedule cake collection"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "I ordered the lemon drizzle for Saturday's party."
+     ],
+     [
+      "a",
+      "Yes, I have your order for Saturday. What do you need?"
+     ]
+    ],
+    "msg": "My shift ends at 4 on Saturday, so will the cake still be sitting there when I get to you?",
+    "why": "worried about timing of picking the cake up"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Do you sell gift vouchers? I'd like to give my sister one for her birthday.",
+    "why": "voucher purchase is not tasting, order or collection"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "a",
+      "Welcome to Honeycrumb Bakery! I can set up a flavour tasting, take a new cake order, or arrange a collection. Which would you like?"
+     ]
+    ],
+    "msg": "Second option, please. It's for my daughter's christening in April.",
+    "why": "picks the order option from the list"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "What time can I come by tomorrow to collect the carrot cake under the name Okafor?",
+    "why": "asks when to collect a finished cake"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "a",
+      "Thanks for calling back! You were choosing between salted caramel and raspberry for your wedding cake. When would suit you to come in?"
+     ]
+    ],
+    "msg": "Saturday morning would suit us better than a weekday, my fiancé works shifts.",
+    "why": "offers a time for sampling the flavours"
+   }
+  ]
+ },
+ {
+  "id": "tr_144",
+  "node": {
+   "name": "coin_desk_intent",
+   "description": "Determine what the visitor to the coin dealer wants to do."
+  },
+  "conditions": {
+   "a": "Request coin grading",
+   "b": "Sell my collection",
+   "c": "Buy a specific coin",
+   "d": "Check order status",
+   "e": "Get a value estimate"
+  },
+  "examples": [
+   {
+    "gold": "e",
+    "ctx": [
+     [
+      "a",
+      "Welcome to the shop's chat. How can I help?"
+     ]
+    ],
+    "msg": "Just tell me what this 1907 Indian head cent is worth, damn it. I'm not selling it, I only want a number.",
+    "why": "wants a price figure, explicitly not selling"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Can you guys get a coin slabbed? One of my Morgans looks pretty clean to me.",
+    "why": "wants a coin certified and encapsulated"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Are there any of those old silver dollars with the lady on the front for sale? I'd like one for my husband's birthday.",
+    "why": "wants to purchase a particular coin"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": [
+     "b",
+     "c",
+     "d",
+     "e"
+    ],
+    "ctx": [
+     [
+      "a",
+      "Coin shop assistant here. What can I do for you?"
+     ]
+    ],
+    "msg": "Looking to submit a raw 1893-S Morgan to NGC through you, want a straight grade and a slab, no cleaning or conservation.",
+    "why": "wants third-party grading, not valuation"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     [
+      "u",
+      "hi um i ordered a roll of silver eagles last week"
+     ],
+     [
+      "a",
+      "Thanks, I can see order 7091 for a roll of silver eagles. What would you like to know?"
+     ]
+    ],
+    "msg": "um has it gone out yet or is it still on the shelf",
+    "why": "asks whether the placed order has shipped"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Mom's attic gave up three albums of old coins and I'd like to know if you would buy the lot from me.",
+    "why": "offers a coin collection for sale to the dealer"
+   }
+  ]
+ },
+ {
+  "id": "tr_145",
+  "node": {
+   "name": "sleep_centre_router",
+   "description": "Decide which sleep-centre service the patient is asking for."
+  },
+  "conditions": {
+   "a": "Book an in-lab sleep study",
+   "b": "Cancel a booked study",
+   "c": "Reschedule a booked study",
+   "d": "Order a home sleep test",
+   "e": "Ask how to prepare"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": [
+     "a",
+     "b",
+     "c",
+     "e"
+    ],
+    "ctx": [],
+    "msg": "Good afternoon. My physician has suggested a sleep test, but I would much prefer to complete it in my own bed rather than staying at your centre. May I arrange a take-home kit?",
+    "why": "wants a home kit, explicitly not the centre stay"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     [
+      "u",
+      "hey, I've got a sleep study booked for the 12th"
+     ],
+     [
+      "a",
+      "I can see your overnight study on the 12th. What would you like to do with it?"
+     ]
+    ],
+    "msg": "Any chance of the week after instead? My kid's got a recital that night.",
+    "why": "wants a different date for the existing study"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     [
+      "u",
+      "I think my wife says I stop breathing at night? She wants me to get checked."
+     ],
+     [
+      "a",
+      "Thanks for telling me. We can set up a night in one of our private rooms with sensors that monitor your breathing. Shall I look for a date?"
+     ]
+    ],
+    "msg": "Yes, that one please, the sleepover. What do you have toward the end of next month?",
+    "why": "accepts the night at the centre and asks for dates"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "What should I bring for the overnight study, and do I need to avoid caffeine that day?",
+    "why": "asks what to do before the study"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Please cancel my study on the 9th, I've decided to sort this out through my own GP instead.",
+    "why": "drops the booked study altogether"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Last time I tried sleeping in a clinic I lay awake until 5 am with that gunk glued to my head, a total waste of money. My own bed is the only place I sleep and my doctor still wants the data.",
+    "why": "needs data gathered in own bed, implying home test"
+   }
+  ]
+ },
+ {
+  "id": "tr_146",
+  "node": {
+   "name": "record_shop_dispatch",
+   "description": "Decide which part of the record store should handle the customer's message."
+  },
+  "conditions": {
+   "a": "The customer wants to reserve a newly announced release, such as a vinyl pressing, box set or limited edition, before it comes out and pay in advance.",
+   "b": "Customer asks where an order they already placed has got to, for example whether it shipped, when it will arrive or why it is late.",
+   "c": "Someone wants to sell or trade in used records, CDs or hi-fi gear to the shop and asks what it would pay in cash or credit.",
+   "d": "The buyer is hunting for a specific import or out-of-print title the shop does not list, like a Japanese pressing, and wants it sourced with a quote."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Still no tracking email for the Tidewater Hymns box set that was supposed to ship on the 4th.",
+    "why": "asks about the shipment of a placed order"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "Hi, I'm waiting on the Japanese pressing of Kitsune Radio that I paid for in June."
+     ],
+     [
+      "a",
+      "Thanks, I can look that up for you. What would you like to know?"
+     ]
+    ],
+    "msg": "Is it on its way yet? It's been nearly three months.",
+    "why": "asks about arrival of an already-paid import"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "News reached me that the band's tenth-anniversary vinyl is to appear on 14 March in a run of only five hundred, and I should be most grateful to be certain of a copy.",
+    "why": "wants to secure an upcoming limited release"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Nobody round here has the 1983 Japanese pressing of Midnight Glass. Can you guys source things from overseas, and what would it cost?",
+    "why": "asks the shop to find a hard-to-get import"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "There's a pile of my husband's old LPs in the garage plus a record player. I don't know if that's something people buy? Would you give anything for them?",
+    "why": "offers used records and a player for sale"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "The belt on my turntable snapped and the platter barely spins. Do you repair decks, or know somebody who does?",
+    "why": "repair request; no candidate covers it"
+   }
+  ]
+ },
+ {
+  "id": "tr_147",
+  "node": {
+   "name": "audit_finding_severity",
+   "description": "Classify a reported audit result by severity so the right follow-up can be assigned."
+  },
+  "conditions": {
+   "a": "Critical finding: an issue threatening worker safety or legal compliance, such as locked fire exits, signs of forced labor or contaminated raw material, needing escalation to management the same day.",
+   "b": "Major finding: a system or record gap, like uncalibrated measuring tools or missing batch traceability, not an immediate danger but needing corrective action within thirty days.",
+   "c": "Minor finding: a small isolated lapse, such as worn safety stickers or a late training sign-off, that the factory must still fix and evidence within ninety days.",
+   "d": "Observation only: a point worth noting, like cluttered shelving or an inconsistent filing system, that carries no required fix and is simply logged for the next audit visit."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": [
+     "a",
+     "b",
+     "d"
+    ],
+    "ctx": [],
+    "msg": "Auditor's note from the Dongmei plant: the eyewash station tags are overdue for their monthly check on two lines. Small lapse, nothing dangerous, but they do have to correct it and send us the signed record within ninety days.",
+    "why": "small lapse needing a fix; not observation, not major"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Sorry to bother you, but I think this might be serious. The auditor at the Valmora factory said two stairwell fire doors were chained shut during the night shift. Should this go up to management straight away?",
+    "why": "chained fire doors are an immediate safety threat"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     [
+      "a",
+      "Send me what the auditor found and I'll log it."
+     ]
+    ],
+    "msg": "Packing area was a bit of a mess, boxes stacked everywhere, nothing broken though. They don't have to do anything, I just wanted it on record.",
+    "why": "untidiness only, no fix required"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "we got the report back from the Karaman textile mill"
+     ],
+     [
+      "a",
+      "Thanks. What did the auditor find, and how serious is it?"
+     ]
+    ],
+    "msg": "um it's not a safety thing nobody's in danger but there are no calibration records at all for the dye bath thermometers this year so they'll have to fix that properly within the month",
+    "why": "not dangerous, missing records, thirty-day fix"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Kindly advise whether our company may forward the completed audit report to the supplier's other customers, as one of them has requested a copy.",
+    "why": "report-sharing question, not a finding to classify"
+   }
+  ]
+ },
+ {
+  "id": "tr_148",
+  "node": {
+   "name": "studio_handoff_check",
+   "description": "Decide whether the automated assistant can keep helping or a staff member needs to step in."
+  },
+  "conditions": {
+   "a": "Customer has a routine question about session times, package prices or membership terms that the assistant can answer.",
+   "b": "Client reports an injury, double charge or therapist complaint and needs staff."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "u",
+      "hey, I had a deep tissue session yesterday"
+     ],
+     [
+      "a",
+      "Hi! Thanks for coming in. How can I help with that?"
+     ]
+    ],
+    "msg": "Ok so it's way worse today and honestly I think it was what she did. Can somebody call me?",
+    "why": "pain after treatment, wants a person to follow up"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "a",
+      "Welcome to the studio chat. What can I do for you?"
+     ]
+    ],
+    "msg": "Hey, my card got hit twice for the monthly membership and the front desk hasn't answered my email. Someone needs to sort this out.",
+    "why": "double charge needing staff action"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Your site says six sessions in a pack on one page and eight on another, which is damn confusing. Which is it? I'm trying to buy one tonight.",
+    "why": "needs package details, routine information"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     [
+      "a",
+      "Thanks for contacting the studio. How can I help?"
+     ]
+    ],
+    "msg": "hi so I was wondering if you guys are hiring therapists I've been qualified for about two years",
+    "why": "job enquiry; neither routine question nor problem"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I've been seeing the same therapist for a year, and today she made a remark about my weight that I can't stop thinking about.",
+    "why": "implies a complaint about a therapist"
+   }
+  ]
+ },
+ {
+  "id": "tr_149",
+  "node": {
+   "name": "trust_enquiry_router",
+   "description": "Work out which part of the wetland trust should deal with the incoming enquiry."
+  },
+  "conditions": {
+   "a": "A supporter wants to give money to the trust, either one-off or as a monthly gift.",
+   "b": "An individual wants to join a volunteer work party to plant, clear or survey at a site.",
+   "c": "A landowner asks for help restoring a boggy field, pond or ditch on their own property.",
+   "d": "A company, school or club wants to book a group volunteering day at one of the restoration sites.",
+   "e": "A researcher or student asks for water-quality or bird survey data collected on the trust's reserves."
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Three emails now about getting our whole warehouse crew out to plant reeds on a team day, and still no damn date. Also, my receipt for last month's gift never turned up, but the team day is what matters.",
+    "why": "main request is a group day; receipt is secondary"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": [
+     "a",
+     "c",
+     "d",
+     "e"
+    ],
+    "ctx": [],
+    "msg": "Retired in March and now Tuesday and Thursday mornings are completely empty, and I'm pretty handy with a spade.",
+    "why": "individual offering time to help, not a group"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     [
+      "a",
+      "Our next work parties are Saturday 8 June at Gull Fen and Sunday 9 June at Reedbank. Would you like to come along to one?"
+     ]
+    ],
+    "msg": "Sunday sounds better for me. Do I need to know anything about plants?",
+    "why": "picks a work party date as an individual"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "Writing my master's thesis on dragonfly diversity and wondered if the trust has survey records from Kelling Mere I could use.",
+    "why": "asks for survey data for research"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "I own roughly eight acres of low-lying pasture that floods every winter, and I should welcome guidance on whether part of it could be returned to wetland.",
+    "why": "landowner seeking restoration advice"
+   }
+  ]
+ }
+]

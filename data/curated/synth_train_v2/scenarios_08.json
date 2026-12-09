@@ -1,0 +1,196 @@
+[
+ {
+  "id": "tr_080",
+  "node": {"name": "club_reply_classifier", "description": "Work out what kind of information the member's reply gives to the assistant's last question about a trip, swap or show booking."},
+  "conditions": {
+   "a": "Member gives a calendar date or time of day for a trip, swap meet or gem show shift",
+   "b": "Member reads out a membership number or booking reference from a card or email",
+   "c": "Member chooses one of the field trip sites or swap tables just offered",
+   "d": "Member says they cannot remember or never knew the detail being asked for",
+   "e": "Member refuses to hand over the requested personal or payment detail"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "What is the number printed on your club membership card?"]], "msg": "ha, no clue honestly, that card went missing ages ago", "why": "cannot supply the number, does not know it"},
+   {"gold": "e", "ctx": [["a", "What phone number should we use to reach you about your swap table?"]], "msg": "I'd rather not hand out my phone number, sorry. Also the parking at the last gem show was a nightmare, just saying.", "why": "declines to share phone number; parking is a side remark"},
+   {"gold": "a", "ctx": [["u", "Can I book a spot on the geode trip?"], ["a", "Sure! Which day would you like to go?"]], "msg": "so the second Saturday in June works for me", "why": "gives a date for the trip"},
+   {"gold": "c", "ctx": [["a", "We have three sites open this season: Raven Creek, the old Hollis quarry or Dunmore Ridge. Which would you like?"]], "msg": "Ooh, Dunmore Ridge sounds amazing! 😄", "why": "picks one of the offered sites"},
+   {"gold": "b", "ctx": [["u", "I need to update my swap table reservation."], ["a", "Of course. Could you tell me which reservation it is?"]], "msg": "The confirmation email from last week carries the code SW-4471-K in its subject line.", "why": "points to a booking reference code"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e"], "ctx": [["u", "I want to correct my record for the Hollis quarry visit."], ["a", "No problem. On what date did you visit the Hollis quarry last year?"]], "msg": "Oh gosh, I really can't say when it was, I just remember that it was freezing cold.", "why": "cannot recall the date, so no date given"}
+  ]
+ },
+ {
+  "id": "tr_081",
+  "node": {"name": "licence_desk_intake", "description": "Decide which service the caller wants from the council trading licence desk."},
+  "conditions": {
+   "a": "Licence holder wants to renew an existing trading licence before it expires",
+   "b": "Entrepreneur wants to apply for a brand-new trading licence to open a business",
+   "c": "Business owner wants to know how far along an already submitted application is",
+   "d": "Licence holder wants to change the premises address or trading name on a current licence",
+   "e": "Trader wants to pay a licence fee or settle an unpaid balance",
+   "f": "Stallholder wants a one-off permit to sell at a single market day or festival",
+   "g": "Owner wants to close the business and hand the licence back to the council",
+   "h": "Applicant wants to contest a refused application or a suspended licence",
+   "i": "Resident wants to report someone trading on the street without a licence",
+   "j": "Owner wants a replacement copy of a licence that was lost or damaged"
+  },
+  "examples": [
+   {"gold": "f", "ctx": [], "msg": "Hi! 🌟 We are running a cake stall at the harvest fair on the 14th, do we need some kind of one day permit for that? Thanks so much!!", "why": "wants a single-day stall permit"},
+   {"gold": "a", "ctx": [], "msg": "My trading licence runs out at the end of next month and I want to keep going without a gap.", "why": "wants to renew before expiry"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Please provide the dates of the next public consultation meeting on the proposed changes to the night-time economy bylaw.", "why": "council consultation dates, no candidate covers it"},
+   {"gold": "g", "ctx": [], "msg": "We sold the last of our stock yesterday and the shop keys go back to the landlord on Friday. I don't need the paperwork hanging over me any more.", "why": "business ending, wants out of the licence"},
+   {"gold": "d", "ctx": [], "msg": "Our bakery moved to a unit on Mill Street last week, but the licence still shows the old premises.", "why": "licence shows outdated address, needs change"}
+  ]
+ },
+ {
+  "id": "tr_082",
+  "node": {"name": "admissions_question_router", "description": "Identify which admissions topic the prospective student is asking about."},
+  "conditions": {
+   "a": "Is the user asking how to begin or submit an application to the bootcamp?",
+   "b": "Is the user trying to retake or reschedule their entrance assessment?",
+   "c": "Is the user asking about paying tuition in instalments or through a loan?",
+   "d": "Is the user asking how much a course costs in total?",
+   "e": "Is the user asking when the next cohort starts or which start dates are open?",
+   "f": "Is the user asking about scholarships, grants or discounts on the course?",
+   "g": "Is the user asking whether prior programming experience is required to join?",
+   "h": "Is the user asking what topics or question types the entrance assessment covers?",
+   "i": "Is the user asking to defer their accepted place to a later cohort?"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e", "f", "g", "h", "i"], "ctx": [["a", "Welcome to the admissions assistant. What can I do for you?"]], "msg": "I bombed the logic section of the entrance test yesterday because my internet died halfway through. Is there a way to take it again?", "why": "wants a second attempt at the test, not info about content"},
+   {"gold": "a", "ctx": [], "msg": "A cousin of mine finished your program and landed a developer job. I want the same path, where do I even begin?", "why": "wants to start the route in, i.e. apply"},
+   {"gold": "c", "ctx": [["u", "how much is the full time course"], ["a", "The full-time course is 11,400 for 16 weeks. Can I help with anything else?"]], "msg": "And can I split that up somehow, like paying a bit each month?", "why": "asks for monthly instalments of the quoted price"},
+   {"gold": "h", "ctx": [["a", "Your entrance assessment is booked for Thursday at 10:00. Anything else?"]], "msg": "Not sure what I should even be revising for it.", "why": "wants to know what the assessment will cover"},
+   {"gold": "b", "ctx": [], "msg": "That entrance test with the puzzles, I want to do it over again, is that even possible?", "why": "wants to redo the entrance test"}
+  ]
+ },
+ {
+  "id": "tr_083",
+  "node": {"name": "quote_reaction_node", "description": "Decide how the customer reacts to the diagnosis or quote the assistant has just given for their device."},
+  "conditions": {
+   "a": "Customer accepts the quote and wants the repair on this device to go ahead",
+   "b": "Customer wants the costs split into parts and labour, or the faults explained item by item",
+   "c": "Customer disputes the diagnosis, saying the fault found is not the one they reported",
+   "d": "Customer turns down the quote and wants the device sent back unrepaired"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["a", "Your laptop needs a new battery and a keyboard ribbon. The estimate is 148 including labour."]], "msg": "hmm so how much of that 148 is actually the parts, I can't tell what the labour bit is", "why": "asks for parts versus labour breakdown"},
+   {"gold": "d", "ctx": [["a", "The screen replacement for your phone comes to 212 and takes about five working days."]], "msg": "Thank you, but that is more than the phone is worth. Please return it to me as it is.", "why": "declines the price, wants device back"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["u", "did you look at my tablet yet"], ["a", "Yes, the charging port is damaged. Replacement is 96 and ready in three days."]], "msg": "That's too much for me, just post it back the way it is and I'll deal with it myself.", "why": "refuses the repair, wants device returned"},
+   {"gold": "a", "ctx": [["u", "what is wrong with my laptop and what will it cost?"], ["a", "The motherboard has a failed power chip. Fixing it costs 180 and takes four working days."]], "msg": "Fine. Just get it done, I want it back already.", "why": "accepts the price, tells them to proceed"},
+   {"gold": "c", "ctx": [["a", "Our technician found liquid damage on the logic board, so the repair is not covered by warranty."]], "msg": "I find that surprising, as the device has never been near any liquid; the fault appeared right after a software update.", "why": "contests the diagnosis with a different cause"}
+  ]
+ },
+ {
+  "id": "tr_084",
+  "node": {"name": "valuation_enquiry_router", "description": "Choose what the client needs from the valuation office."},
+  "conditions": {
+   "a": "Homeowner wants to book a valuation survey of their property",
+   "b": "Client wants to move or cancel a survey visit that is already booked",
+   "c": "Client wants to know when a finished valuation report will be delivered",
+   "d": "Client wants the figures and terms in their valuation report explained in plain language",
+   "e": "Client disagrees with the valuation figure and wants it formally reviewed",
+   "f": "Prospective client wants a fee estimate for valuing a particular type of property",
+   "g": "Client wants to pay the valuation invoice or ask how payment works",
+   "h": "Client wants the report sent to them again because they lost or never received it",
+   "i": "Client wants the report corrected for a factual mistake such as the wrong floor area",
+   "j": "Client wants to send extra papers, like a lease or floor plans, ahead of the survey"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "hi, I have a survey booked for next week"], ["a", "I see it, Thursday 9 March at 10:00. What would you like to do?"]], "msg": "ugh my boss just put me on an early shift thursday so I can't be home that morning", "why": "cannot attend, needs the visit moved"},
+   {"gold": "e", "ctx": [], "msg": "Regarding my report: the figure of 342,000 appears to me to understate the property considerably, and I would like it to be reviewed.", "why": "disputes the value and asks for review"},
+   {"gold": "a", "ctx": [["u", "hello"], ["a", "Welcome to the valuation office. How can I help?"]], "msg": "we are selling mum's flat and the estate agent said somebody has to come and look at it and put a number on it", "why": "needs a surveyor to value the flat"},
+   {"gold": null, "nm": "sibling_removed", "intent": "h", "cands": ["a", "b", "c", "d", "e", "f", "g", "i", "j"], "ctx": [["u", "hey quick one about my report"], ["a", "Of course, what do you need?"]], "msg": "Accidentally trashed the email it came in, could you shoot it over again?", "why": "wants the report re-sent, not corrected"},
+   {"gold": "c", "ctx": [["a", "Your survey at 14 Alder Row was completed on Monday."]], "msg": "Right. And when do I get it? Also, your phone line was engaged for twenty minutes yesterday.", "why": "asks when the report will arrive; phone complaint aside"}
+  ]
+ },
+ {
+  "id": "tr_085",
+  "node": {"name": "print_bureau_front_desk", "description": "Decide which part of the print bureau's service the customer is contacting about."},
+  "conditions": {
+   "a": "Customer needs a price and turnaround estimate for printing a part from an existing design file, naming a material and quantity.",
+   "b": "Alter an order already placed, such as switching material, colour or quantity, before printing starts; this does not include cancelling the order entirely.",
+   "c": "Someone asking where their finished prototype or batch is: courier tracking, expected delivery date, or a parcel marked delivered that never showed up.",
+   "d": "Received parts are faulty or wrong (warped layers, off dimensions, cracks) and the customer wants a reprint, refund or inspection of them.",
+   "e": "Help is needed preparing a 3D model for printing, for example repairing a mesh that will not slice or choosing wall thickness and material."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Kindly send me your company's VAT registration number and invoicing address, as I wish to set you up as a supplier.", "why": "supplier paperwork request, no candidate covers it"},
+   {"gold": "b", "ctx": [["u", "I ordered 20 brackets in grey PLA yesterday"], ["a", "Got it, that order is queued and has not started yet. What do you need?"]], "msg": "no I don't want to cancel it, just swap the grey for black and make it 30 instead", "why": "wants to modify material and quantity, not cancel"},
+   {"gold": "c", "ctx": [], "msg": "The courier site says my prototype shell was delivered on Tuesday but there is nothing at my door. Where is it?", "why": "parcel marked delivered but missing"},
+   {"gold": "a", "ctx": [], "msg": "How much would 50 copies of this hinge cost in nylon, and how fast could you ship them?", "why": "asks price and lead time for a run"},
+   {"gold": "e", "ctx": [], "msg": "my slicer keeps saying the mesh has holes, can you help me clean up the file or whatever", "why": "needs help fixing a mesh to print"},
+   {"gold": "d", "ctx": [["u", "The box with my plastic cog wheels is here"], ["a", "Great, how can I help with it?"]], "msg": "they came but the teeth are all fuzzy and a few don't fit onto the shaft, is that normal or am I doing something wrong?", "why": "describes defective received parts"}
+  ]
+ },
+ {
+  "id": "tr_086",
+  "node": {"name": "harvest_desk_router", "description": "Decide what the person contacting the harvest placement desk needs."},
+  "conditions": {
+   "a": "Farmer wants a crew of seasonal pickers for upcoming harvest dates",
+   "b": "Worker wants to submit or correct the hours on a weekly timesheet",
+   "c": "Worker wants to know when and how pay for finished shifts arrives",
+   "d": "Farm manager wants a worker removed or replaced because it is not working out",
+   "e": "Worker wants to report an injury or a safety hazard on the farm",
+   "f": "Worker whose contract ended wants to be placed on another farm"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["a", "Harvest desk here. What do you need today?"]], "msg": "Last fortnight I picked strawberries and the money hasn't come yet, or maybe it comes later, how does the payday thing work here? Also my boots are falling apart.", "why": "asks when wages arrive; boots are a side remark"},
+   {"gold": "b", "ctx": [["a", "It's Friday, so timesheets close at 17:00 today."]], "msg": "oh right, I think I wrote six hours down on Tuesday but we were out there more like nine", "why": "wants to correct recorded hours"},
+   {"gold": "a", "ctx": [["u", "morning"], ["a", "Good morning, this is the placement desk. How can I help?"]], "msg": "Fifteen people needed from 3 September for the plum harvest, about three weeks. Also, the barn roof needs repair, but that is another matter.", "why": "requests a picking crew; barn is aside"},
+   {"gold": "f", "ctx": [["u", "Hello! 🌧️ My pea contract ended early because of the rain."], ["a", "Sorry to hear that. What would you like to do?"]], "msg": "Hoping you can find me another farm to work on soon! 🌾 I'm free from Monday 😊", "why": "wants a new farm placement"},
+   {"gold": "e", "ctx": [["u", "help"], ["a", "Sure, what's going on?"]], "msg": "A ladder in the cherry shed has a cracked rung and Pete from my crew twisted his ankle on it this morning, he needs it logged. Separate thing, my payslip has the wrong tax code.", "why": "reports injury and hazard; tax code is aside"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Hi, I start at the apple orchard next week"], ["a", "Welcome aboard! What can I help with?"]], "msg": "Can you tell me if the agency arranges somewhere for us to sleep, like a caravan or a bunkhouse?", "why": "accommodation question, no candidate covers it"}
+  ]
+ },
+ {
+  "id": "tr_087",
+  "node": {"name": "lawn_plan_menu", "description": "Route a subscriber's request about their lawn care plan."},
+  "conditions": {
+   "a": "Skip an upcoming visit",
+   "b": "Move a visit to another day",
+   "c": "Cancel the subscription",
+   "d": "Report a lawn problem"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "Your next mowing visit is Thursday 12 June between 8 and 12."]], "msg": "Grass has barely grown in this drought, so cutting it Thursday seems pointless.", "why": "implies no point having this visit, skip it"},
+   {"gold": "b", "ctx": [], "msg": "Thursday doesn't work for me, the plumber is coming all morning and he'll need the gate. Friday would suit better.", "why": "asks for a different day for the visit"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d"], "ctx": [], "msg": "Can you leave out the 24th visit altogether? No need to come that week, just carry on as normal after.", "why": "wants the visit dropped, not moved"},
+   {"gold": "c", "ctx": [["a", "Your seasonal plan renews on 1 March for 480. Anything you want to change before then?"]], "msg": "Actually yes, don't renew it, we're moving.", "why": "ends the plan rather than renewing"},
+   {"gold": "d", "ctx": [], "msg": "There's a bald yellowish patch by the oak since your last treatment, it looks scorched. Also can you update my email to the new address?", "why": "reports damaged patch; email is aside"}
+  ]
+ },
+ {
+  "id": "tr_088",
+  "node": {"name": "gravel_dispatch_menu", "description": "Pick what the contractor wants done with a gravel or sand delivery."},
+  "conditions": {
+   "a": "Order a gravel or sand drop",
+   "b": "Move a delivery slot",
+   "c": "Cancel a booked load",
+   "d": "Locate a truck en route"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "Your 6-tonne load of 20mm gravel is booked for this morning between 7 and 11."]], "msg": "It's nearly noon and nothing has shown up yet. Where is it?", "why": "asks where the booked load is"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Good afternoon, what is the capital of Australia? Quiz night is tonight and my team is stuck. Regards, Dana", "why": "general knowledge, unrelated to deliveries"},
+   {"gold": "b", "ctx": [], "msg": "um so I have a load coming friday morning but the concrete crew got delayed so can we make it the afternoon instead oh and uh do you also sell topsoil", "why": "wants delivery moved to afternoon; topsoil is aside"},
+   {"gold": "c", "ctx": [["u", "yeah hi it's about my booking for the driveway job"], ["a", "Sure, I have you down for eight tonnes of crushed stone on Monday. What would you like to do?"]], "msg": "uh no I don't want to move it anymore, the whole job got scrapped so um nothing should come out at all", "why": "job scrapped, load should not come at all"},
+   {"gold": "a", "ctx": [], "msg": "Dear dispatch, we need four tonnes of washed sand delivered to 22 Beacon Lane next Wednesday. Regards, Priya", "why": "orders a sand delivery"}
+  ]
+ },
+ {
+  "id": "tr_089",
+  "node": {"name": "install_sign_off", "description": "Decide how the customer responds to the installation summary the assistant asked them to confirm."},
+  "conditions": {
+   "a": "Approve the proposed installation",
+   "b": "Alter layout, items or dates",
+   "c": "Scrap the whole project"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "To confirm: a climbing frame with slide for Ashgrove Primary, installed on 9 October for 14,200. Shall we proceed?"]], "msg": "Before I answer, could you tell me whether the safety inspection certificate remains valid for ten years?", "why": "asks about certificate validity, none of the options covers it"},
+   {"gold": "a", "ctx": [["a", "Just to confirm: swing set and rubber surfacing for Linden Park, installation 3 to 5 March, total 9,850. Do you want me to book it?"]], "msg": "Yes, go ahead.", "why": "agrees to book the summarised install"},
+   {"gold": "c", "ctx": [["u", "I'm calling about the Hartwell Road playground quote"], ["a", "I have it: a timber fort and rope bridge, 18,300, installation 22 July. Would you like to confirm?"]], "msg": "Our council has pulled the funding, so we have to stop this project completely.", "why": "funding gone, abandons the project"},
+   {"gold": "b", "ctx": [["u", "ready to sign off on the playground thing"], ["a", "Here is what I have: a roundabout, two slides, 7,700 total, installation 4 August. Confirm?"]], "msg": "almost, but can we swap the roundabout for a sandpit, and make it the 11th instead", "why": "wants different item and date"},
+   {"gold": "a", "ctx": [["a", "Summary: two spring riders, a bench and fencing for the Marlow nursery garden, install week of 18 June, 6,420 in total. Is this correct?"]], "msg": "That's all correct, thanks.", "why": "confirms the summary is right"},
+   {"gold": "c", "ctx": [["a", "Please confirm the order: a multi-play tower and wet-pour surface for Kestrel Close, 12,950, install on 2 November."]], "msg": "No, not going ahead with it anymore.", "why": "drops the project after the summary"}
+  ]
+ }
+]

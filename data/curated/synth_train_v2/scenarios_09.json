@@ -1,0 +1,171 @@
+[
+ {
+  "id": "tr_090",
+  "node": {"name": "buyback_front_desk_router", "description": "Decide what the customer wants to do at the buyback counter next."},
+  "conditions": {
+   "a": "Offer books for purchase",
+   "b": "Check credit balance",
+   "c": "Spend store credit",
+   "d": "Cash out credit",
+   "e": "Gift credit to someone",
+   "f": "Reserve a title"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "um so i've got like forty-five pounds on my card from last month and there's a cookbook in the window that i really want", "why": "has credit, wants to buy a book with it"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e", "f"], "ctx": [["a", "Welcome to the buyback desk, what can I do for you?"]], "msg": "Look, I don't want more books, I've got three shelves of unread ones. Just hand my leftover credit back to me as actual money, damn it.", "why": "wants credit turned into cash; cash-out not offered"},
+   {"gold": "f", "ctx": [["u", "You got that 1962 fungi field guide? Website just says 'maybe', great help."], ["a", "Yes, one copy on the nonfiction shelf at fourteen pounds. Anything else I can do?"]], "msg": "Fine, keep it behind the counter till Saturday then. Last time you lot sold mine out from under me.", "why": "asks to set the discussed book aside"},
+   {"gold": "d", "ctx": [], "msg": "so my aunt's old books got me a ton of credit last spring and honestly I'd rather have the money, rent's due", "why": "prefers money over credit"},
+   {"gold": "a", "ctx": [["u", "i cleared out my late father's study and there are about sixty paperbacks in the car"], ["a", "I'm sorry for your loss. Would you like us to go through them and make you an offer?"]], "msg": "yes please that would be great um and how long does it usually take", "why": "accepts having the paperbacks assessed for an offer"}
+  ]
+ },
+ {
+  "id": "tr_091",
+  "node": {"name": "post_quote_followup", "description": "Decide how the boat owner reacts after the loft has answered their question."},
+  "conditions": {
+   "a": "Is the owner satisfied and ready to go ahead with the job?",
+   "b": "Is the owner asking for more detail on cloth weight or stitching?",
+   "c": "Is the owner saying the advice doesn't fit their sail?",
+   "d": "Is the owner raising a different boat, sail or order?"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "My genoa has a tear along the leech, can it be patched?"], ["a", "Yes, a leech tear like that can be fixed with a sewn-in Dacron patch and new tape, usually three working days."]], "msg": "The tear isn't on the leech, though. It's the lower panel where the sheet rubs against the shrouds.", "why": "corrects where the damage is, advice does not fit"},
+   {"gold": "a", "ctx": [["a", "A new mainsail cover in marine acrylic would be 380 pounds, ready in two weeks."]], "msg": "Alright, no need to go through other cloths, that price is fine. Put me down for it.", "why": "accepts the price and wants to proceed"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "How long to restitch a spinnaker seam?"], ["a", "Usually two days in the loft, 45 pounds per metre of seam. Anything else?"]], "msg": "My dishwasher has been leaking all week and the landlord just isn't picking up.", "why": "household plumbing problem, unrelated to sails"},
+   {"gold": "d", "ctx": [["u", "I have two jobs, the dodger window and a torn tender cover. Could we start with the window?"], ["a", "Of course: new clear vinyl panels sewn in, about 120 pounds, a week in the loft."]], "msg": "Ok, thank you, sorry to rush, but could we talk about the cover now? I'm a bit worried it's too far gone.", "why": "moves on to the other item, the tender cover"},
+   {"gold": "b", "ctx": [["u", "What thread do you use for repairing a cruising chute?"], ["a", "Bonded UV-resistant polyester, size 138, with a triple-stitch zigzag."]], "msg": "Why that size and not something heavier?", "why": "asks for the reasoning behind the thread choice"}
+  ]
+ },
+ {
+  "id": "tr_092",
+  "node": {"name": "estate_query_followup", "description": "Decide how the client reacts after the office has answered their estate question."},
+  "conditions": {
+   "a": "Request a written copy",
+   "b": "Challenge the stated amount",
+   "c": "Ask when funds release",
+   "d": "Ask about another heir"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "Under the will the lake cabin goes to Marla Okonkwo and the savings are split equally between Dev and Priya. Does that answer your question?"]], "msg": "yeah, and what about Aunt Ruth, is she in there somewhere?", "why": "asks about a different possible heir"},
+   {"gold": "a", "ctx": [["a", "The executor has to file the inventory of assets with the probate court within ninety days."]], "msg": "Is there a way I could get that on paper, the thing you just said, to show my sister? I don't know what it's even called.", "why": "wants a printed copy of the stated document"},
+   {"gold": "b", "ctx": [["u", "What's the total value of the estate?"], ["a", "After debts and funeral costs the net value comes to 214,300."]], "msg": "Hm. That seems awfully low to me, honestly.", "why": "doubts the amount just given"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Who are the legal heirs of Walter Brandt?"], ["a", "Under intestacy rules his widow and two daughters share the estate."]], "msg": "Thanks, I also need to update the mailing address you have on file, I moved last month.", "why": "address change, not covered by any reaction"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "Does my brother have to sign everything too?"], ["a", "Yes, both co-executors must sign the court filing."]], "msg": "Oh ok. And if I don't want to do all this paperwork anymore, can I just stop being the one in charge?", "why": "asks about resigning as executor, not covered"}
+  ]
+ },
+ {
+  "id": "tr_093",
+  "node": {"name": "booking_confirmation", "description": "Decide whether the customer accepts the summarised appointment or wants it altered."},
+  "conditions": {
+   "a": "The customer agrees the booking details are right and wants the visit scheduled.",
+   "b": "The customer wants to change a detail of the booking, such as the date, address or treatment."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "To confirm: wasp nest removal at 14 Alder Close, Thursday 9 March between 8 and 10 am, 150 pounds. Shall I book that?"]], "msg": "yep sounds good, go for it", "why": "agrees to the summarised booking"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "I need someone to look at what I believe are carpenter ants in the garage."], ["a", "Booked: inspection at 22 Marsh Lane, Monday 17 June at 1 pm. Do you confirm?"]], "msg": "Before I confirm, may I ask whether the product you use is safe for my two cats and the aquarium in the garage?", "why": "asks a safety question, neither confirms nor changes"},
+   {"gold": "a", "ctx": [["u", "Mice in the loft again, need them dealt with this week."], ["a", "Treatment visit at 7 Quarry Row, Wednesday afternoon, 95 pounds. Is all of that correct?"]], "msg": "Wednesdays I'm home all day anyway, so there will be someone to let your man in.", "why": "implies the slot suits them, so proceed"},
+   {"gold": "a", "ctx": [["u", "booking a flea treatment for the flat please"], ["a", "Flea treatment at Flat 4, Dunmore House, Saturday 10 am, 110 pounds. Shall I confirm?"]], "msg": "Yes that's right, go ahead. Also my neighbour's bins are overflowing again and it's honestly disgusting, someone should do something.", "why": "confirms; the bins remark is a side comment"},
+   {"gold": "b", "ctx": [["u", "Need a bed bug inspection at my place."], ["a", "Inspection at 31 Fenwick Road, Friday 8 am, 85 pounds. Is that correct?"]], "msg": "Not that one. Wrong day AND wrong address, I told you my sister's flat, twice already.", "why": "rejects the day and address, wants them changed"}
+  ]
+ },
+ {
+  "id": "tr_094",
+  "node": {"name": "walking_tour_desk_router", "description": "Decide what the visitor wants from the guide desk."},
+  "conditions": {
+   "a": "The visitor wants to hire a private guide for their own party.",
+   "b": "The visitor wants to change or cancel a tour that is already booked.",
+   "c": "The visitor wants to reserve a seat on a scheduled shared group tour."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["a", "Welcome to the guide desk, how can I help?"]], "msg": "Hi, is it even possible to have a guide just for us, like only my wife and our two kids, not the big group where you follow a flag?", "why": "wants a private guide, not a shared tour"},
+   {"gold": "c", "ctx": [["u", "Good afternoon. I am visiting the city alone next week."], ["a", "Welcome! What would you like to do while you are here?"]], "msg": "I would prefer to walk with other travellers rather than pay for a whole guide to myself, if there is a Tuesday morning departure.", "why": "wants to join a shared departure"},
+   {"gold": "a", "ctx": [], "msg": "We need a licensed guide just for my parents' fortieth anniversary, a two-hour walk through the old town on 12 June.", "why": "hires a private guide for the family"},
+   {"gold": "b", "ctx": [], "msg": "My flight got moved and I now land after noon, so the Saturday castle walk I booked is going to be impossible.", "why": "existing booking no longer works, needs change"},
+   {"gold": "a", "ctx": [], "msg": "Good evening. I wish to arrange a private guide for six colleagues on the third of October. Incidentally, our hotel has misplaced my reservation, which is vexing, but that is a separate matter.", "why": "private guide for a group; hotel remark is a side note"},
+   {"gold": "c", "ctx": [], "msg": "Any spots left on the Thursday evening ghost walk? Also, is it true the old bridge is closed for repairs?", "why": "asks for a seat on a scheduled walk"}
+  ]
+ },
+ {
+  "id": "tr_095",
+  "node": {"name": "society_help_router", "description": "Decide what kind of help the member is asking the society for."},
+  "conditions": {
+   "a": "Is the member asking how to begin or continue tracing a family line?",
+   "b": "Does the member want staff to pull a specific record from the county archive?",
+   "c": "Is the member asking about their subscription, renewal or access to member-only material?"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "Renewal never posted, so the member-only parish register transcriptions and the 1881 index are locked for me.", "why": "locked out of member material after renewal"},
+   {"gold": "a", "ctx": [["u", "I'm trying to find where my grandmother came from."], ["a", "Do you have her full name and an approximate year of birth?"]], "msg": "Well, Maria, I think, around nineteen-twenty? Is that enough for you to work out where she came from?", "why": "gives details to get help tracing her origins"},
+   {"gold": "b", "ctx": [["u", "Good morning."], ["a", "Good morning, how can the society help you today?"]], "msg": "Please could your volunteers retrieve the 1871 census entry for the Pryce household in Llandrow from the county archive?", "why": "asks for a specific archive record to be fetched"},
+   {"gold": "a", "ctx": [["u", "Hello, I have been looking at my family tree."], ["a", "Of course. What would you like to do?"]], "msg": "I do not need a record copied from the archive; I need advice on where to begin searching for my great-grandfather's origins.", "why": "rejects a record pull, wants guidance on how to start"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Can I donate my late husband's collection of old photographs to the society?", "why": "donation of items, not covered by any condition"}
+  ]
+ },
+ {
+  "id": "tr_096",
+  "node": {"name": "market_desk_triage", "description": "Classify the trader's request so it reaches the right team at the market desk."},
+  "conditions": {
+   "a": "The trader says the weight on the scale ticket is wrong and wants it rechecked.",
+   "b": "The trader wants to book an early auction slot for tomorrow morning.",
+   "c": "The trader needs billing address, credit limit or contact details on the account changed.",
+   "d": "The trader reports that a delivered consignment arrived spoiled, warm or damaged.",
+   "e": "The trader asks for cold-room or loading-dock space for an incoming delivery."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "hey does the desk sell crushed ice by the bag or only by the tonne", "why": "ice sales question, no category covers it"},
+   {"gold": "c", "ctx": [], "msg": "we've moved the shop to a new unit so invoices need to go to the new address now, and my phone number changed too", "why": "new billing address and phone number"},
+   {"gold": "e", "ctx": [["a", "Fish desk here. What can I do for you?"]], "msg": "Two lorries of frozen stuff are coming in at four tomorrow and I've got nowhere to put it, my own freezer is packed.", "why": "needs storage space for an incoming delivery"},
+   {"gold": "d", "ctx": [["u", "I took delivery of forty crates of mackerel this morning."], ["a", "Thanks for letting us know. What's the matter with the delivery?"]], "msg": "Half the crates were soft and smelled off when we opened them. Also your car park sign is pointing the wrong way, someone's going to get blocked in.", "why": "spoiled fish; the car park sign is a side topic"},
+   {"gold": "b", "ctx": [], "msg": "Sorry, I think I need a slot at the early auction tomorrow, the six o'clock one? I always worry they run out. My van's also making a weird noise but I'll sort that.", "why": "wants an early auction slot; van noise is aside"}
+  ]
+ },
+ {
+  "id": "tr_097",
+  "node": {"name": "pool_visit_confirmation", "description": "Decide whether the customer accepts the summarised pool visit or wants it changed."},
+  "conditions": {
+   "a": "Lock in the appointment",
+   "b": "Amend the appointment details"
+  },
+  "examples": [
+   {"gold": "b", "ctx": [["u", "need my pool opened for the season"], ["a", "Opening visit at 9 Larch Drive on Saturday 3 May, 8-10 am, includes chemical balancing, 240 pounds. Correct?"]], "msg": "No. Not that Saturday, the one after, I said already, damn it.", "why": "rejects the date and asks for a different one"},
+   {"gold": "a", "ctx": [["u", "my pool water is cloudy, can someone come look"], ["a", "A technician will test the water and chemicals at 58 Orchard Way on Wednesday 12 June at 3 pm, fee 70 pounds. Is this right?"]], "msg": "That sounds like what I meant, the... chemistry check? Sorry, I don't know the proper words.", "why": "recognises the summary as what they wanted"},
+   {"gold": "a", "ctx": [["u", "Book the filter backwash and the pump check."], ["a", "Filter backwash and pump check at 17 Cedar Mews, Tuesday 20 August at 10 am, 130 pounds. Shall I book it?"]], "msg": "Right, that's correct, just book the damn thing, this has taken forever.", "why": "confirms the summary, impatient"},
+   {"gold": "a", "ctx": [["u", "Can I get a quote for fixing the leak by the skimmer?"], ["a", "Repair visit for the skimmer leak at 4 Willow Court, Friday 7 February at 11 am, 185 pounds with a 50 pound deposit. Do you confirm?"]], "msg": "The date and price are fine by me, please schedule it.", "why": "accepts date and price, asks to schedule"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "I'd like the pool covered for winter."], ["a", "Winter cover fitting at 12 Birch Lane, Monday 4 November, 9 am, 210 pounds. Is that right?"]], "msg": "Random question, how long should I boil an egg for a soft yolk?", "why": "cooking question, unrelated to the visit"},
+   {"gold": "a", "ctx": [["a", "So that's a chemical check at 26 Hollis Road on Thursday 15 May at 2 pm for 65 pounds. Good to go?"]], "msg": "yep all good, see you then.", "why": "agrees to the summarised visit"}
+  ]
+ },
+ {
+  "id": "tr_098",
+  "node": {"name": "supply_desk_router", "description": "Decide what the business customer wants to do with their supply order."},
+  "conditions": {
+   "a": "Place a new order",
+   "b": "Track a delivery",
+   "c": "Amend an open order",
+   "d": "Cancel an open order"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [], "msg": "so um we got the order confirmation but our site manager just told me the dock will be shut on the fourteenth so can it come on the fifteenth instead", "why": "wants the delivery date of an open order moved"},
+   {"gold": "d", "ctx": [], "msg": "Our landlord just moved us to an in-house cleaning contract, so nobody here needs the pallet you have lined up for Friday.", "why": "pallet no longer needed, implies cancelling the order"},
+   {"gold": "b", "ctx": [["u", "hey, did my bin liners go out yet"], ["a", "Order BL-30915 was picked yesterday afternoon. Anything else?"]], "msg": "No, I'm not changing anything, just wondering where the van is, it was meant to turn up this morning.", "why": "wants delivery location, explicitly not a change"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d"], "ctx": [], "msg": "Good morning. We would like to place an order for six cartons of 90-litre bin liners and two wall-mounted soap dispensers for our new office.", "why": "new order wanted (not offered); sibling is amending open order"},
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b", "d"], "ctx": [], "msg": "Can you push the delivery on our open order to next Monday instead of Thursday? Also the last dispenser you sent keeps dripping.", "why": "wants to amend an open order (not offered), not cancel it"}
+  ]
+ },
+ {
+  "id": "tr_099",
+  "node": {"name": "pattern_shop_triage", "description": "Classify the knitter's message so it goes to the right help queue."},
+  "conditions": {
+   "a": "Resolve a gauge mismatch",
+   "b": "Find a yarn substitute",
+   "c": "Chase a missing order",
+   "d": "Report a pattern error"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [], "msg": "Hi, the chart for the Lindqvist cardigan has the sleeve decrease on row 48 but the written text says row 52. Which one is right? Thanks, Anneke", "why": "chart and text of the pattern contradict each other"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Do you offer wholesale accounts to independent yarn shops? I would like to stock some of your patterns.", "why": "wholesale enquiry, no queue covers it"},
+   {"gold": "a", "ctx": [["u", "I'm making the Fjord pullover in the recommended worsted."], ["a", "Great choice. Did you knit a swatch before you began?"]], "msg": "Over ten centimetres I count only seventeen stitches where the pattern states twenty, and I have already gone up a needle size once.", "why": "swatch gauge differs from the pattern gauge"},
+   {"gold": "b", "ctx": [["a", "The Cobble Throw calls for twelve skeins of Highland Aran, but that colour is sold out. How can I help?"]], "msg": "okay so is there something else I could use for that one, another yarn that knits up the same", "why": "wants an alternative yarn for the sold-out one"},
+   {"gold": "c", "ctx": [["a", "Welcome to the pattern shop help desk. What brings you here?"]], "msg": "Nine days ago I paid for four skeins of merino and two patterns, and nothing has arrived, nor has any dispatch notice.", "why": "paid order has not arrived"}
+  ]
+ }
+]

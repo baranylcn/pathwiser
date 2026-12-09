@@ -1,0 +1,193 @@
+[
+ {
+  "id": "tr_050",
+  "node": {"name": "street_pitch_enquiry_router", "description": "Decide what the trader wants from the street trading licensing team."},
+  "conditions": {
+   "a": "The applicant wants to start a brand new street trading permit from scratch",
+   "b": "An existing permit holder wants to renew a permit that is about to expire",
+   "c": "A pitch holder wants to complain about an obstruction or neighbouring stall",
+   "d": "Caller asks what pitch fees cost and when payments are due",
+   "e": "The trader wants to give up their permit and stop trading at the pitch"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e"], "ctx": [], "msg": "The paper on my Saturday cheese stall expires at the end of the month and I'd rather not lose the pitch.", "why": "wants to keep existing permit going (renewal not offered)"},
+   {"gold": "b", "ctx": [], "msg": "My coffee cart licence for the riverside pitch lapses on 3 November, how do I carry on for another year?", "why": "licence about to lapse, wants to continue"},
+   {"gold": "c", "ctx": [], "msg": "um yeah so the guy with the fish stall next to me keeps stacking his crates across half my pitch every single morning uh and my sister's wedding is next week so I really need this sorted", "why": "neighbour's crates block his pitch; wedding is side detail"},
+   {"gold": "e", "ctx": [["u", "hey quick question about my pitch"], ["a", "Of course. What do you need?"]], "msg": "knees are done, can't stand at the stall past september. no point keeping the pitch really", "why": "stopping trading, no point keeping pitch"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e"], "ctx": [["a", "Licensing team, how can I help?"]], "msg": "Never had a permit in my life and I'm trying to open a waffle stand by the pier. Your damn form is endless, where do I even start?", "why": "first-time application (new permit not offered)"}
+  ]
+ },
+ {
+  "id": "tr_051",
+  "node": {"name": "star_club_front_desk", "description": "Route a member or visitor message to the right club function."},
+  "conditions": {
+   "a": "Star party RSVP / attendee place booking",
+   "b": "New scope loan request (loaner fleet)",
+   "c": "Talk series Q: speakers, dates, venue",
+   "d": "Membership renewal or dues query",
+   "e": "Observing site access issue (gate/padlock codes)",
+   "f": "Loaner scope extension or return-date change",
+   "g": "Outreach rota: volunteer shifts sign-up"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e", "f", "g"], "ctx": [["u", "Hello, I joined the club in September and have just been to my first meeting."], ["a", "Welcome aboard! What can I do for you?"]], "msg": "Looking to take one of the club's telescopes home for a fortnight to try Jupiter, ideally the 6-inch.", "why": "wants a new loan, not an extension of one"},
+   {"gold": "f", "ctx": [["u", "I've had the club's 8-inch dob since the 2nd."], ["a", "Thanks for letting us know. Is there something you need regarding it?"]], "msg": "Could it be another fortnight? Clouds have wrecked every night.", "why": "asks to keep borrowed scope longer"},
+   {"gold": "e", "ctx": [], "msg": "Drove forty minutes to the observing field and the padlock won't open with the code from your email, third time now. Damn thing.", "why": "gate code fails at the observing site"},
+   {"gold": "b", "ctx": [], "msg": "Can I borrow a loaner scope for the Perseids weekend, the 6-inch if it's free? Also page two of the newsletter has Mercury spelled wrong.", "why": "asks to borrow a scope; newsletter typo is side remark"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e", "f", "g"], "ctx": [["u", "hello i saw something on facebook about the club"], ["a", "Welcome! How can I help?"]], "msg": "Is it possible to put my name down for the viewing night on the 3rd? I just want to come and look through the telescopes, not set anything up.", "why": "wants to attend, explicitly not volunteer"},
+   {"gold": "c", "ctx": [["u", "hi i saw your poster at the library"], ["a", "Glad you did! What would you like to know?"]], "msg": "Who is speaking at the next lecture about the planets? A friend said there's one soon.", "why": "asks about the upcoming talk and speaker"}
+  ]
+ },
+ {
+  "id": "tr_052",
+  "node": {"name": "inspection_office_intent", "description": "Work out what the caller needs from the council building inspection office."},
+  "conditions": {
+   "a": "Does the user want to book an inspection of completed or in-progress work?",
+   "b": "Is the user asking why an inspection failed or what a correction notice means?",
+   "c": "Is the user asking whether a permit is needed for a planned project?",
+   "d": "Is the user asking where their submitted permit application stands in review?",
+   "e": "Is the user asking to cancel an inspection that is already scheduled?",
+   "f": "Is the user asking about office opening hours or where to drop off paperwork?",
+   "g": "Is the user asking for a copy of a past inspection report or occupancy certificate?",
+   "h": "Is the user asking to move a booked inspection to another date or time?",
+   "i": "Is the user reporting unpermitted building work by a neighbour or contractor?",
+   "j": "Is the user asking how much a permit or inspection costs, or how to pay?"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e", "f", "g", "h", "i", "j"], "ctx": [], "msg": "need someone out to look at my new deck footings before the concrete goes in, thursday or friday morning would be great", "why": "wants a first inspection booked (booking not offered)"},
+   {"gold": "i", "ctx": [], "msg": "There's a man next door building a whole extra room with no paper on the fence, is that even allowed? Who do I tell?", "why": "describes neighbour's apparently unpermitted build"},
+   {"gold": "d", "ctx": [], "msg": "I submitted my roof permit application three weeks ago and nothing has come back yet. Is it still being reviewed? Also, your car park is a nightmare.", "why": "asks about review status; car park is a side gripe"},
+   {"gold": "j", "ctx": [], "msg": "Hello! 😊 How much will the plumbing permit be for our bathroom reno? Can I pay online? Thank you!", "why": "asks permit cost and payment"},
+   {"gold": "g", "ctx": [], "msg": "My buyer's solicitor says they need something proving the extension was signed off back in 2019, and all I have is the builder's invoice.", "why": "needs proof of past sign-off document"}
+  ]
+ },
+ {
+  "id": "tr_053",
+  "node": {"name": "beach_permit_confirmation", "description": "After summarising the permit application, decide how the applicant responds."},
+  "conditions": {
+   "a": "The applicant says the summary is right and wants the application submitted",
+   "b": "Requester wants to change a detail in the summary, such as the date, headcount or cove",
+   "c": "The user asks a question about the summary or the permit rules before deciding",
+   "d": "Applicant wants to withdraw the application and not go ahead with the event"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "Summary: sunrise yoga session for 40 people at Marram Beach on 12 June, permit fee 85 pounds. Shall I submit the application?"]], "msg": "Thank you, but I would rather we left it there.", "why": "declines to proceed with the application"},
+   {"gold": "b", "ctx": [["u", "I would like to apply for a permit for a seabird survey at Pebble Cove."], ["a", "Summary: seabird survey, 6 volunteers, 3 to 5 August, Pebble Cove north shore. Is this correct, and shall I submit it?"]], "msg": "Not quite. The survey will run from the fourth to the sixth of August, and we shall be eight volunteers rather than six.", "why": "corrects dates and headcount in the summary"},
+   {"gold": "a", "ctx": [["u", "Need a permit for a beach cleanup."], ["a", "Summary: beach cleanup, 25 people, Saturday 9 October, Long Sands. Submit this?"]], "msg": "Everything looks right, please go ahead and submit it.", "why": "approves summary and asks to submit"},
+   {"gold": "c", "ctx": [["u", "applying for a permit for a surf comp"], ["a", "Summary: surf competition, 80 participants, two days at Red Rock Bay. Is that right to submit?"]], "msg": "Hold on, does the permit cover a food truck on the sand or is that separate? Also it's my sister's birthday that weekend, so no pressure.", "why": "asks about food truck rules before deciding"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c"], "ctx": [["a", "Here's your summary: sandcastle contest, 120 people, 7 July at Gull Point. Shall I submit it?"]], "msg": "Forget it, scrap the whole thing, we're not doing the sandcastle contest anymore.", "why": "cancels the whole application, not editing it"}
+  ]
+ },
+ {
+  "id": "tr_054",
+  "node": {"name": "dropoff_enquiry_router", "description": "Identify what the caller wants to know before visiting the hazardous waste facility."},
+  "conditions": {
+   "a": "Is the user asking whether a particular material is accepted at the facility?",
+   "b": "Is the user asking about opening times or booking a drop-off slot?",
+   "c": "Is the user asking how much material they may bring per visit?",
+   "d": "Is the user asking how to pack or carry waste safely before bringing it?"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [["a", "Hello, you're through to the drop-off helpline."]], "msg": "got half a dozen old paint tins in the garage, whats the best way to get them in the car without a spill", "why": "asks how to transport tins without spilling"},
+   {"gold": "c", "ctx": [["a", "Hi, drop-off helpline speaking."]], "msg": "How many litres of used motor oil can I bring in one go? Also my neighbour wants to know about the garden bins.", "why": "asks per-visit oil limit; bins are side topic"},
+   {"gold": "a", "ctx": [], "msg": "Is a mixed batch of NiMH and Li-ion AA cells acceptable under your household HHW stream?", "why": "asks if battery types are accepted"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [], "msg": "Sorry if this is a silly question, but could you email me a receipt showing I dropped off my old paint last Tuesday? My landlord wants proof and I'm a bit worried.", "why": "wants disposal receipt, no candidate covers it"},
+   {"gold": "b", "ctx": [["a", "Household waste facility, how can I help?"]], "msg": "HHW site open Saturday afternoon? Need to know if a car plus trailer requires a booked slot.", "why": "asks opening hours and slot booking"}
+  ]
+ },
+ {
+  "id": "tr_055",
+  "node": {"name": "garden_answer_reaction", "description": "After the assistant answers a gardening question, decide how the client reacts."},
+  "conditions": {
+   "a": "The client asks for a fuller explanation of the same advice that was just given",
+   "b": "Client believes the answer is wrong or contradicts what the designer told them",
+   "c": "The client moves on to a different question, such as price, timing or another plant"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["u", "When should I plant the lavender hedge along the south fence?"], ["a", "Mid-October is ideal, while the soil is still warm and has autumn rain ahead."]], "msg": "The lawn by the shed is basically all moss now.", "why": "raises an unrelated lawn problem"},
+   {"gold": "b", "ctx": [["a", "Box hedging should be trimmed in early June and again in September."]], "msg": "Hmm, that's not what Maria said when she came round. She told me the opposite.", "why": "says answer conflicts with designer's advice"},
+   {"gold": "a", "ctx": [["a", "For a shady border, I would suggest hostas and ferns, spaced about 40 cm apart."]], "msg": "I've honestly never planted a border in my life, so forty centimetres between them sounds like a puzzle to me.", "why": "implies needing the advice explained more"},
+   {"gold": "a", "ctx": [["u", "What is the best mulch for a new vegetable bed?"], ["a", "Well-rotted compost spread about 5 cm deep works best."]], "msg": "Hello, could you walk me through that step by step? Kind regards, Tom", "why": "asks for step-by-step explanation of same advice"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c"], "ctx": [["u", "how deep should i dig the holes for the apple trees"], ["a", "About twice the width of the root ball, and just as deep as the roots."]], "msg": "um okay could you explain a bit more how you mean the twice the width part cause i didn't quite get it", "why": "wants clarification of same advice (not offered)"}
+  ]
+ },
+ {
+  "id": "tr_056",
+  "node": {"name": "weighbridge_request_router", "description": "Decide which weighbridge office function the caller needs."},
+  "conditions": {
+   "a": "Caller wants to book a delivery time slot at the landfill, including hauliers scheduling tipping windows for loads they plan to bring in the coming week.",
+   "b": "Driver says the weighbridge ticket shows the wrong weight or material code and wants the record corrected after the load has already been tipped.",
+   "c": "Customer asks about an invoice, such as a missing monthly statement, a disputed charge, or a request for a copy of last month's billing.",
+   "d": "Caller asks whether a certain kind of waste, for example asbestos, tyres or contaminated soil, is accepted at the landfill and what paperwork it needs.",
+   "e": "Haulier needs to open or update a customer account, for instance credit terms, new vehicle registrations on file, or the people authorised to sign.",
+   "f": "Driver asks about the weighbridge being out of service, queue lengths or the current waiting time, and whether delays are expected today.",
+   "g": "Customer wants to know the gate fee per tonne, any minimum charge, or whether the rate changed for a particular type of waste.",
+   "h": "Caller lost or damaged a paper weighbridge ticket and wants a duplicate reissued so they can claim or reconcile the load.",
+   "i": "Person needs a waste transfer note or consignment note checked and signed off for a load delivered today or on an earlier date.",
+   "j": "Caller reports a safety hazard or incident on site, such as a spilled load, smoke or fire, damaged barriers or an injured person."
+  },
+  "examples": [
+   {"gold": "f", "ctx": [], "msg": "Weighbridge running okay today? Wondering how long the queue is at the gate before I send the next truck.", "why": "asks about scale status and queue"},
+   {"gold": "d", "ctx": [], "msg": "Can we bring about eight tonnes of old tyres from a depot clearance, and what paperwork would we need? Also our truck just got a new paint job.", "why": "asks if tyres accepted and paperwork; paint is side detail"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Weighbridge office, what can I do for you?"]], "msg": "hey our year 9 class is doing a project on landfill gas, any chance we could come and look round the site", "why": "asks for a site visit, no candidate covers it"},
+   {"gold": "i", "ctx": [["a", "Load tipped, 14.6 tonnes mixed construction waste, ticket 48213 printed. The waste transfer note for it is ready. Anything else for now?"]], "msg": "Our client's auditors get picky about that paperwork, so please have a proper look before the driver heads off.", "why": "wants the transfer note checked before leaving"},
+   {"gold": "g", "ctx": [["u", "We're pricing a tender for a demolition job."], ["a", "Sure, what do you need from the weighbridge office?"]], "msg": "What's the per-tonne gate fee for clean concrete, and has it gone up since April?", "why": "asks gate fee and rate change"},
+   {"gold": "j", "ctx": [["a", "Weighbridge office, hello."]], "msg": "there's a big pile of stuff smoking away near the tipping face and nobody seems to have noticed", "why": "describes smoking pile as a site hazard"}
+  ]
+ },
+ {
+  "id": "tr_057",
+  "node": {"name": "overdue_account_intent", "description": "Determine what the debtor wants to do about their overdue invoices."},
+  "conditions": {
+   "a": "Pay invoice now",
+   "b": "Dispute the debt",
+   "c": "Request settlement discount",
+   "d": "Ask for account statement",
+   "e": "Extend payment deadline",
+   "f": "Set up instalments",
+   "g": "Update contact details",
+   "h": "Report company insolvency",
+   "i": "Complain about collector",
+   "j": "Report payment already sent"
+  },
+  "examples": [
+   {"gold": "d", "ctx": [], "msg": "Could you send me an itemised statement of everything outstanding on our account? Also, congrats on the new office downtown.", "why": "wants itemised statement; office remark is side detail"},
+   {"gold": "e", "ctx": [], "msg": "Our biggest client doesn't settle with us until the 28th, so the 15th just isn't possible for us.", "why": "cannot meet deadline, implies needing more time"},
+   {"gold": "c", "ctx": [["u", "hi um i'm calling about the outstanding pallet invoices from june"], ["a", "I see a balance of 11,240. How would you like to deal with it?"]], "msg": "uh what if we cleared the whole thing this week would that change the number at all", "why": "asks if paying everything now lowers the total"},
+   {"gold": null, "nm": "sibling_removed", "intent": "e", "cands": ["a", "b", "c", "d", "f", "g", "h", "i", "j"], "ctx": [], "msg": "Any chance we could have until the end of next month to clear it all in one go? Our own customer pays us on the 28th.", "why": "wants later single payment date, not instalments"},
+   {"gold": "j", "ctx": [], "msg": "Sorry to bother you, but I'm fairly sure our accountant wired the money for invoice 7731 last Thursday and I'm nervous you haven't seen it. Also our printer has died again.", "why": "says payment was already wired; printer is side detail"}
+  ]
+ },
+ {
+  "id": "tr_058",
+  "node": {"name": "hive_order_slot_reply", "description": "Classify what kind of answer the customer gave to the assistant's question during a hive order."},
+  "conditions": {
+   "a": "The customer gives the street address or postcode where the parcel should be delivered",
+   "b": "The beekeeper says where the hives will stand, such as an apiary site, field or rooftop",
+   "c": "The user cannot answer yet, because the colony plans or hive site are still undecided"
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c"], "ctx": [["a", "Before we confirm the queen order, where will the colony be kept?"]], "msg": "Hi, the colony will go on a farm field near Harlow Brook, behind the orchard. Regards, Dave", "why": "gives hive site, not delivery address (not offered)"},
+   {"gold": "a", "ctx": [["u", "Need two 10-frame Langstroth deeps and a queen excluder."], ["a", "Noted. Where should we ship them?"]], "msg": "14 Millrace Lane, ZK4 7TT, dock round the back by the extraction shed.", "why": "gives a delivery address with dock details"},
+   {"gold": "b", "ctx": [["u", "can i get 3 nucs for spring"], ["a", "Sure. Where will the colonies be kept?"]], "msg": "Down at my allotment, plot 14 by the river.", "why": "names the site where colonies will stand"},
+   {"gold": "b", "ctx": [["u", "I want to order a starter hive with bees."], ["a", "Happy to help. Where will you be setting the hive up?"]], "msg": "Honestly it's a bit embarrassing, but it would be on the roof terrace of our block, fourth floor. I hope that's not a problem?", "why": "describes rooftop as the hive location"},
+   {"gold": "c", "ctx": [["u", "Need a hive and a queen."], ["a", "Sure. Where will the hive be located?"]], "msg": "How would I know that yet? Still waiting on the landowner, damn it.", "why": "cannot say yet, site not confirmed"}
+  ]
+ },
+ {
+  "id": "tr_059",
+  "node": {"name": "wash_job_triage", "description": "Classify an incoming cleaning request by job type and urgency."},
+  "conditions": {
+   "a": "Quote driveway or patio",
+   "b": "Quote wall or facade wash",
+   "c": "Prioritise slip hazard clean"
+  },
+  "examples": [
+   {"gold": "c", "ctx": [["a", "Thanks for contacting us, tell us about the job."]], "msg": "Hi! 😊 Our café's back step is covered in slimy green stuff and a customer slipped on it this morning! Could someone come out as soon as possible? 🙏", "why": "customer already slipped on algae, urgent hazard"},
+   {"gold": "b", "ctx": [["u", "hello i need some cleaning done"], ["a", "Of course. Tell me about the property and what needs cleaning."]], "msg": "It's the front of the whole house, the wall part, not the floor, and it's gone black near the gutters. Is that something you do?", "why": "describes blackened house wall"},
+   {"gold": "b", "ctx": [], "msg": "Our shop's side wall has gone grey and green all the way up to the second floor.", "why": "describes dirty building wall"},
+   {"gold": "a", "ctx": [["a", "Thanks for contacting us. What needs cleaning?"]], "msg": "Block paved driveway, about 60 square metres, with bad oil stains. Separately, can you recommend a gutter repair person?", "why": "driveway quote request; gutter is side topic"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "hi i got a quote from you a while back"], ["a", "Welcome back, what can we do for you?"]], "msg": "do you sell the green-killer stuff your team sprays after washing? I'd like a bottle for my greenhouse", "why": "wants to buy a product, no candidate covers it"}
+  ]
+ }
+]

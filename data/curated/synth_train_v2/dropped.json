@@ -1,0 +1,142 @@
+[
+ {
+  "scenario": "tr_007",
+  "i": 3,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_022",
+  "i": 1,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_026",
+  "i": 1,
+  "reason": "annotator disagreement: pass A and B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_031",
+  "i": 0,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_039",
+  "i": 1,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_043",
+  "i": 2,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_046",
+  "i": 3,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_073",
+  "i": 3,
+  "reason": "annotator disagreement: pass A and B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_106",
+  "i": 0,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_118",
+  "i": 1,
+  "reason": "annotator disagreement: pass A and B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_124",
+  "i": 3,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_132",
+  "i": 4,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_133",
+  "i": 4,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_135",
+  "i": 1,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_137",
+  "i": 4,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_147",
+  "i": 0,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_165",
+  "i": 4,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_187",
+  "i": 3,
+  "reason": "annotator disagreement: pass A and B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_191",
+  "i": 0,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_199",
+  "i": 0,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_220",
+  "i": 2,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_234",
+  "i": 4,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_236",
+  "i": 0,
+  "reason": "annotator disagreement: pass A and B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_250",
+  "i": 5,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_257",
+  "i": 3,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_257",
+  "i": 4,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_267",
+  "i": 1,
+  "reason": "annotator disagreement: pass A picked a different condition or NONE than intended"
+ },
+ {
+  "scenario": "tr_269",
+  "i": 1,
+  "reason": "annotator disagreement: pass B picked a different condition or NONE than intended"
+ }
+]

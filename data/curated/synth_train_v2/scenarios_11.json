@@ -1,0 +1,599 @@
+[
+ {
+  "id": "tr_110",
+  "node": {
+   "name": "fridge_answer_followup",
+   "description": "Decide how the volunteer reacts after the assistant has answered a question about stocking fridges or food safety."
+  },
+  "conditions": {
+   "a": "The volunteer is content with the answer and has nothing further to ask.",
+   "b": "Volunteer asks the assistant to walk through the guidance step by step.",
+   "c": "The volunteer points out that the advice contradicts the laminated rules on their own fridge.",
+   "d": "Volunteer found a spoiled or suspicious item in a fridge and wants to report it.",
+   "e": "A rota member wants to take on, drop or swap a restocking shift."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Is it fine to put sealed tins of chickpeas in the fridge or do they stay out?"],
+     ["a", "Sealed tins are shelf-stable, so they belong in the dry-goods crate next to the fridge, not inside it."]
+    ],
+    "msg": "Do you know who we ask for permission to put a new fridge outside the library, and who pays for the electricity?",
+    "why": "wants to set up a new fridge; no branch covers that"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "how long can open milk stay in the fridge?"],
+     ["a", "Open milk must be thrown away after three days."]
+    ],
+    "msg": "weird, the card taped on ours says four.",
+    "why": "says posted card contradicts the stated limit"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "The network guide says fridges must stay at or below 5 degrees Celsius, and the thermometer should be read at every visit."]
+    ],
+    "msg": "Okay got it. By the way I just opened the Maple Street fridge and the hummus tubs are puffed up and smell sour, they should have been binned days ago. Also my bike has a flat tyre, great start to the day.",
+    "why": "reports sour bulging hummus found in a fridge"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Yes, surplus bread can go in the fridge basket as long as it is sealed and dated."]
+    ],
+    "msg": "Cool, thanks. So can I swap my Thursday evening restock with someone? My cousin is in town and I'm cooking way too much lasagna for him.",
+    "why": "asks to swap a restocking shift"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Cold items go on the bottom shelves, and raw meat never sits above ready-to-eat food."]
+    ],
+    "msg": "I only caught half of that while unloading the crate, and I'm honestly not sure where the yoghurts end up compared with the raw chicken.",
+    "why": "missed part of the guidance, implicitly wants it walked through"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Can I leave unlabelled home-cooked meals in the fridge?"],
+     ["a", "Home-cooked meals need a label with the date and main allergens, otherwise they cannot be left."]
+    ],
+    "msg": "That's clear, thank you. I'll label the lentil stew before I drop it off.",
+    "why": "accepts the answer, nothing more to ask"
+   }
+  ]
+ },
+ {
+  "id": "tr_111",
+  "node": {
+   "name": "submission_confirm_step",
+   "description": "After the assistant summarises a submission, decide whether the user confirms it, wants it changed, drops it or has a question first."
+  },
+  "conditions": {
+   "a": "Confirm and file it",
+   "b": "Edit the summary details",
+   "c": "Scrap this submission",
+   "d": "Ask about this submission"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "I want to send in a letter about the broken water fountain in the library"],
+     ["a", "Got it: a letter to the editor titled 'Dry Taps in Hale Library', 220 words, for the next print issue. Shall I submit it?"]
+    ],
+    "msg": "Wait, what do you call the white powder that makes cakes rise? Baking dust? My roommate says there are two kinds and I'm not sure that's even possible.",
+    "why": "baking trivia, unrelated to the newspaper"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "i wanna apply to write for the sports section"],
+     ["a", "Okay, here's what I have: applicant for the Sports desk, two clips attached (both from your high school paper), available for Tuesday pitch meetings. Should I send this application?"]
+    ],
+    "msg": "hang on, does that matter?",
+    "why": "asks whether the high school clips are a problem"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "To confirm: a quarter-page classified ad in the October 14 issue for 85 dollars. Shall I place the order?"]
+    ],
+    "msg": "um no don't send it yet uh the date's wrong i need it in the october twenty-first issue not the fourteenth",
+    "why": "holds it back to correct the issue date"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I have a tip about the dorm elevator being out for three weeks"],
+     ["a", "Thanks. I have it as: tip about the Larkin Hall elevator outage, anonymous, passed to the news editor. Shall I submit it?"]
+    ],
+    "msg": "Never mind, apparently it got sorted this morning. And the printer on the second floor has been eating my pages all week, so annoying.",
+    "why": "tip is now moot, drops it; printer is a side gripe"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I'd like to place an ad for our chess club"],
+     ["a", "Here's what I have: half-page ad for Ridgeway Chess Club, black and white, November 4 issue, 140 dollars. Okay to place it?"]
+    ],
+    "msg": "Our poster is mostly orange and I've no idea how that prints in black and white. Do you have a sample somewhere?",
+    "why": "wonders about the print result and asks for a sample"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "I want to submit a letter to the editor about parking fees"],
+     ["a", "Summary: letter to the editor, 'Fix the Lot C Fees', 310 words, name withheld on request. Submit it as written?"]
+    ],
+    "msg": "Yes, that works.",
+    "why": "agrees to the summary as written"
+   }
+  ]
+ },
+ {
+  "id": "tr_112",
+  "node": {
+   "name": "bin_service_menu",
+   "description": "Work out what the garden waste subscriber needs help with."
+  },
+  "conditions": {
+   "a": "Pause my subscription",
+   "b": "Report a missed collection",
+   "c": "Move the collection day"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "my brown bin"],
+     ["a", "Our crew log shows the bin on Birch Lane was marked as not collected on Tuesday. Is that why you're writing?"]
+    ],
+    "msg": "Right, that's the one. Full to the brim and nobody came.",
+    "why": "confirms the bin on Birch Lane was not emptied"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "We're away for the whole of August"],
+     ["a", "Sounds like a lovely break. Do you want me to do something about your garden waste collections while you are gone?"]
+    ],
+    "msg": "Please stop them until the first of September. And tell whoever runs the cafe on the corner their hedge clippings are all over the pavement again.",
+    "why": "wants collections stopped during the holiday; hedge remark is a side note"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [],
+    "msg": "Which is warmer in April, Lisbon or Seville?",
+    "why": "travel weather question, unrelated"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "From next month I'm only home on Fridays, so wheeling the bin out on a Monday morning is impossible for me.",
+    "why": "describes a schedule clash that implies another day"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Third time this month the lorry has skipped our road. The damn bin is overflowing with lawn cuttings, sort it out.",
+    "why": "complains the bin was repeatedly not emptied"
+   }
+  ]
+ },
+ {
+  "id": "tr_113",
+  "node": {
+   "name": "relief_registry_entry",
+   "description": "Find out whether the person is an affected resident, a helper or a donor and what they need from the registry."
+  },
+  "conditions": {
+   "a": "An affected resident wants to get on the list for assistance.",
+   "b": "Someone offers their own time or trade skills for the clean-up and recovery work.",
+   "c": "A registered resident needs to change their address or household details on file.",
+   "d": "Someone is trying to find a missing relative or friend after the disaster.",
+   "e": "A donor wants to hand over supplies, equipment or a vehicle for the relief effort."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I'm a retired electrician with nothing on until the end of the month, and I keep watching the news from the flooded districts.",
+    "why": "free time and a trade, hints at volunteering"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "My house lost its roof in the tornado and we're staying with relatives. How do I get on the list for help?",
+    "why": "victim asking to be listed for aid"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Welcome to the relief registry. What brings you here today?"]
+    ],
+    "msg": "Two pallets of tarps and a portable generator are sitting in my hardware store and I'd like them to reach the shelter on Elm Road. Your website froze on me twice, by the way.",
+    "why": "offers tarps and a generator; website gripe is aside"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "my mum asked me to write here"],
+     ["a", "Welcome to the relief registry. How can I help?"]
+    ],
+    "msg": "when are the big trucks coming to haul off all the wet carpet and furniture piled up on our street",
+    "why": "asks about debris pickup, which no branch covers"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I signed up last week after the flood"],
+     ["a", "Thanks for registering, I can see your entry. What do you need today?"]
+    ],
+    "msg": "We aren't at the Cedar Court place anymore, the landlord found us a flat across town.",
+    "why": "has moved, so the registered address is outdated"
+   }
+  ]
+ },
+ {
+  "id": "tr_114",
+  "node": {
+   "name": "dispatch_report_triage",
+   "description": "Classify what a crew member is reporting to the dispatch desk so it reaches the right coordinator."
+  },
+  "conditions": {
+   "a": "A crew member reports a fault with an ambulance or its medical equipment.",
+   "b": "A volunteer wants to hand off or swap a duty shift that is days away.",
+   "c": "A volunteer tells dispatch they cannot make a shift starting within hours."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c"],
+    "ctx": [],
+    "msg": "Next Saturday is my sister's graduation in Leeds, and the six a.m. ambulance slot is still under my name on the rota.",
+    "why": "wants to be relieved of a shift a week away"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Unit 7 again"],
+     ["a", "Understood. What's wrong with Unit 7?"]
+    ],
+    "msg": "The damn oxygen regulator won't hold pressure, the gauge drops to nothing in a minute and we've got a standby at five.",
+    "why": "describes a failing oxygen regulator on the unit"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Can someone take over my Thursday night shift on the nineteenth? I have a work trip.",
+    "why": "asks for cover on a shift days ahead"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Dispatch desk. Tell me what you're reporting."]
+    ],
+    "msg": "I've got a fever and I'm supposed to be on from two this afternoon, so I can't come in. Also the coffee machine at the station is leaking again.",
+    "why": "cannot make a shift starting in hours; coffee machine aside"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "hey got a sec"],
+     ["a", "Sure, what do you need?"]
+    ],
+    "msg": "who won the cup final last night? my dad swears it went to penalties",
+    "why": "football chit-chat, unrelated to dispatch"
+   }
+  ]
+ },
+ {
+  "id": "tr_115",
+  "node": {
+   "name": "permit_desk_router",
+   "description": "Decide which permit-desk service the market vendor is asking for."
+  },
+  "conditions": {
+   "a": "The vendor wants to apply for a stall permit for the first time.",
+   "b": "A vendor asks for a hygiene inspection of their stall to be booked.",
+   "c": "The vendor wants to pay a fee, a fine or an outstanding balance.",
+   "d": "Vendor wants to keep trading by extending a permit that is about to run out.",
+   "e": "A vendor asks to move to a different pitch in the market."
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e"],
+    "ctx": [
+     ["u", "Hello, question about my permit"],
+     ["a", "Sure. What would you like to do about your permit?"]
+    ],
+    "msg": "It runs out at the end of November and I want to keep my dumpling stall going into next season, so it needs extending.",
+    "why": "extends an existing permit, not a first application"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Your online form crashes every single time I try to get my first permit for a noodle cart, and the parking round the site is a disgrace too. What do I have to do?",
+    "why": "wants a first permit; parking is a side complaint"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Hi, this is Ivan from the pickle stall"],
+     ["a", "Hello Ivan. Your permit shows an expiry date of 30 November. What can I do for you?"]
+    ],
+    "msg": "Dear team, please go ahead and do it for another season. Regards, Ivan",
+    "why": "asks to extend the expiring permit for next season"
+   },
+   {
+    "gold": "e",
+    "ctx": [],
+    "msg": "My spot by the fountain gets no foot traffic after nine, everyone is down at the far end by the food trucks.",
+    "why": "complains about the pitch, implying a move"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Welcome to the night market permit desk. What would you like to do?"]
+    ],
+    "msg": "The inspector was meant to be at my stall on Friday and never showed, and I can't open without that sign-off. Book me in again, now.",
+    "why": "wants the missed hygiene inspection rebooked"
+   }
+  ]
+ },
+ {
+  "id": "tr_116",
+  "node": {
+   "name": "customs_intake_router",
+   "description": "Work out what the importer needs from the customs brokerage."
+  },
+  "conditions": {
+   "a": "Is a shipment sitting at the port or border, with the user wanting to know why?",
+   "b": "Does the user want to hand over commercial invoices or packing lists?",
+   "c": "Is the user asking how much duty or VAT they will owe on their goods?",
+   "d": "Is a declaration already on file that the user wants to correct?",
+   "e": "Does the user need to know the tariff heading for a product?",
+   "f": "Is the user trying to get a certificate of origin or an import licence?",
+   "g": "Does the user want to withdraw a declaration they have already filed?",
+   "h": "Is the user looking to set up regular, ongoing clearance of imports?",
+   "i": "Are goods the user imported earlier being sent back out of the country?"
+  },
+  "examples": [
+   {
+    "gold": "f",
+    "ctx": [
+     ["u", "I'm importing olive oil from Tunisia"],
+     ["a", "Great. What do you need help with for this shipment?"]
+    ],
+    "msg": "Their bank won't release my payment unless there is some paper proving the oil was really pressed in Tunisia.",
+    "why": "needs proof of origin for the bank"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c", "e", "f", "g", "h", "i"],
+    "ctx": [],
+    "msg": "Last week I filled in the form and put the wrong weight, it's forty kilos not four hundred. How do I put the right number on it?",
+    "why": "wants to correct a filed declaration, not withdraw it"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "my container thing"],
+     ["a", "Happy to help. Could you tell me what's going on with your container?"]
+    ],
+    "msg": "It has been sitting at the port for three weeks and the truck man says it is 'held', is that even possible? What is it waiting for?",
+    "why": "container held at port, asks why"
+   },
+   {
+    "gold": "i",
+    "ctx": [
+     ["a", "I see an entry for fourteen pallets of ceramic tiles imported in May. What would you like to do with it?"]
+    ],
+    "msg": "Sorry if this is silly, but I think it has to go back, they're the wrong glaze and the customer refused them. Is that something you do?",
+    "why": "refused imported tiles must be sent back out"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "I need help with classification"],
+     ["a", "Certainly. Which product is it?"]
+    ],
+    "msg": "Please advise under which tariff heading a stainless steel vacuum flask with a plastic outer sleeve should be declared.",
+    "why": "asks which tariff heading applies to a flask"
+   },
+   {
+    "gold": "g",
+    "ctx": [],
+    "msg": "Hi! 😊 I filed a declaration for my pottery order yesterday but the buyer pulled out, so I need to pull the whole thing back! 🙏",
+    "why": "wants the filed declaration withdrawn"
+   }
+  ]
+ },
+ {
+  "id": "tr_117",
+  "node": {
+   "name": "elevator_front_desk",
+   "description": "Route a farmer's call to the right service at the grain elevator."
+  },
+  "conditions": {
+   "a": "The farmer wants to book a delivery slot or ask when trucks can unload, for example harvest loads next Tuesday, rather than asking about prices.",
+   "b": "The farmer asks about today's cash bids or the price offered per bushel for a crop such as wheat, corn or soybeans, not about payment for an earlier load.",
+   "c": "The farmer wants the grade, moisture, test weight or dockage result for a load already weighed in, for instance why a load was discounted for damage.",
+   "d": "The farmer asks about payment for a delivered load, such as when the settlement cheque will arrive or how the payout was calculated, not why a load graded low.",
+   "e": "The farmer wants to put grain into storage under a storage contract or deferred-payment arrangement, including asking about monthly storage fees or holding crop until spring.",
+   "f": "The farmer wants wet or dirty grain dried or cleaned at the elevator, including asking about drying charges per point of moisture removed or shrink."
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["a", "Good morning, grain office. What can I do for you?"]
+    ],
+    "msg": "Neighbour says the yellow beans are paying way better at the other place than last week, so I'm wondering what you folks are giving this morning.",
+    "why": "asks the current bid for soybeans"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "hey can I bring two loads of barley over Thursday morning? will there be a line",
+    "why": "wants to schedule a delivery"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Grain office, how can I help?"]
+    ],
+    "msg": "Three loads of canola went over your scale two weeks ago and the money still isn't in my account. This is ridiculous, when do I get paid?",
+    "why": "asks when settlement payment will arrive"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "Need to talk about Monday's load of HRS wheat"],
+     ["a", "Sure. What would you like to know about it?"]
+    ],
+    "msg": "Not a payment question, the cheque is fine. Why did it grade No. 2 with 59.5 test weight and a 2 point dock when the probe read 61 on my truck?",
+    "why": "asks about grade and test weight, explicitly not payment"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Can I buy a few tonnes of seed wheat from you for next spring?",
+    "why": "wants to buy seed, no branch covers sales to farmers"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["a", "Our moisture meter read your canola at 18.2 percent. The safe limit for binning is 10 percent. How do you want to proceed?"]
+    ],
+    "msg": "Then take it down to ten. What's your charge per point?",
+    "why": "agrees to drying and asks the per-point charge"
+   }
+  ]
+ },
+ {
+  "id": "tr_118",
+  "node": {
+   "name": "oxygen_delivery_confirm",
+   "description": "After the assistant summarises a delivery or exchange, decide whether the customer accepts it, wants it changed or wants it called off."
+  },
+  "conditions": {
+   "a": "The patient or carer accepts the delivery details exactly as the assistant summarised them.",
+   "b": "Customer wants the delivery moved to a different day, time window or address.",
+   "c": "The household no longer needs the delivery and asks for it to be called off."
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I need to check my cylinder drop"],
+     ["a", "Your delivery of two E-size cylinders is booked for Friday between 9 and 12 at 14 Ashby Row. Shall I confirm it?"]
+    ],
+    "msg": "Oh no, sorry, I think we'd better not go ahead, Dad is moving into the hospice tomorrow.",
+    "why": "oxygen no longer needed, wants the delivery dropped"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "I have a concentrator swap booked for Monday between 10 and 1 at 22 Willow Court, with the old unit collected. Is that right?"]
+    ],
+    "msg": "Nothing on Monday morning for me, I'll be in with the radio on.",
+    "why": "implies the stated slot suits them"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["u", "about my delivery"],
+     ["a", "Your delivery is booked for Wednesday between 2 and 5 at 8 Quarry Lane, with one portable concentrator. Shall I confirm it?"]
+    ],
+    "msg": "Sorry, unrelated, but what do you call the round glass thing on the wall that says if it's going to rain? My grandson asked and I blanked.",
+    "why": "asks about a barometer, unrelated to the delivery"
+   },
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "calling about the cylinder refill"],
+     ["a", "I have you down for a refill of three cylinders on Thursday between 1 and 4 at 31 Mill Street. Shall I confirm that?"]
+    ],
+    "msg": "I'm so sorry, Thursday afternoon is tricky because the district nurse is coming at two and I'd hate to miss either. Could it be Friday morning instead? The last driver was lovely, by the way.",
+    "why": "asks to move to Friday morning; driver praise is aside"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "To confirm: a new portable concentrator will arrive Tuesday between 8 and 11 at 5 Heron Close, and a technician will show you how to use it. Do you confirm?"]
+    ],
+    "msg": "All of that works, thank you. Separately, the beeping on my old humidifier bottle has started again and the leaflet is useless.",
+    "why": "accepts the booking; humidifier remark is a side issue"
+   }
+  ]
+ },
+ {
+  "id": "tr_119",
+  "node": {
+   "name": "showroom_handoff_check",
+   "description": "Decide whether the customer should be passed to a member of staff or can carry on with the automated assistant."
+  },
+  "conditions": {
+   "a": "The customer wants a kitchen designer to discuss their own layout or quote in person.",
+   "b": "The customer has a routine question about finishes, visit slots or delivery.",
+   "c": "The customer reports damage or a fault in a kitchen that has already been fitted."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "We've spent so much on this quote and I'm a bit nervous, could I please talk to the designer who drew up our plan? Sorry to be a bother.",
+    "why": "asks for the designer about their quote"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Just need a slot for the measuring visit, you can sort that out, can't you?",
+    "why": "routine visit-slot request"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Is there a person who does the, what's it called, the drawing of the cupboards on a computer? I have a question about where the sink should go.",
+    "why": "describes the designer role and a layout question"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "my kitchen was fitted in March"],
+     ["a", "Thanks for letting me know. What do you need help with?"]
+    ],
+    "msg": "Water is dripping from under the sink and the base unit has already swollen. Also, where can I get replacement handles?",
+    "why": "leak and swelling in a fitted kitchen; handles are aside"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c"],
+    "ctx": [],
+    "msg": "um yeah so I'd like to talk to a, uh, an actual designer about the layout we got, like whether the island can move closer to the window and the oven goes on the left wall",
+    "why": "wants a designer on their layout, not a routine question"
+   }
+  ]
+ }
+]

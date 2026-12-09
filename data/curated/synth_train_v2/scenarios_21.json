@@ -1,0 +1,626 @@
+[
+ {
+  "id": "tr_210",
+  "node": {
+   "name": "booking_slot_reply_type",
+   "description": "Classify what kind of detail the client's reply gives while a salon booking is being collected."
+  },
+  "conditions": {
+   "a": "Reply = DT pref (day, time window, availability constraints)",
+   "b": "Reply = stylist pref (named stylist, 'same as last time', or any)",
+   "c": "Reply = svc detail (cut / colour / styling / treatment wanted)"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "I'd like a trim booked in please."],
+     ["a", "Happy to help. Is there anyone you'd like to see in particular?"]
+    ],
+    "msg": "The one with the purple streaks and the tattoo sleeve who did my sister's wedding hair last spring, she was brilliant.",
+    "why": "describes a particular stylist from memory"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Which day and time suit you best for the appointment?"]
+    ],
+    "msg": "Mornings are impossible with the school run, and Thursdays I'm at my mum's.",
+    "why": "gives availability constraints, no stylist or service"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome to the salon. What day and time would you like to come in?"]
+    ],
+    "msg": "Next Saturday around eleven would be great, if you have anything.",
+    "why": "states a preferred day and time"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "I'd like to book an appointment please."],
+     ["a", "Of course. What would you like done?"]
+    ],
+    "msg": "Half head of foils with a toner, plus a cut.",
+    "why": "lists the services wanted"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "What treatment are you booking in for?"]
+    ],
+    "msg": "My hair went a damn weird orange after a box dye at home and I need it sorted.",
+    "why": "describes colour correction need, i.e. the service"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "I want to book something for next week."],
+     ["a", "Sure. What's the best phone number to reach you on in case we need to change anything?"]
+    ],
+    "msg": "Do you mean my mobile or the landline? I'm not sure what you call the one you need.",
+    "why": "asks about contact number, not date, stylist or service"
+   }
+  ]
+ },
+ {
+  "id": "tr_211",
+  "node": {
+   "name": "meetup_member_desk_router",
+   "description": "Decide what a member of the language exchange group wants to do next."
+  },
+  "conditions": {
+   "a": "New RSVP: sign up for an upcoming meetup",
+   "b": "RSVP cancel: member drops out of a booked session",
+   "c": "Partner match req: pairing by target / native language",
+   "d": "RSVP transfer: switch booking to another session date",
+   "e": "Venue Q: address, room, entry or accessibility for a session",
+   "f": "Billing Q: dues, drop-in fee, refund of a charge",
+   "g": "Host/volunteer offer: member wants to facilitate a table",
+   "h": "Level check: CEFR self-assessment, which table suits them",
+   "i": "Conduct report: complaint about another attendee's behaviour"
+  },
+  "examples": [
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "I signed up for the Spanish table on the 14th."],
+     ["a", "Yes, you're booked for Tuesday the 14th at 7 pm at Cafe Brolin. Anything else?"]
+    ],
+    "msg": "Actually, can I do the following week instead?",
+    "why": "wants the existing booking moved to a later session"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "You're booked for French night this Friday at 7 pm. Is there anything you want to know before then?"]
+    ],
+    "msg": "Where do I actually go when I get there? Is it a shop or what?",
+    "why": "asks about the venue and entry"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c", "d", "e", "f", "g", "h", "i"],
+    "ctx": [
+     ["a", "Welcome back! What can I help with today?"]
+    ],
+    "msg": "Hey, I can't do Thursday's meetup anymore, so just take me off the list. I'm not coming at all this week.",
+    "why": "wants to cancel the booking, not move it"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Thanks for contacting the exchange group. What would you like to do?"]
+    ],
+    "msg": "Could you pair me with a native Portuguese speaker who wants to practise English? Also, is parking behind the library free?",
+    "why": "main request is a language partner; parking is a side question"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Can you give me a certificate that shows I did twenty hours of conversation practice? My university wants it for credit.",
+    "why": "attendance certificate is not covered by any option"
+   },
+   {
+    "gold": "f",
+    "ctx": [
+     ["a", "Thanks for calling the exchange group, how can I help?"]
+    ],
+    "msg": "Um, so I got an email from my bank, uh, saying the group took twenty five euros out of my account and I thought the first night was free.",
+    "why": "describes an unexpected charge, i.e. a billing question"
+   }
+  ]
+ },
+ {
+  "id": "tr_212",
+  "node": {
+   "name": "pension_handoff_gate",
+   "description": "Decide whether the member can stay with the automated assistant or must be handed to a specialist desk."
+  },
+  "conditions": {
+   "a": "Bot-OK: routine self-serve (statement copy, contribs history, address change)",
+   "b": "Handoff > Retirements desk: member ready to claim / start drawing benefits",
+   "c": "Handoff > Transfers desk: member moving pot to another scheme (transfer-out)"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [
+     ["u", "Hello, I'm 64 and I leave my job in June."],
+     ["a", "Thanks. Are you asking how to start drawing your pension from the fund?"]
+    ],
+    "msg": "Yes, I would like to get that started.",
+    "why": "confirms wanting to begin drawing the pension"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "Hi there"],
+     ["a", "Good morning, how can I help with your pension today?"]
+    ],
+    "msg": "Please send me the yearly paper you do from last April to my new flat in Leeds. Nice place, loads of good pubs.",
+    "why": "wants a statement copy sent to a new address"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "So I'm moving my pot to my new employer's scheme, who do I talk to?",
+    "why": "wants to move the pot to another scheme"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Three flats in one year and your post still goes to the wrong one, so I never get anything from you lot.",
+    "why": "mail going to old addresses, implies address update"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Weeks ago I asked for my pot to be moved to the new scheme and nothing has happened, damn it.",
+    "why": "chasing a transfer of the pot to another scheme"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "b",
+    "cands": ["a", "c"],
+    "ctx": [
+     ["a", "Pension helpline, how can I help you today?"]
+    ],
+    "msg": "Right, so I'm 62 and I finished work last Friday, so I want to start taking my pension. How does that work?",
+    "why": "wants to claim benefits; retirements desk not offered"
+   }
+  ]
+ },
+ {
+  "id": "tr_213",
+  "node": {
+   "name": "bike_kitchen_front_desk",
+   "description": "Work out what the member needs from the bike workshop co-op."
+  },
+  "conditions": {
+   "a": "Book a workbench",
+   "b": "Reserve a loaner bike",
+   "c": "Buy a used part",
+   "d": "Donate bikes or parts",
+   "e": "Join the co-op",
+   "f": "Renew membership",
+   "g": "Extend a tool loan",
+   "h": "Report a damaged tool",
+   "i": "Borrow a tool",
+   "j": "Volunteer a shift"
+  },
+  "examples": [
+   {
+    "gold": "h",
+    "ctx": [
+     ["u", "Good afternoon. I used the workshop yesterday evening."],
+     ["a", "Thank you for letting us know. How can I help?"]
+    ],
+    "msg": "One of the torque wrenches I used clicks at the wrong setting, and I believe the handle has a crack.",
+    "why": "describes a faulty tool, implying a damage report"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "g",
+    "cands": ["a", "b", "c", "d", "e", "f", "h", "i", "j"],
+    "ctx": [
+     ["a", "Bike Kitchen front desk. What do you need?"]
+    ],
+    "msg": "I've still got the chain whip from last week and need it for a few more days. Okay if I hold on to it?",
+    "why": "wants to keep a tool longer, not borrow one"
+   },
+   {
+    "gold": "i",
+    "ctx": [],
+    "msg": "No workbench this week, thank you; I would simply like to take a pedal wrench home for the weekend.",
+    "why": "wants to borrow a tool, not book a bench"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Till the new freewheel arrives my own bike is in bits, and I still need to get to the market on Saturday.",
+    "why": "needs a bike to ride while theirs is disassembled"
+   },
+   {
+    "gold": "j",
+    "ctx": [
+     ["u", "hey, quick q"],
+     ["a", "Sure thing, what's up?"]
+    ],
+    "msg": "Wednesday evenings are totally free for me, can I help run the shop floor?",
+    "why": "offers time to help staff the shop"
+   }
+  ]
+ },
+ {
+  "id": "tr_214",
+  "node": {
+   "name": "editorial_office_intake",
+   "description": "Decide which editorial office process the caller needs."
+  },
+  "conditions": {
+   "a": "New sub: author submitting an MS, portal or file-format help",
+   "b": "Status chk: where is my MS in the review pipeline",
+   "c": "Revision resubmit: upload revised MS plus response-to-reviewers letter",
+   "d": "Withdrawal: author pulls an MS from consideration",
+   "e": "Reviewer invite reply: accept or decline a request to review",
+   "f": "APC / OA fee invoice queries and waiver requests",
+   "g": "Proofs: typeset galley corrections after acceptance"
+  },
+  "examples": [
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Major changes were requested by the editor and I've finished them plus a point-by-point reply, where do I upload it all?",
+    "why": "has revised manuscript and response letter to upload"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "I'm not pulling my paper, I just want to know why it's been sitting on 'with editor' since March. Five months, damn.",
+    "why": "asks about status, explicitly not withdrawing"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "Good afternoon. Our funder was meant to cover the open access fee on my accepted article; may I ask how the invoice should be settled?",
+    "why": "invoice question about the open access fee"
+   },
+   {
+    "gold": null,
+    "nm": "oos",
+    "ctx": [
+     ["a", "Editorial Office assistant here. How can I help?"]
+    ],
+    "msg": "Trains in this country are a joke, mine's cancelled again. Any idea when the next one to Birmingham leaves?",
+    "why": "train times, unrelated to the journal"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Hello, this is the Editorial Office. What can I do for you?"]
+    ],
+    "msg": "Dear Editorial Office, I wish to take my manuscript out of consideration, as another journal has offered a faster review. Incidentally, could you confirm whether your office is closed on the bank holiday Monday?",
+    "why": "wants to pull the manuscript; office hours is a side note"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Welcome to the Editorial Office. What would you like to do?"]
+    ],
+    "msg": "Somebody emailed asking whether I'd look over another person's paper before it gets published? I think I'm called a referee? I'd like to say I can't, is that even possible?",
+    "why": "wants to decline a review request"
+   }
+  ]
+ },
+ {
+  "id": "tr_215",
+  "node": {
+   "name": "bookshop_counter_router",
+   "description": "Decide what the customer wants help with at the independent bookstore."
+  },
+  "conditions": {
+   "a": "Customer wants to place a special order for a title that is not on the shelves, giving a title, author or ISBN, to be picked up in store later.",
+   "b": "Customer wants to add another title or extra copies to a special order they have already placed and not yet collected, rather than start a new one.",
+   "c": "Customer asks whether an ordered book has arrived or when it is expected, or wants an update on a delayed special order.",
+   "d": "Customer wants to cancel a special order, or swap it for a different edition, before the bookshop has paid the distributor.",
+   "e": "Customer asks about shop events: tickets, dates and seating for author readings, launches and book club evenings.",
+   "f": "Customer reports a faulty or damaged copy they already collected, such as misprinted pages, and wants a replacement or refund."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "Our book club chose a Polish crime novel in translation, and I've checked your shelves twice without luck. We meet on the 22nd.",
+    "why": "needs a title the shop does not stock, wants it obtained"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Please cancel the order for the Atlas of Rivers hardback, my sister has already bought me one.",
+    "why": "asks to cancel an existing special order"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Is it possible to tack another book onto the cookbook thing I asked for last week? My sister wants the same one.",
+    "why": "wants an extra copy added to an existing order"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "The paperback I picked up on Saturday has a damn blank run of pages from chapter nine on. Thirty-four quid for that.",
+    "why": "misprinted book already collected, wants it put right"
+   },
+   {
+    "gold": "c",
+    "ctx": [],
+    "msg": "Has my copy of the Hanbury garden history come in yet? I was told two weeks and it's been nearly three.",
+    "why": "asks whether an ordered book has arrived"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d", "e", "f"],
+    "ctx": [],
+    "msg": "Hi, uh, I'm looking for a book called the Salt Road Atlas by, I think, Marta Veil, and you don't have it on the shelf, can you get it in for me?",
+    "why": "wants a new special order, no existing order mentioned"
+   }
+  ]
+ },
+ {
+  "id": "tr_216",
+  "node": {
+   "name": "market_office_dispatch",
+   "description": "Decide what the stallholder is contacting the market organiser about."
+  },
+  "conditions": {
+   "a": "Cancel a stall booking",
+   "b": "Book a seasonal stall",
+   "c": "Move a booking date",
+   "d": "Submit food licences",
+   "e": "Pay stall fees",
+   "f": "Report a site hazard"
+  },
+  "examples": [
+   {
+    "gold": "e",
+    "ctx": [
+     ["a", "Market office here. What can I do for you?"]
+    ],
+    "msg": "Got a reminder saying forty pounds is still outstanding on my Saturday spot.",
+    "why": "refers to an outstanding fee on their stall"
+   },
+   {
+    "gold": "f",
+    "ctx": [],
+    "msg": "A paving slab by the cheese stalls is loose and someone nearly tripped on it this morning.",
+    "why": "describes a trip hazard on the site"
+   },
+   {
+    "gold": "d",
+    "ctx": [],
+    "msg": "Here's my renewed food hygiene licence to upload. Separately, I reckon the market should open at eight rather than nine, but that's another day's talk.",
+    "why": "uploading a licence; opening time is a side opinion"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "a",
+    "cands": ["b", "c", "d", "e", "f"],
+    "ctx": [
+     ["u", "Hi, it's Ruth from Fenwick Honey, I have the Saturday stall."],
+     ["a", "Hello Ruth. What can I help with?"]
+    ],
+    "msg": "Wet spring wrecked my hives, so there's nothing to sell this season. No point me keeping the space, someone else can have it.",
+    "why": "gives up the stall entirely, not moving the date"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "hey I'm booked in for a stall on the second Saturday of June"],
+     ["a", "Got you down for that stall. What would you like to do?"]
+    ],
+    "msg": "Any chance we can shift it to the Saturday after? Sister's wedding that weekend.",
+    "why": "wants the same booking on a different date"
+   }
+  ]
+ },
+ {
+  "id": "tr_217",
+  "node": {
+   "name": "hatchery_answer_reaction",
+   "description": "Decide how the customer reacts to the answer the assistant has just given."
+  },
+  "conditions": {
+   "a": "The customer accepts the information just given about breeds, prices or hatch dates and signals they want to go ahead and place an order.",
+   "b": "The customer asks for more detail on the same subject just answered, such as sexing accuracy, vaccination options or minimum quantities, before deciding.",
+   "c": "The customer disputes the answer, saying it contradicts the price list, an earlier quote or what another breeder told them.",
+   "d": "The customer drops this subject and asks about a different bird or product line, such as ducklings, turkey poults or hatching eggs."
+  },
+  "examples": [
+   {
+    "gold": "a",
+    "ctx": [
+     ["u", "How much are your Light Sussex pullets?"],
+     ["a", "Day-old vaccinated Light Sussex pullets are 4.10 pounds each, with a minimum order of fifteen."]
+    ],
+    "msg": "Okay, that works for me, let's go ahead.",
+    "why": "agrees with the price and wants to order"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Our Light Sussex pullets are 4.10 pounds each, with a minimum order of fifteen."]
+    ],
+    "msg": "What about turkey poults?",
+    "why": "moves on to a different bird"
+   },
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "d",
+    "cands": ["a", "b", "c"],
+    "ctx": [
+     ["a", "Our straight-run Buff Orpington chicks are 3.20 pounds each in lots of twenty-five."]
+    ],
+    "msg": "My neighbour keeps asking whether you also sell ducklings.",
+    "why": "raises a different bird, not more detail on chicks"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Our brown Leghorn chicks are 2.80 pounds each."]
+    ],
+    "msg": "That is surprising. Your website stated 2.40 pounds each, and I have a screenshot.",
+    "why": "challenges the price against the website"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["a", "Brown Leghorn chicks are 2.80 pounds each, minimum of twenty."]
+    ],
+    "msg": "Could you email me last month's invoice? My accountant needs it.",
+    "why": "invoice copy request fits none of the reactions"
+   }
+  ]
+ },
+ {
+  "id": "tr_218",
+  "node": {
+   "name": "prosthetics_clinic_intake",
+   "description": "Decide what the patient needs from the prosthetics clinic."
+  },
+  "conditions": {
+   "a": "The patient wants to book a fitting or adjustment appointment for their prosthesis",
+   "b": "The patient reports pain, skin irritation or sores from the socket and needs urgent help",
+   "c": "The patient wants to order replacement liners, sleeves or other consumable supplies",
+   "d": "The patient asks about the delivery status of a supplies order they already placed",
+   "e": "The patient asks about insurance coverage or billing for a device or visit"
+  },
+  "examples": [
+   {
+    "gold": null,
+    "nm": "sibling_removed",
+    "intent": "c",
+    "cands": ["a", "b", "d", "e"],
+    "ctx": [
+     ["a", "Hi, you've reached the clinic's assistant. What can I do for you?"]
+    ],
+    "msg": "Hey, I'm nearly out of silicone liners and need a couple more sent over.",
+    "why": "wants to order new liners, not check an order"
+   },
+   {
+    "gold": "a",
+    "ctx": [],
+    "msg": "I'd like a time to come in and have my artificial leg tightened up, the strap has gone stretchy.",
+    "why": "wants an adjustment appointment"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["u", "Following up on a PO for silicone liners, ref LN-4471."],
+     ["a", "Thanks, what can I help you with on that?"]
+    ],
+    "msg": "PTB liner PO went in on the 3rd, ETA was last Tuesday and nothing on my doorstep yet.",
+    "why": "order overdue, asks for delivery status"
+   },
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Sorry if this is silly, but there's a sore red patch on my stump where the socket rubs and it's weeping a bit. Should I be worried?",
+    "why": "describes a socket sore needing urgent help"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["u", "hi, my liners are wearing thin"],
+     ["a", "Sorry to hear that. Would you like to book a fitting check, or reorder new liners?"]
+    ],
+    "msg": "second one, thanks",
+    "why": "picks the reorder option listed second"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [
+     ["u", "Good morning, I have a request for the clinic."],
+     ["a", "Of course, what would you like?"]
+    ],
+    "msg": "Dear clinic, could you send my gait analysis report to my physiotherapist at Carrow Health? Kind regards, Imre",
+    "why": "records transfer request, not covered"
+   }
+  ]
+ },
+ {
+  "id": "tr_219",
+  "node": {
+   "name": "refill_shop_message_triage",
+   "description": "Classify an incoming customer message by type so it reaches the right team, safety issues first."
+  },
+  "conditions": {
+   "a": "The customer reports a leaking container, spill or foreign object in refill goods they took home",
+   "b": "The customer wants to know whether a product is in stock or when it returns",
+   "c": "The customer wants to set up a larger recurring order for a cafe or household group",
+   "d": "The customer asks how to return clean jars and get their deposit back",
+   "e": "The customer reports a reaction or illness they link to something bought here"
+  },
+  "examples": [
+   {
+    "gold": "b",
+    "ctx": [],
+    "msg": "Is the oat milk powder back in stock yet? The bin was empty last week.",
+    "why": "asks about restock of a product"
+   },
+   {
+    "gold": null,
+    "nm": "in_domain_uncovered",
+    "ctx": [],
+    "msg": "Good afternoon. Could you please tell me your opening hours during Christmas week?",
+    "why": "opening hours are not covered by any category"
+   },
+   {
+    "gold": "e",
+    "ctx": [
+     ["u", "I bought the almond flour from you on Monday."],
+     ["a", "Thanks. Has something gone wrong with it?"]
+    ],
+    "msg": "Her face came up in a rash and she was sick all night after the pancakes.",
+    "why": "reports a reaction after eating the purchased flour"
+   },
+   {
+    "gold": "d",
+    "ctx": [
+     ["a", "Welcome to the shop! How can I help?"]
+    ],
+    "msg": "I've got about twenty empty jam jars at home. Can I bring them back for credit?",
+    "why": "wants to return jars for deposit credit"
+   },
+   {
+    "gold": "a",
+    "ctx": [
+     ["a", "Welcome to the shop! How can I help?"]
+    ],
+    "msg": "Washing liquid is all over my car boot and my shopping bag is ruined, the stupid container clearly wasn't sealed.",
+    "why": "describes a leak from a container taken home"
+   },
+   {
+    "gold": "c",
+    "ctx": [
+     ["a", "Welcome to the shop! How can I help?"]
+    ],
+    "msg": "Nothing to do with stock today, I want to set up a standing monthly delivery of rolled oats for our office kitchen.",
+    "why": "wants a recurring group order, not a stock check"
+   }
+  ]
+ }
+]

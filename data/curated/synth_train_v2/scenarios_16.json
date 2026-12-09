@@ -1,0 +1,200 @@
+[
+ {
+  "id": "tr_160",
+  "node": {"name": "booking_detail_capture", "description": "Work out what kind of information the user's reply provides to the question the assistant just asked during tutoring booking or billing."},
+  "conditions": {
+   "a": "A date or time window when the student can attend a lesson, such as next Tuesday after school or the 14th at six.",
+   "b": "One of the tutors or lesson packages the assistant just listed, chosen by position or name, like the second one or the cheaper pack.",
+   "c": "A booking or invoice reference code read from a confirmation email or receipt, usually a mix of letters and digits.",
+   "d": "The school subject or exam level the student needs help with, for example algebra, GCSE chemistry or SAT preparation.",
+   "e": "A statement that the user cannot give the requested detail right now, such as not having the booking code or the tutor's surname to hand.",
+   "f": "A refusal to share a payment detail like a card number or bank account, with a wish to pay another way instead."
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "hey so I need a maths tutor for my little brother"], ["a", "Sure thing. Which day would you like his first lesson to be on?"]], "msg": "Actually, can my sister sit in on the lesson too? Would the fee be split or does she pay on top?", "why": "asks about group lessons and fees, not an answer"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Please enter the booking reference from your receipt."]], "msg": "Tutor-side question: is the platform take rate netted off gross payout before or after the processor fee? Need it for my VAT return.", "why": "tutor asks about commission accounting, no slot answer"},
+   {"gold": "b", "ctx": [["u", "Hello, I'm looking for help with my daughter's essays, I don't really know how this site works"], ["a", "Welcome. I found two options: Ms. Okafor at 28 pounds an hour, or the Writing Boost pack of five sessions for 120 pounds. Which would you prefer?"]], "msg": "Er, the first one you said, the lady? If that's even how it works.", "why": "picks the first listed option, the tutor"},
+   {"gold": "e", "ctx": [["u", "I want to check my last invoice"], ["a", "Of course. What's the invoice reference from your email?"]], "msg": "That inbox got cleared out weeks ago and I can't get back into the old email account.", "why": "cannot supply the reference code"},
+   {"gold": "a", "ctx": [["a", "When would you like the first lesson to take place?"]], "msg": "My son has football training every day until Thursday, so anything after that is fine.", "why": "describes availability for the lesson"},
+   {"gold": "d", "ctx": [["u", "my nephew needs some kind of tutor, not sure how this works"], ["a", "No problem. Which subject does he need help with?"]], "msg": "He's got a test coming up on the thing with triangles and angles, I forget what it's called.", "why": "vaguely names geometry as the subject"}
+  ]
+ },
+ {
+  "id": "tr_161",
+  "node": {"name": "outing_answer_reaction", "description": "Decide how the member reacts to the answer the assistant has just given about outings, membership or the sightings log."},
+  "conditions": {
+   "a": "The member is happy with the answer and has nothing more to ask, perhaps thanking the assistant or saying that settles it.",
+   "b": "The member wants more detail about the same outing, species or rule, such as the exact meeting point, what to wear or what can be seen.",
+   "c": "The member says the answer is wrong or out of date, for example because the outing was moved or their fee was already paid.",
+   "d": "The member wants to add a new bird sighting to the society log, giving the species, place and date it was seen.",
+   "e": "The member wants to correct or withdraw a sighting they already logged, for example because the species was misidentified."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e"], "ctx": [["a", "The next lakeshore outing meets at 7am in the car park by the boathouse."]], "msg": "oh i saw a little blue and orange bird zipping along the stream behind my house this morning, can that go on your list", "why": "wants to log a new sighting (not offered)"},
+   {"gold": "b", "ctx": [["u", "when is the next outing"], ["a", "The next outing is the marsh walk on Saturday morning."]], "msg": "Um okay so Saturday, and uh I've never been out to the marsh before, so I don't really know where everybody meets or if I'd need boots.", "why": "needs meeting point and kit detail for the outing"},
+   {"gold": "c", "ctx": [["a", "Your annual membership renews on the first of March and costs forty pounds."]], "msg": "Hm, no, that doesn't sound like what the lady at the last meeting told me, is that even right?", "why": "doubts the stated answer"},
+   {"gold": "e", "ctx": [["a", "Sightings entered in the log become visible to all members within a day."]], "msg": "Looking at my photos again, the mallard I logged at Reedbed Pool last Sunday was actually a female gadwall, so that entry needs correcting.", "why": "wants to fix an earlier logged sighting"},
+   {"gold": "a", "ctx": [["a", "Binoculars with 8x42 magnification are the usual choice for woodland outings."]], "msg": "Thanks, that answers it. I'll pick up a pair this weekend.", "why": "satisfied, nothing more to ask"}
+  ]
+ },
+ {
+  "id": "tr_162",
+  "node": {"name": "volunteer_request_router", "description": "Decide which roster, training or equipment task the mountain rescue volunteer wants to deal with."},
+  "conditions": {
+   "a": "A volunteer wants to swap or hand back a duty shift on the callout rota, for example because of work or illness, and needs cover.",
+   "b": "A volunteer wants to sign up for an upcoming training weekend, such as the winter navigation course or the rope rescue refresher.",
+   "c": "A volunteer wants to book a slot to have their personal kit inspected, covering harnesses, helmets, ropes and avalanche beacons.",
+   "d": "A volunteer reports team equipment that is damaged, lost or failing a check, for example a cracked helmet or a beacon with a dead battery.",
+   "e": "A volunteer wants to check when their first-aid or technical certificates expire and what is needed to renew them.",
+   "f": "A volunteer wants to update personal details on the roster, such as phone number, emergency contact or driving licence class.",
+   "g": "A member asks when and where the next monthly team meeting or post-callout debrief will be held at the base.",
+   "h": "A newcomer asks how to join the team, including entry requirements, fitness expectations and how the selection process works.",
+   "i": "A volunteer wants to log hours spent on training and callouts so that their attendance record is up to date."
+  },
+  "examples": [
+   {"gold": "d", "ctx": [], "msg": "Sunday morning on the exercise the chinstrap on my helmet just came off in my hand, and the buckle looks cracked.", "why": "describes a broken helmet buckle"},
+   {"gold": "a", "ctx": [["u", "Look, it's about the rota again."], ["a", "Sure, what do you need help with on the rota?"]], "msg": "My boss has put me on nights from Friday so there's no way I'm making that standby, and nobody ever answers the damn group chat.", "why": "cannot work shift, needs someone to cover"},
+   {"gold": "g", "ctx": [], "msg": "What time is the team meeting on the second Thursday, and is it at the base or the village hall?", "why": "asks time and place of team meeting"},
+   {"gold": "c", "ctx": [["u", "I haven't had my harness and helmet looked at this year."], ["a", "Kit inspections are on offer on Saturday at 9am or Wednesday at 7pm at the base. Which suits you?"]], "msg": "Hello, Saturday morning works for me, please put my name down. Regards, Tomas", "why": "picks the Saturday kit inspection slot"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Mountain rescue volunteer line, how can I help?"]], "msg": "Yeah um, I was wondering whether the team could send somebody to give a talk about mountain safety at my daughter's school.", "why": "outreach talk request, no candidate covers it"}
+  ]
+ },
+ {
+  "id": "tr_163",
+  "node": {"name": "exchange_escalation_check", "description": "Decide whether the member can be served by the automated assistant or needs a human coordinator."},
+  "conditions": {
+   "a": "The member wants a quick balance, transaction or vendor lookup the assistant can handle itself.",
+   "b": "The member wants a coordinator to investigate a payment that vanished or was charged twice.",
+   "c": "The member wants a coordinator to waive an exchange rule, such as the monthly cash-out cap."
+  },
+  "examples": [
+   {"gold": null, "nm": "sibling_removed", "intent": "c", "cands": ["a", "b"], "ctx": [["a", "Welcome to the Brightwater exchange helper. What can I do for you?"]], "msg": "I'm shutting my bakery stall at the end of the month and I'm sitting on roughly nine hundred credits. The cash-out cap is nowhere near that, as far as I remember.", "why": "needs cap exception from a coordinator (not offered)"},
+   {"gold": "c", "ctx": [["a", "Hello, you're talking to the exchange helper."]], "msg": "Three times now I've been told the limit is the limit. I need to cash out way over it because my landlord wants rent in real money, so get someone who can sign that off.", "why": "demands an exception to the cash-out limit"},
+   {"gold": "b", "ctx": [["u", "hey quick q about my account"], ["a", "Of course, what's going on with it?"]], "msg": "So I paid the cheese guy 35 credits yesterday and it shows up twice on my statement, and he swears he only got it once.", "why": "double charge needing investigation"},
+   {"gold": "a", "ctx": [], "msg": "I am standing at the market stall and wish to be certain that my account holds enough credits for a forty-credit purchase.", "why": "needs a simple balance check"},
+   {"gold": "c", "ctx": [["u", "I want to withdraw more than the monthly limit"], ["a", "The monthly cash-out limit is 200 credits. Exceptions need approval by a coordinator. Would you like me to connect you with one?"]], "msg": "Yes please, that would be great.", "why": "accepts coordinator for cap exception"},
+   {"gold": "a", "ctx": [["u", "Can you tell me my balance?"], ["a", "Sure. Do you mean your personal account or your stall account?"]], "msg": "Personal one. My neighbour keeps saying this whole scheme is a scam, but I only want the balance.", "why": "just wants balance, scam remark is aside"}
+  ]
+ },
+ {
+  "id": "tr_164",
+  "node": {"name": "carving_request_router",
+   "description": "Decide whether the customer is cancelling, altering or placing a commission with the wood carver."},
+  "conditions": {
+   "a": "Cancel a commission",
+   "b": "Alter an order in progress",
+   "c": "Request a new carving"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [], "msg": "Quick one, we're not going ahead with the pew ends after all, can you stop work on them?", "why": "wants the commission stopped"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c"], "ctx": [["a", "Good morning, how can I help with your carving?"]], "msg": "Hi, I ordered a name board for the gate from you in the spring, but I'd like it made a bit bigger and the cottage name changed to something else.", "why": "wants to amend existing order (not offered)"},
+   {"gold": "b", "ctx": [["u", "I've got an order with you for the church lectern panel"], ["a", "Yes, I can see the lectern panel on the bench. What would you like to do with it?"]], "msg": "Uh, could we have it the other way round, so the dove on the left and the vine on the right?", "why": "asks to change design of existing panel"},
+   {"gold": "c", "ctx": [["u", "hello is this the woodcarver"], ["a", "Yes, this is the workshop. What can I do for you?"]], "msg": "We're doing up our living room, and my grandad's old house had this lovely carved panel over the fireplace, so I wondered if you could make something like it.", "why": "describes a wish for a new carving"},
+   {"gold": "b", "ctx": [["u", "Regarding my order for the oak table legs"], ["a", "I have your table leg order here. How can I help?"]], "msg": "The dining table we're fitting them to turned out 10 cm longer than planned, so the legs will need a different height.", "why": "dimension change to existing order"}
+  ]
+ },
+ {
+  "id": "tr_165",
+  "node": {"name": "mart_enquiry_triage",
+   "description": "Work out which registry or settlement matter the farmer is contacting the auction mart about."},
+  "conditions": {
+   "a": "Does the user want to put animals forward for an upcoming sale?",
+   "b": "Is the user asking when money for sold animals will reach their bank account?",
+   "c": "Is the person questioning a deduction or levy on a settlement statement?",
+   "d": "Does the message concern the movement licence or ear tag paperwork that must travel with animals?",
+   "e": "Does the user want to see what lots fetched at a past sale?",
+   "f": "Is the caller reporting that the head count or tag numbers on an entered lot are wrong?"
+  },
+  "examples": [
+   {"gold": "e", "ctx": [], "msg": "According to my cousin the Limousin bullocks made over two thousand each at last Tuesday's sale, which I can't believe.", "why": "hints at wanting to see achieved prices"},
+   {"gold": null, "nm": "sibling_removed", "intent": "a", "cands": ["b", "c", "d", "e", "f"], "ctx": [], "msg": "I've got twelve Texel ewe lambs and a Charolais heifer ready to go, put them in for Thursday's sale, I've asked twice already.", "why": "wants to enter lots (not offered), f is about errors"},
+   {"gold": "c", "ctx": [], "msg": "On the paper you sent me there's a minus figure at the bottom marked levy something, and I've no idea what it is or why it came off, is that even allowed?", "why": "questions an unexplained deduction"},
+   {"gold": "d", "ctx": [["a", "Good afternoon, mart office. What do you need?"]], "msg": "The ewes go on the lorry Monday and the haulier asked if I've got the movement document filled in yet.", "why": "hints at movement paperwork"},
+   {"gold": null, "nm": "sibling_removed", "intent": "d", "cands": ["a", "b", "c", "e", "f"], "ctx": [["a", "Auction mart registry, how can I help?"]], "msg": "Which tag and movement paperwork do I need to have with me when I bring in thirty store lambs on Friday?", "why": "asks what paperwork to bring (not offered)"},
+   {"gold": "b", "ctx": [], "msg": "I delivered a draft of Aberdeen Angus cattle to the mart on the fourth of March and have not yet seen the funds in my account.", "why": "describes missing payment for sold animals"}
+  ]
+ },
+ {
+  "id": "tr_166",
+  "node": {"name": "society_reply_sorter",
+   "description": "Decide what kind of information the member's reply gives to the question the assistant just asked."},
+  "conditions": {
+   "a": "The member supplies the membership number printed on their card or renewal letter.",
+   "b": "The member names a country, era or type of stamp they collect.",
+   "c": "The member picks one of the exchange packets or auction lots just offered.",
+   "d": "The member gives a postal address or tells the society where to send packets.",
+   "e": "The member says they cannot answer yet, for example because the card is not to hand."
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["u", "I want to renew my membership"], ["a", "Happy to help with that. What's your membership number?"]], "msg": "It's 3052 and then a K at the end", "why": "reads out a membership number"},
+   {"gold": "d", "ctx": [["a", "Where should we send your exchange packet?"]], "msg": "Flat 6, Orchard Court, Wexcombe, WX2 4LT. The side gate has a parcel box if nobody is in.", "why": "gives a delivery address"},
+   {"gold": "b", "ctx": [["u", "I'd like to join the society"], ["a", "Welcome. Which stamps are you mainly interested in collecting?"]], "msg": "Well uh my grandfather left me a shoebox full of those old penny ones with the queen's head, mostly from the colonies I think", "why": "describes collecting area indirectly"},
+   {"gold": "e", "ctx": [["u", "can you look up my account"], ["a", "Sure, what's your membership number?"]], "msg": "Ah hang on, let me dig out my wallet first.", "why": "cannot give number yet"},
+   {"gold": null, "nm": "oos", "ctx": [["u", "hi"], ["a", "Welcome to the society. Which country's stamps are you hoping to find?"]], "msg": "Can you recommend a good place to get a haircut near the station?", "why": "unrelated to stamps"}
+  ]
+ },
+ {
+  "id": "tr_167",
+  "node": {"name": "truck_enquiry_router",
+   "description": "Decide what the customer wants from the food truck's scheduling line."},
+  "conditions": {
+   "a": "Book a private party",
+   "b": "Cancel a booking",
+   "c": "Move a booking date",
+   "d": "Find today's stop",
+   "e": "See next week's route",
+   "f": "Ask about allergens",
+   "g": "Buy a gift voucher",
+   "h": "Suggest a new pitch",
+   "i": "Complain about a past event",
+   "j": "Apply for a shift"
+  },
+  "examples": [
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["a", "Welcome to Smoky Wheels scheduling. What do you need?"]], "msg": "Could you send me a copy of the invoice for last month's office lunch?", "why": "invoice copy request, no candidate covers it"},
+   {"gold": "i", "ctx": [], "msg": "your van did my sister's wedding on Saturday and the burritos were cold and forty minutes late, is that even something you deal with", "why": "describes a bad catering experience"},
+   {"gold": "a", "ctx": [["u", "Hi, got a minute?"], ["a", "Of course, what can we do for you?"]], "msg": "Our firm hits its thirtieth anniversary next month and we're hoping to feed around sixty people on the terrace.", "why": "describes an event wanting catering"},
+   {"gold": null, "nm": "oos", "ctx": [], "msg": "Which country hosted the football World Cup in 1998, please?", "why": "general knowledge, unrelated"},
+   {"gold": "d", "ctx": [], "msg": "Good afternoon, where will the truck be parked at lunchtime today? Regards, Nuala", "why": "asks for today's location"},
+   {"gold": "h", "ctx": [["a", "Thanks for contacting us. How can we help?"]], "msg": "There's an empty lot beside the climbing gym on Birch Road with loads of foot traffic, you should park there on Fridays.", "why": "proposes a new pitch"}
+  ]
+ },
+ {
+  "id": "tr_168",
+  "node": {"name": "repair_slot_confirmation",
+   "description": "Decide whether the visitor confirms the repair slot just summarised or wants a different one."},
+  "conditions": {
+   "a": "Confirm the repair slot",
+   "b": "Pick a different slot"
+  },
+  "examples": [
+   {"gold": "a", "ctx": [["a", "So that's the vacuum cleaner repair on Saturday 11 May at 10:30 at the Ashgrove hall. Shall I lock that in?"]], "msg": "10:30 is clear in my diary, and I'll bring the cylinder unit with the motor brushes already pulled.", "why": "time suits, implicit acceptance"},
+   {"gold": "b", "ctx": [["a", "I have your jacket zip repair booked for Thursday 6 June at 7pm. Is that correct?"]], "msg": "Ooh, can it be a different day? I'm not free then.", "why": "asks for another day"},
+   {"gold": null, "nm": "in_domain_uncovered", "ctx": [["u", "booking a fix for my kettle"], ["a", "Your kettle repair is down for Sunday at 2pm at the library annex. Does that work?"]], "msg": "Wait, do you do bikes as well or only the electrical things? I'm not sure what you'd call them.", "why": "asks what is repaired, not confirm or change"},
+   {"gold": "a", "ctx": [["u", "booking a fix for my trousers"], ["a", "Your trouser hem repair is booked for Saturday 1 June at 10am at the community hall. Shall I confirm it?"]], "msg": "Yeah that all sounds right, oh and is the community hall the one next to the little bakery or am I mixing it up?", "why": "agrees, side question about location"},
+   {"gold": null, "nm": "oos", "ctx": [["a", "Your sewing machine repair is set for Wednesday 3 July at 6pm. Is that right?"]], "msg": "Who painted the ceiling of the Sistine Chapel?", "why": "unrelated trivia"},
+   {"gold": "b", "ctx": [["u", "need my toaster looked at"], ["a", "I've pencilled in Saturday 9 March at 1pm at the Eastfield hub. Shall I confirm that?"]], "msg": "Hmm, Saturdays are no good for me actually, anything on a weekday evening?", "why": "wants a weekday slot instead"}
+  ]
+ },
+ {
+  "id": "tr_169",
+  "node": {"name": "housing_office_triage",
+   "description": "Decide which housing office matter the student is contacting the office about."},
+  "conditions": {
+   "a": "A resident reports a broken appliance, leak or heating fault in their room or shared kitchen and wants a maintenance visit booked.",
+   "b": "A student asks to be moved to a different room or block while keeping their contract, for instance to escape noise or a bad flatmate match.",
+   "c": "A student has a question about rent instalments, deposit refunds or an unexpected charge on their account statement.",
+   "d": "A student wants to apply for housing in the next academic year or check their position on the waiting list.",
+   "e": "A student is locked out, has lost a key card, or needs a replacement key issued.",
+   "f": "A student wants to leave the housing before the contract ends, giving notice and agreeing a move-out date and final inspection.",
+   "g": "A student asks about house rules and contract terms, such as overnight guests, subletting over the summer or decorating the room."
+  },
+  "examples": [
+   {"gold": "e", "ctx": [], "msg": "Hey, just got back from the gym and my key card won't open my door, any chance someone can let me in?", "why": "card fails, locked out"},
+   {"gold": "b", "ctx": [["u", "Hi, I have a problem in my flat"], ["a", "I'm sorry to hear that. Can you tell me what's going on?"]], "msg": "Flatmates play music until 3am most nights and I can't sleep. Is it even possible to go somewhere else, whatever that's called?", "why": "wants to relocate within housing due to noise"},
+   {"gold": "f", "ctx": [["u", "I'm moving to another city for a job in June"], ["a", "Congratulations. Would you like to end your housing contract early and set a move-out date?"]], "msg": "Please, from the end of May if I can.", "why": "agrees to end contract at end of May"},
+   {"gold": "d", "ctx": [["u", "Is it too late for September?"], ["a", "The application window for next September closes on 28 February. Later applications go onto the waiting list."]], "msg": "Ok so I should just put my name down now then?", "why": "wants to apply for next year's housing"},
+   {"gold": null, "nm": "sibling_removed", "intent": "b", "cands": ["a", "c", "d", "e", "f", "g"], "ctx": [["a", "Student housing office, what can I help you with?"]], "msg": "hey my room faces the bins and it stinks all summer, can i swap into a different block, ideally an upper floor", "why": "wants room move, not leaving (b not offered)"},
+   {"gold": "c", "ctx": [], "msg": "Dear housing team, my deposit of 412 pounds should have been returned in September but nothing has arrived yet. Kind regards, Lena", "why": "deposit refund query"}
+  ]
+ }
+]
